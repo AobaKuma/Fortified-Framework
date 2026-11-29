@@ -1,29 +1,29 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-
+  
   <!-- EN: deactivated mech (colossal) -->
   <FFF_MechCapsule_Colossal.label>休眠机械体</FFF_MechCapsule_Colossal.label>
   <!-- EN: A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it. -->
   <FFF_MechCapsule_Colossal.description>处于休眠状态的已停用机械体。机械师可以尝试控制并将其重新启用。</FFF_MechCapsule_Colossal.description>
-
+  
   <!-- EN: deactivated mech (huge) -->
   <FFF_MechCapsule_Huge.label>休眠机械体</FFF_MechCapsule_Huge.label>
   <!-- EN: A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it. -->
   <FFF_MechCapsule_Huge.description>处于休眠状态的已停用机械体。机械师可以尝试控制并将其重新启用。</FFF_MechCapsule_Huge.description>
-
+  
   <!-- EN: deactivated mech (large) -->
   <FFF_MechCapsule_Large.label>休眠机械体</FFF_MechCapsule_Large.label>
   <!-- EN: A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it. -->
   <FFF_MechCapsule_Large.description>处于休眠状态的已停用机械体。机械师可以尝试控制并将其重新启用。</FFF_MechCapsule_Large.description>
-
+  
   <!-- EN: deactivated mech (medium) -->
   <FFF_MechCapsule_Medium.label>休眠机械体</FFF_MechCapsule_Medium.label>
   <!-- EN: A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it. -->
   <FFF_MechCapsule_Medium.description>处于休眠状态的已停用机械体。机械师可以尝试控制并将其重新启用。</FFF_MechCapsule_Medium.description>
-
+  
   <!-- EN: deactivated mech (small) -->
   <FFF_MechCapsule_Small.label>休眠机械体</FFF_MechCapsule_Small.label>
   <!-- EN: A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it. -->
   <FFF_MechCapsule_Small.description>处于休眠状态的已停用机械体。机械师可以尝试控制并将其重新启用。</FFF_MechCapsule_Small.description>
-
+  
 </LanguageData>

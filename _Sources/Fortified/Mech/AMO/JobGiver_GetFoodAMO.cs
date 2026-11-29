@@ -31,7 +31,6 @@ namespace Fortified
         public override float GetPriority(Pawn pawn)
         {
             Need_MechEnergy food = pawn.needs.energy;
-            Log.Message("Getting AMO eating priority: " + pawn.ThingID);
             if (food == null)
             {
                 return 0f;
@@ -71,7 +70,6 @@ namespace Fortified
             {
                 return null;
             }
-            Log.Message("Getting AMO eating job: " + pawn.ThingID);
             FoodPreferability foodPreferability = FoodPreferability.MealAwful;
             bool desperate = false;
             bool allowCorpse = false;
@@ -88,19 +86,16 @@ namespace Fortified
             FoodPreferability minPrefOverride = foodPreferability;
             if (!TryFindBestFoodSourceFor(pawn, pawn, desperate, out var foodSource, out var foodDef, canRefillDispenser: true, canUseInventory: true, canUsePackAnimalInventory: true, allowForbidden: false, allowCorpse, allowSociallyImproper: false, pawn.IsWildMan(), forceScanWholeMap, ignoreReservations: false, calculateWantedStackCount: false, allowVenerated: false, minPrefOverride))
             {
-                Log.Message("1");
                 return null;
             }
             if (foodSource is Pawn pawn2)
             {
                 Job job = JobMaker.MakeJob(FFF_DefOf.FFF_PredatorHunt_AMO, pawn2);
                 job.killIncappedTarget = true;
-                Log.Message("2");
                 return job;
             }
             if (foodSource is Plant && foodSource.def.plant.harvestedThingDef == foodDef)
             {
-                Log.Message("3");
                 return JobMaker.MakeJob(JobDefOf.Harvest, foodSource);
             }
             if (foodSource is Building_NutrientPasteDispenser building_NutrientPasteDispenser && !building_NutrientPasteDispenser.HasEnoughFeedstockInHoppers())
@@ -112,20 +107,17 @@ namespace Fortified
                     Job job2 = WorkGiver_CookFillHopper.HopperFillFoodJob(pawn, hopperSgp, forced: false);
                     if (job2 != null)
                     {
-                        Log.Message("4");
                         return job2;
                     }
                 }
                 foodSource = BestFoodSourceOnMap(pawn, pawn, desperate, out foodDef, FoodPreferability.MealLavish, allowPlant: false, !pawn.IsTeetotaler(), allowCorpse: false, allowDispenserFull: false, allowDispenserEmpty: false, allowForbidden: false, allowSociallyImproper: false, allowHarvest: false, forceScanWholeMap);
                 if (foodSource == null)
                 {
-                    Log.Message("5");
                     return null;
                 }
             }
             if (!Toils_Ingest.TryFindChairOrSpot(pawn, foodSource, out var _))
             {
-                Log.Message("6");
                 return null;
             }
             float nutrition = FoodUtility.GetNutrition(pawn, foodSource, foodDef);
@@ -134,12 +126,10 @@ namespace Fortified
             {
                 Job job3 = JobMaker.MakeJob(JobDefOf.TakeFromOtherInventory, foodSource, pawn3);
                 job3.count = WillIngestStackCountOf(pawn, foodDef, nutrition);
-                Log.Message("7");
                 return job3;
             }
             Job job4 = JobMaker.MakeJob(FFF_DefOf.FFF_Ingest_AMO, foodSource);
             job4.count = WillIngestStackCountOf(pawn, foodDef, nutrition);
-            Log.Message("8");
             return job4;
         }
 

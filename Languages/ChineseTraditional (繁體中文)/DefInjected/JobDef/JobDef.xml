@@ -22,6 +22,9 @@
   <!-- EN: working. -->
   <FFF_FinishAutonomousBill.reportString>完成生產</FFF_FinishAutonomousBill.reportString>
   
+  <!-- EN: consuming TargetA. -->
+  <FFF_Ingest_AMO.reportString>正在食用TargetA。</FFF_Ingest_AMO.reportString>
+  
   <!-- EN: hacking mech -->
   <FFF_HackDeactivatedMech.reportString>駭入機械體</FFF_HackDeactivatedMech.reportString>
   
@@ -36,6 +39,9 @@
   
   <!-- EN: removing modification from TargetA. -->
   <FFF_ModificationRemove.reportString>拆除TargetA的改造</FFF_ModificationRemove.reportString>
+  
+  <!-- EN: hunting TargetA. -->
+  <FFF_PredatorHunt_AMO.reportString>正在獵捕TargetA。</FFF_PredatorHunt_AMO.reportString>
   
   <!-- EN: repairing TargetA. -->
   <FFF_RepairMech_Overseer.reportString>正在維修TargetA。</FFF_RepairMech_Overseer.reportString>

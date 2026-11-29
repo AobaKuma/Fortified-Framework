@@ -1,11 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <!-- 设施状态 -->
-  <FFF_Substation_Online>状态：运行中 — 输出 3000 W</FFF_Substation_Online>
+  <!-- Inspect strings -->
+  <!-- EN: Status: Online — generating 3000 W -->
+  <FFF_Substation_Online>状态：运作中</FFF_Substation_Online>
+  <!-- EN: Status: Offline (manually shut down) -->
   <FFF_Substation_Offline>状态：离线（手动关闭）</FFF_Substation_Offline>
-  <FFF_Substation_EMPDisabled>状态：被 EMP 停用</FFF_Substation_EMPDisabled>
+  <!-- EN: Status: Disabled by EMP -->
+  <FFF_Substation_EMPDisabled>状态：电磁脉冲保护</FFF_Substation_EMPDisabled>
 
-  <!-- 事件消息 -->
+  <!-- Event messages -->
+  <!-- EN: {PAWN_labelShort} was shocked while shutting down the substation! -->
   <FFF_Substation_ShockMessage>{PAWN_labelShort} 在关闭配电箱时遭到电击！</FFF_Substation_ShockMessage>
+  <!-- EN: With {SUBSTATION_label} down, {BUILDING_label} has switched off. -->
   <FFF_Substation_FlickedOffMessage>{SUBSTATION_label}断电，{BUILDING_label}跟着关闭了。</FFF_Substation_FlickedOffMessage>
 </LanguageData>

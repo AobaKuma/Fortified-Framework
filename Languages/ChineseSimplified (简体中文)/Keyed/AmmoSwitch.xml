@@ -1,13 +1,22 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-
+  
+  <!-- EN: {0} -->
   <FFF.AmmoSwitch.Label>{0}</FFF.AmmoSwitch.Label>
+  <!-- EN: click to switch ammo type -->
   <FFF.AmmoSwitch.Desc>点击切换弹药类型</FFF.AmmoSwitch.Desc>
+  <!-- EN: {0} - {1} -->
   <FFF.AmmoSwitch.AmmoTooltip>{0} - {1}</FFF.AmmoSwitch.AmmoTooltip>
-  <FFF.AmmoSwitch.DefaultAmmo>默认弹药</FFF.AmmoSwitch.DefaultAmmo>
-  <FFF.AmmoSwitch.DefaultProjectile>默认弹丸</FFF.AmmoSwitch.DefaultProjectile>
+  <!-- EN: Default Ammo -->
+  <FFF.AmmoSwitch.DefaultAmmo>预设弹药</FFF.AmmoSwitch.DefaultAmmo>
+  <!-- EN: Default Projectile -->
+  <FFF.AmmoSwitch.DefaultProjectile>预设弹丸</FFF.AmmoSwitch.DefaultProjectile>
+  <!-- EN: Accuracy Factor -->
   <FFF.AmmoSwitch.StatFactor>精度系数</FFF.AmmoSwitch.StatFactor>
-  <FFF.AmmoSwitch.UsingDefault>使用默认</FFF.AmmoSwitch.UsingDefault>
+  <!-- EN: Using default -->
+  <FFF.AmmoSwitch.UsingDefault>使用预设</FFF.AmmoSwitch.UsingDefault>
+  <!-- EN: Only player-controlled units can switch ammo. -->
   <FFF.AmmoSwitch.NotPlayerControlled>只有玩家控制的单位才能切换弹药。</FFF.AmmoSwitch.NotPlayerControlled>
+  <!-- EN: Cannot switch ammo for {0} -->
   <FFF.AmmoSwitch.CannotSwitch>无法为{0}切换弹药</FFF.AmmoSwitch.CannotSwitch>
 </LanguageData>

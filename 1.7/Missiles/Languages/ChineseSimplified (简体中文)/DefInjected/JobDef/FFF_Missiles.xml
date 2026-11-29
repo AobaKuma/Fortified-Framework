@@ -1,6 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <FFF_OperateWarRoom.reportString>正在操作战情终端。</FFF_OperateWarRoom.reportString>
+  <!-- EN: computing firing solutions at TargetA. -->
   <FFF_ComputeFiringSolution.reportString>正在 TargetA 计算弹道。</FFF_ComputeFiringSolution.reportString>
   <FFF_DeliverMissileResource.reportString>正在将零件运送至TargetA。</FFF_DeliverMissileResource.reportString>
   <FFF_AssembleMissile.reportString>正在装配TargetA。</FFF_AssembleMissile.reportString>

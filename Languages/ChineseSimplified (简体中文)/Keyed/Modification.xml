@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
   <!-- EN: Weapon system not supported -->
   <!-- EN: Weapon system not supported -->
   <FFF.Reason.WeaponNotSupported>机体系统不支持</FFF.Reason.WeaponNotSupported>
   <!-- EN: Mech frame not supported -->
-  <!-- EN: Mech frame not supported  -->
+  <!-- EN: Mech frame not supported -->
   <FFF.Reason.FrameNotSupported>机体框架不支持</FFF.Reason.FrameNotSupported>
   
   <!-- EN: model not supported -->
@@ -34,44 +34,83 @@
   <FFF.PlatingTooltip>能够抵御大多数伤害的一次性防护片，其上限值与机械体体型正相关，无法自然恢复耐久。</FFF.PlatingTooltip>
 
   <!-- Weapon mod targeting rejection reasons -->
+  <!-- EN: This weapon mod cannot be applied here -->
   <FFF.Mod.CannotUseDueToNotSupport>此改装件无法应用于此处</FFF.Mod.CannotUseDueToNotSupport>
+  <!-- EN: Target is not a weapon -->
   <FFF.Mod.NotAGun>目标不是武器</FFF.Mod.NotAGun>
-  <FFF.Mod.NotModifiable>该武器不支持改装</FFF.Mod.NotModifiable>
+  <!-- EN: This weapon does not support modifications -->
+  <FFF.Mod.NotModifiable>该武器不支援改装</FFF.Mod.NotModifiable>
+  <!-- EN: This modification is not valid for this weapon -->
   <FFF.Mod.NotValidForThisWeapon>该改装件不适用于此武器</FFF.Mod.NotValidForThisWeapon>
 
+  <!-- EN: Name: {0} -->
   <FFF.MechModification.InfoName>名称：{0}</FFF.MechModification.InfoName>
+  <!-- EN: Model: {0} -->
   <FFF.MechModification.InfoRace>型号：{0}</FFF.MechModification.InfoRace>
+  <!-- EN: Service age: {0} -->
   <FFF.MechModification.InfoAge>服役年龄：{0}</FFF.MechModification.InfoAge>
+  <!-- EN: Mech modification -->
   <FFF.MechModification.GizmoLabel>机械体改装</FFF.MechModification.GizmoLabel>
-  <FFF.MechModification.GizmoDesc>打开此机械体的改装窗口。需要完成微电子基础研究。</FFF.MechModification.GizmoDesc>
+  <!-- EN: Open this mech's modification window. Requires microelectronics. -->
+  <FFF.MechModification.GizmoDesc>开启此机械体的改装视窗。需要完成微电子基础研究。</FFF.MechModification.GizmoDesc>
+  <!-- EN: Available modifications for {0} -->
   <FFF.MechModification.SelectModsFor>{0} 可用的改件</FFF.MechModification.SelectModsFor>
+  <!-- EN: Select a body slot. -->
   <FFF.MechModification.SelectPartPrompt>请选择身体槽位。</FFF.MechModification.SelectPartPrompt>
+  <!-- EN: No compatible modification is available on this map. -->
   <FFF.MechModification.NoModsOnMap>地图上没有可用于该槽位的改件。</FFF.MechModification.NoModsOnMap>
-  <FFF.MechModification.QueueEmpty>当前没有排队操作。</FFF.MechModification.QueueEmpty>
+  <!-- EN: No queued operations. -->
+  <FFF.MechModification.QueueEmpty>目前没有排队操作。</FFF.MechModification.QueueEmpty>
+  <!-- EN: Install {0} on {1} -->
   <FFF.MechModification.QueueInstall>将 {0} 安装到 {1}</FFF.MechModification.QueueInstall>
+  <!-- EN: Remove {0} from {1} -->
   <FFF.MechModification.QueueUninstall>从 {1} 移除 {0}</FFF.MechModification.QueueUninstall>
+  <!-- EN: missing -->
   <FFF.MechModification.Missing>缺失</FFF.MechModification.Missing>
+  <!-- EN: frame -->
   <FFF.MechModification.PartFallback>机体</FFF.MechModification.PartFallback>
-  <FFF.MechModification.SavePreset>保存预设</FFF.MechModification.SavePreset>
-  <FFF.MechModification.LoadPreset>加载预设</FFF.MechModification.LoadPreset>
+  <!-- EN: Save preset -->
+  <FFF.MechModification.SavePreset>储存预设</FFF.MechModification.SavePreset>
+  <!-- EN: Load preset -->
+  <FFF.MechModification.LoadPreset>载入预设</FFF.MechModification.LoadPreset>
+  <!-- EN: Mech preset -->
   <FFF.MechModification.PresetDefaultName>机械体预设</FFF.MechModification.PresetDefaultName>
-  <FFF.MechModification.PresetSaved>已保存预设：{0}</FFF.MechModification.PresetSaved>
-  <FFF.MechModification.PresetLoaded>已加载预设：{0}</FFF.MechModification.PresetLoaded>
-  <FFF.MechModification.PresetLoadFailed>无法加载预设：{0}</FFF.MechModification.PresetLoadFailed>
-  <FFF.MechModification.Apply>应用</FFF.MechModification.Apply>
-  <FFF.MechModification.Reset>重置</FFF.MechModification.Reset>
+  <!-- EN: Preset saved: {0} -->
+  <FFF.MechModification.PresetSaved>已储存预设：{0}</FFF.MechModification.PresetSaved>
+  <!-- EN: Preset loaded: {0} -->
+  <FFF.MechModification.PresetLoaded>已载入预设：{0}</FFF.MechModification.PresetLoaded>
+  <!-- EN: Could not load preset: {0} -->
+  <FFF.MechModification.PresetLoadFailed>无法载入预设：{0}</FFF.MechModification.PresetLoadFailed>
+  <!-- EN: Apply -->
+  <FFF.MechModification.Apply>套用</FFF.MechModification.Apply>
+  <!-- EN: Reset -->
+  <FFF.MechModification.Reset>重设</FFF.MechModification.Reset>
+  <!-- EN: Return -->
   <FFF.MechModification.Return>返回</FFF.MechModification.Return>
-  <FFF.MechModification.AppliedQueued>设置已应用，已排入 {0} 个操作。</FFF.MechModification.AppliedQueued>
+  <!-- EN: Settings applied; {0} operation(s) queued. -->
+  <FFF.MechModification.AppliedQueued>设定已套用，已排入 {0} 个操作。</FFF.MechModification.AppliedQueued>
+  <!-- EN: This item does not define a valid mech modification. -->
   <FFF.MechModification.InvalidModification>该物品没有定义有效的机械体改件。</FFF.MechModification.InvalidModification>
+  <!-- EN: There are not enough reachable {0} on this map. -->
   <FFF.MechModification.NotEnoughItems>地图上可到达的 {0} 数量不足。</FFF.MechModification.NotEnoughItems>
+  <!-- EN: {0} already has another modification installed or queued. -->
   <FFF.MechModification.PartOccupied>{0} 已安装或已排队安装其他改件。</FFF.MechModification.PartOccupied>
+  <!-- EN: {0} is unique and cannot be installed more than once in the same slot. -->
   <FFF.MechModification.Unique>{0} 具有唯一性，无法在同一槽位重复安装。</FFF.MechModification.Unique>
+  <!-- EN: {0} has reached its installation limit ({1}). -->
   <FFF.MechModification.StackFull>{0} 已达到安装数量上限（{1}）。</FFF.MechModification.StackFull>
+  <!-- EN: {0} could not be merged into the modification already installed on {1}. -->
   <FFF.MechModification.MergeFailed>{0} 无法与 {1} 身上已安装的改造合并。</FFF.MechModification.MergeFailed>
+  <!-- EN: Only mechanoids of your colony can be modified. -->
   <FFF.Modification_NotColonyMech>只能改造殖民地的机械体。</FFF.Modification_NotColonyMech>
+  <!-- EN: Modify {0} -->
   <FFF.MechModification.WindowTitle>改造 {0}</FFF.MechModification.WindowTitle>
+  <!-- EN: Queued operations -->
   <FFF.MechModification.QueueTitle>排程作业</FFF.MechModification.QueueTitle>
+  <!-- EN: Body slots and installed modifications -->
   <FFF.MechModification.SlotsTitle>部位与已安装改造</FFF.MechModification.SlotsTitle>
+  <!-- EN: queued for removal -->
   <FFF.MechModification.PendingUninstall>待拆除</FFF.MechModification.PendingUninstall>
+  <!-- EN: Compatible weapons: -->
   <FFF.Mod.AvailableUsers>适用武器：</FFF.Mod.AvailableUsers>
 </LanguageData>

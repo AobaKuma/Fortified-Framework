@@ -1,11 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <FFF.Settings.ShowDevCategory>开发模式下显示“Building(Dev)”分类</FFF.Settings.ShowDevCategory>
+  <!-- FortifiedMod : mod settings window -->
+  <!-- EN: Show "Building(Dev)" category in dev mode -->
+  <FFF.Settings.ShowDevCategory>开发模式下显示「Building(Dev)」分类</FFF.Settings.ShowDevCategory>
+  <!-- EN: Contains god-mode-only map-design buildings from this framework and mods built on it. -->
   <FFF.Settings.ShowDevCategory.Desc>收录本框架及衍生模组中仅限上帝模式使用的地图设计建筑。</FFF.Settings.ShowDevCategory.Desc>
   <!-- FortifiedMod : feature switches -->
+  <!-- EN: Features -->
   <FFF.Settings.Features>功能</FFF.Settings.Features>
-  <FFF.Settings.Features.Desc>功能只有在已加载的模组用到时才会开启。鼠标移到行上可以查看各模组如何用到它。</FFF.Settings.Features.Desc>
+  <!-- EN: Features turn on only when a loaded mod uses them. Hover a row to see how each mod uses it. -->
+  <FFF.Settings.Features.Desc>功能只有在已载入的模组用到时才会开启。滑鼠移到列上可以看各模组怎么用到它。</FFF.Settings.Features.Desc>
+  <!-- EN: Enabled by: -->
   <FFF.Settings.Features.EnabledBy>启用者：</FFF.Settings.Features.EnabledBy>
+  <!-- EN: Not used by any mod (off) -->
   <FFF.Settings.Features.Unused>没有模组使用（关闭）</FFF.Settings.Features.Unused>
+  <!-- EN: Off: {0} -->
   <FFF.Settings.Features.Blocked>关闭：{0}</FFF.Settings.Features.Blocked>
 </LanguageData>

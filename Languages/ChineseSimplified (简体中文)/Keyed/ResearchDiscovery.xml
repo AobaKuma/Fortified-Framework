@@ -1,17 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <!-- ==================== 研究探明（Fortified.ModExtension_ResearchDiscovery） ==================== -->
+  <!-- ==================== Research discovery (Fortified.ModExtension_ResearchDiscovery) ==================== -->
+  <!-- EN: Research revealed -->
   <FFF_Research_DiscoveredLetterLabel>研究已探明</FFF_Research_DiscoveredLetterLabel>
-  <FFF_Research_DiscoveredLetterText>最新的研究成果已探明先前无从解读的封存资料。以下研究项目已不再是未知，现在可以开始研究：</FFF_Research_DiscoveredLetterText>
+  <!-- EN: Our latest findings have made sense of archived material that was previously unreadable. The following research projects are no longer unknown, and can now be started: -->
+  <FFF_Research_DiscoveredLetterText>最新的研究成果已探明先前无从解读的封存资料。以下研究专案已不再是未知，现在可以开始研究：</FFF_Research_DiscoveredLetterText>
+  <!-- EN: [an undiscovered technology] -->
   <FFF_Research_UndiscoveredProject>[一项未探明的科技]</FFF_Research_UndiscoveredProject>
+  <!-- EN: [Undiscovered] -->
   <FFF_Research_UndiscoveredUnlock>[未探明]</FFF_Research_UndiscoveredUnlock>
 
-  <!-- ==================== 封存科技解封（Fortified.CompUseEffect_DiscoverResearch） ==================== -->
+  <!-- ==================== Archived tech unsealing (Fortified.CompUseEffect_DiscoverResearch) ==================== -->
+  <!-- EN: Archived technology revealed -->
   <FFF_Research_UnsealLetterLabel>封存技术已探明</FFF_Research_UnsealLetterLabel>
+  <!-- EN: Successfully decrypted records mean the archived {PROJECT} is no longer unknown, and what we already have on file is worth {PROGRESS} points of research progress. -->
   <FFF_Research_UnsealLetterText>成功破译的资料使被封存的{PROJECT}已不再是未知，同时根据现有的资料我们获得了{PROGRESS}点的研究进度。</FFF_Research_UnsealLetterText>
+  <!-- EN: {PROJECT} advanced by {PROGRESS} research points. -->
   <FFF_Research_UnsealProgressMessage>{PROJECT}推进了{PROGRESS}点研究进度。</FFF_Research_UnsealProgressMessage>
+  <!-- EN: The decrypted data holds no technical material worth having, but {PAWN} still gained {XP} {SKILL} experience from it. -->
   <FFF_Research_UnsealNothingMessage>解密的数据中并没有什么有价值的技术资料，但{PAWN}仍从中获得了{XP}点{SKILL}经验。</FFF_Research_UnsealNothingMessage>
-  <FFF_Research_UnsealNothingNoGainMessage>破译的数据中没有什么有价值的资料，也没有人能从中学到什么。</FFF_Research_UnsealNothingNoGainMessage>
+  <!-- EN: The decrypted data holds nothing worth having, and nobody could learn anything from it. -->
+  <FFF_Research_UnsealNothingNoGainMessage>破译的数据中没有甚么有价值的资料，也没有人能从中学到什么。</FFF_Research_UnsealNothingNoGainMessage>
 
 </LanguageData>

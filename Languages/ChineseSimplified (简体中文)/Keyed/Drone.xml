@@ -3,7 +3,6 @@
 
   <!-- EN: Unrestricted -->
   <FFF.Drone.NoRestrict>无限制</FFF.Drone.NoRestrict>
-  <!-- EN: Allowed area -->
   <!-- EN: Set the allow area for Drones, deployed Drone will comply with the platform's area settings. -->
   <FFF.Drone.AllowedAreaDesc>设置许可活动区域，新部署以及部署中的无人机将自动同步平台的活动区设置。</FFF.Drone.AllowedAreaDesc>
 
@@ -43,7 +42,6 @@
   <FFF.AutoDeployDesc>命令此平台以稳定的间隔自动部署与回收无人机。</FFF.AutoDeployDesc>
   <!-- EN: Auto Deploy Enable -->
   <FFF.AutoDeployEnabled>自动部署激活</FFF.AutoDeployEnabled>
-  <!-- EN: Deployment interval: {0} -->
 
   <!-- EN: Retract all {0} -->
   <FFF.RetractDrones>收回所有 {0}</FFF.RetractDrones>

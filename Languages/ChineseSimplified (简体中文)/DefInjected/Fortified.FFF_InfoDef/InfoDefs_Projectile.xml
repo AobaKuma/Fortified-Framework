@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
+  
+  <!-- EN: cluster munition -->
   <FFF_Info_ClusterBomb.label>集束弹药</FFF_Info_ClusterBomb.label>
+  <!-- EN: Partway through its flight this projectile breaks apart and releases a spread of submunitions that rain down around the target point rather than striking a single cell. Depending on the munition it may also detonate at the moment it splits. It will not split until it is a safe distance from the shooter. -->
   <FFF_Info_ClusterBomb.description>此投射物在飞行途中会解体，释放一批子弹药散布在目标点周围，而非命中单一格。依弹种不同，解体时也可能同时引爆。它会在距离射手足够安全的距离后才分裂。</FFF_Info_ClusterBomb.description>
-
+  
+  <!-- EN: directional blast -->
   <FFF_Info_ConeExplosive.label>定向爆炸</FFF_Info_ConeExplosive.label>
+  <!-- EN: On impact this projectile explodes in a cone pointing along its direction of travel instead of a full circle. Anything in the arc ahead of the impact point is hit; things behind or beside it are spared. Aim it so the cone sweeps across the enemy line. -->
   <FFF_Info_ConeExplosive.description>此投射物命中时会沿飞行方向产生锥形爆炸，而非全向圆形。落点前方扇形范围内的一切都会被波及；后方与侧面则不受影响。瞄准时让锥形扫过敌方战线。</FFF_Info_ConeExplosive.description>
+  
 </LanguageData>

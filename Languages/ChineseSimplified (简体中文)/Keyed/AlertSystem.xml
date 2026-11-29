@@ -1,57 +1,98 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <!-- Alert_FFF_AlertLevel：地图存在警报扫描建筑且警戒值被拉高时显示 -->
+  <!-- Alert_FFF_AlertLevel : shown when alert-scanner buildings exist and the map alert level is raised -->
+  <!-- EN: Alert level {0} -->
   <FFF_Alert_AlertLevel_Label>警戒等级 {0}</FFF_Alert_AlertLevel_Label>
+  <!-- EN: Alert triggered! -->
   <FFF_Alert_AlertLevel_Label_Triggered>警戒已触发！</FFF_Alert_AlertLevel_Label_Triggered>
+  <!-- EN: Alert-detection buildings on this map have raised the security alert level to {0}.\n\nIf the level reaches maximum, an automated countermeasure will be triggered. Neutralize the scanners to let it decay.\n\nMonitored buildings: {1} -->
   <FFF_Alert_AlertLevel_Desc>此地图上的警报侦测建筑已将安全警戒等级提升至 {0}。\n\n警戒值达到上限时将触发自动反制措施。肃清扫描器，让警戒值自然衰减。\n\n监控建筑数：{1}</FFF_Alert_AlertLevel_Desc>
+  <!-- EN: The security alert level has reached maximum and an automated countermeasure is now active.\n\nMonitored buildings: {0} -->
   <FFF_Alert_AlertLevel_Desc_Triggered>安全警戒等级已达上限，自动反制措施正在执行中。\n\n监控建筑数：{0}</FFF_Alert_AlertLevel_Desc_Triggered>
 
-  <!-- CompAlertScanner：警报扫描建筑（摄影机、感测器、扫描器）的检视字串 -->
+  <!-- CompAlertScanner : inspect string of alert-scanner buildings (cameras, sensors, scanners) -->
+  <!-- EN: Scanner offline -->
   <FFF_AlertScanner_Offline>扫描器离线</FFF_AlertScanner_Offline>
+  <!-- EN: Scanner re-arming: {0} -->
   <FFF_AlertScanner_Rearming>扫描器重新武装中：{0}</FFF_AlertScanner_Rearming>
+  <!-- EN: Intruder detected! -->
   <FFF_AlertScanner_Detecting>侦测到入侵者！</FFF_AlertScanner_Detecting>
+  <!-- EN: Scanning for intruders -->
   <FFF_AlertScanner_Watching>正在扫描入侵者</FFF_AlertScanner_Watching>
 
-  <!-- 设施封锁（Fortified.MapComponent_FacilityLockdown）：中控建筑驱动的封锁 -->
+  <!-- 设施封锁（Fortified.MapComponent_FacilityLockdown）：中控建筑驱动的封锁 / facility lockdown driven by a controller building -->
+  <!-- EN: Standing by -->
   <FFF_Lockdown_InspectIdle>待命中</FFF_Lockdown_InspectIdle>
+  <!-- EN: Lockdown in {0} -->
   <FFF_Lockdown_InspectCountdown>{0}后封锁</FFF_Lockdown_InspectCountdown>
+  <!-- EN: Facility locked down -->
   <FFF_Lockdown_InspectLocked>设施已封锁</FFF_Lockdown_InspectLocked>
+  <!-- EN: Disarmed -->
   <FFF_Lockdown_InspectDisarmed>已解除</FFF_Lockdown_InspectDisarmed>
+  <!-- EN: Facility lockdown -->
   <FFF_Lockdown_StartedLabel>设施封锁</FFF_Lockdown_StartedLabel>
+  <!-- EN: The facility's alert level has maxed out and the lockdown controller has engaged. In {0}, the blast gates will close and the lifts will stop working.\n\nGet out now, or hack the lockdown controller to stop it. Do not destroy it: it is built to seal the facility completely if it goes down. -->
   <FFF_Lockdown_StartedText>设施的警戒值已达上限，封锁中控已经启动。{0}后，出入口的闸门将会关闭，电梯也将无法使用。\n\n立刻撤离，或是骇入封锁中控阻止它。不要摧毁它：这类装置在被摧毁时会将整座设施完全封死。</FFF_Lockdown_StartedText>
+  <!-- EN: Facility lockdown in {0}. -->
   <FFF_Lockdown_Countdown>设施将在{0}后封锁。</FFF_Lockdown_Countdown>
+  <!-- EN: Facility locked down -->
   <FFF_Lockdown_LockedLabel>设施已封锁</FFF_Lockdown_LockedLabel>
+  <!-- EN: The blast gates have closed and the entrance hack has been wiped. Nobody is getting in or out until someone hacks the lockdown controller, or hacks the entrance open again from the surface. -->
   <FFF_Lockdown_LockedText>闸门已经关闭，入口的骇入也已失效。在有人骇入封锁中控，或从地表重新骇开入口之前，任何人都无法进出。</FFF_Lockdown_LockedText>
+  <!-- EN: Facility sealed -->
   <FFF_Lockdown_SealedLabel>设施完全封死</FFF_Lockdown_SealedLabel>
+  <!-- EN: The lockdown controller has been destroyed, and the facility has sealed itself completely. It can no longer be opened from inside.\n\nSomeone on the surface has to work the entrance's emergency override, or hack the entrance open again, to get the doors open. -->
   <FFF_Lockdown_SealedText>封锁中控已被摧毁，设施自行进入了完全封锁，从内部再也无法开启。\n\n必须有人在地表对入口执行紧急解锁，或重新骇开入口，才能打开闸门。</FFF_Lockdown_SealedText>
+  <!-- EN: {HACKER_nameDef} has disarmed the lockdown controller. It will no longer seal the facility. -->
   <FFF_Lockdown_Disarmed>{HACKER_nameDef}解除了封锁中控，它不会再封锁设施了。</FFF_Lockdown_Disarmed>
+  <!-- EN: {HACKER_nameDef} has hacked the lockdown controller. The blast gates are opening. -->
   <FFF_Lockdown_Lifted>{HACKER_nameDef}骇入了封锁中控，闸门正在开启。</FFF_Lockdown_Lifted>
+  <!-- EN: The lockdown controller has been disarmed. It will no longer seal the facility. -->
   <FFF_Lockdown_Disarmed_NoHacker>封锁中控已被解除，它不会再封锁设施了。</FFF_Lockdown_Disarmed_NoHacker>
+  <!-- EN: The lockdown controller has been hacked. The blast gates are opening. -->
   <FFF_Lockdown_Lifted_NoHacker>封锁中控已被骇入，闸门正在开启。</FFF_Lockdown_Lifted_NoHacker>
+  <!-- EN: {PAWN_nameDef} has forced the entrance open from the surface. The facility is accessible again. -->
   <FFF_Lockdown_Overridden>{PAWN_nameDef}从地表强制开启了入口，设施可以再次进出了。</FFF_Lockdown_Overridden>
+  <!-- EN: Locked down -->
   <FFF_Lockdown_GateLocked>封锁中</FFF_Lockdown_GateLocked>
+  <!-- EN: Sealed: needs an emergency override from the surface -->
   <FFF_Lockdown_GateSealed>完全封死：需要从地表执行紧急解锁</FFF_Lockdown_GateSealed>
+  <!-- EN: Permanently sealed -->
   <FFF_Lockdown_GateLost>已永久封死</FFF_Lockdown_GateLost>
+  <!-- EN: Emergency override on {0} -->
   <FFF_Lockdown_Override>对{0}执行紧急解锁</FFF_Lockdown_Override>
+  <!-- EN: Cannot override -->
   <FFF_Lockdown_CannotOverride>无法执行紧急解锁</FFF_Lockdown_CannotOverride>
+  <!-- EN: Override progress: {0} -->
   <FFF_Lockdown_OverrideProgress>解锁进度：{0}</FFF_Lockdown_OverrideProgress>
+  <!-- EN: Anyone trapped below will be lost in {0} -->
   <FFF_Lockdown_GraceLeft>受困者将在{0}后判定失踪</FFF_Lockdown_GraceLeft>
+  <!-- EN: Trapped below -->
   <FFF_Lockdown_TrappedLabel>受困地下</FFF_Lockdown_TrappedLabel>
-  <FFF_Lockdown_TrappedText>我们的人被封在设施里，而且没有任何人能救他们出来：地下没有人能骇入封锁中控，地表也没有人能对入口执行紧急解锁或重新骇入。\n\n如果{0}内情况没有改变，他们将被判定为失踪。</FFF_Lockdown_TrappedText>
-  <FFF_Lockdown_GraceCancelled>已经有人能处理封锁了，受困的人还有机会。</FFF_Lockdown_GraceCancelled>
+  <!-- EN: Our people are sealed inside the facility, and nobody can get them out: no one below can hack the lockdown controller, and no one on the surface can override or re-hack the entrance.\n\nIf nothing changes within {0}, they will be given up as lost. -->
+  <FFF_Lockdown_TrappedText>地下没有人能骇入封锁中控，而地表也没有人能进行重新骇入。\n\n如果在{0}内情况没有改变，这些受困地下的殖民者将被会失踪。</FFF_Lockdown_TrappedText>
+  <!-- EN: Someone can deal with the lockdown again. The people trapped below still have a chance. -->
+  <FFF_Lockdown_GraceCancelled>已经有人能处理封锁了。</FFF_Lockdown_GraceCancelled>
+  <!-- EN: Lost in the facility -->
   <FFF_Lockdown_LostLabel>失踪于设施中</FFF_Lockdown_LostLabel>
-  <FFF_Lockdown_LostText>没有人来。设施维持封死，所有受困其中的人都被判定为失踪：\n\n{0}</FFF_Lockdown_LostText>
+  <!-- EN: Nobody came. The facility stays sealed, and everyone trapped inside is now counted as missing:\n\n{0} -->
+  <FFF_Lockdown_LostText>由于设施维持封死，所有受困其中的人都被判定为失踪：\n\n{0}</FFF_Lockdown_LostText>
 
-  <!-- AlertEffect_AirspaceBlockade：期间内航天飞机与运输舱无法起飞 -->
-  <FFF_Alert_AirspaceBlockade_Start>空域封锁生效中。航天飞机与运输舱无法从此地图起飞。</FFF_Alert_AirspaceBlockade_Start>
+  <!-- AlertEffect_AirspaceBlockade : shuttles and pods are grounded for the duration -->
+  <!-- EN: Airspace blockade in effect. Shuttles and transport pods cannot take off from this map. -->
+  <FFF_Alert_AirspaceBlockade_Start>空域封锁生效中。穿梭机与运输舱无法从此地图起飞。</FFF_Alert_AirspaceBlockade_Start>
+  <!-- EN: The airspace blockade has lifted. -->
   <FFF_Alert_AirspaceBlockade_End>空域封锁已解除。</FFF_Alert_AirspaceBlockade_End>
 
-  <!-- AlertEffect_PrecisionBombardment：周期性炮击地图 -->
+  <!-- AlertEffect_PrecisionBombardment : periodic strikes on the map -->
+  <!-- EN: Precision bombardment incoming. Strikes will keep landing on this map until the countermeasure expires. -->
   <FFF_Alert_PrecisionBombardment_Start>精准轰炸来袭。在反制措施结束前，炮火会持续落在此地图上。</FFF_Alert_PrecisionBombardment_Start>
+  <!-- EN: The precision bombardment has ended. -->
   <FFF_Alert_PrecisionBombardment_End>精准轰炸已结束。</FFF_Alert_PrecisionBombardment_End>
 
-  <!-- CompAlertEffector_ReleaseEntity：{0} 数量、{1} 机种标签 -->
-  <FFF_Alert_ReleaseEntity_Triggered>安全反制：{0} 台{1}已被释放！</FFF_Alert_ReleaseEntity_Triggered>
+  <!-- CompAlertEffector_ReleaseEntity : {0} count, {1} pawn kind label -->
+  <!-- EN: Security response: {0} {1} released! -->
+  <FFF_Alert_ReleaseEntity_Triggered>安全反制：{0} 台{1}已被释放。</FFF_Alert_ReleaseEntity_Triggered>
 
 </LanguageData>

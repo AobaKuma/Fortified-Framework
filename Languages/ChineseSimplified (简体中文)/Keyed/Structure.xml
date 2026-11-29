@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- 当白昼倾坠之时 -->
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <FFF_StructureGenerated>已部署建筑：{0}</FFF_StructureGenerated>
+  <!-- EN: Deployed structure: {0} -->
+  <FFF_StructureGenerated>生成结构:{0}</FFF_StructureGenerated>
 </LanguageData>

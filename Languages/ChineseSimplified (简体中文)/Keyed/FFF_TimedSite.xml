@@ -1,14 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
+  <!-- EN: an operation of this kind is already underway -->
   <FFF_TimedSite_AlreadyActive>已有一项同类行动正在进行中</FFF_TimedSite_AlreadyActive>
+  <!-- EN: Unable to locate a target: no valid site could be found on the world map. -->
   <FFF_TimedSite_CannotFindSite>无法定位目标：在世界地图上找不到合适的地点。</FFF_TimedSite_CannotFindSite>
 
+  <!-- EN: Target site lost -->
   <FFF_TimedSite_ExpiredLabel>目标站点已失去踪迹</FFF_TimedSite_ExpiredLabel>
+  <!-- EN: The window of opportunity has closed. The target site has relocated and its position is lost. -->
   <FFF_TimedSite_ExpiredText>行动窗口已经关闭。目标站点已转移阵地，位置就此失去踪迹。</FFF_TimedSite_ExpiredText>
 
+  <!-- EN: Site secured -->
   <FFF_TimedSite_ClearedLabel>站点已肃清</FFF_TimedSite_ClearedLabel>
+  <!-- EN: All hostiles at the site have been neutralized. Whatever remains on-site is yours to claim. -->
   <FFF_TimedSite_ClearedText>站点内的敌人已全数歼灭。站内剩余的一切现在任你取用。</FFF_TimedSite_ClearedText>
 
+  <!-- EN: Hostile site: reinforcements inbound -->
   <FFF_TimedSite_EntryCountdownLabel>敌对站点：增援即将抵达</FFF_TimedSite_EntryCountdownLabel>
-  <FFF_TimedSite_EntryCountdownText>你已进入敌对设施，你的存在已被标记。\n\n敌方增援将于 {0} 后抵达。速战速决，尽快离开——或者就地固守。</FFF_TimedSite_EntryCountdownText>
+  <!-- EN: You have entered a hostile installation and your presence has been flagged.\n\nEnemy reinforcements will arrive in {0}. Finish your business and get out — or dig in. -->
+  <FFF_TimedSite_EntryCountdownText>你已进入敌对设施，你的存在已被标记。\n\n敌方增援将于 {0} 后抵达。</FFF_TimedSite_EntryCountdownText>
 </LanguageData>

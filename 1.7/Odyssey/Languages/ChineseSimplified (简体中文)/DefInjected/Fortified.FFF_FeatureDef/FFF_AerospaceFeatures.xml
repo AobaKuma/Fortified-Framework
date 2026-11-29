@@ -1,7 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <!-- EN: structural piles -->
   <FFF_Feature_StructuralPiles.label>结构桩</FFF_Feature_StructuralPiles.label>
-  <FFF_Feature_StructuralPiles.description>结构桩，以及把它们连成网络的钢梁。</FFF_Feature_StructuralPiles.description>
+  <!-- EN: Structural piles and the steel beams that link them into networks. -->
+  <FFF_Feature_StructuralPiles.description>结构桩，以及把它们连成网路的连接梁。</FFF_Feature_StructuralPiles.description>
+  <!-- EN: transfer ships -->
   <FFF_Feature_Transfer.label>转移船</FFF_Feature_Transfer.label>
-  <FFF_Feature_Transfer.description>转移飞行：结构桩网络把地图的一部分带到另一个地块或星球图层，包括起飞、滑行、降落与撞击飞行。</FFF_Feature_Transfer.description>
+  <!-- EN: Transfer flights: a pile network carries a section of the map to another tile or planet layer, with takeoff, coast, landing and impact flights. -->
+  <FFF_Feature_Transfer.description>转移飞行：结构桩网路把地图的一部分带到另一个地块或星球层，包括起飞、滑行与降落。</FFF_Feature_Transfer.description>
 </LanguageData>

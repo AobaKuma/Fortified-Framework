@@ -214,7 +214,6 @@ namespace Fortified
                 }
                 ingester.mindState.lastIngestTick = Find.TickManager.TicksGame;
                 float num2 = thing.Ingested(ingester, num);//Could cause issues and need a proper alternative
-                Log.Message("AMO nutrition consumed: " + num + "/" + num2);
                 if (!ingester.Dead && food != null)
                 {
                     food.CurLevel += num2 * 100;

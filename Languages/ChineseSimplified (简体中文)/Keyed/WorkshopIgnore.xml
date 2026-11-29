@@ -1,81 +1,129 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <!-- ═══ 预览窗口 ═══ -->
+  <!-- === Preview dialog === -->
+  <!-- EN: Workshop upload — excluded content -->
   <FFF_RimIgnore_Title>上传创意工坊 — 排除内容预览</FFF_RimIgnore_Title>
-  <FFF_RimIgnore_Subtitle>{0} — 按 {1} 过滤上传内容</FFF_RimIgnore_Subtitle>
-  <FFF_RimIgnore_Summary>即将上传：{0} 个文件（{1}）\n\n已排除：{2} 个项目 / {3} 个文件（{4}）</FFF_RimIgnore_Summary>
+  <!-- EN: {0} — upload filtered by {1} -->
+  <FFF_RimIgnore_Subtitle>{0} — 依 {1} 过滤上传内容</FFF_RimIgnore_Subtitle>
+  <!-- EN: Will upload: {0} files ({1})\n\nExcluded: {2} entries / {3} files ({4}) -->
+  <FFF_RimIgnore_Summary>即将上传：{0} 个档案（{1}）\n\n已排除：{2} 个项目 / {3} 个档案（{4}）</FFF_RimIgnore_Summary>
+  <!-- EN: Entry -->
   <FFF_RimIgnore_ColPath>项目</FFF_RimIgnore_ColPath>
+  <!-- EN: Size -->
   <FFF_RimIgnore_ColSize>大小</FFF_RimIgnore_ColSize>
+  <!-- EN: Matched rule -->
   <FFF_RimIgnore_ColRule>命中规则</FFF_RimIgnore_ColRule>
-  <FFF_RimIgnore_DirSize>{0} 文件 / {1}</FFF_RimIgnore_DirSize>
+  <!-- EN: {0} files / {1} -->
+  <FFF_RimIgnore_DirSize>{0} 档 / {1}</FFF_RimIgnore_DirSize>
+  <!-- EN: Nothing is excluded. -->
   <FFF_RimIgnore_NothingExcluded>没有任何项目被排除。</FFF_RimIgnore_NothingExcluded>
-  <FFF_RimIgnore_OpenFile>打开 .rimignore</FFF_RimIgnore_OpenFile>
+  <!-- EN: Open .rimignore -->
+  <FFF_RimIgnore_OpenFile>开启 .rimignore</FFF_RimIgnore_OpenFile>
+  <!-- EN: Rescan -->
   <FFF_RimIgnore_Rescan>重新扫描</FFF_RimIgnore_Rescan>
+  <!-- EN: Upload -->
   <FFF_RimIgnore_Confirm>确认上传</FFF_RimIgnore_Confirm>
-  <FFF_RimIgnore_CannotUpload>扫描结果不完整，或过滤后没有任何文件可上传。</FFF_RimIgnore_CannotUpload>
+  <!-- EN: The scan is incomplete, or no file would be uploaded. -->
+  <FFF_RimIgnore_CannotUpload>扫描结果不完整，或过滤后没有任何档案可上传。</FFF_RimIgnore_CannotUpload>
+  <!-- EN: Rescan failed. -->
   <FFF_RimIgnore_RescanFailed>重新扫描失败。</FFF_RimIgnore_RescanFailed>
+  <!-- EN: .rimignore not found. -->
   <FFF_RimIgnore_FileMissing>找不到 .rimignore。</FFF_RimIgnore_FileMissing>
+  <!-- EN: Upload everything anyway -->
   <FFF_RimIgnore_UploadAnyway>仍要完整上传</FFF_RimIgnore_UploadAnyway>
+  <!-- EN: Upload ignore rules failed -->
   <FFF_RimIgnore_ErrorTitle>忽略规则处理失败</FFF_RimIgnore_ErrorTitle>
-  <FFF_RimIgnore_MoreWarnings>…（尚有 {0} 条）</FFF_RimIgnore_MoreWarnings>
-  <FFF_RimIgnore_RuleImplicit>[内置] {0}</FFF_RimIgnore_RuleImplicit>
+  <!-- EN: … ({0} more) -->
+  <FFF_RimIgnore_MoreWarnings>…（尚有 {0} 则）</FFF_RimIgnore_MoreWarnings>
+  <!-- EN: [built-in] {0} -->
+  <FFF_RimIgnore_RuleImplicit>[内建] {0}</FFF_RimIgnore_RuleImplicit>
+  <!-- EN: L{0}: {1} -->
   <FFF_RimIgnore_RuleLine>L{0}: {1}</FFF_RimIgnore_RuleLine>
+  <!-- EN: [mod root] -->
   <FFF_RimIgnore_ModRootLabel>「模组根目录」</FFF_RimIgnore_ModRootLabel>
 
-  <!-- ═══ 规则解析警告 ═══ -->
+  <!-- === Rule parsing warnings === -->
+  <!-- EN: Line {0}: no pattern after '!', ignored. -->
   <FFF_RimIgnore_Warn_NoPatternAfterBang>第 {0} 行：'!' 之后没有样式，已忽略。</FFF_RimIgnore_Warn_NoPatternAfterBang>
+  <!-- EN: Line {0}: pattern is just '/', ignored. -->
   <FFF_RimIgnore_Warn_SlashOnly>第 {0} 行：样式仅有 '/'，已忽略。</FFF_RimIgnore_Warn_SlashOnly>
+  <!-- EN: Line {0}: empty pattern, ignored. -->
   <FFF_RimIgnore_Warn_EmptyPattern>第 {0} 行：样式为空，已忽略。</FFF_RimIgnore_Warn_EmptyPattern>
+  <!-- EN: Line {0}: could not parse pattern ({1}), ignored. -->
   <FFF_RimIgnore_Warn_ParseFailed>第 {0} 行：样式无法解析（{1}），已忽略。</FFF_RimIgnore_Warn_ParseFailed>
+  <!-- EN: Line {0}: pattern failed to compile ({1}), ignored. -->
   <FFF_RimIgnore_Warn_CompileFailed>第 {0} 行：样式编译失败（{1}），已忽略。</FFF_RimIgnore_Warn_CompileFailed>
+  <!-- EN: {0} exceeds {1} lines; the rest was skipped. -->
   <FFF_RimIgnore_Warn_TooManyLines>{0} 超过 {1} 行，其余内容已略过。</FFF_RimIgnore_Warn_TooManyLines>
 
-  <!-- ═══ 扫描警告 ═══ -->
-  <FFF_RimIgnore_Warn_DepthLimit>文件夹嵌套超过 {0} 层，已停止深入：{1}</FFF_RimIgnore_Warn_DepthLimit>
-  <FFF_RimIgnore_Warn_ListDirFailed>无法列出文件夹内容（{0}）：{1}</FFF_RimIgnore_Warn_ListDirFailed>
+  <!-- === Scan warnings === -->
+  <!-- EN: Directory nesting exceeds {0} levels; stopped descending at: {1} -->
+  <FFF_RimIgnore_Warn_DepthLimit>资料夹巢状超过 {0} 层，已停止深入：{1}</FFF_RimIgnore_Warn_DepthLimit>
+  <!-- EN: Could not list directory contents ({0}): {1} -->
+  <FFF_RimIgnore_Warn_ListDirFailed>无法列出资料夹内容（{0}）：{1}</FFF_RimIgnore_Warn_ListDirFailed>
+  <!-- EN: Could not read entry attributes ({0}): {1} -->
   <FFF_RimIgnore_Warn_AttributeFailed>无法读取项目属性（{0}）：{1}</FFF_RimIgnore_Warn_AttributeFailed>
-  <FFF_RimIgnore_Warn_SkippedSymlink>已跳过符号链接／联接点：{0}</FFF_RimIgnore_Warn_SkippedSymlink>
-  <FFF_RimIgnore_Warn_EntryLimit>项目数超过 {0}，扫描已提前中止。请确认 {1} 的路径设置是否正确。</FFF_RimIgnore_Warn_EntryLimit>
+  <!-- EN: Skipped symlink / junction: {0} -->
+  <FFF_RimIgnore_Warn_SkippedSymlink>已跳过符号连结／连结点：{0}</FFF_RimIgnore_Warn_SkippedSymlink>
+  <!-- EN: More than {0} entries; the scan was cut short. Check the paths in {1}. -->
+  <FFF_RimIgnore_Warn_EntryLimit>项目数超过 {0}，扫描已提前中止。请确认 {1} 的路径设定是否正确。</FFF_RimIgnore_Warn_EntryLimit>
 
-  <!-- ═══ 错误信息 ═══ -->
-  <FFF_RimIgnore_Err_LoadFailed>无法读取 {0}，已中止上传。详情请见开发者控制台。</FFF_RimIgnore_Err_LoadFailed>
-  <FFF_RimIgnore_Err_ScanFailed>无法扫描模组文件夹，已中止上传。详情请见开发者控制台。</FFF_RimIgnore_Err_ScanFailed>
-  <FFF_RimIgnore_Err_Unexpected>套用忽略规则时发生未预期的错误，已中止上传。详情请见开发者控制台。</FFF_RimIgnore_Err_Unexpected>
-  <FFF_RimIgnore_Err_StagingFailed>创建暂存镜像失败，已中止上传（模组原始文件未被更动）。\n\n{0}</FFF_RimIgnore_Err_StagingFailed>
-  <FFF_RimIgnore_Err_PlanTruncated>扫描结果不完整（超出安全上限），已中止创建镜像。</FFF_RimIgnore_Err_PlanTruncated>
-  <FFF_RimIgnore_Err_NothingToUpload>套用 {0} 之后没有任何文件会被上传，已中止。</FFF_RimIgnore_Err_NothingToUpload>
-  <FFF_RimIgnore_Err_MirrorCountMismatch>镜像文件数不符（预期 {0}、实得 {1}）。</FFF_RimIgnore_Err_MirrorCountMismatch>
+  <!-- === Errors === -->
+  <!-- EN: Could not read {0}; upload aborted. See the dev console for details. -->
+  <FFF_RimIgnore_Err_LoadFailed>无法读取 {0}，已中止上传。详情请见开发者主控台。</FFF_RimIgnore_Err_LoadFailed>
+  <!-- EN: Could not scan the mod folder; upload aborted. See the dev console for details. -->
+  <FFF_RimIgnore_Err_ScanFailed>无法扫描模组资料夹，已中止上传。详情请见开发者主控台。</FFF_RimIgnore_Err_ScanFailed>
+  <!-- EN: Unexpected error while applying the ignore rules; upload aborted. See the dev console for details. -->
+  <FFF_RimIgnore_Err_Unexpected>套用忽略规则时发生未预期的错误，已中止上传。详情请见开发者主控台。</FFF_RimIgnore_Err_Unexpected>
+  <!-- EN: Failed to build the staging mirror; upload aborted (your original mod files were not touched).\n\n{0} -->
+  <FFF_RimIgnore_Err_StagingFailed>建立暂存镜像失败，已中止上传（模组原始档案未被更动）。\n\n{0}</FFF_RimIgnore_Err_StagingFailed>
+  <!-- EN: The scan is incomplete (safety limit exceeded); mirror creation aborted. -->
+  <FFF_RimIgnore_Err_PlanTruncated>扫描结果不完整（超出安全上限），已中止建立镜像。</FFF_RimIgnore_Err_PlanTruncated>
+  <!-- EN: No file would be uploaded after applying {0}; aborted. -->
+  <FFF_RimIgnore_Err_NothingToUpload>套用 {0} 之后没有任何档案会被上传，已中止。</FFF_RimIgnore_Err_NothingToUpload>
+  <!-- EN: Mirrored file count mismatch (expected {0}, got {1}). -->
+  <FFF_RimIgnore_Err_MirrorCountMismatch>镜像档案数不符（预期 {0}、实得 {1}）。</FFF_RimIgnore_Err_MirrorCountMismatch>
+  <!-- EN: Could not clear the existing staging mirror: {0} -->
   <FFF_RimIgnore_Err_StaleStagingLocked>无法清除既有的暂存镜像：{0}</FFF_RimIgnore_Err_StaleStagingLocked>
 
-  <!-- ═══ 开发者模式调试动作 ═══ -->
-  <FFF_RimIgnore_Dbg_NoLocalMods>找不到任何本地模组文件夹。</FFF_RimIgnore_Dbg_NoLocalMods>
-  <FFF_RimIgnore_Dbg_AllHaveIgnore>所有本地模组都已经有 {0} 了。</FFF_RimIgnore_Dbg_AllHaveIgnore>
+  <!-- === Dev-mode debug actions === -->
+  <!-- EN: No local mod folder found. -->
+  <FFF_RimIgnore_Dbg_NoLocalMods>找不到任何本机模组资料夹。</FFF_RimIgnore_Dbg_NoLocalMods>
+  <!-- EN: Every local mod already has a {0}. -->
+  <FFF_RimIgnore_Dbg_AllHaveIgnore>所有本机模组都已经有 {0} 了。</FFF_RimIgnore_Dbg_AllHaveIgnore>
+  <!-- EN: Could not read {0}. -->
   <FFF_RimIgnore_Dbg_LoadFailed>无法读取 {0}。</FFF_RimIgnore_Dbg_LoadFailed>
-  <FFF_RimIgnore_Dbg_ScanFailed>无法扫描模组文件夹。</FFF_RimIgnore_Dbg_ScanFailed>
-  <FFF_RimIgnore_Dbg_TemplateCreated>已创建 {0}</FFF_RimIgnore_Dbg_TemplateCreated>
-  <FFF_RimIgnore_Dbg_TemplateFailed>创建失败，详情请见控制台。</FFF_RimIgnore_Dbg_TemplateFailed>
+  <!-- EN: Could not scan the mod folder. -->
+  <FFF_RimIgnore_Dbg_ScanFailed>无法扫描模组资料夹。</FFF_RimIgnore_Dbg_ScanFailed>
+  <!-- EN: Created {0} -->
+  <FFF_RimIgnore_Dbg_TemplateCreated>已建立 {0}</FFF_RimIgnore_Dbg_TemplateCreated>
+  <!-- EN: Creation failed. See the dev console for details. -->
+  <FFF_RimIgnore_Dbg_TemplateFailed>建立失败，详情请见主控台。</FFF_RimIgnore_Dbg_TemplateFailed>
+  <!-- EN:  (no {0}) -->
   <FFF_RimIgnore_Dbg_NoIgnoreSuffix>（无 {0}）</FFF_RimIgnore_Dbg_NoIgnoreSuffix>
 
-  <!-- ═══ 由调试动作写出的 .rimignore 模板内容 ═══ -->
-  <FFF_RimIgnore_Template># .rimignore — 上传 Steam 创意工坊时要排除的文件／文件夹
+  <!-- === Template written by the debug action === -->
+  <!-- EN: # .rimignore — files and folders to exclude when uploading to the Steam Workshop
 #
-# 语法与 GitHub 的 .gitignore 完全相同：
-#   #        注释（\# 可转义为字面井号）
-#   !xxx     反选（重新纳入），后出现的规则覆盖先出现的规则
-#   /xxx     锚定于模组根目录
-#   xxx/     仅匹配目录
-#   *        任意字符（不跨越 /）
-#   ?        单一字符（不跨越 /）
-#   [abc]    字符集，[!abc] 为排除
-#   **/xxx   任意深度；xxx/** 代表该目录底下全部
+# The syntax is identical to GitHub's .gitignore:
+#   #        comment (\# for a literal hash)
+#   !xxx     re-include; later rules override earlier ones
+#   /xxx     anchored to the mod root
+#   xxx/     directories only
+#   *        any characters, but never across /
+#   ?        a single character, but never across /
+#   [abc]    character set; [!abc] to negate
+#   **/xxx   at any depth; xxx/** for everything inside that folder
 #
-# 注意：与 Git 相同，文件夹一旦被排除，其中的内容就无法再用 ! 重新纳入。
-# 内置已自动排除：本文件、.git/ .gitignore .gitattributes .svn/ .hg/
-#                 .vs/ .idea/ .vscode/ Thumbs.db desktop.ini .DS_Store
-# 这些内置规则同样可以用 ! 覆写，例如：!.rimignore 会让本文件一起上传。
+# Note: as in Git, once a directory is excluded its contents cannot be
+# re-included with !.
+# Always excluded by default: this file, .git/ .gitignore .gitattributes
+#                             .svn/ .hg/ .vs/ .idea/ .vscode/
+#                             Thumbs.db desktop.ini .DS_Store
+# Those built-in rules can be overridden with !, e.g. !.rimignore uploads this file too.
 
-# ── 源代码与构建产物 ──
+# - - Source code and build output - -
 /_Sources/
 /Source/
 **/obj/
@@ -85,24 +133,25 @@
 *.sln
 *.suo
 
-# ── Unity 项目 ──
+# - - Unity project - -
 /UnityProject/
 
-# ── 开发用工具与快捷方式 ──
+# - - Dev tools and shortcuts - -
 /_Tools/
 *.lnk
 *.bat
 
-# ── 编辑器与备份杂讯 ──
+# - - Editor and backup noise - -
 *.orig
 *.rej
 *.bak
 *~
 
-# ── 示例：排除整个文件夹但保留其中一个文件 ──
-# 先排除「内容」而非文件夹本身，再反选要保留的文件：
+# - - Example: exclude a folder's contents but keep one file - -
+# Exclude the *contents* rather than the folder itself, then re-include:
 # /Docs/*
 # !/Docs/Manual.md
-</FFF_RimIgnore_Template>
+ -->
+  <FFF_RimIgnore_Template># .rimignore — 上传 Steam 创意工坊时要排除的档案／资料夹\n#\n# 语法与 GitHub 的 .gitignore 完全相同：\n#   #        注解（\# 可转义为字面井号）\n#   !xxx     反选（重新纳入），后出现的规则覆盖先出现的规则\n#   /xxx     锚定于模组根目录\n#   xxx/     仅匹配目录\n#   *        任意字元（不跨越 /）\n#   ?        单一字元（不跨越 /）\n#   [abc]    字元集，[!abc] 为排除\n#   **/xxx   任意深度；xxx/** 代表该目录底下全部\n#\n# 注意：与 Git 相同，资料夹一旦被排除，其中的内容就无法再用 ! 重新纳入。\n# 内建已自动排除：本档案、.git/ .gitignore .gitattributes .svn/ .hg/\n#                 .vs/ .idea/ .vscode/ Thumbs.db desktop.ini .DS_Store\n# 这些内建规则同样可以用 ! 覆写，例如：!.rimignore 会让本档案一起上传。\n\n# ── 原始码与建置产物 ──\n/_Sources/\n/Source/\n**/obj/\n**/bin/\n*.pdb\n*.csproj.user\n*.sln\n*.suo\n\n# ── Unity 专案 ──\n/UnityProject/\n\n# ── 开发用工具与捷径 ──\n/_Tools/\n*.lnk\n*.bat\n\n# ── 编辑器与备份杂讯 ──\n*.orig\n*.rej\n*.bak\n*~\n\n# ── 范例：排除整个资料夹但保留其中一个档案 ──\n# 先排除「内容」而非资料夹本身，再反选要保留的档案：\n# /Docs/*\n# !/Docs/Manual.md\n</FFF_RimIgnore_Template>
 
 </LanguageData>

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- 当白昼倾坠之时 -->
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
   <!-- 机兵休眠容器 -->
@@ -11,6 +10,7 @@
   <FFF.MechDeactivated>{0}已进入休眠模式。</FFF.MechDeactivated>
   <!-- EN: {0} has been activated and is now under {1}'s control. -->
   <FFF.MechActivated>{0}已被启动，现在由{1}控制。</FFF.MechActivated>
+  <!-- EN: The alarm has reactivated {0}! -->
   <FFF.CapsuleMechAlarmed>警报唤醒了{0}！</FFF.CapsuleMechAlarmed>
   <!-- EN: Contains: {0} -->
   <FFF.ContainsMech>内含：{0}</FFF.ContainsMech>
@@ -22,7 +22,6 @@
   <!-- 右键菜单选项 -->
   <!-- EN: Control {0} -->
   <FFF.DeactivatedMech_Control>控制{0}</FFF.DeactivatedMech_Control>
-  <!-- EN: Destroy mech -->
   <!-- EN: Cannot control -->
   <FFF.DeactivatedMech_CannotControl>无法控制</FFF.DeactivatedMech_CannotControl>
 
@@ -42,11 +41,18 @@
 
 
   <!-- 原地封存技能（CompAbilityEffect_DeactivateToCapsule）-->
+  <!-- EN: Not deployed -->
   <FFF.Mothball.Reason.NotSpawned>未展开</FFF.Mothball.Reason.NotSpawned>
-  <FFF.Mothball.Reason.NotMech>并非机械体</FFF.Mothball.Reason.NotMech>
+  <!-- EN: Not a mechanoid -->
+  <FFF.Mothball.Reason.NotMech>非机械体</FFF.Mothball.Reason.NotMech>
+  <!-- EN: Not under your control -->
   <FFF.Mothball.Reason.NotPlayer>不受你控制</FFF.Mothball.Reason.NotPlayer>
+  <!-- EN: Cannot mothball while drafted -->
   <FFF.Mothball.Reason.Drafted>征召状态下无法封存</FFF.Mothball.Reason.Drafted>
+  <!-- EN: Cannot mothball while downed -->
   <FFF.Mothball.Reason.Downed>倒地状态下无法封存</FFF.Mothball.Reason.Downed>
+  <!-- EN: No suitable storage frame for this chassis -->
   <FFF.Mothball.Reason.NoCapsule>没有适合此底盘的封存框架</FFF.Mothball.Reason.NoCapsule>
+  <!-- EN: Deactivate mech -->
   <FFF.DeactivatedMech_Disable>拆解机体</FFF.DeactivatedMech_Disable>
 </LanguageData>

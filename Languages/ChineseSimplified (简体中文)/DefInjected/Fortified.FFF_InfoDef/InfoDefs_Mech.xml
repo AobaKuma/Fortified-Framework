@@ -1,72 +1,119 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <FFF_Info_DronePlatform.label>无人机平台</FFF_Info_DronePlatform.label>
-  <FFF_Info_DronePlatform.description>储存并消耗材料部署无人机。收回无人机会让它回到平台并退还所耗材料。已部署的无人机遵守平台设定的活动区域；平台被摧毁时，受其控制的所有无人机都会停机。支援多种型号的平台可选择要部署的型号，也可设为依固定间隔自动部署与召回。</FFF_Info_DronePlatform.description>
-
-  <FFF_Info_Drone.label>无人机</FFF_Info_Drone.label>
-  <FFF_Info_Drone.description>绑定于部署平台的遥控单位。只有在平台供电且受你控制时才能征召——若是穿戴式平台，则需穿戴者在同一地图上处于征召状态。它靠内建电池运作，电量不足时会自动返回平台；使用返回指令可提前召回并退还所耗材料。由你部署的无人机被摧毁时会掉落装备。</FFF_Info_Drone.description>
-
-  <FFF_Info_DronePack.label>无人机背包</FFF_Info_DronePack.label>
-  <FFF_Info_DronePack.description>可穿戴的发射器。穿戴者可主动触发释放无人机；由NPC控制的穿戴者在地图上有敌人时会自行使用。</FFF_Info_DronePack.description>
-
-  <FFF_Info_ExplosiveOnMelee.label>接触引爆</FFF_Info_ExplosiveOnMelee.label>
-  <FFF_Info_ExplosiveOnMelee.description>此单位命中近战攻击时会引爆携带或持有的所有爆炸物，并在过程中自毁。敌对的此类单位生成时可能会携带爆炸物。</FFF_Info_ExplosiveOnMelee.description>
-
-  <FFF_Info_Recycleable.label>原地拆解回收</FFF_Info_Recycleable.label>
-  <FFF_Info_Recycleable.description>此单位倒地或损毁后可就地拆解。将其标记为拆解回收、或直接对殖民者下令，殖民者便会在原地将其拆除：携带的装备会掉落，并留下部分建造所用的材料。残骸的产出低于倒地单位。</FFF_Info_Recycleable.description>
-
-  <FFF_Info_HumanlikeMech.label>人形机械体</FFF_Info_HumanlikeMech.label>
-  <FFF_Info_HumanlikeMech.description>以人体工学构造设计的机械体。它可穿戴服装并使用服装的效果，同时在控制、维修与频宽方面仍视为机械体。</FFF_Info_HumanlikeMech.description>
-
-  <FFF_Info_MechWeaponUsable.label>武器系统</FFF_Info_MechWeaponUsable.label>
-  <FFF_Info_MechWeaponUsable.description>此机械体可拾取并使用武器。可用的武器受该型号的筛选限制——武器标签、科技等级、武器分类或明确白名单——或武器本身的体型需求。在机械体的武器系统一栏中可查看完整清单。</FFF_Info_MechWeaponUsable.description>
-
-  <FFF_Info_TurretMannable.label>砲塔操作</FFF_Info_TurretMannable.label>
-  <FFF_Info_TurretMannable.description>此机械体可像殖民者一样操作砲塔与其他需要操作员的工事，是否能够操作则由武器系统定义。</FFF_Info_TurretMannable.description>
-
-  <FFF_Info_MechMothball.label>休眠</FFF_Info_MechMothball.label>
-  <FFF_Info_MechMothball.description>此型号的殖民地机械体可进入休眠。它会变成不再占用频宽的休眠结构，之后可由具备足够空闲频宽的机械师重新启动。征召中或倒地时无法休眠。</FFF_Info_MechMothball.description>
-
-  <FFF_Info_DeactivatedMech.label>封存机械体</FFF_Info_DeactivatedMech.label>
-  <FFF_Info_DeactivatedMech.description>处于封存状态的机械体。具备足够空闲频宽的机械师可直接接管它；敌对或无主的单位则可由开启研究工作的殖民者尝试骇入。骇入失败会让机甲以敌对状态苏醒。也可以将其拆解。</FFF_Info_DeactivatedMech.description>
-
-  <FFF_Info_MechCapsule.label>休眠机械体</FFF_Info_MechCapsule.label>
-  <FFF_Info_MechCapsule.description>一架临时休眠的机械体。休眠的机械体不占用控制带宽，并能够由具备足够频宽的机械师重启；若属于他人，则可由殖民者骇入。野外发现的封存机械体可能有时仍持有武器。</FFF_Info_MechCapsule.description>
-
-  <FFF_Info_OverseerMech.label>机控单位</FFF_Info_OverseerMech.label>
-  <FFF_Info_OverseerMech.description>能够自行指挥其他机械体的机械体，拥有自己的频宽与控制组，不需要机械师。置于其控制下的机械体会如同服从机械师一般服从它，并在战场上跟随它行动。它可以重启封存机械体，并维修受监督的机械体。</FFF_Info_OverseerMech.description>
-
-  <FFF_Info_OverseerBuilding.label>机控核心</FFF_Info_OverseerBuilding.label>
-  <FFF_Info_OverseerBuilding.description>固定式的指挥结构，拥有自己的频宽与控制组。指派给它的机械体在其指挥范围内会如同服从机械师一般服从它。连结设施可扩充其能力。</FFF_Info_OverseerBuilding.description>
-
-  <FFF_Info_DeadManSwitch.label>失能开关</FFF_Info_DeadManSwitch.label>
-  <FFF_Info_DeadManSwitch.description>此机械体装有保险机制，一旦与监督者失去联系就会自我终止。走失或游荡的单位仍可能自行返回——但偶尔开关会重置失败。</FFF_Info_DeadManSwitch.description>
-
+  
+  <!-- EN: artificial life -->
   <FFF_Info_ArtificialOrganism.label>人工生命</FFF_Info_ArtificialOrganism.label>
+  <!-- EN: A bio-engineered artificial living construct. Its wounds regenerate over time on their own, and when its energy runs low it can eat to recharge instead of needing a charger. -->
   <FFF_Info_ArtificialOrganism.description>一种由生物工程制造的人工活体构造。其伤势会随时间自行再生；能量不足时能够进食充能，不需要充电。</FFF_Info_ArtificialOrganism.description>
-
-  <FFF_Info_MechHeal.label>自我修复</FFF_Info_MechHeal.label>
-  <FFF_Info_MechHeal.description>此状态存在期间，机械体会随时间缓慢修复自身损伤，不需要机械师。</FFF_Info_MechHeal.description>
-
-  <FFF_Info_ProtectiveShield.label>陶瓷护板</FFF_Info_ProtectiveShield.label>
-  <FFF_Info_ProtectiveShield.description>具有独立耐久的抛弃式装甲。受到的伤害会先由护板吸收，直到耐久耗尽而损毁，届时必须更换。体型较大的机甲可装载更多护板。</FFF_Info_ProtectiveShield.description>
-
-  <FFF_Info_MechModification.label>机械体改装件</FFF_Info_MechModification.label>
-  <FFF_Info_MechModification.description>此物品是机械体的改造模组。开启机械体的改造视窗，选择身体槽位并排入安装，之后由殖民者进行装配。每个槽位容纳一个模组，部分模组可在上限内堆叠或合并。模组之后可以拆除。</FFF_Info_MechModification.description>
-
+  
+  <!-- EN: command relay -->
   <FFF_Info_CommandRelay.label>指令中继</FFF_Info_CommandRelay.label>
+  <!-- EN: A command unit. It ignores its mechanitor's control range entirely, and other mechanoids near it are treated as within range as well. On expeditions away from the mechanitor the relay radius shrinks with distance on the world map, down to a minimum once too far away. While drafted it shows its current coverage on the map. -->
   <FFF_Info_CommandRelay.description>不受机械师控制范围限制的中控机体，其中继范围内能够使其他机械体同样受控。远征时若与机械师分处不同地图，中继半径会随世界地图距离衰减，超出距离后降至最小值。征召时会在地图上显示目前的覆盖范围。</FFF_Info_CommandRelay.description>
-
-  <FFF_Info_SubRelay.label>控制中继</FFF_Info_SubRelay.label>
-  <FFF_Info_SubRelay.description>延伸其周围的机械体控制范围——对所有机械师都有效，不限于单一机械师。作为建筑时需供电、运作正常且属于殖民地；作为服装时需由你的单位穿戴。部分中继可覆盖整张地图。选取征召中的机甲时会显示复盖范围。</FFF_Info_SubRelay.description>
-
+  
+  <!-- EN: deactivated mechanoid -->
+  <FFF_Info_DeactivatedMech.label>封存机械体</FFF_Info_DeactivatedMech.label>
+  <!-- EN: A deactivated mechanoid in storage. A mechanitor with enough free bandwidth can take control of it directly; hostile or unowned units can instead be hacked by a colonist with research work enabled. A failed hack wakes the mech up hostile. It can also be scrapped. -->
+  <FFF_Info_DeactivatedMech.description>处于封存状态的机械体。具备足够空闲频宽的机械师可直接接管它；敌对或无主的单位则可由开启研究工作的殖民者尝试骇入。骇入失败会让机甲以敌对状态苏醒。也可以将其拆解。</FFF_Info_DeactivatedMech.description>
+  
+  <!-- EN: dead man's switch -->
+  <FFF_Info_DeadManSwitch.label>失能开关</FFF_Info_DeadManSwitch.label>
+  <!-- EN: This mechanoid carries a fail-safe that terminates it if it is ever cut off from its overseer. Units that are lost or wander off may still find their way home — but occasionally the switch fails to reset. -->
+  <FFF_Info_DeadManSwitch.description>此机械体装有保险机制，一旦与监督者失去联系就会自我终止。走失或游荡的单位仍可能自行返回——但偶尔开关会重置失败。</FFF_Info_DeadManSwitch.description>
+  
+  <!-- EN: drone -->
+  <FFF_Info_Drone.label>无人机</FFF_Info_Drone.label>
+  <!-- EN: A remotely operated unit bound to its deployment platform. \n\nDrone can only be controlled while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed. -->
+  <FFF_Info_Drone.description>绑定于部署平台的遥控单位。只有在平台供电且受你控制时才能征召——若是穿戴式平台，则需穿戴者在同一地图上处于征召状态。它靠内建电池运作，电量不足时会自动返回平台；使用返回指令可提前召回并退还所耗材料。由你部署的无人机被摧毁时会掉落装备。</FFF_Info_Drone.description>
+  
+  <!-- EN: drone pack -->
+  <FFF_Info_DronePack.label>无人机背包</FFF_Info_DronePack.label>
+  <!-- EN: A wearable drone platform. The wearer can release its drones. for NPC-controlled wearers, they will use it on their own when hostiles are present on the map. -->
+  <FFF_Info_DronePack.description>可穿戴的发射器。穿戴者可主动触发释放无人机；由NPC控制的穿戴者在地图上有敌人时会自行使用。</FFF_Info_DronePack.description>
+  
+  <!-- EN: drone platform -->
+  <FFF_Info_DronePlatform.label>无人机平台</FFF_Info_DronePlatform.label>
+  <!-- EN: Stores material and spends it to deploy drones.\n\nRetracting a drone returns it to the platform and refunds the material it cost. Deployed drones obey the allowed area set on the platform, and every drone controlled by the platform shuts down if the platform is destroyed. Platforms that support several unit types let you choose which one to deploy, and can be set to deploy and recall automatically on a fixed interval. -->
+  <FFF_Info_DronePlatform.description>储存并消耗材料部署无人机。收回无人机会让它回到平台并退还所耗材料。已部署的无人机遵守平台设定的活动区域；平台被摧毁时，受其控制的所有无人机都会停机。支援多种型号的平台可选择要部署的型号，也可设为依固定间隔自动部署与召回。</FFF_Info_DronePlatform.description>
+  
+  <!-- EN: contact detonation -->
+  <FFF_Info_ExplosiveOnMelee.label>接触引爆</FFF_Info_ExplosiveOnMelee.label>
+  <!-- EN: When this unit lands a melee attack it detonates every explosive it is carrying or holding, destroying itself in the process. Hostile units of this type may spawn carrying explosives. -->
+  <FFF_Info_ExplosiveOnMelee.description>此单位命中近战攻击时会引爆携带或持有的所有爆炸物，并在过程中自毁。敌对的此类单位生成时可能会携带爆炸物。</FFF_Info_ExplosiveOnMelee.description>
+  
+  <!-- EN: humanlike mechanoid -->
+  <FFF_Info_HumanlikeMech.label>人形机械体</FFF_Info_HumanlikeMech.label>
+  <!-- EN: A mechanoid built on an ergonomic humanlike frame. It can wear apparel and benefits from its effects, while still counting as a mechanoid for control, repair and bandwidth. -->
+  <FFF_Info_HumanlikeMech.description>以人体工学构造设计的机械体。它可穿戴服装并使用服装的效果，同时在控制、维修与频宽方面仍视为机械体。</FFF_Info_HumanlikeMech.description>
+  
+  <!-- EN: signal attenuation -->
   <FFF_Info_MechanitorRange.label>讯号衰减</FFF_Info_MechanitorRange.label>
+  <!-- EN: While drafted, this mechanoid's performance depends on how far it is from its mechanitor. Close by it suffers little; the further away, the heavier the penalty, reaching its worst when the mechanitor is on another map. The penalty clears as soon as the mech is undrafted. -->
   <FFF_Info_MechanitorRange.description>征召期间，此机械体的表现取决于它与机械师的距离。靠近时影响轻微；距离越远惩罚越重，机械师在其他地图时达到最差。解除征召后惩罚立即消失。</FFF_Info_MechanitorRange.description>
-
-  <FFF_Info_WeaponImprint.label>武器铭印</FFF_Info_WeaponImprint.label>
-  <FFF_Info_WeaponImprint.description>此机械体装备的第一把武器会被铭印进其自适应系统。持续使用该类武器越久，铭印等级越高并获得递增加成；换用其他类型的武器会舍弃铭印。</FFF_Info_WeaponImprint.description>
-
+  
+  <!-- EN: apparel support -->
   <FFF_Info_MechApparel.label>服装支援</FFF_Info_MechApparel.label>
+  <!-- EN: This mechanoid can wear apparel. Some apparel layers are blocked by its frame and cannot be equipped. -->
   <FFF_Info_MechApparel.description>此机械体可穿戴服装。部分服装层级受骨架限制而无法装备。</FFF_Info_MechApparel.description>
-
+  
+  <!-- EN: hibernatable mechanoid -->
+  <FFF_Info_MechCapsule.label>休眠机械体</FFF_Info_MechCapsule.label>
+  <!-- EN: A mechanoid that can temporary shutdown for storage. Hibernating mechs use no control bandwidth and can be restarted by a mechanitor with enough bandwidth; if it belongs to someone else it can be hacked by a colonist. Mothballed mechs found in the wild may sometimes still be holding their weapon. -->
+  <FFF_Info_MechCapsule.description>一架临时休眠的机械体。休眠的机械体不占用控制带宽，并能够由具备足够频宽的机械师重启；若属于他人，则可由殖民者骇入。野外发现的封存机械体可能有时仍持有武器。</FFF_Info_MechCapsule.description>
+  
+  <!-- EN: self-repair -->
+  <FFF_Info_MechHeal.label>自我修复</FFF_Info_MechHeal.label>
+  <!-- EN: While this condition is present the mechanoid slowly repairs its own damage over time without a mechanitor. -->
+  <FFF_Info_MechHeal.description>此状态存在期间，机械体会随时间缓慢修复自身损伤，不需要机械师。</FFF_Info_MechHeal.description>
+  
+  <!-- EN: mech modification -->
+  <FFF_Info_MechModification.label>机械体改装件</FFF_Info_MechModification.label>
+  <!-- EN: This item is a modification module for mechanoids. Open a mech's modification window, pick a body slot and queue the install; a colonist then fits it. Each slot holds one module, and some modules can be stacked or merged up to a limit. Modules can be removed later. -->
+  <FFF_Info_MechModification.description>此物品是机械体的改造模组。开启机械体的改造视窗，选择身体槽位并排入安装，之后由殖民者进行装配。每个槽位容纳一个模组，部分模组可在上限内堆叠或合并。模组之后可以拆除。</FFF_Info_MechModification.description>
+  
+  <!-- EN: hibernation -->
+  <FFF_Info_MechMothball.label>休眠</FFF_Info_MechMothball.label>
+  <!-- EN: This Mechanoid can put into hibernation. It becomes a dormant structure that no longer uses bandwidth and can later be reactivated by any mechanitor with enough free bandwidth. It cannot be hibernated while downed. -->
+  <FFF_Info_MechMothball.description>此型号的殖民地机械体可进入休眠。它会变成不再占用频宽的休眠结构，之后可由具备足够空闲频宽的机械师重新启动。征召中或倒地时无法休眠。</FFF_Info_MechMothball.description>
+  
+  <!-- EN: weapon systems -->
+  <FFF_Info_MechWeaponUsable.label>武器系统</FFF_Info_MechWeaponUsable.label>
+  <!-- EN: This mechanoid can pick up and use weapons. Which weapons it accepts is limited by its model's filters — weapon tags, tech level, weapon class, or an explicit whitelist — or by the weapon's own body size requirement. The full list is shown under the mechanoid's weapon systems entry. -->
+  <FFF_Info_MechWeaponUsable.description>此机械体可拾取并使用武器。可用的武器受该型号的筛选限制——武器标签、科技等级、武器分类或明确白名单——或武器本身的体型需求。在机械体的武器系统一栏中可查看完整清单。</FFF_Info_MechWeaponUsable.description>
+  
+  <!-- EN: overseer core -->
+  <FFF_Info_OverseerBuilding.label>机控核心</FFF_Info_OverseerBuilding.label>
+  <!-- EN: A stationary command structure with its own bandwidth and control groups. Mechanoids assigned to it obey it as they would a mechanitor within its command range — some cores cover the whole map. It can restart mothballed mechanoids directly, and repair the mechs it oversees while they are nearby. Linked facilities extend its capabilities. -->
+  <FFF_Info_OverseerBuilding.description>固定式的指挥结构，拥有自己的频宽与控制组。指派给它的机械体在其指挥范围内会如同服从机械师一般服从它。连结设施可扩充其能力。</FFF_Info_OverseerBuilding.description>
+  
+  <!-- EN: overseer unit -->
+  <FFF_Info_OverseerMech.label>机控单位</FFF_Info_OverseerMech.label>
+  <!-- EN: A mechanoid that commands other mechanoids on its own, with its own bandwidth and control groups, and needs no mechanitor. Mechanoids placed under its control obey it as they would a mechanitor and follow it in the field. It can restart mothballed mechanoids it comes across, and repair the mechs it oversees while they are nearby. -->
+  <FFF_Info_OverseerMech.description>能够自行指挥其他机械体的机械体，拥有自己的频宽与控制组，不需要机械师。置于其控制下的机械体会如同服从机械师一般服从它，并在战场上跟随它行动。它可以重启封存机械体，并维修受监督的机械体。</FFF_Info_OverseerMech.description>
+  
+  <!-- EN: ceramic plating -->
+  <FFF_Info_ProtectiveShield.label>陶瓷护板</FFF_Info_ProtectiveShield.label>
+  <!-- EN: Disposable armor with its own hit points. Incoming damage is absorbed by the plating until its durability is exhausted, after which it breaks and must be replaced. Larger mechs can carry more plates. -->
+  <FFF_Info_ProtectiveShield.description>具有独立耐久的抛弃式装甲。受到的伤害会先由护板吸收，直到耐久耗尽而损毁，届时必须更换。体型较大的机甲可装载更多护板。</FFF_Info_ProtectiveShield.description>
+  
+  <!-- EN: field recycling -->
+  <FFF_Info_Recycleable.label>原地拆解回收</FFF_Info_Recycleable.label>
+  <!-- EN: Once this unit is downed or destroyed it can be dismantled where it lies. Mark it for recycling, or order a colonist directly, and they will take it apart on the spot, dropping any gear it carried and leaving behind part of the materials it was built from. Wrecks yield less than downed units. -->
+  <FFF_Info_Recycleable.description>此单位倒地或损毁后可就地拆解。将其标记为拆解回收、或直接对殖民者下令，殖民者便会在原地将其拆除：携带的装备会掉落，并留下部分建造所用的材料。残骸的产出低于倒地单位。</FFF_Info_Recycleable.description>
+  
+  <!-- EN: control relay -->
+  <FFF_Info_SubRelay.label>控制中继</FFF_Info_SubRelay.label>
+  <!-- EN: Extends mechanoid control range around it — for every mechanitor, not just one. As a building it works while powered, in working order and owned by your colony; as apparel it works while worn by one of your pawns. Some relays cover the whole map. The coverage ring is shown while a drafted mech is selected. -->
+  <FFF_Info_SubRelay.description>延伸其周围的机械体控制范围——对所有机械师都有效，不限于单一机械师。作为建筑时需供电、运作正常且属于殖民地；作为服装时需由你的单位穿戴。部分中继可覆盖整张地图。选取征召中的机甲时会显示复盖范围。</FFF_Info_SubRelay.description>
+  
+  <!-- EN: turret operation -->
+  <FFF_Info_TurretMannable.label>炮塔操作</FFF_Info_TurretMannable.label>
+  <!-- EN: This mechanoid can man turrets and other crewed emplacements just like a colonist; whether a given emplacement can be operated is defined by its weapon systems. -->
+  <FFF_Info_TurretMannable.description>此机械体可像殖民者一样操作炮塔与其他需要操作员的工事，是否能够操作则由武器系统定义。</FFF_Info_TurretMannable.description>
+  
+  <!-- EN: weapon imprint -->
+  <FFF_Info_WeaponImprint.label>武器铭印</FFF_Info_WeaponImprint.label>
+  <!-- EN: The first weapon this mechanoid equips is imprinted into its adaptive systems. The longer it keeps using that weapon type the higher its imprint level grows, granting increasing bonuses; switching to a different weapon type discards the imprint. -->
+  <FFF_Info_WeaponImprint.description>此机械体装备的第一把武器会被铭印进其自适应系统。持续使用该类武器越久，铭印等级越高并获得递增加成；换用其他类型的武器会舍弃铭印。</FFF_Info_WeaponImprint.description>
+  
 </LanguageData>
