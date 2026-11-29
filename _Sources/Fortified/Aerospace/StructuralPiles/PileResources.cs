@@ -9,25 +9,25 @@ namespace Fortified
     [StaticConstructorOnStartup]
     public static class PileResources
     {
-        public static readonly Texture2D BuildBeamIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/BuildBeam");
+        public static readonly Texture2D BuildBeamIcon = Icon("BuildBeam");
 
-        public static readonly Texture2D DismantleBeamIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/DismantleBeam");
+        public static readonly Texture2D DismantleBeamIcon = Icon("DismantleBeam");
 
-        public static readonly Texture2D CancelBeamIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/CancelBeam");
+        public static readonly Texture2D CancelBeamIcon = Icon("CancelBeam");
 
-        public static readonly Texture2D LinkSelectedIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/LinkSelectedPiles");
+        public static readonly Texture2D LinkSelectedIcon = Icon("LinkSelectedPiles");
 
-        public static readonly Texture2D SelectNetworkIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/SelectNetwork");
+        public static readonly Texture2D SelectNetworkIcon = Icon("SelectNetwork");
 
-        public static readonly Texture2D PlanTransferIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/PlanTransfer");
+        public static readonly Texture2D PlanTransferIcon = Icon("PlanTransfer");
 
-        public static readonly Texture2D AbortTransferIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/AbortTransfer");
+        public static readonly Texture2D AbortTransferIcon = Icon("AbortTransfer");
 
-        public static readonly Texture2D LaunchTransferIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/LaunchTransfer");
+        public static readonly Texture2D LaunchTransferIcon = Icon("LaunchTransfer");
 
-        public static readonly Texture2D ShowFootprintIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/ShowFootprint");
+        public static readonly Texture2D ShowFootprintIcon = Icon("ShowFootprint");
 
-        public static readonly Texture2D PlanImpactIcon = ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/PlanImpact");
+        public static readonly Texture2D PlanImpactIcon = Icon("PlanImpact");
 
         public static readonly Color FootprintColor = new Color(0.55f, 0.85f, 1f);
 
@@ -63,5 +63,13 @@ namespace Fortified
         public static readonly Material PendingDismantleLineMat = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, new Color(1f, 0.55f, 0.2f, 0.6f));
 
         public static float OverlayAltitude => AltitudeLayer.MetaOverlays.AltitudeFor();
+
+        /// <summary>
+        /// 圖示放在 1.7/Odyssey（只在 Odyssey 啟用時載入）；未啟用時改用 BadTex，避免啟動時報找不到貼圖。
+        /// </summary>
+        private static Texture2D Icon(string name)
+        {
+            return ModsConfig.OdysseyActive ? ContentFinder<Texture2D>.Get("UI/Fortified/Transfer/" + name) : BaseContent.BadTex;
+        }
     }
 }
