@@ -9,4 +9,5 @@
   <FFF.AmmoSwitch.StatFactor>Accuracy Factor</FFF.AmmoSwitch.StatFactor>
   <FFF.AmmoSwitch.UsingDefault>Using default</FFF.AmmoSwitch.UsingDefault>
   <FFF.AmmoSwitch.NotPlayerControlled>Only player-controlled units can switch ammo.</FFF.AmmoSwitch.NotPlayerControlled>
+  <FFF.AmmoSwitch.CannotSwitch>Cannot switch ammo for {0}</FFF.AmmoSwitch.CannotSwitch>
 </LanguageData>

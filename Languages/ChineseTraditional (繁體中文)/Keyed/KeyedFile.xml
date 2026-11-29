@@ -97,4 +97,8 @@
   <FFF_Status_Standby>待機 (等待目標)</FFF_Status_Standby>
   <!-- EN: Local monitoring (Offline) -->
   <FFF_Site_LocalMonitoring>本地監控中 (離線)</FFF_Site_LocalMonitoring>
+  <!-- EN: Cannot call shuttle -->
+  <FFF.CannotCallShuttle>無法呼叫穿梭機</FFF.CannotCallShuttle>
+  <!-- EN: Requires a mechanitor -->
+  <FFF.CommandCallRoyalAid_NoMechanitor>需要御機使</FFF.CommandCallRoyalAid_NoMechanitor>
 </LanguageData>

@@ -156,7 +156,7 @@ namespace Fortified
                 }
                 if (compPawnMap.Count == 0)
                 {
-                    yield return new FloatMenuOption("CannotSwitchAmmo".Translate(parent.Label) + ": " + "NoPath".Translate().CapitalizeFirst(), null);
+                    yield return new FloatMenuOption("FFF.AmmoSwitch.CannotSwitch".Translate(parent.Label) + ": " + "NoPath".Translate().CapitalizeFirst(), null);
                     yield break;
                 }
             }

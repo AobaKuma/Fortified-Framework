@@ -123,7 +123,7 @@ namespace Fortified
             {
                 if (selPawn.CanReach(this, PathEndMode.InteractionCell, Danger.Deadly, false, false, TraverseMode.ByPawn))
                 {
-                    yield return new FloatMenuOption("AncientCorps.DeactivatedMech_Disable".Translate(), delegate ()
+                    yield return new FloatMenuOption("FFF.DeactivatedMech_Disable".Translate(), delegate ()
                     {
                         selPawn.jobs.TryTakeOrderedJob(new Job(FFF_DefOf.FFF_EjectDeactivatedMech, this));//直接幹掉。
                     });

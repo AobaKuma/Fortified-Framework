@@ -189,7 +189,7 @@ namespace Fortified
             List<Thing> mats = HaulAIUtility.FindFixedIngredientCount(selPawn, Props.repairMaterial, cost);
             if (mats.NullOrEmpty())
             {
-                yield return new FloatMenuOption(label + " (" + "NoMaterialsAvailable".Translate() + ")", null);
+                yield return new FloatMenuOption(label + " (" + "FFF.DamageBlocker.NoMaterials".Translate() + ")", null);
                 yield break;
             }
             yield return new FloatMenuOption(label, () =>

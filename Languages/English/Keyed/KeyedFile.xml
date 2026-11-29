@@ -64,4 +64,6 @@
   <FFF_NextStrikeStatus>Air support status: {0}</FFF_NextStrikeStatus>
   <FFF_Status_Standby>Standby (Waiting for target)</FFF_Status_Standby>
   <FFF_Site_LocalMonitoring>Local monitoring (Offline)</FFF_Site_LocalMonitoring>
+  <FFF.CannotCallShuttle>Cannot call shuttle</FFF.CannotCallShuttle>
+  <FFF.CommandCallRoyalAid_NoMechanitor>Requires a mechanitor</FFF.CommandCallRoyalAid_NoMechanitor>
 </LanguageData>

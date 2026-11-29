@@ -45,4 +45,5 @@
   <FFF.DamageBlocker.Stat.EraOnAbove>超过阈值</FFF.DamageBlocker.Stat.EraOnAbove>
   <FFF.DamageBlocker.Stat.EraOnBelow>低于阈值</FFF.DamageBlocker.Stat.EraOnBelow>
   <FFF.DamageBlocker.Stat.EraNever>从不</FFF.DamageBlocker.Stat.EraNever>
+  <FFF.DamageBlocker.NoMaterials>没有可用的材料</FFF.DamageBlocker.NoMaterials>
 </LanguageData>

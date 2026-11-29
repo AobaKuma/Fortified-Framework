@@ -185,6 +185,22 @@ Patch/整合：相關 Patch 補入 turret / pawn equipment 的 gizmo，使 UI �
 ### 其他小型子系統
 - Bossgroup（CompUseEffect_SummonRaid）、SignalAreaTrigger、ForceTargetable、PawnReplace 等，皆以 Comp / ModExtension / Patch 組合驅動特定互動或事件。
 
+### 建築面板只在特定地圖顯示（PlaceWorker/PlaceWorker_VisibleOnMaps.cs，2026-11-30）
+- BuildVisibleOnMapsExtension、PlaceWorker_VisibleOnMaps、BuildVisibilityUtility
+
+功能要點：在 ThingDef／TerrainDef 加上 `Fortified.PlaceWorker_VisibleOnMaps` 與 `Fortified.BuildVisibleOnMapsExtension`，藍圖只在符合條件的地圖出現在建築面板。條件任一符合就顯示：`mapGenerators`（地圖生成器，口袋地圖也算）、`mapGeneratorExtensions`（生成器掛了某種擴充，例如 `Fortified.SeaPlatformMapExtension`）、`mapParents`（父物件 Def）、`mapParentClasses`（父物件類別，含子類別）、`planetLayers`。god mode 照原版一律顯示；只管建築面板，不擋放置。1.6／1.7 都有。
+- FFF 的海上平台與平台支柱（`PlaceWorker_SeaPlatformSupported`、`PlaceWorker_SeaPlatformPillar`）預設只在海上平台地圖顯示；Def 掛了這個擴充時改照擴充的條件。
+- DepthRim 的海上平台（只在平台層）與平台支柱（只在水面層）用這個擴充。
+
+### 轉移艦降落：旋轉與降落過場（Aerospace/Transfer/Ship，2026-11-30 從 DepthRim 移來）
+- ShipRotationMath、ShipRotationUtility（`Blocker`、`Rotate`、事件 `HullRotated`）、TransferLandingCutscene、Designator_LandTransferShip
+
+功能要點：
+- **降落時旋轉**：選位設計器 Q／E 轉 90°，預覽是轉好的船體輪廓。非方形又不能轉的建築擋住奇數次（整個變紅、滑鼠旁寫原因）。降落時先在船體地圖上原地轉（地形含地基、屋頂、東西、牆上附掛物、區域；指派取消；結構樁連結保留），再搬進目的地。
+- **其他模組的逐格資料**：訂閱 `ShipRotationUtility.HullRotated`（地圖、舊格→新格、轉幾次）自己搬。DepthRim 用它搬艙室水位與艙壓。
+- **降落過場**：`TransferLandingCutscene` 是離場過場倒著播（擷取轉好的船體，從推進方向遠處減速飛回、淡入、鏡頭拉近、反推火焰最後收掉、接地輕震），結束那一刻才搬船體。看船體地圖所在圖層的演出：`TransferPresentation.landingCutscene`（預設 true；false = 和以前一樣直接搬）、`landingCutsceneClass`（子類別，建構子同 `TransferTakeoffCutscene`）。原版關掉重力船過場或沒有 Odyssey 時不播；`TransferLandingUtility.skipLandingCutscene` 給測試用。
+- 不包含：DepthRim 靠岸的「開進泊位」演出（路線、迴轉、碰墊），那段仍留在 DepthRim 的 HarborCutscene。
+
 ---
 
 ## Mech（機甲子系統）

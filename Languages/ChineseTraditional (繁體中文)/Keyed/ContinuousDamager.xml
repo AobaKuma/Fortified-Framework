@@ -20,7 +20,5 @@
   <FFF_ContinuousDamagerAlreadyActive>裝置已啟動</FFF_ContinuousDamagerAlreadyActive>
 
   <!-- CompUsable — float menu label -->
-  <!-- EN: Arm device -->
-  <FFF_ArmThermiteDevice>啟動裝置</FFF_ArmThermiteDevice>
 
 </LanguageData>

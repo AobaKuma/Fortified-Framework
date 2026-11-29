@@ -201,7 +201,7 @@ namespace Fortified
 
         public static AcceptanceReport ShuttleCanLandHere(LocalTargetInfo target, Map map, ThingDef shuttleDef = null, Rot4? rot = null)
         {
-            TaggedString taggedString = "CannotCallShuttle".Translate() + ": ";
+            TaggedString taggedString = "FFF.CannotCallShuttle".Translate() + ": ";
             if (!target.IsValid)
             {
                 return new AcceptanceReport(taggedString + "MessageTransportPodsDestinationIsInvalid".Translate().CapitalizeFirst());

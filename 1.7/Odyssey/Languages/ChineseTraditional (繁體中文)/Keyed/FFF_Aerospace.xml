@@ -2,9 +2,9 @@
 <LanguageData>
   <!-- 轉移船、結構樁、平台拆除（2026-11 從 DMSE 移入，鍵名由 DMSE.* 改成 FFF.*） -->
   <!-- EN: Departure blocked: {0} errors, {1} warnings -->
-  <FFF.UI.TransferBlocked>無法出發：{0} 項阻擋、{1} 項警告</FFF.UI.TransferBlocked>
+  <FFF.UI.TransferBlocked>無法啟航：{0} 項阻擋、{1} 項警告</FFF.UI.TransferBlocked>
   <!-- EN: Readiness checks passed · {1} warnings -->
-  <FFF.UI.TransferReady>整備檢查通過 · {1} 項警告</FFF.UI.TransferReady>
+  <FFF.UI.TransferReady>可以啟航 · {1} 項警告</FFF.UI.TransferReady>
   <!-- EN: Fuel: required / available -->
   <FFF.UI.FuelRequiredAvailable>燃料：需求／可用</FFF.UI.FuelRequiredAvailable>
   <!-- EN: Locate -->
@@ -32,7 +32,7 @@
   <!-- EN: Your colonists know this is a real option, but not a wise one. -->
   <FFF.Flight.Impact.Header>你的殖民者知道這是一個切實存在但不明智的選擇。</FFF.Flight.Impact.Header>
   <!-- EN: Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn both the ship and its momentum into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed? -->
-  <FFF.Flight.Impact.Confirm>即使航路主機顯示著鮮紅的警告，但它仍然顯示了一條可行的加速方案。\n\n透過啟動終結巡航協議，聚變核心將在超載功率下輸出完整的動力，使得核熱引擎能夠以最大功率推動向著這顆星球加速並撞擊地表。\n\n這將使得整艘船以及推動的天體成為有效且威力十足的質量武器，並對於星球造成無法復原的破壞。\n\n\n\n你確定要這麼做嗎?</FFF.Flight.Impact.Confirm>
+  <FFF.Flight.Impact.Confirm>即使航路主機顯示著鮮紅的警告，但它仍然顯示了一條可行的加速方案。\n\n透過啟動終結巡航協議，聚變核心將在超載功率下輸出完整的動力，使得核熱引擎能夠以最大功率推動向著這顆星球加速並撞擊地表。\n\n這將使得整艘船以及推動的天體成為有效且威力十足的質量武器，並對星球造成無法復原的破壞。\n\n\n\n你確定要這麼做嗎?</FFF.Flight.Impact.Confirm>
   <!-- EN: The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact. -->
   <FFF.Impact.Ending.Intro>逆重船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中煙飛灰滅。</FFF.Impact.Ending.Intro>
   <!-- EN: Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world. -->
@@ -48,7 +48,7 @@
   <!-- EN: Remove platform -->
   <FFF.Platform.Remove>拆除平台</FFF.Platform.Remove>
   <!-- EN: Remove space platforms or vacstone ground, leaving open space and recovering some materials. -->
-  <FFF.Platform.RemoveDesc>拆除太空平台或真空岩地面，使其變回太空並回收部分材料。</FFF.Platform.RemoveDesc>
+  <FFF.Platform.RemoveDesc>拆除太空平台或真空岩地面並回收部分材料。</FFF.Platform.RemoveDesc>
   <!-- EN: Remove the floor first. -->
   <FFF.Platform.FloorOnTop>請先拆除地板。</FFF.Platform.FloorOnTop>
   <!-- EN: {0} is built here. -->
@@ -56,21 +56,21 @@
   <!-- EN: Allow walking on open space (restart required) -->
   <FFF.Platform.Settings.SpaceTraversal>允許通行真空地板（需重新啟動）</FFF.Platform.Settings.SpaceTraversal>
   <!-- EN: Enable the patch that makes vanilla open space passable. Disabled by default. Changes take effect after restarting the game. Other mods may also change space passability. -->
-  <FFF.Platform.Settings.SpaceTraversalDesc>啟用補丁，讓原版太空虛空可供行走。預設關閉，變更後需重新啟動遊戲。其他模組也可能修改太空通行性。</FFF.Platform.Settings.SpaceTraversalDesc>
+  <FFF.Platform.Settings.SpaceTraversalDesc>啟用補丁讓原版太空能夠行走。預設關閉，變更後需重新啟動遊戲。其他模組也可能修改太空通行性。</FFF.Platform.Settings.SpaceTraversalDesc>
   <!-- EN: Build beam -->
   <FFF.Pile.BuildBeam>架設鋼樑</FFF.Pile.BuildBeam>
   <!-- EN: Order a steel beam to another structural pile in range. Only piles joined by finished beams move together as one ship.\n\nShift-click to keep building from the target pile. -->
-  <FFF.Pile.BuildBeamDesc>向範圍內另一根結構樁下達鋼樑施工。只有以完工鋼樑相連的樁才會成為同一艘船。\n\n按住 Shift 點擊可從目標樁繼續架設。</FFF.Pile.BuildBeamDesc>
+  <FFF.Pile.BuildBeamDesc>與範圍內的另一座結構樁連接。結構樁只有在相連後才會作為同一個整體。\n\n按住 Shift 點擊可從目標樁繼續架設。</FFF.Pile.BuildBeamDesc>
   <!-- EN: Dismantle beam -->
   <FFF.Pile.DismantleBeam>拆除鋼樑</FFF.Pile.DismantleBeam>
   <!-- EN: Dismantle a finished beam. Part of the materials is refunded. -->
-  <FFF.Pile.DismantleBeamDesc>拆除已完工的鋼樑，返還部分材料。</FFF.Pile.DismantleBeamDesc>
+  <FFF.Pile.DismantleBeamDesc>拆除結構樁的連接樑，返還部分材料。</FFF.Pile.DismantleBeamDesc>
   <!-- EN: Dismantle all -->
   <FFF.Pile.DismantleAll>拆除全部</FFF.Pile.DismantleAll>
   <!-- EN: Cancel beam order -->
-  <FFF.Pile.CancelBeam>取消鋼樑施工</FFF.Pile.CancelBeam>
+  <FFF.Pile.CancelBeam>取消連結</FFF.Pile.CancelBeam>
   <!-- EN: Cancel a beam order. Delivered materials are dropped next to the pile. -->
-  <FFF.Pile.CancelBeamDesc>取消鋼樑施工單，已送達的材料會放回樁旁。</FFF.Pile.CancelBeamDesc>
+  <FFF.Pile.CancelBeamDesc>取消連接樑的建造，返還所有材料。</FFF.Pile.CancelBeamDesc>
   <!-- EN: Cancel all -->
   <FFF.Pile.CancelAll>取消全部</FFF.Pile.CancelAll>
   <!-- EN: Link selected piles -->
@@ -80,21 +80,21 @@
   <!-- EN: Select network -->
   <FFF.Pile.SelectNetwork>選取整個網路</FFF.Pile.SelectNetwork>
   <!-- EN: Select every structural pile connected to this one by finished beams. -->
-  <FFF.Pile.SelectNetworkDesc>選取所有經已完工鋼樑與這根樁相連的結構樁。</FFF.Pile.SelectNetworkDesc>
+  <FFF.Pile.SelectNetworkDesc>選取所有與這座結構樁相連的其他結構樁。</FFF.Pile.SelectNetworkDesc>
   <!-- EN: This pile has no finished beams. -->
-  <FFF.Pile.Disabled.NoLinks>這根樁沒有已完工的鋼樑。</FFF.Pile.Disabled.NoLinks>
+  <FFF.Pile.Disabled.NoLinks>這根樁沒有已完工的連接樑。</FFF.Pile.Disabled.NoLinks>
   <!-- EN: All beams are already being dismantled. -->
-  <FFF.Pile.Disabled.AllDismantling>所有鋼樑都已在拆除中。</FFF.Pile.Disabled.AllDismantling>
+  <FFF.Pile.Disabled.AllDismantling>所有連接樑都在拆除中。</FFF.Pile.Disabled.AllDismantling>
   <!-- EN: This pile has no beam orders. -->
-  <FFF.Pile.Disabled.NoOrders>這根樁沒有鋼樑施工單。</FFF.Pile.Disabled.NoOrders>
+  <FFF.Pile.Disabled.NoOrders>這根樁沒有建造中的連接樑。</FFF.Pile.Disabled.NoOrders>
   <!-- EN: Must target one of your structural piles. -->
   <FFF.Pile.Link.NotPile>必須選擇你的結構樁。</FFF.Pile.Link.NotPile>
   <!-- EN: Out of range: {0} cells (max {1}). -->
   <FFF.Pile.Link.OutOfRange>超出範圍：{0} 格（上限 {1}）。</FFF.Pile.Link.OutOfRange>
   <!-- EN: Already linked or ordered. -->
-  <FFF.Pile.Link.AlreadyLinked>已經相連或已有施工單。</FFF.Pile.Link.AlreadyLinked>
+  <FFF.Pile.Link.AlreadyLinked>已經相連或連接中。</FFF.Pile.Link.AlreadyLinked>
   <!-- EN: {0} has reached its beam limit ({1}, including orders). -->
-  <FFF.Pile.Link.MaxLinks>{0} 已達鋼樑上限（{1}，含施工單）。</FFF.Pile.Link.MaxLinks>
+  <FFF.Pile.Link.MaxLinks>{0} 已達鋼樑上限（{1}。</FFF.Pile.Link.MaxLinks>
   <!-- EN: Beam: {0} cells · {1} · work {2} -->
   <FFF.Pile.Link.CostLabel>鋼樑：長 {0} 格・{1}・工作量 {2}</FFF.Pile.Link.CostLabel>
   <!-- EN: Beams cannot be changed during the countdown. -->
@@ -108,19 +108,19 @@
   <!-- EN: Dismantle -->
   <FFF.Pile.OrderKind.Dismantle>拆除</FFF.Pile.OrderKind.Dismantle>
   <!-- EN: Structural network: {0} piles, {1} beams, hull {2} cells -->
-  <FFF.Pile.Inspect.Network>結構網路：{0} 根樁、{1} 條鋼樑，船體範圍 {2} 格</FFF.Pile.Inspect.Network>
+  <FFF.Pile.Inspect.Network>結構網路：{0} 根樁、{1} 條連接樑，船體範圍 {2} 格</FFF.Pile.Inspect.Network>
   <!-- EN: Beams: {0} finished, {1} / {2} including orders -->
-  <FFF.Pile.Inspect.Links>鋼樑：已完工 {0}，含施工單 {1} / {2}</FFF.Pile.Inspect.Links>
+  <FFF.Pile.Inspect.Links>連接樑：{0}</FFF.Pile.Inspect.Links>
   <!-- EN: Beams: {0} finished -->
-  <FFF.Pile.Inspect.LinksUnlimited>鋼樑：已完工 {0}</FFF.Pile.Inspect.LinksUnlimited>
+  <FFF.Pile.Inspect.LinksUnlimited>連接樑： {0}</FFF.Pile.Inspect.LinksUnlimited>
   <!-- EN: Beam construction: → ({0}, {1}) {2} cells | materials {3} | progress {4} -->
-  <FFF.Pile.Inspect.Building>鋼樑施工：→ ({0}, {1}) 長 {2} 格｜材料 {3}｜進度 {4}</FFF.Pile.Inspect.Building>
+  <FFF.Pile.Inspect.Building>連接樑施工：→ ({0}, {1}) 長 {2} 格｜材料 {3}｜進度 {4}</FFF.Pile.Inspect.Building>
   <!-- EN: Beam dismantling: → ({0}, {1}) {2} cells | progress {3} -->
-  <FFF.Pile.Inspect.Dismantling>鋼樑拆除：→ ({0}, {1}) 長 {2} 格｜進度 {3}</FFF.Pile.Inspect.Dismantling>
+  <FFF.Pile.Inspect.Dismantling>連接樑拆除：→ ({0}, {1}) 長 {2} 格｜進度 {3}</FFF.Pile.Inspect.Dismantling>
   <!-- EN: {0} more beam orders queued -->
-  <FFF.Pile.Inspect.Queued>另有 {0} 張鋼樑施工單排隊中</FFF.Pile.Inspect.Queued>
+  <FFF.Pile.Inspect.Queued>另有 {0} 張連接樑建造中</FFF.Pile.Inspect.Queued>
   <!-- EN: A structural network has split into separate ships. -->
-  <FFF.Pile.NetworkSplit>結構網路已分裂成數艘船。</FFF.Pile.NetworkSplit>
+  <FFF.Pile.NetworkSplit>結構網路已斷開連接。</FFF.Pile.NetworkSplit>
   <!-- EN: Must be placed on solid ground. -->
   <FFF.Pile.Place.OverVoid>必須建在實地上。</FFF.Pile.Place.OverVoid>
   <!-- EN: Must be placed within the link range of a large structural pile or a structural anchor pile. -->
@@ -130,7 +130,7 @@
   <!-- EN: Can only be built in space. -->
   <FFF.Pile.Place.SpaceOnly>只能建在太空中。</FFF.Pile.Place.SpaceOnly>
   <!-- EN: dismantling steel beam at {0}. -->
-  <FFF.Pile.Report.Dismantle>正在拆除 {0} 的鋼樑。</FFF.Pile.Report.Dismantle>
+  <FFF.Pile.Report.Dismantle>正在拆除 {0} 的連接樑。</FFF.Pile.Report.Dismantle>
   <!-- EN: Transfer -->
   <FFF.Transfer.Tab>轉移</FFF.Transfer.Tab>
   <!-- EN: Plan transfer -->
@@ -154,13 +154,13 @@
   <!-- EN: Backup console -->
   <FFF.Transfer.Console.Backup>備援控制台</FFF.Transfer.Console.Backup>
   <!-- EN: Ship: {0} piles, {1} working engines, TWR {2}, fuel {3} -->
-  <FFF.Transfer.Console.ShipSummary>船：{0} 根樁、可用引擎 {1} 具、推重比 {2}、燃料 {3}</FFF.Transfer.Console.ShipSummary>
+  <FFF.Transfer.Console.ShipSummary>船：{0} 根結構樁、可用引擎 {1} 具、推重比 {2}、燃料 {3}</FFF.Transfer.Console.ShipSummary>
   <!-- EN: Planned transfer to tile {0} ({1} tiles) -->
-  <FFF.Transfer.Console.PlanSummary>已制定轉移計畫：前往格子 {0}（{1} 格）</FFF.Transfer.Console.PlanSummary>
+  <FFF.Transfer.Console.PlanSummary>已制定轉移計畫：前往 {0}（{1} 格）</FFF.Transfer.Console.PlanSummary>
   <!-- EN: Begin launch -->
   <FFF.Transfer.Console.Launch>啟動起飛程序</FFF.Transfer.Console.Launch>
   <!-- EN: Begin the launch sequence. Once a colonist operates this console, the ship counts down and departs. -->
-  <FFF.Transfer.Console.LaunchDesc>開始起飛程序。殖民者操作此控制台後，船會倒數並起飛。</FFF.Transfer.Console.LaunchDesc>
+  <FFF.Transfer.Console.LaunchDesc>開始起飛程序。殖民者在航路控制台進行最終起飛程序後會倒數並起飛。</FFF.Transfer.Console.LaunchDesc>
   <!-- EN: Launch sequence started. Waiting for an operator. -->
   <FFF.Transfer.Console.AwaitingOperatorMsg>已開始起飛程序，等待操作員。</FFF.Transfer.Console.AwaitingOperatorMsg>
   <!-- EN: Waiting for an operator. -->
@@ -170,7 +170,7 @@
   <!-- EN: Name ship -->
   <FFF.Transfer.Console.Rename>命名飛船</FFF.Transfer.Console.Rename>
   <!-- EN: Give this ship a name. The name is saved on all of the ship's consoles and kept on every transfer flight. -->
-  <FFF.Transfer.Console.RenameDesc>為這艘船命名。名稱會保存在船上所有控制台，之後每次轉移飛行都沿用。</FFF.Transfer.Console.RenameDesc>
+  <FFF.Transfer.Console.RenameDesc>為這艘船命名。名稱會保存在船上的所有控制台。</FFF.Transfer.Console.RenameDesc>
   <!-- EN: Ship name: {0} -->
   <FFF.Transfer.Console.ShipName>船名：{0}</FFF.Transfer.Console.ShipName>
   <!-- EN: Unnamed (named automatically at launch) -->
@@ -196,7 +196,7 @@
   <!-- EN: Left behind: -->
   <FFF.Transfer.Letter.LeftBehind>被留下的：</FFF.Transfer.Letter.LeftBehind>
   <!-- EN: Beams broken: {0}. Beam orders cancelled: {1}. -->
-  <FFF.Transfer.Letter.BrokenLinks>斷裂的鋼樑：{0}。取消的施工單：{1}。</FFF.Transfer.Letter.BrokenLinks>
+  <FFF.Transfer.Letter.BrokenLinks>斷裂的連接樑：{0}。</FFF.Transfer.Letter.BrokenLinks>
   <!-- EN: Lost: {0} things that could not be carried. -->
   <FFF.Transfer.Letter.LostThings>遺失：{0} 件無法搬運的物件。</FFF.Transfer.Letter.LostThings>
   <!-- EN: The old site was abandoned. -->
@@ -246,7 +246,7 @@
   <!-- EN: Piles -->
   <FFF.Transfer.UI.Piles>結構樁</FFF.Transfer.UI.Piles>
   <!-- EN: Beams -->
-  <FFF.Transfer.UI.Beams>鋼樑</FFF.Transfer.UI.Beams>
+  <FFF.Transfer.UI.Beams>連接樑</FFF.Transfer.UI.Beams>
   <!-- EN: Hull cells -->
   <FFF.Transfer.UI.Footprint>船體格數</FFF.Transfer.UI.Footprint>
   <!-- EN: Buildings torn apart on departure -->
@@ -256,7 +256,7 @@
   <!-- EN: Nearby unlinked piles -->
   <FFF.Transfer.UI.UnlinkedPiles>附近未連結的樁</FFF.Transfer.UI.UnlinkedPiles>
   <!-- EN: Piles with beam orders -->
-  <FFF.Transfer.UI.PendingOrders>有鋼樑施工單的樁</FFF.Transfer.UI.PendingOrders>
+  <FFF.Transfer.UI.PendingOrders>有建造中連接樑的樁</FFF.Transfer.UI.PendingOrders>
   <!-- EN: Propulsion -->
   <FFF.Transfer.UI.PropulsionHeader>推進</FFF.Transfer.UI.PropulsionHeader>
   <!-- EN: No transfer engines on this ship. -->
@@ -348,7 +348,7 @@
   <!-- EN: Takes {0} cells from other ships ({1} buildings, {2} piles). -->
   <FFF.Transfer.Issue.Contested>將從其他船帶走 {0} 格（{1} 座建築、{2} 根樁）。</FFF.Transfer.Issue.Contested>
   <!-- EN: {0} piles have unfinished beams. -->
-  <FFF.Transfer.Issue.PendingBeamOrders>{0} 根樁有未完工的鋼樑。</FFF.Transfer.Issue.PendingBeamOrders>
+  <FFF.Transfer.Issue.PendingBeamOrders>{0} 根樁有未完工的連接樑。</FFF.Transfer.Issue.PendingBeamOrders>
   <!-- EN: Transfer thrust {0}, fuel consumption {1} -->
   <FFF.Transfer.Engine.Stats>轉移推力 {0}，燃耗倍率 {1}</FFF.Transfer.Engine.Stats>
   <!-- EN: Departure thrust {0}: adds to the launch thrust-to-weight ratio, uses no ship fuel, and burns out when the departure burn ends -->
@@ -410,7 +410,7 @@
   <!-- EN: In flight: {0} -->
   <FFF.Transfer.UI.FlightHeader>飛行中：{0}</FFF.Transfer.UI.FlightHeader>
   <!-- EN: {0} has arrived unnoticed: no events will occur on this map for {1} (hull: {2} cells). -->
-  <FFF.Transfer.Grace.Begin>{0}抵達後尚未被察覺：{1}內本地圖不會發生任何事件（船體 {2} 格）。</FFF.Transfer.Grace.Begin>
+  <FFF.Transfer.Grace.Begin>目前並沒有任何陣營察覺{0}的抵達：在{1}內本地圖不會發生任何事件（船體 {2} 格）。</FFF.Transfer.Grace.Begin>
   <!-- EN: Safe period after arrival -->
   <FFF.Transfer.UI.GracePeriod>抵達後安全期</FFF.Transfer.UI.GracePeriod>
   <!-- EN: Phase -->
@@ -428,7 +428,7 @@
   <!-- EN: Plan impact flight -->
   <FFF.Transfer.Console.PlanImpact>規劃終結巡航</FFF.Transfer.Console.PlanImpact>
   <!-- EN: Crash this ship into the planet's surface. Everyone aboard will be lost and the game ends.\n\nRequires {0} working nuclear thermal thrusters; {1} or more will destroy the planet. -->
-  <FFF.Transfer.Console.PlanImpactDesc>讓這艘船撞向行星地表。船上所有人都會失去，遊戲隨之結束。\n\n需要 {0} 具運作中的核熱推進器；{1} 具以上將毀滅行星。</FFF.Transfer.Console.PlanImpactDesc>
+  <FFF.Transfer.Console.PlanImpactDesc>讓這艘船撞向行星地表。船上所有人都會犧牲並在這顆星球上留下永久性的撞擊坑遺跡。\n\n需要 {0} 具運作中的核熱推進器。</FFF.Transfer.Console.PlanImpactDesc>
   <!-- EN: Planned impact at tile {0} ({1} tiles) -->
   <FFF.Transfer.Console.PlanSummaryImpact>已規劃終結巡航：撞擊格子 {0}（{1} 格）</FFF.Transfer.Console.PlanSummaryImpact>
   <!-- EN: Must be on the planet's surface. -->
@@ -441,9 +441,9 @@
   <!-- EN: Impact flight -->
   <FFF.Transfer.Dialog.ImpactTitle>終結巡航</FFF.Transfer.Dialog.ImpactTitle>
   <!-- EN: The ship will not brake. Everyone aboard will be lost and the game ends. -->
-  <FFF.Transfer.Dialog.ImpactWarning>船不會減速。船上所有人都會失去，遊戲隨之結束。</FFF.Transfer.Dialog.ImpactWarning>
+  <FFF.Transfer.Dialog.ImpactWarning>船不會減速。船上所有人都會犧牲並在這顆星球上留下永久性的撞擊坑遺跡。</FFF.Transfer.Dialog.ImpactWarning>
   <!-- EN: {0} nuclear thermal thrusters: the impact will destroy the planet. -->
-  <FFF.Transfer.Dialog.ImpactPlanetkiller>{0} 具核熱推進器：撞擊將毀滅行星。</FFF.Transfer.Dialog.ImpactPlanetkiller>
+  <FFF.Transfer.Dialog.ImpactPlanetkiller>{0} 具核熱推進器：撞擊時的巨大動量將徹底毀滅行星。</FFF.Transfer.Dialog.ImpactPlanetkiller>
   <!-- EN: Impact point: tile {0}, {1} tiles of flight -->
   <FFF.Transfer.Dialog.ImpactRoute>撞擊點：格子 {0}，航程 {1} 格</FFF.Transfer.Dialog.ImpactRoute>
   <!-- EN: Confirm impact -->
@@ -468,6 +468,9 @@
   <FFF.Transfer.Land.DesignatorDesc>選擇船在這張地圖上的降落位置。</FFF.Transfer.Land.DesignatorDesc>
   <!-- EN: The ship will land at the nearest open spot. -->
   <FFF.Transfer.Land.WillMove>船會降落在最近的空位。</FFF.Transfer.Land.WillMove>
+  <FFF.Transfer.Land.RotateHint>{0}／{1}：旋轉</FFF.Transfer.Land.RotateHint>
+  <FFF.Transfer.Land.CannotTurn>{0}（{1}×{2}）無法直角旋轉，此船只能轉 180°。</FFF.Transfer.Land.CannotTurn>
+  <FFF.Transfer.Land.CannotRotate>船不能轉成這個方向。</FFF.Transfer.Land.CannotRotate>
   <!-- EN: Land at {0} -->
   <FFF.Transfer.Land.Gizmo>降落到{0}</FFF.Transfer.Land.Gizmo>
   <!-- EN: Choose a landing site at {0}. -->

@@ -240,6 +240,9 @@
   <FFF.Transfer.Land.Designator>选择降落位置</FFF.Transfer.Land.Designator>
   <FFF.Transfer.Land.DesignatorDesc>选择船在这张地图上的降落位置。</FFF.Transfer.Land.DesignatorDesc>
   <FFF.Transfer.Land.WillMove>船会降落在最近的空位。</FFF.Transfer.Land.WillMove>
+  <FFF.Transfer.Land.RotateHint>{0}／{1}：旋转</FFF.Transfer.Land.RotateHint>
+  <FFF.Transfer.Land.CannotTurn>{0}（{1}×{2}）不能旋转，船只能转 180°。</FFF.Transfer.Land.CannotTurn>
+  <FFF.Transfer.Land.CannotRotate>船不能转成这个方向。</FFF.Transfer.Land.CannotRotate>
   <FFF.Transfer.Land.Gizmo>降落到{0}</FFF.Transfer.Land.Gizmo>
   <FFF.Transfer.Land.GizmoDesc>在{0}选择降落位置。</FFF.Transfer.Land.GizmoDesc>
   <FFF.Transfer.Land.Auto>自动降落</FFF.Transfer.Land.Auto>

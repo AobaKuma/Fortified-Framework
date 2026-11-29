@@ -86,4 +86,6 @@
   <FFF.DamageBlocker.Stat.EraOnBelow>低於閾值</FFF.DamageBlocker.Stat.EraOnBelow>
   <!-- EN: never -->
   <FFF.DamageBlocker.Stat.EraNever>從不</FFF.DamageBlocker.Stat.EraNever>
+  <!-- EN: no materials available -->
+  <FFF.DamageBlocker.NoMaterials>沒有可用的材料</FFF.DamageBlocker.NoMaterials>
 </LanguageData>

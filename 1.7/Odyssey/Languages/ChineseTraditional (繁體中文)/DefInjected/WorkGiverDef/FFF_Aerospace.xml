@@ -13,15 +13,15 @@
   <!-- EN: running launch procedure at -->
   <FFF_InitiateTransfer.gerund>執行點火程序於</FFF_InitiateTransfer.gerund>
   <!-- EN: deliver steel beam materials -->
-  <FFF_DeliverPileBeamMaterials.label>運送鋼樑材料</FFF_DeliverPileBeamMaterials.label>
+  <FFF_DeliverPileBeamMaterials.label>運送連接樑材料</FFF_DeliverPileBeamMaterials.label>
   <!-- EN: deliver materials to -->
   <FFF_DeliverPileBeamMaterials.verb>運送材料到</FFF_DeliverPileBeamMaterials.verb>
   <!-- EN: delivering materials to -->
   <FFF_DeliverPileBeamMaterials.gerund>運送材料到</FFF_DeliverPileBeamMaterials.gerund>
   <!-- EN: build steel beams -->
-  <FFF_BuildPileBeam.label>施工鋼樑</FFF_BuildPileBeam.label>
+  <FFF_BuildPileBeam.label>施工連接樑</FFF_BuildPileBeam.label>
   <!-- EN: work on beam at -->
-  <FFF_BuildPileBeam.verb>施工鋼樑於</FFF_BuildPileBeam.verb>
+  <FFF_BuildPileBeam.verb>施工連接樑於</FFF_BuildPileBeam.verb>
   <!-- EN: working on beam at -->
-  <FFF_BuildPileBeam.gerund>施工鋼樑於</FFF_BuildPileBeam.gerund>
+  <FFF_BuildPileBeam.gerund>施工連接樑於</FFF_BuildPileBeam.gerund>
 </LanguageData>

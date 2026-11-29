@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- CompHackable 字串 -->
-  <FFF_Substation_HackPrompt>骇入以关闭</FFF_Substation_HackPrompt>
-  <FFF_Substation_HackedLabel>离线（已关闭）</FFF_Substation_HackedLabel>
-  <FFF_Substation_HackedMsg>{HACKER_labelShort} 已关闭 {SUBJECT_label}。</FFF_Substation_HackedMsg>
-
   <!-- 设施状态 -->
   <FFF_Substation_Online>状态：运行中 — 输出 3000 W</FFF_Substation_Online>
   <FFF_Substation_Offline>状态：离线（手动关闭）</FFF_Substation_Offline>

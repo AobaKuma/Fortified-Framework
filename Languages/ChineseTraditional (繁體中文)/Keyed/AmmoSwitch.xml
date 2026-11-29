@@ -17,4 +17,6 @@
   <FFF.AmmoSwitch.UsingDefault>使用預設</FFF.AmmoSwitch.UsingDefault>
   <!-- EN: Only player-controlled units can switch ammo. -->
   <FFF.AmmoSwitch.NotPlayerControlled>只有玩家控制的單位才能切換彈藥。</FFF.AmmoSwitch.NotPlayerControlled>
+  <!-- EN: Cannot switch ammo for {0} -->
+  <FFF.AmmoSwitch.CannotSwitch>無法為{0}切換彈藥</FFF.AmmoSwitch.CannotSwitch>
 </LanguageData>

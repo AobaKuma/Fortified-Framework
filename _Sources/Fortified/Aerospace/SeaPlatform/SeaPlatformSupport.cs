@@ -214,9 +214,11 @@ namespace Fortified
     /// </summary>
     public class PlaceWorker_SeaPlatformPillar : PlaceWorker
     {
+        /// <summary>建築面板只在海上平台地圖顯示；Def 掛了 <see cref="BuildVisibleOnMapsExtension"/> 時改照它的條件。</summary>
         public override bool IsBuildDesignatorVisible(BuildableDef def)
         {
-            return SeaPlatformUtility.IsSeaPlatformMap(Find.CurrentMap);
+            Map map = Find.CurrentMap;
+            return BuildVisibilityUtility.VisibleOn(def, map, fallback: SeaPlatformUtility.IsSeaPlatformMap(map));
         }
 
         public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
@@ -262,9 +264,11 @@ namespace Fortified
     /// <summary>平台只能鋪在某根支柱的支撐範圍內；建築分頁只在海上平台地圖顯示；放置時畫出所有支柱的範圍。</summary>
     public class PlaceWorker_SeaPlatformSupported : PlaceWorker
     {
+        /// <summary>建築面板只在海上平台地圖顯示；Def 掛了 <see cref="BuildVisibleOnMapsExtension"/> 時改照它的條件。</summary>
         public override bool IsBuildDesignatorVisible(BuildableDef def)
         {
-            return SeaPlatformUtility.IsSeaPlatformMap(Find.CurrentMap);
+            Map map = Find.CurrentMap;
+            return BuildVisibilityUtility.VisibleOn(def, map, fallback: SeaPlatformUtility.IsSeaPlatformMap(map));
         }
 
         public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)

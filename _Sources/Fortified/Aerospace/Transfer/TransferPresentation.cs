@@ -30,6 +30,12 @@ namespace Fortified
         /// <summary>離場過場動畫；必須是 <see cref="TransferTakeoffCutscene"/> 或其子類，建構子參數相同。null = <see cref="TransferTakeoffCutscene"/>。</summary>
         public Type takeoffCutsceneClass;
 
+        /// <summary>降落時播過場動畫（看船體地圖所在圖層的演出）。false = 直接搬進目的地，和加入前一樣。</summary>
+        public bool landingCutscene = true;
+
+        /// <summary>降落過場動畫；必須是 <see cref="TransferLandingCutscene"/> 或其子類，建構子參數相同。null = <see cref="TransferLandingCutscene"/>。</summary>
+        public Type landingCutsceneClass;
+
         /// <summary>
         /// 文字覆寫前綴（<see cref="TransferText"/>）：設了之後 <c>DMSE.Transfer.X</c> 先找 <c>前綴.X</c>。
         /// 例如 "DepthRim.Submarine" 讓潛艇的訊息、信件與介面改用航海用語；沒翻譯的鍵照用 DMSE 的。null = 不覆寫。
@@ -52,8 +58,23 @@ namespace Fortified
             return (TransferTakeoffCutscene)Activator.CreateInstance(type, displayMap, center, onComplete, captureMap, cells);
         }
 
+        /// <summary>建立降落過場動畫（<see cref="landingCutscene"/> 關掉時 null）。</summary>
+        public TransferLandingCutscene MakeLandingCutscene(Map displayMap, UnityEngine.Vector3 center, Action onComplete, Map captureMap, HashSet<IntVec3> cells)
+        {
+            if (!landingCutscene)
+            {
+                return null;
+            }
+            Type type = landingCutsceneClass ?? typeof(TransferLandingCutscene);
+            return (TransferLandingCutscene)Activator.CreateInstance(type, displayMap, center, onComplete, captureMap, cells);
+        }
+
         public IEnumerable<string> ConfigErrors()
         {
+            if (landingCutsceneClass != null && !typeof(TransferLandingCutscene).IsAssignableFrom(landingCutsceneClass))
+            {
+                yield return $"presentation.landingCutsceneClass {landingCutsceneClass} must be {nameof(TransferLandingCutscene)} or a subclass.";
+            }
             if (takeoffCutsceneClass != null && !typeof(TransferTakeoffCutscene).IsAssignableFrom(takeoffCutsceneClass))
             {
                 yield return $"presentation.takeoffCutsceneClass {takeoffCutsceneClass} must be {nameof(TransferTakeoffCutscene)} or a subclass.";

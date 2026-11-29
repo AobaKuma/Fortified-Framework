@@ -45,4 +45,5 @@
   <FFF.DamageBlocker.Stat.EraOnAbove>above threshold</FFF.DamageBlocker.Stat.EraOnAbove>
   <FFF.DamageBlocker.Stat.EraOnBelow>below threshold</FFF.DamageBlocker.Stat.EraOnBelow>
   <FFF.DamageBlocker.Stat.EraNever>never</FFF.DamageBlocker.Stat.EraNever>
+  <FFF.DamageBlocker.NoMaterials>no materials available</FFF.DamageBlocker.NoMaterials>
 </LanguageData>

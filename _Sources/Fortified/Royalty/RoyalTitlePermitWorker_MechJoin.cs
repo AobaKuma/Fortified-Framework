@@ -86,7 +86,7 @@ namespace Fortified
             }
             if (MechanitorCheckCaravan(pawn.GetCaravan()))
             {
-                command_Action.Disable("CommandCallRoyalAid_NoMechanitorAvaliable".Translate());
+                command_Action.Disable("FFF.CommandCallRoyalAid_NoMechanitor".Translate());
             }
             if (disableNotEnoughFavor)
             {

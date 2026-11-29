@@ -9,7 +9,8 @@ namespace Fortified
     public class CompProperties_Targetable_WeaponMod : CompProperties_Targetable
     {
         public WeaponTraitDef traitDef;
-        public string availableUsers = "availableUsers".Translate();
+        /// <summary>可套用的武器 defName；留空表示任何可改造武器都能用。</summary>
+        public List<string> availableUsers;
 
         public CompProperties_Targetable_WeaponMod()
         {
@@ -76,14 +77,15 @@ namespace Fortified
         }
         public override string CompInspectStringExtra()
         {
-            string s = Props.availableUsers.Translate();
             if (Props.availableUsers.NullOrEmpty())
             {
                 return base.CompInspectStringExtra();
             }
-            foreach (var item in Props.availableUsers)
+            string s = "FFF.Mod.AvailableUsers".Translate();
+            foreach (string defName in Props.availableUsers)
             {
-                s += "\n" + item;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                s += "\n  - " + (def != null ? (string)def.LabelCap : defName);
             }
             return s;
         }

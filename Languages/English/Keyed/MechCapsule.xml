@@ -33,5 +33,5 @@
   <FFF.Mothball.Reason.Drafted>Cannot mothball while drafted</FFF.Mothball.Reason.Drafted>
   <FFF.Mothball.Reason.Downed>Cannot mothball while downed</FFF.Mothball.Reason.Downed>
   <FFF.Mothball.Reason.NoCapsule>No suitable storage frame for this chassis</FFF.Mothball.Reason.NoCapsule>
-
+  <FFF.DeactivatedMech_Disable>Deactivate mech</FFF.DeactivatedMech_Disable>
 </LanguageData>

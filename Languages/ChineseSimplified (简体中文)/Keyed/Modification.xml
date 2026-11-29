@@ -73,5 +73,5 @@
   <FFF.MechModification.QueueTitle>排程作业</FFF.MechModification.QueueTitle>
   <FFF.MechModification.SlotsTitle>部位与已安装改造</FFF.MechModification.SlotsTitle>
   <FFF.MechModification.PendingUninstall>待拆除</FFF.MechModification.PendingUninstall>
-
+  <FFF.Mod.AvailableUsers>适用武器：</FFF.Mod.AvailableUsers>
 </LanguageData>

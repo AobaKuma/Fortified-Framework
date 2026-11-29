@@ -111,5 +111,6 @@
   <FFF.MechModification.SlotsTitle>部位與已安裝改造</FFF.MechModification.SlotsTitle>
   <!-- EN: queued for removal -->
   <FFF.MechModification.PendingUninstall>待拆除</FFF.MechModification.PendingUninstall>
-
+  <!-- EN: Compatible weapons: -->
+  <FFF.Mod.AvailableUsers>適用武器：</FFF.Mod.AvailableUsers>
 </LanguageData>

@@ -64,5 +64,5 @@
   <FFF.MechModification.QueueTitle>Queued operations</FFF.MechModification.QueueTitle>
   <FFF.MechModification.SlotsTitle>Body slots and installed modifications</FFF.MechModification.SlotsTitle>
   <FFF.MechModification.PendingUninstall>queued for removal</FFF.MechModification.PendingUninstall>
-
+  <FFF.Mod.AvailableUsers>Compatible weapons:</FFF.Mod.AvailableUsers>
 </LanguageData>

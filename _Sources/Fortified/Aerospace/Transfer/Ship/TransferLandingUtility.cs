@@ -332,11 +332,55 @@ namespace Fortified
             }
         }
 
-        public static void Land(WorldObject_TransferShip ship, Map dest, IntVec3 offset, bool moved)
+        /// <summary>
+        /// 降落：船體先在船體地圖上原地轉 <paramref name="turns"/> 次（<see cref="ShipRotationUtility"/>，旋轉中心 = 船體外框中心，
+        /// 和選位設計器的預覽相同），<paramref name="offset"/> 是轉好之後的位移。演出有開（<see cref="TransferPresentation.landingCutscene"/>）時
+        /// 先播降落過場（擷取轉好的船體），最後一幀才搬進目的地。
+        /// </summary>
+        public static void Land(WorldObject_TransferShip ship, Map dest, IntVec3 offset, bool moved, int turns = 0)
         {
             Map shipMap = ship.Map;
-            HashSet<IntVec3> cells = new HashSet<IntVec3>(HullCells(shipMap));
             LongEventHandler.QueueLongEvent(delegate
+            {
+                if (ShipRotationMath.Normalize(turns) != 0)
+                {
+                    List<IntVec3> hull = HullCells(shipMap);
+                    if (ShipRotationUtility.Rotate(shipMap, hull, ShipRotationMath.Pivot(hull), turns) == null)
+                    {
+                        Messages.Message(TransferText.Key("FFF.Transfer.Land.CannotRotate", ship).Translate(), ship, MessageTypeDefOf.RejectInput, historical: false);
+                        return;
+                    }
+                }
+                HashSet<IntVec3> cells = new HashSet<IntVec3>(HullCells(shipMap));
+                TransferLandingCutscene show = null;
+                if (!skipLandingCutscene)
+                {
+                    HashSet<IntVec3> shown = new HashSet<IntVec3>(cells);
+                    shown.UnionWith(ShipSeparationUtility.OuterAttachmentCells(shipMap, cells));
+                    Vector3 landingCenter = CellRect.FromCellList(cells).CenterVector3 + offset.ToVector3();
+                    show = TransferEnvironment.Presentation(shipMap).MakeLandingCutscene(dest, landingCenter,
+                        () => LongEventHandler.QueueLongEvent(() => FinishLanding(ship, shipMap, dest, cells, offset, moved), TransferText.Key("FFF.Transfer.Landing", ship), doAsynchronously: false, null),
+                        shipMap, shown);
+                }
+                if (show == null)
+                {
+                    FinishLanding(ship, shipMap, dest, cells, offset, moved);
+                    return;
+                }
+                LongEventHandler.ExecuteWhenFinished(() => Find.WindowStack.Add(show));
+            }, TransferText.Key("FFF.Transfer.Landing", ship), doAsynchronously: false, null);
+        }
+
+        /// <summary>給測試與其他模組：true 時降落不播過場（直接搬進目的地）。</summary>
+        public static bool skipLandingCutscene;
+
+        /// <summary>降落的最後一步（過場結束那一刻）：搬進目的地、不在船體上的人放到旁邊、移除船、信件。</summary>
+        private static void FinishLanding(WorldObject_TransferShip ship, Map shipMap, Map dest, HashSet<IntVec3> cells, IntVec3 offset, bool moved)
+        {
+            if (ship.Destroyed || !ship.HasMap || dest == null || !Find.Maps.Contains(dest))
+            {
+                return;
+            }
             {
                 ShipSeparationUtility.MoveHull(shipMap, dest, cells, offset);
                 // 不在船體格上的 pawn（例如在虛空中行走）放到降落處旁
@@ -363,7 +407,7 @@ namespace Fortified
                     text += "\n\n" + TransferText.Key("FFF.Transfer.Land.Moved", ship).Translate();
                 }
                 Find.LetterStack.ReceiveLetter(TransferText.Key("FFF.Transfer.Land.LandedLabel", ship).Translate(), text, LetterDefOf.PositiveEvent, new TargetInfo(center, dest));
-            }, TransferText.Key("FFF.Transfer.Landing", ship), doAsynchronously: false, null);
+            }
         }
     }
 
@@ -444,7 +488,10 @@ namespace Fortified
         }
     }
 
-    /// <summary>降落選位（比照原版 Designator_MoveGravship，不旋轉）：船體輪廓跟著滑鼠，白色可降落、紅色受阻。</summary>
+    /// <summary>
+    /// 降落選位（比照原版 Designator_MoveGravship）：船體輪廓跟著滑鼠（滑鼠格 = 轉好後外框的中心），Q／E 轉 90°；
+    /// 白色可降落、紅色受阻。轉不動（非方形又不能轉的建築擋住奇數次，或轉過去超出船體地圖）時整個變紅、不能降落。
+    /// </summary>
     public class Designator_LandTransferShip : Designator
     {
         private static readonly Color ValidStripes = ColorLibrary.White.WithAlpha(0.5f);
@@ -455,9 +502,22 @@ namespace Fortified
 
         private readonly Map map;
 
-        private readonly List<IntVec3> cells;
+        /// <summary>沒轉過的降落格（船體格加上外側附掛物）與船體格。</summary>
+        private readonly List<IntVec3> baseCells;
 
-        private readonly IntVec3 center;
+        private readonly List<IntVec3> hullCells;
+
+        private readonly IntVec3 pivot;
+
+        private int turns;
+
+        /// <summary>轉 <see cref="turns"/> 次之後的降落格與外框中心。</summary>
+        private List<IntVec3> cells;
+
+        private IntVec3 center;
+
+        /// <summary>這個朝向轉不動的原因（可以轉時 null）。</summary>
+        private string rotationBlock;
 
         private readonly List<IntVec3> tmpValid = new List<IntVec3>();
 
@@ -471,11 +531,36 @@ namespace Fortified
         {
             this.ship = ship;
             this.map = map;
-            cells = TransferLandingUtility.LandingCells(ship.Map);
-            center = cells.Count > 0 ? CellRect.FromCellList(cells).CenterCell : IntVec3.Zero;
+            baseCells = TransferLandingUtility.LandingCells(ship.Map);
+            hullCells = TransferLandingUtility.HullCells(ship.Map);
+            pivot = hullCells.Count > 0 ? ShipRotationMath.Pivot(hullCells) : IntVec3.Zero;
+            SetTurns(0);
             defaultLabel = TransferText.Key("FFF.Transfer.Land.Designator", ship).Translate();
             defaultDesc = TransferText.Key("FFF.Transfer.Land.DesignatorDesc", ship).Translate();
             useMouseIcon = false;
+        }
+
+        public int Turns => turns;
+
+        private void SetTurns(int t)
+        {
+            turns = ShipRotationMath.Normalize(t);
+            cells = ShipRotationMath.RotateCells(baseCells, pivot, turns);
+            center = cells.Count > 0 ? CellRect.FromCellList(cells).CenterCell : IntVec3.Zero;
+            rotationBlock = null;
+            if (turns == 0 || !ship.HasMap)
+            {
+                return;
+            }
+            Thing blocker = ShipRotationUtility.Blocker(ship.Map, hullCells, turns);
+            if (blocker != null)
+            {
+                rotationBlock = TransferText.Key("FFF.Transfer.Land.CannotTurn", ship).Translate(blocker.LabelCap, blocker.def.size.x, blocker.def.size.z);
+            }
+            else if (ShipRotationMath.RotateCells(hullCells, pivot, turns).Any(c => !c.InBounds(ship.Map)))
+            {
+                rotationBlock = TransferText.Key("FFF.Transfer.Land.CannotRotate", ship).Translate();
+            }
         }
 
         public override bool AlwaysDoGuiControls => true;
@@ -484,6 +569,21 @@ namespace Fortified
         {
             base.Selected();
             selectedAt = Time.realtimeSinceStartup;
+        }
+
+        public override void SelectedProcessInput(Event ev)
+        {
+            base.SelectedProcessInput(ev);
+            if (KeyBindingDefOf.Designator_RotateRight.KeyDownEvent)
+            {
+                SetTurns(turns + 1);
+                ev.Use();
+            }
+            else if (KeyBindingDefOf.Designator_RotateLeft.KeyDownEvent)
+            {
+                SetTurns(turns + 3);
+                ev.Use();
+            }
         }
 
         private IntVec3 OffsetFor(IntVec3 mouseCell) => mouseCell - center;
@@ -496,6 +596,11 @@ namespace Fortified
 
         public override void DesignateSingleCell(IntVec3 c)
         {
+            if (rotationBlock != null)
+            {
+                Messages.Message(rotationBlock, MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
             IntVec3 offset = OffsetFor(c);
             bool moved = false;
             if (!TransferLandingUtility.CanLandAt(map, cells, offset).Accepted)
@@ -508,7 +613,7 @@ namespace Fortified
                 moved = true;
             }
             Find.DesignatorManager.Deselect();
-            TransferLandingUtility.Land(ship, map, offset, moved);
+            TransferLandingUtility.Land(ship, map, offset, moved, turns);
         }
 
         public override void SelectedUpdate()
@@ -526,6 +631,13 @@ namespace Fortified
             tmpValid.Clear();
             tmpInvalid.Clear();
             lastReport = TransferLandingUtility.CanLandAt(map, cells, OffsetFor(UI.MouseCell()), tmpValid, tmpInvalid);
+            if (rotationBlock != null)
+            {
+                // 轉不動：整個船體輪廓變紅
+                tmpInvalid.AddRange(tmpValid);
+                tmpValid.Clear();
+                lastReport = rotationBlock;
+            }
             GenDraw.DrawFieldEdges(tmpValid, ColorLibrary.White);
             GenDraw.DrawFieldEdges(tmpInvalid, ColorLibrary.Red);
             GenDraw.DrawDiagonalStripes(tmpValid, ValidStripes);
@@ -534,9 +646,18 @@ namespace Fortified
 
         public override void DrawMouseAttachments()
         {
-            if (!lastReport.Accepted)
+            string rotate = TransferText.Key("FFF.Transfer.Land.RotateHint", map).Translate(KeyBindingDefOf.Designator_RotateLeft.MainKeyLabel, KeyBindingDefOf.Designator_RotateRight.MainKeyLabel);
+            if (rotationBlock != null)
             {
-                GenUI.DrawMouseAttachment(null, lastReport.Reason + "\n" + TransferText.Key("FFF.Transfer.Land.WillMove", map).Translate(), 0f, default(Vector2), null, ColorLibrary.RedReadable, drawTextBackground: true, new Color(0f, 0f, 0f, 0.5f));
+                GenUI.DrawMouseAttachment(null, rotationBlock + "\n" + rotate, 0f, default(Vector2), null, ColorLibrary.RedReadable, drawTextBackground: true, new Color(0f, 0f, 0f, 0.5f));
+            }
+            else if (!lastReport.Accepted)
+            {
+                GenUI.DrawMouseAttachment(null, lastReport.Reason + "\n" + TransferText.Key("FFF.Transfer.Land.WillMove", map).Translate() + "\n" + rotate, 0f, default(Vector2), null, ColorLibrary.RedReadable, drawTextBackground: true, new Color(0f, 0f, 0f, 0.5f));
+            }
+            else
+            {
+                GenUI.DrawMouseAttachment(null, rotate, 0f, default(Vector2), null, null, drawTextBackground: true, new Color(0f, 0f, 0f, 0.5f));
             }
         }
     }

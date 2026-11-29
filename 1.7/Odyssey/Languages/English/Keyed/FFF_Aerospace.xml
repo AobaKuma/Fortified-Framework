@@ -240,6 +240,9 @@
   <FFF.Transfer.Land.Designator>Choose landing site</FFF.Transfer.Land.Designator>
   <FFF.Transfer.Land.DesignatorDesc>Choose where the ship lands on this map.</FFF.Transfer.Land.DesignatorDesc>
   <FFF.Transfer.Land.WillMove>The ship will land at the nearest open spot.</FFF.Transfer.Land.WillMove>
+  <FFF.Transfer.Land.RotateHint>{0} / {1}: rotate</FFF.Transfer.Land.RotateHint>
+  <FFF.Transfer.Land.CannotTurn>{0} ({1}×{2}) cannot be rotated, so the ship can only turn 180°.</FFF.Transfer.Land.CannotTurn>
+  <FFF.Transfer.Land.CannotRotate>The ship cannot be rotated this way.</FFF.Transfer.Land.CannotRotate>
   <FFF.Transfer.Land.Gizmo>Land at {0}</FFF.Transfer.Land.Gizmo>
   <FFF.Transfer.Land.GizmoDesc>Choose a landing site at {0}.</FFF.Transfer.Land.GizmoDesc>
   <FFF.Transfer.Land.Auto>Land automatically</FFF.Transfer.Land.Auto>
