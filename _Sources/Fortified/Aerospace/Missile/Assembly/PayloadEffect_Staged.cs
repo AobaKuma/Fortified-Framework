@@ -11,116 +11,101 @@ namespace Fortified
     // ============================================================
     //  分段引爆（Staged Detonation）
     //  把 FFF 既有的複合爆炸（ModExtension_CompositeExplosion 的 CompositeExplosion）與
-    //  爆炸觸發的地圖狀態（ModExtension_ExpolsionWithConditions 的 Condition）搬到導彈酬載上：
+    //  爆炸觸發的地圖狀態（ModExtension_ExpolsionWithConditions 的 Condition）搬到導彈部件上：
     //  每一段在落地後 countdown 個 tick 引爆（0 = 立即），延遲段由 MapComponent_DelayedPayloads 計時並存檔。
     //  referenceCapacity > 0 時半徑隨載荷容量縮放（N / referenceCapacity）。
-    //  核彈（PayloadEffect_Nuclear）是這個類別加上熱閃光與瞬發輻射；只要分段爆炸的武器（例如原版反物質彈頭）直接用這個類別。
+    //  酬載槽用 PayloadEffect_StagedDetonation，戰鬥部槽用 WarheadEffect_StagedDetonation，邏輯共用 StagedDetonationUtility。
+    //  核彈（PayloadEffect_Nuclear）是酬載版加上熱閃光與瞬發輻射。
     // ============================================================
-    public class PayloadEffect_StagedDetonation : PayloadEffect
+
+    /// <summary>分段引爆的設定（戰鬥部與酬載兩個版本都實作）。</summary>
+    public interface IStagedDetonation
     {
-        /// <summary>依序引爆的各段爆炸；countdown = 落地後的延遲（tick）。</summary>
-        public List<CompositeExplosion> stages = new List<CompositeExplosion>();
+        List<CompositeExplosion> Stages { get; }
+        List<Condition> Conditions { get; }
+        float ReferenceCapacity { get; }
+        EffecterDef ExplosionEffect { get; }
+        ThingDef CraterDef { get; }
+        float FlashIntensity { get; }
+        bool PenetratesRoof { get; }
+    }
 
-        /// <summary>引爆時依機率觸發的地圖狀態（落塵、核冬天、電磁脈衝…）；同種狀態已在進行時不重複觸發。</summary>
-        public List<Condition> conditions;
+    public static class StagedDetonationUtility
+    {
+        public static float RadiusScale(IStagedDetonation s, float N)
+            => s.ReferenceCapacity > 0f ? Mathf.Max(0.25f, N / s.ReferenceCapacity) : 1f;
 
-        /// <summary>&gt; 0：半徑乘以 N / referenceCapacity；0 = 不縮放。</summary>
-        public float referenceCapacity = 0f;
+        public static float ScaledRadius(IStagedDetonation s, float radius, float N)
+            => Mathf.Clamp(radius * RadiusScale(s, N), 0.5f, GenRadial.MaxRadialPatternRadius - 1f);
 
-        /// <summary>引爆瞬間在爆心播放的效果器（例如原版 GiantExplosion）。</summary>
-        public EffecterDef explosionEffect;
-
-        /// <summary>爆心留下的彈坑（例如 CraterMedium）；不可放置時略過。</summary>
-        public ThingDef craterDef;
-
-        /// <summary>天空閃光強度（0–1）；0 = 不追加閃光。</summary>
-        public float flashIntensity = 1f;
-
-        public bool penetratesThickRoof = false;
-
-        public override bool PenetratesThickRoof => penetratesThickRoof;
-
-        public float RadiusScale(float N) => referenceCapacity > 0f ? Mathf.Max(0.25f, N / referenceCapacity) : 1f;
-
-        public float ScaledRadius(float radius, float N)
-            => Mathf.Clamp(radius * RadiusScale(N), 0.5f, GenRadial.MaxRadialPatternRadius - 1f);
-
-        public override void Apply(MissileImpactContext context)
+        /// <summary>效果器、閃光、地圖狀態、各段爆炸（立即段當場、延遲段排程）、彈坑。<paramref name="afterImmediate"/> 在立即段之後、彈坑之前呼叫。</summary>
+        public static void Run(IStagedDetonation s, MissileImpactContext context, Thing instigator, Action afterImmediate = null)
         {
             Map map = context.Map;
             IntVec3 center = context.Center;
-            if (map == null || !center.InBounds(map)) { return; }
-
-            Thing instigator = context.Instigator ?? MissileImpactUtility.Instigator;
             float N = context.PayloadCapacity;
-            MissilePartDef sourcePart = FindSourcePart();
+            MissilePartDef sourcePart = FindSourcePart(s);
 
-            PreDetonate(context, instigator);
-
-            if (explosionEffect != null)
+            if (s.ExplosionEffect != null)
             {
-                Effecter effecter = explosionEffect.Spawn();
+                Effecter effecter = s.ExplosionEffect.Spawn();
                 effecter.Trigger(new TargetInfo(center, map), new TargetInfo(center, map));
                 effecter.Cleanup();
             }
-            if (flashIntensity > 0f && map.weatherManager?.eventHandler != null)
+            if (s.FlashIntensity > 0f && map.weatherManager?.eventHandler != null)
             {
-                map.weatherManager.eventHandler.AddEvent(new WeatherEvent_MissileFlash(map, flashIntensity,
+                map.weatherManager.eventHandler.AddEvent(new WeatherEvent_MissileFlash(map, s.FlashIntensity,
                     new Vector2(Rand.Range(-4f, 4f), Rand.Range(-4f, 0f))));
             }
-            if (conditions != null)
+            if (s.Conditions != null)
             {
-                foreach (Condition condition in conditions) { TryStartCondition(map, condition); }
+                foreach (Condition condition in s.Conditions) { TryStartCondition(map, condition); }
             }
 
-            for (int i = 0; i < stages.Count; i++)
+            List<CompositeExplosion> stages = s.Stages;
+            for (int i = 0; stages != null && i < stages.Count; i++)
             {
                 CompositeExplosion stage = stages[i];
                 if (stage == null) { continue; }
                 if (stage.countdown <= 0 || sourcePart == null)
                 {
-                    DoStage(stage, center, map, N, instigator, sourcePart);
+                    DoStage(s, stage, center, map, N, instigator, sourcePart);
                 }
                 else
                 {
                     MapComponent_DelayedPayloads.Schedule(map, new DelayedPayloadStage
                     {
-                        part = sourcePart, stageIndex = i, ticksLeft = stage.countdown,
-                        center = center, capacity = N, instigator = instigator,
+                        part = sourcePart, fromWarhead = sourcePart.warheadEffect == s, stageIndex = i,
+                        ticksLeft = stage.countdown, center = center, capacity = N, instigator = instigator,
                     });
                 }
             }
 
-            PostDetonate(context, instigator);
-            SpawnCrater(center, map);
+            afterImmediate?.Invoke();
+            SpawnCrater(s.CraterDef, center, map);
         }
 
-        /// <summary>主爆炸之前的效果（核閃光、湮滅…）。</summary>
-        protected virtual void PreDetonate(MissileImpactContext context, Thing instigator) { }
-
-        /// <summary>立即段之後的效果。</summary>
-        protected virtual void PostDetonate(MissileImpactContext context, Thing instigator) { }
-
         /// <summary>引爆一段；延遲段由 <see cref="MapComponent_DelayedPayloads"/> 回呼。</summary>
-        public void DoStage(CompositeExplosion stage, IntVec3 center, Map map, float N, Thing instigator, MissilePartDef sourcePart)
+        public static void DoStage(IStagedDetonation s, CompositeExplosion stage, IntVec3 center, Map map, float N,
+            Thing instigator, MissilePartDef sourcePart)
         {
             if (stage == null || map == null || !center.InBounds(map) || stage.damamgeDef == null) { return; }
             var old = MissileExplosion.SetSources(sourcePart);
-            try { MissileExplosion.DoComposite(center, map, ScaledRadius(stage.radius, N), stage, instigator); }
+            try { MissileExplosion.DoComposite(center, map, ScaledRadius(s, stage.radius, N), stage, instigator); }
             finally { MissileExplosion.RestoreSources(old); }
         }
 
-        /// <summary>目前正在套用的酬載部件（<see cref="MissileImpactUtility"/> 設定的來源）中，裝著這個效果的那個。</summary>
-        private MissilePartDef FindSourcePart()
+        /// <summary>目前正在套用的部件（<see cref="MissileImpactUtility"/> 設定的來源）中，裝著這個效果的那個。</summary>
+        private static MissilePartDef FindSourcePart(IStagedDetonation s)
         {
             foreach (Def def in MissileExplosion.CurrentSources)
             {
-                if (def is MissilePartDef part && part.payloadEffect == this) { return part; }
+                if (def is MissilePartDef part && (part.payloadEffect == s || part.warheadEffect == s)) { return part; }
             }
-            return DefDatabase<MissilePartDef>.AllDefsListForReading.FirstOrDefault(p => p.payloadEffect == this);
+            return DefDatabase<MissilePartDef>.AllDefsListForReading.FirstOrDefault(p => p.payloadEffect == s || p.warheadEffect == s);
         }
 
-        private void SpawnCrater(IntVec3 center, Map map)
+        private static void SpawnCrater(ThingDef craterDef, IntVec3 center, Map map)
         {
             if (craterDef == null) { return; }
             if (!GenAdj.OccupiedRect(center, Rot4.North, craterDef.size).InBounds(map)) { return; }
@@ -136,42 +121,129 @@ namespace Fortified
             map.gameConditionManager.RegisterCondition(cond);
         }
 
-        public override string EffectDescription(float N)
+        public static string Describe(IStagedDetonation s, float N, string pre)
         {
             StringBuilder sb = new StringBuilder();
-            string pre = PreEffectDescription(N);
             if (!pre.NullOrEmpty()) { sb.Append(pre); }
-            foreach (CompositeExplosion stage in stages)
+            if (s.Stages != null)
             {
-                if (stage?.damamgeDef == null) { continue; }
-                if (sb.Length > 0) { sb.Append("\n"); }
-                string when = stage.countdown <= 0
-                    ? "FFF.Card.Payload.StageNow".Translate().ToString()
-                    : "FFF.Card.Payload.StageDelay".Translate(stage.countdown.ToStringSecondsFromTicks()).ToString();
-                int amount = stage.amount > 0 ? stage.amount : stage.damamgeDef.defaultDamage;
-                sb.Append("FFF.Card.Payload.Stage".Translate(when, ScaledRadius(stage.radius, N).ToString("0.#"),
-                    amount, stage.damamgeDef.label));
+                foreach (CompositeExplosion stage in s.Stages)
+                {
+                    if (stage?.damamgeDef == null) { continue; }
+                    if (sb.Length > 0) { sb.Append("\n"); }
+                    string when = stage.countdown <= 0
+                        ? "FFF.Card.Payload.StageNow".Translate().ToString()
+                        : "FFF.Card.Payload.StageDelay".Translate(stage.countdown.ToStringSecondsFromTicks()).ToString();
+                    int amount = stage.amount > 0 ? stage.amount : stage.damamgeDef.defaultDamage;
+                    sb.Append("FFF.Card.Payload.Stage".Translate(when, ScaledRadius(s, stage.radius, N).ToString("0.#"),
+                        amount, stage.damamgeDef.label));
+                }
             }
-            if (conditions != null && conditions.Count > 0)
+            if (s.Conditions != null && s.Conditions.Count > 0)
             {
-                string list = string.Join(", ", conditions.Where(c => c?.conditionDef != null)
+                string list = string.Join(", ", s.Conditions.Where(c => c?.conditionDef != null)
                     .Select(c => c.conditionDef.label + " (" + (c.percent / 100f).ToStringPercent() + ")"));
                 sb.Append("\n").Append("FFF.Card.Payload.Conditions".Translate(list));
             }
-            if (penetratesThickRoof) { sb.Append("\n").Append("FFF.Card.Payload.PenetratesRoof".Translate()); }
+            if (s.PenetratesRoof) { sb.Append("\n").Append("FFF.Card.Payload.PenetratesRoof".Translate()); }
             return sb.ToString();
         }
+
+        public static IEnumerable<string> ConfigErrors(IStagedDetonation s, MissilePartDef parent, string owner)
+        {
+            if (s.Stages == null || s.Stages.Count == 0) { yield return $"{parent?.defName}: {owner} has no stages"; yield break; }
+            for (int i = 0; i < s.Stages.Count; i++)
+            {
+                if (s.Stages[i]?.damamgeDef == null) { yield return $"{parent?.defName}: stage {i} has no damamgeDef"; }
+            }
+        }
+    }
+
+    /// <summary>酬載槽的分段引爆。</summary>
+    public class PayloadEffect_StagedDetonation : PayloadEffect, IStagedDetonation
+    {
+        /// <summary>依序引爆的各段爆炸；countdown = 落地後的延遲（tick）。</summary>
+        public List<CompositeExplosion> stages = new List<CompositeExplosion>();
+        /// <summary>引爆時依機率觸發的地圖狀態（落塵、核冬天、電磁脈衝…）；同種狀態已在進行時不重複觸發。</summary>
+        public List<Condition> conditions;
+        /// <summary>&gt; 0：半徑乘以 N / referenceCapacity；0 = 不縮放。</summary>
+        public float referenceCapacity = 0f;
+        /// <summary>引爆瞬間在爆心播放的效果器（例如原版 GiantExplosion）。</summary>
+        public EffecterDef explosionEffect;
+        /// <summary>爆心留下的彈坑（例如 CraterMedium）；不可放置時略過。</summary>
+        public ThingDef craterDef;
+        /// <summary>天空閃光強度（0–1）；0 = 不追加閃光。</summary>
+        public float flashIntensity = 1f;
+        public bool penetratesThickRoof = false;
+
+        List<CompositeExplosion> IStagedDetonation.Stages => stages;
+        List<Condition> IStagedDetonation.Conditions => conditions;
+        float IStagedDetonation.ReferenceCapacity => referenceCapacity;
+        EffecterDef IStagedDetonation.ExplosionEffect => explosionEffect;
+        ThingDef IStagedDetonation.CraterDef => craterDef;
+        float IStagedDetonation.FlashIntensity => flashIntensity;
+        bool IStagedDetonation.PenetratesRoof => penetratesThickRoof;
+
+        public override bool PenetratesThickRoof => penetratesThickRoof;
+
+        public float ScaledRadius(float radius, float N) => StagedDetonationUtility.ScaledRadius(this, radius, N);
+
+        public override void Apply(MissileImpactContext context)
+        {
+            if (context.Map == null || !context.Center.InBounds(context.Map)) { return; }
+            Thing instigator = context.Instigator ?? MissileImpactUtility.Instigator;
+            PreDetonate(context, instigator);
+            StagedDetonationUtility.Run(this, context, instigator, () => PostDetonate(context, instigator));
+        }
+
+        /// <summary>主爆炸之前的效果（核閃光等）。</summary>
+        protected virtual void PreDetonate(MissileImpactContext context, Thing instigator) { }
+
+        /// <summary>立即段之後的效果。</summary>
+        protected virtual void PostDetonate(MissileImpactContext context, Thing instigator) { }
+
+        public override string EffectDescription(float N) => StagedDetonationUtility.Describe(this, N, PreEffectDescription(N));
 
         protected virtual string PreEffectDescription(float N) => null;
 
         public override IEnumerable<string> ConfigErrors(MissilePartDef parent)
+            => StagedDetonationUtility.ConfigErrors(this, parent, GetType().Name);
+    }
+
+    /// <summary>
+    /// 戰鬥部槽的分段引爆：在主彈體爆炸之後追加各段（例如低當量彈頭的衝擊波與延燒）。
+    /// 欄位與 <see cref="PayloadEffect_StagedDetonation"/> 相同。
+    /// </summary>
+    public class WarheadEffect_StagedDetonation : WarheadEffect, IStagedDetonation
+    {
+        public List<CompositeExplosion> stages = new List<CompositeExplosion>();
+        public List<Condition> conditions;
+        public float referenceCapacity = 0f;
+        public EffecterDef explosionEffect;
+        public ThingDef craterDef;
+        public float flashIntensity = 1f;
+        public bool penetratesThickRoof = false;
+
+        List<CompositeExplosion> IStagedDetonation.Stages => stages;
+        List<Condition> IStagedDetonation.Conditions => conditions;
+        float IStagedDetonation.ReferenceCapacity => referenceCapacity;
+        EffecterDef IStagedDetonation.ExplosionEffect => explosionEffect;
+        ThingDef IStagedDetonation.CraterDef => craterDef;
+        float IStagedDetonation.FlashIntensity => flashIntensity;
+        bool IStagedDetonation.PenetratesRoof => penetratesThickRoof;
+
+        public override bool PenetratesThickRoof => penetratesThickRoof;
+
+        public override void Apply(MissileImpactContext context)
         {
-            if (stages == null || stages.Count == 0) { yield return $"{parent?.defName}: {GetType().Name} has no stages"; yield break; }
-            for (int i = 0; i < stages.Count; i++)
-            {
-                if (stages[i]?.damamgeDef == null) { yield return $"{parent?.defName}: stage {i} has no damamgeDef"; }
-            }
+            if (context.Map == null || !context.Center.InBounds(context.Map)) { return; }
+            StagedDetonationUtility.Run(this, context, context.Instigator ?? MissileImpactUtility.Instigator);
         }
+
+        public override string EffectDescription(float N) => StagedDetonationUtility.Describe(this, N, null);
+
+        public override IEnumerable<string> ConfigErrors(MissilePartDef parent)
+            => StagedDetonationUtility.ConfigErrors(this, parent, GetType().Name);
     }
 
     // ============================================================
@@ -346,6 +418,8 @@ namespace Fortified
     public class DelayedPayloadStage : IExposable
     {
         public MissilePartDef part;
+        /// <summary>這段屬於部件的戰鬥部效果（否則是酬載效果）。</summary>
+        public bool fromWarhead;
         public int stageIndex;
         public int ticksLeft;
         public IntVec3 center;
@@ -359,6 +433,7 @@ namespace Fortified
                 instigator = null;
             }
             Scribe_Defs.Look(ref part, "part");
+            Scribe_Values.Look(ref fromWarhead, "fromWarhead");
             Scribe_Values.Look(ref stageIndex, "stageIndex");
             Scribe_Values.Look(ref ticksLeft, "ticksLeft");
             Scribe_Values.Look(ref center, "center");
@@ -368,9 +443,9 @@ namespace Fortified
 
         public void Fire(Map map)
         {
-            if (!(part?.payloadEffect is PayloadEffect_StagedDetonation effect)) { return; }
-            if (stageIndex < 0 || stageIndex >= effect.stages.Count) { return; }
-            effect.DoStage(effect.stages[stageIndex], center, map, capacity, instigator, part);
+            IStagedDetonation effect = fromWarhead ? part?.warheadEffect as IStagedDetonation : part?.payloadEffect as IStagedDetonation;
+            if (effect?.Stages == null || stageIndex < 0 || stageIndex >= effect.Stages.Count) { return; }
+            StagedDetonationUtility.DoStage(effect, effect.Stages[stageIndex], center, map, capacity, instigator, part);
         }
     }
 
