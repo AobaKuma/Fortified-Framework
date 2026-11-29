@@ -395,6 +395,8 @@ namespace Fortified
             }
             // 列舉時代沒寫 category 會默默變成 Warhead（列舉的第一個值）；改成 Def 後要明確指定。
             if (category == null) { yield return $"{defName}: category is required (a MissilePartCategoryDef such as Warhead, Guidance, Propulsion, Payload)"; }
+            if (warheadEffect != null) { foreach (string error in warheadEffect.ConfigErrors(this)) { yield return error; } }
+            if (payloadEffect != null) { foreach (string error in payloadEffect.ConfigErrors(this)) { yield return error; } }
             if (behaviors == null) { yield break; }
             foreach (MissileBehaviorProps props in behaviors)
             {

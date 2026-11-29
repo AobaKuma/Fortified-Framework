@@ -305,6 +305,12 @@
   <FFF.Card.Payload.Defoliant>Each plant within {0} cells has a {1} chance to die.</FFF.Card.Payload.Defoliant>
   <FFF.Card.Payload.FireFoam>Puts out fires within {0} cells and covers the area in firefoam.</FFF.Card.Payload.FireFoam>
   <FFF.Card.Payload.Antiparticle>A vaporizing blast with radius {0} and {1} damage at the impact point.</FFF.Card.Payload.Antiparticle>
+  <FFF.Card.Payload.StageNow>On impact</FFF.Card.Payload.StageNow>
+  <FFF.Card.Payload.StageDelay>After {0}</FFF.Card.Payload.StageDelay>
+  <FFF.Card.Payload.Stage>{0}: radius {1}, {2} {3} damage.</FFF.Card.Payload.Stage>
+  <FFF.Card.Payload.Conditions>May cause: {0}.</FFF.Card.Payload.Conditions>
+  <FFF.Card.Payload.PenetratesRoof>Burrows through thick rock roofs and detonates inside.</FFF.Card.Payload.PenetratesRoof>
+  <FFF.Card.Payload.Nuclear>Thermal flash: pawns in the open with line of sight within {0} cells take up to {1} burn damage, and exposed ground may ignite. Prompt radiation within {2} cells adds up to {3} toxic buildup to living flesh; roofs halve it, thick rock blocks it, and toxic resistance applies.</FFF.Card.Payload.Nuclear>
   <FFF.Card.Payload.ToxicGas>Floods every cell within {0} cells with toxic gas.</FFF.Card.Payload.ToxicGas>
   <FFF.Card.Payload.EMP>An EMP blast with radius {0} and {1} damage at the impact point: disables electronics and stuns mechanoids.</FFF.Card.Payload.EMP>
   <FFF.Card.Payload.AirburstTungsten>Range becomes {0}. Every creature within radius {1} takes (body size rounded up + 1) hits of {2} stab damage ({3} armor penetration).</FFF.Card.Payload.AirburstTungsten>

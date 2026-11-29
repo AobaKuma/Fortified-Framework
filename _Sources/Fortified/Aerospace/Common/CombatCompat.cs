@@ -137,6 +137,42 @@ namespace Fortified
             GenExplosion.DoExplosion(center, map, radius, damageDef, instigator, damageAmount, armorPenetration);
         }
 
+        /// <summary>
+        /// 複合爆炸的一段（<see cref="CompositeExplosion"/>）：相容層接手時只交給它基本參數；
+        /// 原版走 GenExplosion 的完整參數（起火、生成物、毒氣、衰減）。
+        /// </summary>
+        public static void DoComposite(IntVec3 center, Map map, float radius, CompositeExplosion stage, Thing instigator)
+        {
+            if (stage?.damamgeDef == null) return;
+            if (CombatCompat.Active != null)
+            {
+                MissileExplosionArgs args = new MissileExplosionArgs
+                {
+                    center = center, map = map, radius = radius, damageDef = stage.damamgeDef, instigator = instigator,
+                    damageAmount = stage.amount > 0 ? stage.amount : -1, armorPenetration = stage.armorPenetration ?? -1f,
+                    sources = currentSources,
+                };
+                if (CombatCompat.Active.TryDoMissileExplosion(args)) return;
+            }
+            GenExplosion.DoExplosion(center, map, radius, stage.damamgeDef, instigator,
+                stage.amount > 0 ? stage.amount : -1,
+                stage.armorPenetration ?? (-1f),
+                stage.explosionSound,
+                null, null, null,
+                stage.postExplosionSpawnThingDef,
+                stage.postExplosionSpawnChance,
+                stage.postExplosionSpawnThingCount,
+                stage.postExplosionGasType,
+                stage.postExplosionGasRadiusOverride,
+                stage.postExplosionGasAmount,
+                stage.applyDamageToExplosionCellsNeighbors,
+                stage.preExplosionSpawnThingDef,
+                stage.preExplosionSpawnChance,
+                stage.preExplosionSpawnThingCount,
+                stage.chanceToStartFire,
+                damageFalloff: stage.damageFalloff);
+        }
+
         /// <summary>直接傷害（刀刃、鎢針等）的穿甲：原版回傳 <paramref name="vanillaPen"/>，相容層換成自己的刻度。</summary>
         public static float DirectArmorPenetration(float vanillaPen, DamageDef damageDef)
             => CombatCompat.Active != null ? CombatCompat.Active.MissileDirectArmorPenetration(vanillaPen, damageDef, currentSources) : vanillaPen;

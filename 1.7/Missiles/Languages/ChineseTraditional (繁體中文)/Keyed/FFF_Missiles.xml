@@ -620,6 +620,18 @@
   <FFF.Card.Payload.FireFoam>撲滅半徑 {0} 格內的火焰，並鋪上消防泡沫。</FFF.Card.Payload.FireFoam>
   <!-- EN: A vaporizing blast with radius {0} and {1} damage at the impact point. -->
   <FFF.Card.Payload.Antiparticle>在落點引發半徑 {0}、{1} 點的汽化爆炸。</FFF.Card.Payload.Antiparticle>
+  <!-- EN: On impact -->
+  <FFF.Card.Payload.StageNow>命中時</FFF.Card.Payload.StageNow>
+  <!-- EN: After {0} -->
+  <FFF.Card.Payload.StageDelay>{0}後</FFF.Card.Payload.StageDelay>
+  <!-- EN: {0}: radius {1}, {2} {3} damage. -->
+  <FFF.Card.Payload.Stage>{0}：半徑 {1}、{2} 點{3}傷害。</FFF.Card.Payload.Stage>
+  <!-- EN: May cause: {0}. -->
+  <FFF.Card.Payload.Conditions>可能引發：{0}。</FFF.Card.Payload.Conditions>
+  <!-- EN: Burrows through thick rock roofs and detonates inside. -->
+  <FFF.Card.Payload.PenetratesRoof>可鑽穿厚岩頂，在內部引爆。</FFF.Card.Payload.PenetratesRoof>
+  <!-- EN: Thermal flash: pawns in the open with line of sight within {0} cells take up to {1} burn damage, and exposed ground may ignite. Prompt radiation within {2} cells adds up to {3} toxic buildup to living flesh; roofs halve it, thick rock blocks it, and toxic resistance applies. -->
+  <FFF.Card.Payload.Nuclear>熱閃光：{0} 格內位於室外且有視線的生物最多受到 {1} 點燒傷，空曠地面可能起火。瞬發輻射：{2} 格內的血肉生物最多累積 {3} 毒素；屋頂減半、厚岩頂完全遮蔽，毒素抗性照算。</FFF.Card.Payload.Nuclear>
   <!-- EN: Floods every cell within {0} cells with toxic gas. -->
   <FFF.Card.Payload.ToxicGas>在半徑 {0} 格內灌滿毒氣。</FFF.Card.Payload.ToxicGas>
   <!-- EN: An EMP blast with radius {0} and {1} damage at the impact point: disables electronics and stuns mechanoids. -->

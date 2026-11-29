@@ -1,0 +1,415 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Fortified
+{
+    // ============================================================
+    //  分段引爆（Staged Detonation）
+    //  把 FFF 既有的複合爆炸（ModExtension_CompositeExplosion 的 CompositeExplosion）與
+    //  爆炸觸發的地圖狀態（ModExtension_ExpolsionWithConditions 的 Condition）搬到導彈酬載上：
+    //  每一段在落地後 countdown 個 tick 引爆（0 = 立即），延遲段由 MapComponent_DelayedPayloads 計時並存檔。
+    //  referenceCapacity > 0 時半徑隨載荷容量縮放（N / referenceCapacity）。
+    //  核彈（PayloadEffect_Nuclear）是這個類別加上熱閃光與瞬發輻射；只要分段爆炸的武器（例如原版反物質彈頭）直接用這個類別。
+    // ============================================================
+    public class PayloadEffect_StagedDetonation : PayloadEffect
+    {
+        /// <summary>依序引爆的各段爆炸；countdown = 落地後的延遲（tick）。</summary>
+        public List<CompositeExplosion> stages = new List<CompositeExplosion>();
+
+        /// <summary>引爆時依機率觸發的地圖狀態（落塵、核冬天、電磁脈衝…）；同種狀態已在進行時不重複觸發。</summary>
+        public List<Condition> conditions;
+
+        /// <summary>&gt; 0：半徑乘以 N / referenceCapacity；0 = 不縮放。</summary>
+        public float referenceCapacity = 0f;
+
+        /// <summary>引爆瞬間在爆心播放的效果器（例如原版 GiantExplosion）。</summary>
+        public EffecterDef explosionEffect;
+
+        /// <summary>爆心留下的彈坑（例如 CraterMedium）；不可放置時略過。</summary>
+        public ThingDef craterDef;
+
+        /// <summary>天空閃光強度（0–1）；0 = 不追加閃光。</summary>
+        public float flashIntensity = 1f;
+
+        public bool penetratesThickRoof = false;
+
+        public override bool PenetratesThickRoof => penetratesThickRoof;
+
+        public float RadiusScale(float N) => referenceCapacity > 0f ? Mathf.Max(0.25f, N / referenceCapacity) : 1f;
+
+        public float ScaledRadius(float radius, float N)
+            => Mathf.Clamp(radius * RadiusScale(N), 0.5f, GenRadial.MaxRadialPatternRadius - 1f);
+
+        public override void Apply(MissileImpactContext context)
+        {
+            Map map = context.Map;
+            IntVec3 center = context.Center;
+            if (map == null || !center.InBounds(map)) { return; }
+
+            Thing instigator = context.Instigator ?? MissileImpactUtility.Instigator;
+            float N = context.PayloadCapacity;
+            MissilePartDef sourcePart = FindSourcePart();
+
+            PreDetonate(context, instigator);
+
+            if (explosionEffect != null)
+            {
+                Effecter effecter = explosionEffect.Spawn();
+                effecter.Trigger(new TargetInfo(center, map), new TargetInfo(center, map));
+                effecter.Cleanup();
+            }
+            if (flashIntensity > 0f && map.weatherManager?.eventHandler != null)
+            {
+                map.weatherManager.eventHandler.AddEvent(new WeatherEvent_MissileFlash(map, flashIntensity,
+                    new Vector2(Rand.Range(-4f, 4f), Rand.Range(-4f, 0f))));
+            }
+            if (conditions != null)
+            {
+                foreach (Condition condition in conditions) { TryStartCondition(map, condition); }
+            }
+
+            for (int i = 0; i < stages.Count; i++)
+            {
+                CompositeExplosion stage = stages[i];
+                if (stage == null) { continue; }
+                if (stage.countdown <= 0 || sourcePart == null)
+                {
+                    DoStage(stage, center, map, N, instigator, sourcePart);
+                }
+                else
+                {
+                    MapComponent_DelayedPayloads.Schedule(map, new DelayedPayloadStage
+                    {
+                        part = sourcePart, stageIndex = i, ticksLeft = stage.countdown,
+                        center = center, capacity = N, instigator = instigator,
+                    });
+                }
+            }
+
+            PostDetonate(context, instigator);
+            SpawnCrater(center, map);
+        }
+
+        /// <summary>主爆炸之前的效果（核閃光、湮滅…）。</summary>
+        protected virtual void PreDetonate(MissileImpactContext context, Thing instigator) { }
+
+        /// <summary>立即段之後的效果。</summary>
+        protected virtual void PostDetonate(MissileImpactContext context, Thing instigator) { }
+
+        /// <summary>引爆一段；延遲段由 <see cref="MapComponent_DelayedPayloads"/> 回呼。</summary>
+        public void DoStage(CompositeExplosion stage, IntVec3 center, Map map, float N, Thing instigator, MissilePartDef sourcePart)
+        {
+            if (stage == null || map == null || !center.InBounds(map) || stage.damamgeDef == null) { return; }
+            var old = MissileExplosion.SetSources(sourcePart);
+            try { MissileExplosion.DoComposite(center, map, ScaledRadius(stage.radius, N), stage, instigator); }
+            finally { MissileExplosion.RestoreSources(old); }
+        }
+
+        /// <summary>目前正在套用的酬載部件（<see cref="MissileImpactUtility"/> 設定的來源）中，裝著這個效果的那個。</summary>
+        private MissilePartDef FindSourcePart()
+        {
+            foreach (Def def in MissileExplosion.CurrentSources)
+            {
+                if (def is MissilePartDef part && part.payloadEffect == this) { return part; }
+            }
+            return DefDatabase<MissilePartDef>.AllDefsListForReading.FirstOrDefault(p => p.payloadEffect == this);
+        }
+
+        private void SpawnCrater(IntVec3 center, Map map)
+        {
+            if (craterDef == null) { return; }
+            if (!GenAdj.OccupiedRect(center, Rot4.North, craterDef.size).InBounds(map)) { return; }
+            if (!GenConstruct.CanPlaceBlueprintAt(craterDef, center, Rot4.North, map).Accepted) { return; }
+            GenSpawn.Spawn(craterDef, center, map, WipeMode.Vanish);
+        }
+
+        private static void TryStartCondition(Map map, Condition condition)
+        {
+            if (condition?.conditionDef == null || Rand.Range(1, 101) > condition.percent) { return; }
+            if (map.gameConditionManager.ConditionIsActive(condition.conditionDef)) { return; }
+            GameCondition cond = GameConditionMaker.MakeCondition(condition.conditionDef, condition.duration.RandomInRange);
+            map.gameConditionManager.RegisterCondition(cond);
+        }
+
+        public override string EffectDescription(float N)
+        {
+            StringBuilder sb = new StringBuilder();
+            string pre = PreEffectDescription(N);
+            if (!pre.NullOrEmpty()) { sb.Append(pre); }
+            foreach (CompositeExplosion stage in stages)
+            {
+                if (stage?.damamgeDef == null) { continue; }
+                if (sb.Length > 0) { sb.Append("\n"); }
+                string when = stage.countdown <= 0
+                    ? "FFF.Card.Payload.StageNow".Translate().ToString()
+                    : "FFF.Card.Payload.StageDelay".Translate(stage.countdown.ToStringSecondsFromTicks()).ToString();
+                int amount = stage.amount > 0 ? stage.amount : stage.damamgeDef.defaultDamage;
+                sb.Append("FFF.Card.Payload.Stage".Translate(when, ScaledRadius(stage.radius, N).ToString("0.#"),
+                    amount, stage.damamgeDef.label));
+            }
+            if (conditions != null && conditions.Count > 0)
+            {
+                string list = string.Join(", ", conditions.Where(c => c?.conditionDef != null)
+                    .Select(c => c.conditionDef.label + " (" + (c.percent / 100f).ToStringPercent() + ")"));
+                sb.Append("\n").Append("FFF.Card.Payload.Conditions".Translate(list));
+            }
+            if (penetratesThickRoof) { sb.Append("\n").Append("FFF.Card.Payload.PenetratesRoof".Translate()); }
+            return sb.ToString();
+        }
+
+        protected virtual string PreEffectDescription(float N) => null;
+
+        public override IEnumerable<string> ConfigErrors(MissilePartDef parent)
+        {
+            if (stages == null || stages.Count == 0) { yield return $"{parent?.defName}: {GetType().Name} has no stages"; yield break; }
+            for (int i = 0; i < stages.Count; i++)
+            {
+                if (stages[i]?.damamgeDef == null) { yield return $"{parent?.defName}: stage {i} has no damamgeDef"; }
+            }
+        }
+    }
+
+    // ============================================================
+    //  核彈（Nuclear）
+    //  分段：火球 → 衝擊波 → 熱輻射延燒；前置效果：
+    //  · 熱閃光：視線內、無屋頂的生物受燒傷，空曠地面依機率起火（隨距離衰減，牆擋得住）。
+    //  · 瞬發輻射：半徑內的血肉生物累積毒素（輻射病），屋頂減半、厚岩頂完全遮蔽，毒素抗性照算。
+    //  落塵、核冬天等長期後果交給 conditions。
+    // ============================================================
+    public class PayloadEffect_Nuclear : PayloadEffect_StagedDetonation
+    {
+        public float flashRadius = 20f;
+        public int flashBurnDamage = 40;
+        public float flashIgniteChance = 0.12f;
+
+        public float radiationRadius = 16f;
+        /// <summary>爆心的毒素累積量（0–1），往外線性遞減。</summary>
+        public float radiationSeverity = 0.8f;
+        /// <summary>一般屋頂下的輻射倍率；厚岩頂下為 0。</summary>
+        public float roofShielding = 0.5f;
+
+        protected override void PreDetonate(MissileImpactContext context, Thing instigator)
+        {
+            Map map = context.Map;
+            IntVec3 center = context.Center;
+            float N = context.PayloadCapacity;
+            float flashR = ScaledRadius(flashRadius, N);
+            float radR = ScaledRadius(radiationRadius, N);
+            float maxR = Mathf.Max(flashR, radR);
+
+            List<Pawn> pawns = map.mapPawns.AllPawnsSpawned
+                .Where(p => !p.Dead && p.Position.InHorDistOf(center, maxR))
+                .ToList();
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn.Dead || !pawn.Spawned) { continue; }
+                float dist = pawn.Position.DistanceTo(center);
+                RoofDef roof = pawn.Position.GetRoof(map);
+
+                if (dist <= radR && pawn.RaceProps.IsFlesh)
+                {
+                    float severity = radiationSeverity * (1f - dist / radR);
+                    if (roof != null) { severity *= roof.isThickRoof ? 0f : roofShielding; }
+                    severity *= Mathf.Max(0f, 1f - pawn.GetStatValue(StatDefOf.ToxicResistance));
+                    if (severity > 0.001f) { HealthUtility.AdjustSeverity(pawn, HediffDefOf.ToxicBuildup, severity); }
+                }
+
+                if (dist <= flashR && roof == null && GenSight.LineOfSight(center, pawn.Position, map, skipFirstCell: true))
+                {
+                    int damage = Mathf.RoundToInt(flashBurnDamage * (1f - dist / flashR));
+                    if (damage > 0)
+                    {
+                        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage,
+                            MissileExplosion.DirectArmorPenetration(0f, DamageDefOf.Burn), -1f, instigator));
+                    }
+                }
+            }
+
+            if (flashIgniteChance > 0f)
+            {
+                foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, flashR, true))
+                {
+                    if (!cell.InBounds(map) || cell.Roofed(map)) { continue; }
+                    float chance = flashIgniteChance * (1f - cell.DistanceTo(center) / flashR);
+                    if (Rand.Chance(chance)) { FireUtility.TryStartFireIn(cell, map, Rand.Range(0.3f, 0.9f), instigator); }
+                }
+            }
+        }
+
+        protected override string PreEffectDescription(float N)
+            => "FFF.Card.Payload.Nuclear".Translate(ScaledRadius(flashRadius, N).ToString("0.#"), flashBurnDamage,
+                ScaledRadius(radiationRadius, N).ToString("0.#"), radiationSeverity.ToStringPercent());
+    }
+
+    // ============================================================
+    //  子母彈酬載（Cluster Bomblets）
+    //  WarheadEffect_ClusterBomblets 的酬載槽版本：真的生成子彈藥 Projectile，逐枚落地。
+    //  欄位與戰鬥部版本相同，兩邊的設定值可以直接互相搬。
+    // ============================================================
+    public class PayloadEffect_ClusterBomblets : PayloadEffect
+    {
+        public ThingDef projectile;
+        public int clusterBurstCount = 6;
+        public float countPerCapacity = 1f;
+        public float forceMissingRange = 6f;
+        public int maxCount = 60;
+        public bool correctNeutralGoodwill = true;
+        public int goodwillPenalty = 10;
+
+        public int BombletCount(float N)
+            => ClusterBombletUtility.Count(clusterBurstCount, countPerCapacity, maxCount, N);
+
+        public override string EffectDescription(float N)
+            => ClusterBombletUtility.Describe(BombletCount(N), projectile, forceMissingRange, correctNeutralGoodwill, goodwillPenalty);
+
+        public override void Apply(float N, IntVec3 center, Map map, Faction attacker)
+            => ClusterBombletUtility.Release(projectile, BombletCount(N), forceMissingRange, center, map, attacker,
+                correctNeutralGoodwill, goodwillPenalty);
+
+        public override IEnumerable<string> ConfigErrors(MissilePartDef parent)
+            => ClusterBombletUtility.ConfigErrors(projectile, parent, nameof(PayloadEffect_ClusterBomblets));
+    }
+
+    /// <summary>子母彈戰鬥部與酬載共用的撒佈邏輯。</summary>
+    public static class ClusterBombletUtility
+    {
+        public static int Count(int baseCount, float perCapacity, int maxCount, float N)
+            => Mathf.Clamp(baseCount + Mathf.FloorToInt(Mathf.Max(0f, N) * perCapacity), 1, Mathf.Max(1, maxCount));
+
+        public static string Describe(int count, ThingDef projectile, float range, bool correctGoodwill, int goodwillPenalty)
+        {
+            string s = "FFF.Card.Warhead.ClusterBomblets".Translate(count,
+                projectile != null ? projectile.LabelCap.ToString() : "?", range.ToString("0.#"));
+            if (correctGoodwill && goodwillPenalty != 0)
+            {
+                s += " " + "FFF.Card.Warhead.ClusterGoodwill".Translate(Mathf.Abs(goodwillPenalty));
+            }
+            return s;
+        }
+
+        public static void Release(ThingDef projectile, int count, float range, IntVec3 center, Map map, Faction attacker,
+            bool correctGoodwill, int goodwillPenalty)
+        {
+            if (projectile == null || map == null || !center.InBounds(map)) { return; }
+
+            List<IntVec3> cells = GenRadial.RadialCellsAround(center, range, true).Where(c => c.InBounds(map)).ToList();
+            if (cells.Count == 0) { return; }
+
+            Thing launcher = MissileImpactUtility.Instigator;
+            Vector3 origin = center.ToVector3Shifted();
+            for (int i = 0; i < count; i++)
+            {
+                IntVec3 target = cells.RandomElement();
+                Projectile shell = (Projectile)GenSpawn.Spawn(projectile, center, map, WipeMode.Vanish);
+                shell.Launch(launcher ?? (Thing)shell, origin,
+                    new LocalTargetInfo(target), new LocalTargetInfo(target),
+                    (ProjectileHitFlags)(-1));
+            }
+
+            // 只有玩家的彈才動聲望：敵方打來的子母彈炸到中立勢力，不該由玩家買單。同一勢力只扣一次。
+            if (correctGoodwill && attacker != null && attacker.IsPlayer && goodwillPenalty != 0)
+            {
+                HashSet<Faction> done = new HashSet<Faction>();
+                foreach (IntVec3 cell in cells)
+                {
+                    foreach (Thing thing in cell.GetThingList(map))
+                    {
+                        if (!(thing is Pawn pawn) || pawn.Dead || pawn.Faction == null || pawn.Faction.IsPlayer) { continue; }
+                        if (FactionUtility.HostileTo(pawn.Faction, attacker) || !done.Add(pawn.Faction)) { continue; }
+                        pawn.Faction.TryAffectGoodwillWith(attacker, -Mathf.Abs(goodwillPenalty), true, false);
+                    }
+                }
+            }
+        }
+
+        public static IEnumerable<string> ConfigErrors(ThingDef projectile, MissilePartDef parent, string owner)
+        {
+            if (projectile == null)
+            {
+                yield return $"{owner} 未指定 projectile（{parent?.defName}）。";
+            }
+            else if (!typeof(Projectile).IsAssignableFrom(projectile.thingClass))
+            {
+                yield return $"{owner}.projectile={projectile.defName} 不是 Projectile 子類。";
+            }
+        }
+    }
+
+    // ============================================================
+    //  延遲段計時（存檔）
+    // ============================================================
+    public class DelayedPayloadStage : IExposable
+    {
+        public MissilePartDef part;
+        public int stageIndex;
+        public int ticksLeft;
+        public IntVec3 center;
+        public float capacity;
+        public Thing instigator;
+
+        public void ExposeData()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving && instigator != null && (instigator.Destroyed || !instigator.Spawned))
+            {
+                instigator = null;
+            }
+            Scribe_Defs.Look(ref part, "part");
+            Scribe_Values.Look(ref stageIndex, "stageIndex");
+            Scribe_Values.Look(ref ticksLeft, "ticksLeft");
+            Scribe_Values.Look(ref center, "center");
+            Scribe_Values.Look(ref capacity, "capacity");
+            Scribe_References.Look(ref instigator, "instigator");
+        }
+
+        public void Fire(Map map)
+        {
+            if (!(part?.payloadEffect is PayloadEffect_StagedDetonation effect)) { return; }
+            if (stageIndex < 0 || stageIndex >= effect.stages.Count) { return; }
+            effect.DoStage(effect.stages[stageIndex], center, map, capacity, instigator, part);
+        }
+    }
+
+    public class MapComponent_DelayedPayloads : MapComponent
+    {
+        private List<DelayedPayloadStage> pending = new List<DelayedPayloadStage>();
+
+        public MapComponent_DelayedPayloads(Map map) : base(map) { }
+
+        public static void Schedule(Map map, DelayedPayloadStage stage)
+        {
+            MapComponent_DelayedPayloads comp = map?.GetComponent<MapComponent_DelayedPayloads>();
+            if (comp == null) { stage.Fire(map); return; }
+            comp.pending.Add(stage);
+        }
+
+        public override void MapComponentTick()
+        {
+            if (pending.Count == 0) { return; }
+            List<DelayedPayloadStage> due = null;
+            for (int i = pending.Count - 1; i >= 0; i--)
+            {
+                if (--pending[i].ticksLeft > 0) { continue; }
+                (due ??= new List<DelayedPayloadStage>()).Add(pending[i]);
+                pending.RemoveAt(i);
+            }
+            if (due == null) { return; }
+            for (int i = due.Count - 1; i >= 0; i--) { due[i].Fire(map); }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref pending, "pending", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                pending ??= new List<DelayedPayloadStage>();
+                pending.RemoveAll(s => s?.part == null);
+            }
+        }
+    }
+}
