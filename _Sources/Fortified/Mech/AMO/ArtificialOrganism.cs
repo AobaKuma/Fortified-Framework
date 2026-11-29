@@ -26,14 +26,16 @@ namespace Fortified
 		private CompCommandRelay cachedCommandRelay;
 		private CompDrone cachedDrone;
 		private CompMechRepairable cachedMechRepairable;
+        private CompArtificialOrganism cachedArtificialOrganism;
 
-		public CompOverseerSubject OverseerSubjectComp => cachedOverseerSubject ??= GetComp<CompOverseerSubject>();
+        public CompOverseerSubject OverseerSubjectComp => cachedOverseerSubject ??= GetComp<CompOverseerSubject>();
 		public CompDeadManSwitch DeadManSwitchComp => cachedDeadManSwitch ??= GetComp<CompDeadManSwitch>();
 		public CompCommandRelay CommandRelayComp => cachedCommandRelay ??= GetComp<CompCommandRelay>();
 		public CompDrone DroneComp => cachedDrone ??= GetComp<CompDrone>();
 		public CompMechRepairable MechRepairableComp => cachedMechRepairable ??= GetComp<CompMechRepairable>();
+        public CompArtificialOrganism ArtificialOrganismComp => cachedArtificialOrganism ??= GetComp<CompArtificialOrganism>();//Can be null sometimes
 
-		public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
 		{
 			base.SpawnSetup(map, respawningAfterLoad);
 			// 預先填值快取 comps（comp 在 spawn 後由 def 固定，不會再變）
@@ -42,7 +44,8 @@ namespace Fortified
 			cachedCommandRelay = GetComp<CompCommandRelay>();
 			cachedDrone = GetComp<CompDrone>();
 			cachedMechRepairable = GetComp<CompMechRepairable>();
-			if (!respawningAfterLoad)
+            cachedArtificialOrganism = GetComp<CompArtificialOrganism>();
+            if (!respawningAfterLoad)
 			{
 				TryRestoreOverseerAfterResurrection();
 			}
