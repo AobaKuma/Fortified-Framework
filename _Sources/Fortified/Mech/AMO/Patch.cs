@@ -1,0 +1,25 @@
+﻿using HarmonyLib;
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Verse;
+
+namespace Fortified
+{
+    [HarmonyPatch(typeof(FloatMenuOptionProvider), nameof(FloatMenuOptionProvider.SelectedPawnValid))]
+    public static class Patch_FloatMenuOptionProvider_SelectedPawnValid
+    {
+        public static bool Prefix(Pawn pawn, FloatMenuContext context, ref bool __result)
+        {
+            if (pawn is ArtificialOrganism amo && amo.ArtificialOrganismComp?.Props.whitelistedFloatMenuProviders?.Contains(FloatMenuMakerMap.currentProvider.GetType()) == true)
+            {
+                __result = true;
+                return false;
+            }
+            return true;
+        }
+    }
+}

@@ -2,6 +2,9 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using System;
+using System.Reflection;
+using HarmonyLib;
 
 namespace Fortified
 {
@@ -22,7 +25,11 @@ namespace Fortified
 		/// <summary>每次自動充能消耗的口糧份數。</summary>
 		public int rationsPerConsume = 1;
 
-		public CompProperties_ArtificialOrganism()
+		public bool eatsFood = false;
+
+        public List<Type> whitelistedFloatMenuProviders;
+
+        public CompProperties_ArtificialOrganism()
 		{
 			compClass = typeof(CompArtificialOrganism);
 		}
@@ -79,11 +86,16 @@ namespace Fortified
 			if (!parent.IsHashIntervalTick(60)) return; // 每秒一次粗粒度檢查，減輕 tick 負擔
 
 			TryRegenerate(pawn);
-			TryConsumeRationForEnergy(pawn);
+			if (Props.eatsFood)
+			{
+                TryConsumeRationForEnergy(pawn);
+            }
 		}
 
-		/// <summary>自體再生：隨機移除現存部位的非永久傷勢。</summary>
-		private void TryRegenerate(Pawn pawn)
+		private static FieldInfo selfShutdown = AccessTools.Field(typeof(Need_MechEnergy), "selfShutdown");
+
+        /// <summary>自體再生：隨機移除現存部位的非永久傷勢。</summary>
+        private void TryRegenerate(Pawn pawn)
 		{
 			ticksToNextRegen -= 60;
 			if (ticksToNextRegen > 0) return;
@@ -128,6 +140,10 @@ namespace Fortified
 
 		public override string CompInspectStringExtra()
 		{
+			if (Props.eatsFood)
+			{
+                return null;
+            }
 			Pawn pawn = Pawn;
 			IRationSource source = RationSource;
 			if (pawn == null || source == null || source.RationDef == null || parent.Faction != Faction.OfPlayerSilentFail)

@@ -142,4 +142,23 @@
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!--======================== AMO ================================-->
+
+  <JobDef>
+    <defName>FFF_Ingest_AMO</defName>
+    <driverClass>Fortified.JobDriver_Ingest_AMO</driverClass>
+    <reportString>consuming TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+  
+  <JobDef>
+    <defName>FFF_PredatorHunt_AMO</defName>
+    <driverClass>Fortified.JobDriver_PredatorHunt_AMO</driverClass>
+    <reportString>hunting TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>OnlyIfInstigatorNotJobTarget</checkOverrideOnDamage>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <neverFleeFromEnemies>true</neverFleeFromEnemies>
+  </JobDef>
+
 </Defs>
