@@ -33,6 +33,7 @@ public static class FFF_DefOf
     public static JobDef FFF_Recycle;
     public static JobDef FFF_Ingest_AMO;
     public static JobDef FFF_PredatorHunt_AMO;
+    public static JobDef FFF_Use_AMO;
 
     // 原地拆解（CompRecycleable）
     public static DesignationDef FFF_RecycleDesignation;

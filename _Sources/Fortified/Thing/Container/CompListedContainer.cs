@@ -18,7 +18,11 @@ namespace Fortified
 
 		public bool externalUnlock = false;
 
-		public CompProperties_ListedContainer()
+        public GraphicData graphicData;
+
+        public bool alwaysDrawParent;
+
+        public CompProperties_ListedContainer()
 		{
 			compClass = typeof(CompListedContainer);
 		}
@@ -84,16 +88,43 @@ namespace Fortified
 
 		protected override void OnInteracted(Pawn caster)
 		{
-			Container.locked = false;
-		}
+            Container.Unlock();
+        }
 
         public override void ReceiveCompSignal(string signal)
         {
             base.ReceiveCompSignal(signal);
 			if(signal == "FFF_ActivatedByAccessKey")
 			{
-                Container.locked = false;
+				Container.Unlock();
             }
         }
-	}
+
+        public override bool DontDrawParent()
+        {
+            if (Props.graphicData != null && !Container.locked)
+            {
+                return !Props.alwaysDrawParent;
+            }
+            return false;
+        }
+
+        public override void PostDraw()
+        {
+            if (Props.graphicData != null && !Container.locked && parent.def.drawerType != DrawerType.MapMeshOnly)
+            {
+                Mesh mesh = Props.graphicData.Graphic.MeshAt(parent.Rotation);
+                UnityEngine.Vector3 drawPos = parent.DrawPos;
+                UnityEngine.Graphics.DrawMesh(mesh, drawPos + Props.graphicData.drawOffset.RotatedBy(parent.Rotation), UnityEngine.Quaternion.identity, Props.graphicData.Graphic.MatAt(parent.Rotation), 0);
+            }
+        }
+
+        public override void PostPrintOnto(SectionLayer layer)
+        {
+            if (Props.graphicData != null && !Container.locked)
+            {
+                Props.graphicData.Graphic.Print(layer, parent, 0f);
+            }
+        }
+    }
 }
