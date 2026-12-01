@@ -109,6 +109,11 @@ namespace Fortified
         private static Material[] LoadMaterials()
         {
             Material[] result = new Material[TexPaths.Length];
+            // 斜角船體貼圖屬於 Odyssey DLC 資源；未啟用 Odyssey 時不存在，載入會噴錯。Regenerate 也會在此情況直接略過。
+            if (!ModsConfig.OdysseyActive)
+            {
+                return result;
+            }
             for (int i = 1; i < TexPaths.Length; i++)
             {
                 result[i] = MaterialPool.MatFrom(TexPaths[i], ShaderDatabase.CutoutOverlay);

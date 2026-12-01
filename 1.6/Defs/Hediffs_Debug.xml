@@ -11,7 +11,7 @@
         <becomeVisible>false</becomeVisible>
         <multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
         <statOffsets>
-          <MechControlGroups>1</MechControlGroups>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
         </statOffsets>
       </li>
     </stages>
