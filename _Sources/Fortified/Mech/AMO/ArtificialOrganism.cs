@@ -113,5 +113,10 @@ namespace Fortified
 			apparel.SetForbidden(false);
 			jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Wear, apparel), JobTag.DraftedOrder);
 		}
+
+		public virtual AcceptanceReport CanUse(CompUsableForAMO usable)
+		{
+			return true;
+		}
 	}
 }

@@ -145,6 +145,13 @@
   <!--======================== AMO ================================-->
 
   <JobDef>
+    <defName>FFF_Use_AMO</defName>
+    <driverClass>Fortified.JobDriver_Use_AMO</driverClass>
+    <reportString>using TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
     <defName>FFF_Ingest_AMO</defName>
     <driverClass>Fortified.JobDriver_Ingest_AMO</driverClass>
     <reportString>consuming TargetA.</reportString>

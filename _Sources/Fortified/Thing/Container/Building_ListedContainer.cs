@@ -87,5 +87,11 @@ namespace Fortified
 		{
 			return innerContainer;
 		}
+
+		public virtual void Unlock()
+		{
+            locked = false;
+            this.DirtyMapMesh(Map);
+        }
 	}
 }
