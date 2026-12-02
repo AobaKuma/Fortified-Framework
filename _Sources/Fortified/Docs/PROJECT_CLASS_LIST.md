@@ -57,11 +57,15 @@
     - CurrentAmmo / CurrentProjectile / IsUsingDefaultProjectile：查詢當前彈種與是否使用 base verb 的預設投射物
     - QueueSwitchJob(Pawn pawn, int idx)：為 pawn 排隊一個切換彈藥的 Job (FFF_SwitchAmmo)
     - SetAmmo(int index, bool startCooldown)：直接切換並可啟動冷卻
-    - GetSwitchGizmo(Thing user)：產生可點選的 Command_Action（或 FloatMenu）用於 UI 切換
+    - GetSwitchGizmo(Thing user)：產生 Command_AmmoSwitch；同武器 def 的持有者共用 groupKeyIgnoreContent（GizmoGroupKey），多選時彈種不同也合併成一顆按鈕
+    - GetSwitchMenuOptions(targets)：為整組選取建立同一份彈種選單，選項標示「已使用數/選取數」，全部都已是該彈種才反灰
+    - RequestSwitch(Thing user, [Pawn worker,] int idx)：玩家下達的切換入口，pawn 走 QueueSwitchJob，砲塔等其他持有者走 SwitchInstantly；
+      多人模式下經 [SyncMethod] 同步，送出已生成的持有者（pawn / 砲塔建築 / 地上的武器）再由 FindForHolder 在各端找回 comp
     - CompMultiSelectFloatMenuOptions 支援多選情境下為多個物件排程工作
     - GetStatFactor / GetStatsExplanation：對 Accuracy 類 Stat 提供彈種乘數影響
   - AmmoOption (資料型) — 定義單一彈種的顯示標籤、icon、projectileDef、accuracyFactor、description 等
   - JobDriver_SwitchAmmo (job) — pawn 實際執行切換（由 Comp 透過 QueueSwitchJob 觸發）
+  - Command_AmmoSwitch (gizmo) — 以 InheritInteractionsFrom 收集同組已啟用的指令並回傳 false，只開一個 FloatMenu，選擇套用到所有選取的 pawn / 砲塔
 
 機制與互動：
   - UI：Gizmo 與 FloatMenu 選單列出 AmmoOption（包含特殊 -1 表示使用 verb 的預設投射物），可對單個或多個物件下達切換命令。
