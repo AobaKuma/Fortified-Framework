@@ -160,7 +160,7 @@ namespace Fortified
             }
 
             // ── 同一地圖同時只允許一艘船在起飛程序中 ──
-            List<CompTransferConsole> consoles = MapComponent_PileNetwork.For(map).Consoles;
+            List<CompTransferConsole> consoles = MapComponent_PileNetwork.For(map)?.Consoles ?? new List<CompTransferConsole>();
             for (int i = 0; i < consoles.Count; i++)
             {
                 CompTransferConsole other = consoles[i];
@@ -266,7 +266,7 @@ namespace Fortified
                     .Translate(docked.Count, net.DockedCells.Count, net.DockedMassWeight.ToString("0.##"))).With(docked));
             }
             List<Thing> idleClamps = new List<Thing>();
-            List<CompDockingClamp> clamps = MapComponent_PileNetwork.For(map).Clamps;
+            List<CompDockingClamp> clamps = MapComponent_PileNetwork.For(map)?.Clamps ?? new List<CompDockingClamp>();
             for (int i = 0; i < clamps.Count; i++)
             {
                 CompDockingClamp clamp = clamps[i];

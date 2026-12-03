@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    大地圖飛行的測試品：沒有配方、不會自然生成，只能用開發者模式生成。
+    服裝兩件（靈能熵、燃料）示範 WorldFlightWorker 的兩種條件，另有一把裝備版的靈能法杖。
+  -->
+
+  <!-- FFF 自己的 Def 不會觸發功能自動啟用，測試品要另外宣告；測試時把副檔名改回 .xml 即可（Defs 底下的子資料夾也會載入） -->
+  <Fortified.FFF_FeatureRequestDef>
+    <defName>FFF_Test_WorldFlightRequest</defName>
+    <features>
+      <li>FFF_Feature_WorldFlight</li>
+    </features>
+  </Fortified.FFF_FeatureRequestDef>
+
+  <ThingDef Name="FFF_TestFlightPackBase" ParentName="ApparelBase" Abstract="True">
+    <thingClass>Apparel</thingClass>
+    <techLevel>Spacer</techLevel>
+    <tickerType>Normal</tickerType>
+    <generateCommonality>0</generateCommonality>
+    <forceDebugSpawnable>true</forceDebugSpawnable>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>3</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+    </apparel>
+    <dropPodFaller>FFF_WorldFlightIncoming</dropPodFaller>
+    <dropPodActive>FFF_WorldFlightActive</dropPodActive>
+  </ThingDef>
+
+  <!-- 靈能測試品專用的演出：示範 WorldFlightEffectExtension（藍白光點代替火焰、起飛越飛越小、降落不揚塵） -->
+  <ThingDef ParentName="FFF_WorldFlightLeavingBase">
+    <defName>FFF_Test_PsychicFlightLeaving</defName>
+    <label>psychic flier (leaving)</label>
+    <modExtensions>
+      <li Class="Fortified.WorldFlightEffectExtension">
+        <flecks>
+          <li>
+            <fleckDef>LightningGlow</fleckDef>
+            <interval>4</interval>
+            <scale>0.8~1.2</scale>
+          </li>
+          <li>
+            <fleckDef>AirPuff</fleckDef>
+            <interval>10</interval>
+            <atGround>true</atGround>
+            <timeRange>-1~0.3</timeRange>
+            <scale>1.5~2</scale>
+          </li>
+        </flecks>
+        <pawnScaleCurve>
+          <points>
+            <li>(0, 1)</li>
+            <li>(1, 0.4)</li>
+          </points>
+        </pawnScaleCurve>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_WorldFlightIncomingBase">
+    <defName>FFF_Test_PsychicFlightIncoming</defName>
+    <label>psychic flier (incoming)</label>
+    <modExtensions>
+      <li Class="Fortified.WorldFlightEffectExtension">
+        <flecks>
+          <li>
+            <fleckDef>LightningGlow</fleckDef>
+            <interval>4</interval>
+            <scale>0.8~1.2</scale>
+          </li>
+        </flecks>
+        <vanillaImpactEffects>false</vanillaImpactEffects>
+        <pawnScaleCurve>
+          <points>
+            <li>(0, 0.4)</li>
+            <li>(1, 1)</li>
+          </points>
+        </pawnScaleCurve>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TestFlightPackBase">
+    <defName>FFF_Test_FlightPack_Psychic</defName>
+    <label>psychic flight harness (test)</label>
+    <description>Test item. Carries a psycaster across the world map; the distance flown is paid in psychic entropy.</description>
+    <dropPodFaller>FFF_Test_PsychicFlightIncoming</dropPodFaller>
+    <comps>
+      <li Class="Fortified.CompProperties_WorldFlight">
+        <maxDistance>20</maxDistance>
+        <cooldownTicks>2500</cooldownTicks>
+        <skyfallerLeaving>FFF_Test_PsychicFlightLeaving</skyfallerLeaving>
+        <workers>
+          <li Class="Fortified.WorldFlightWorker_PsychicEntropy">
+            <minPsylinkLevel>1</minPsylinkLevel>
+            <baseEntropy>5</baseEntropy>
+            <entropyPerTile>4</entropyPerTile>
+          </li>
+        </workers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TestFlightPackBase">
+    <defName>FFF_Test_FlightPack_Fuel</defName>
+    <label>chemfuel flight pack (test)</label>
+    <description>Test item. A fuelled flight pack for world-map travel; it burns charges in proportion to the distance flown.</description>
+    <comps>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>20</maxCharges>
+        <ammoDef>Chemfuel</ammoDef>
+        <ammoCountPerCharge>10</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <chargeNoun>charge</chargeNoun>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+      </li>
+      <li Class="Fortified.CompProperties_WorldFlight">
+        <maxDistance>30</maxDistance>
+        <cooldownTicks>2500</cooldownTicks>
+        <skyfallerLeaving>FFF_WorldFlightLeaving</skyfallerLeaving>
+        <workers>
+          <li Class="Fortified.WorldFlightWorker_Reloadable">
+            <baseCharges>1</baseCharges>
+            <chargesPerTile>1</chargesPerTile>
+          </li>
+        </workers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 裝備版：同一個 CompProperties_WorldFlight 掛在武器上，按鈕由裝備 gizmo 補丁提供 -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>FFF_Test_FlightStaff_Psychic</defName>
+    <label>psychic flight staff (test)</label>
+    <description>Test item. A melee staff that carries its psycaster wielder across the world map; the distance flown is paid in psychic entropy.</description>
+    <techLevel>Spacer</techLevel>
+    <generateCommonality>0</generateCommonality>
+    <forceDebugSpawnable>true</forceDebugSpawnable>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/Club</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleeBlunt</li>
+    </weaponClasses>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <dropPodFaller>FFF_Test_PsychicFlightIncoming</dropPodFaller>
+    <dropPodActive>FFF_WorldFlightActive</dropPodActive>
+    <comps>
+      <li Class="Fortified.CompProperties_WorldFlight">
+        <maxDistance>20</maxDistance>
+        <cooldownTicks>2500</cooldownTicks>
+        <skyfallerLeaving>FFF_Test_PsychicFlightLeaving</skyfallerLeaving>
+        <workers>
+          <li Class="Fortified.WorldFlightWorker_PsychicEntropy">
+            <minPsylinkLevel>1</minPsylinkLevel>
+            <baseEntropy>5</baseEntropy>
+            <entropyPerTile>4</entropyPerTile>
+          </li>
+        </workers>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

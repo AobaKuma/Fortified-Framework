@@ -140,7 +140,8 @@ namespace Fortified
         /// <summary>防空佔用的通道 / 防空目前可用的通道（扣掉砲擊與打擊，再套用通道上限）。</summary>
         private static string ChannelSummary(MapComponent_EWControl control)
         {
-            FireChannelLedger ledger = control.map.GetComponent<MapComponent_AirDefense>().Channels;
+            FireChannelLedger ledger = control.map.GetComponent<MapComponent_AirDefense>()?.Channels;
+            if (ledger == null) { return "-"; }
             Faction player = Faction.OfPlayer;
             int available = Mathf.Max(0, ledger.Capacity(player) - ledger.Artillery(player) - ledger.Strike(player));
             if (control.channelCap >= 0) { available = Mathf.Min(available, control.channelCap); }
@@ -266,6 +267,7 @@ namespace Fortified
         private static void DrawPerformance(float x, float width, ref float y, MapComponent_EWControl control)
         {
             MapComponent_AirDefense bvr = control.map.GetComponent<MapComponent_AirDefense>();
+            if (bvr == null) { return; }
             List<CompSearchRadar> radars = bvr.searchRadars.Where(r => r.parent.Faction == Faction.OfPlayer).ToList();
             List<CompJammer> jammers = control.jammers.Where(j => j.parent.Faction == Faction.OfPlayer).ToList();
             if (radars.Count == 0 && jammers.Count == 0) { return; }
@@ -382,7 +384,7 @@ namespace Fortified
             TooltipHandler.TipRegion(row, "FFF.EW.Roe.ChannelCapDesc".Translate());
 
             int cap = control.channelCap;
-            int capacity = control.map.GetComponent<MapComponent_AirDefense>().Channels.Capacity(Faction.OfPlayer);
+            int capacity = control.map.GetComponent<MapComponent_AirDefense>()?.Channels.Capacity(Faction.OfPlayer) ?? 0;
             float top = row.y + (RowHeight - ControlHeight) / 2f;
             Rect plus = new Rect(row.xMax - StepperWidth, top, StepperWidth, ControlHeight);
             Rect value = new Rect(plus.x - StepperValueWidth, row.y, StepperValueWidth, RowHeight);

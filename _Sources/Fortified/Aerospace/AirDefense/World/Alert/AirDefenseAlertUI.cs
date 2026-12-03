@@ -80,7 +80,7 @@ namespace Fortified
             WorldComponent_AirDefenseNetwork network = WorldComponent_AirDefenseNetwork.Current;
             AirDefenseNode node = network?.NodeOf(parent);
             if (node == null) { return "FFF.AirAlert.Unavailable.NoNode".Translate(); }
-            if (!WorldComponent_FactionAirDefenseAlert.Current.RadarWarm(parent)) { return "FFF.AirAlert.Unavailable.WarmingUp".Translate(); }
+            if (!(WorldComponent_FactionAirDefenseAlert.Current?.RadarWarm(parent) ?? false)) { return "FFF.AirAlert.Unavailable.WarmingUp".Translate(); }
             if (state.stage >= (int)AirDefenseStage.Blockade)
             {
                 zone = AirspaceRestrictionUtility.ZoneFor(node, network.Nodes, out string key);

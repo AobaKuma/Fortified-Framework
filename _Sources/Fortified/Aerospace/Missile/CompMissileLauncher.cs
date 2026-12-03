@@ -451,7 +451,7 @@ namespace Fortified
 
             if (!channelsBooked)
             {
-                parent.Map.GetComponent<MapComponent_StrikePlanner>().AddGuidanceHold(parent.Faction,
+                parent.Map.GetComponent<MapComponent_StrikePlanner>()?.AddGuidanceHold(parent.Faction,
                     now + AirDefenseTuningDef.Current.strikeGuidanceTicks, config?.StrikeChannelCost ?? 1);
             }
             ConsumeAmmo(round);
