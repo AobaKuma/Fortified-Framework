@@ -13,11 +13,15 @@
   <FFF.WorldFlight.ChoosePawnDesc>选择一名商队成员飞往大地图上的其他地点。</FFF.WorldFlight.ChoosePawnDesc>
   <FFF.WorldFlight.NoneCanFly>这支商队目前没有人能飞行。</FFF.WorldFlight.NoneCanFly>
   <FFF.WorldFlight.LastOwner>{0}是唯一能带领这支商队的人，其他成员会被留在原地。</FFF.WorldFlight.LastOwner>
+  <FFF.WorldFlight.Overweight>{0}身上的东西太重，无法起飞（{1} / {2}）。</FFF.WorldFlight.Overweight>
+  <FFF.WorldFlight.GroupDesc>同时选取多名带着同一种飞行装备的人，就能一起起飞前往同一个目的地；现在无法飞行的人会留在原地。</FFF.WorldFlight.GroupDesc>
 
   <FFF.WorldFlight.NeedPsylink>需要 {0} 级心灵链接。</FFF.WorldFlight.NeedPsylink>
   <FFF.WorldFlight.NotEnoughEntropy>剩余的心灵熵容量不足。</FFF.WorldFlight.NotEnoughEntropy>
   <FFF.WorldFlight.EntropyCost>心灵熵：+{0}</FFF.WorldFlight.EntropyCost>
   <FFF.WorldFlight.EntropyDesc>需要 {0} 级心灵链接。每飞行一格增加 {1} 点心灵熵，航程受剩余的熵容量限制。</FFF.WorldFlight.EntropyDesc>
+  <FFF.WorldFlight.EntropyCostGroup>心灵熵：每人用掉剩余容量的 {0}</FFF.WorldFlight.EntropyCostGroup>
+  <FFF.WorldFlight.EntropyGroupDesc>一起起飞时，航程以全员剩余心灵熵容量的平均值计算，心灵熵依各人的剩余容量按比例分摊。</FFF.WorldFlight.EntropyGroupDesc>
 
   <FFF.WorldFlight.NotEnoughCharges>{0}的装填次数不足。</FFF.WorldFlight.NotEnoughCharges>
   <FFF.WorldFlight.ChargeCost>装填次数：{0} / {1}</FFF.WorldFlight.ChargeCost>

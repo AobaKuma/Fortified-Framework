@@ -15,6 +15,7 @@ namespace Fortified
     // 決定降落用的 skyfaller，所以降落動畫只要在物品的 ThingDef 上填這兩個欄位。
     // 指令：服裝走 CompGetWornGizmosExtra；裝備沒有對應的入口，由 Patch_WorldFlightEquipmentGizmos 補上；
     // 大地圖上由 Patch_WorldFlightCaravanGizmos 掛在商隊上。
+    // 地圖上多選幾名帶著同一種物品的持有者再按指令，會一起起飛（Command_WorldFlight、WorldFlightGroup）。
     public class CompProperties_WorldFlight : CompProperties
     {
         /// <summary>最大飛行距離（大地圖格數）；workers 可以再往下限制。</summary>
@@ -124,7 +125,7 @@ namespace Fortified
             }
         }
 
-        /// <summary>地圖上的飛行指令；持有者不在地圖上或不受玩家控制時為 null。</summary>
+        /// <summary>地圖上的飛行指令；持有者不在地圖上或不受玩家控制時為 null。多選時同一種物品的指令合併，一起起飛。</summary>
         public Gizmo MapGizmo()
         {
             Pawn pawn = Holder;
@@ -132,15 +133,30 @@ namespace Fortified
             {
                 return null;
             }
-            return MakeCommand(pawn, labelWithPawn: false);
+            return MakeCommand(pawn, labelWithPawn: false, groupLaunch: true);
         }
 
-        /// <summary>飛行指令；地圖上由持有者顯示，大地圖上由商隊（Patch_WorldFlightCaravanGizmos）顯示。</summary>
+        /// <summary>單人的飛行指令，給大地圖上的商隊（Patch_WorldFlightCaravanGizmos）用：按下去直接執行 action。</summary>
         public Command_Action MakeCommand(Pawn pawn, bool labelWithPawn)
         {
+            return MakeCommand(pawn, labelWithPawn, groupLaunch: false);
+        }
+
+        private Command_WorldFlight MakeCommand(Pawn pawn, bool labelWithPawn, bool groupLaunch)
+        {
+            // 地圖上的指令代表整隊（自己加上其他選取中能飛的同款持有者）：航程與能否起飛都以全隊計算
+            AcceptanceReport report = CanLaunchNow(pawn, inGroup: groupLaunch);
+            int range = MaxDistance(pawn);
+            if (groupLaunch && report.Accepted)
+            {
+                WorldFlightGroup group = WorldFlightGroup.ForSelection(this);
+                report = group.CanLaunchNow();
+                range = group.MaxDistance();
+            }
+
             StringBuilder desc = new StringBuilder(Props.commandDesc ?? "FFF.WorldFlight.Desc".Translate().ToString());
             desc.AppendLine().AppendLine();
-            desc.Append("FFF.WorldFlight.Range".Translate(Mathf.Max(0, MaxDistance(pawn))));
+            desc.Append("FFF.WorldFlight.Range".Translate(Mathf.Max(0, range)));
             foreach (WorldFlightWorker worker in Props.workers)
             {
                 string extra = worker.ExtraDescription(pawn, parent);
@@ -149,19 +165,29 @@ namespace Fortified
                     desc.AppendLine().Append(extra);
                 }
             }
+            if (groupLaunch)
+            {
+                desc.AppendLine().AppendLine().Append("FFF.WorldFlight.GroupDesc".Translate());
+                foreach (WorldFlightWorker worker in Props.workers)
+                {
+                    string extra = worker.GroupDescription();
+                    if (!extra.NullOrEmpty())
+                    {
+                        desc.AppendLine().Append(extra);
+                    }
+                }
+            }
             string label = Props.commandLabel ?? "FFF.WorldFlight.Label".Translate().ToString();
             if (labelWithPawn)
             {
                 label = "FFF.WorldFlight.LabelWithPawn".Translate(label, pawn.LabelShort);
             }
-            Command_Action command = new Command_Action
+            Command_WorldFlight command = new Command_WorldFlight(this, groupLaunch)
             {
                 defaultLabel = label,
                 defaultDesc = desc.ToString(),
                 icon = Icon,
-                action = StartChoosingDestination,
             };
-            AcceptanceReport report = CanLaunchNow(pawn);
             if (!report.Accepted)
             {
                 command.Disable(report.Reason);
@@ -176,6 +202,15 @@ namespace Fortified
         }
 
         public AcceptanceReport CanLaunchNow(Pawn pawn)
+        {
+            return CanLaunchNow(pawn, inGroup: false);
+        }
+
+        /// <param name="inGroup">
+        /// 一起起飛的成員：workers 改查 CanFlyInGroup（成本由全隊分攤的 worker 不在這裡查成本，
+        /// 由 WorldFlightGroup 查 CanGroupFly）。地圖上的指令都是這種，只有一人時結果相同。
+        /// </param>
+        public AcceptanceReport CanLaunchNow(Pawn pawn, bool inGroup)
         {
             if (pawn == null || pawn.Dead)
             {
@@ -206,13 +241,29 @@ namespace Fortified
             {
                 return "FFF.WorldFlight.LastOwner".Translate(pawn.LabelShort);
             }
+            // 超重動不了的商隊，任何人都不能飛走（和原版 Farskip 相同）；否則獨自一人的持有者會連整支商隊的貨一起帶走
+            if (caravan != null && caravan.ImmobilizedByMass)
+            {
+                return "CaravanImmobilizedByMass".Translate();
+            }
+            // 從地圖起飛時身上的裝備與物品全部帶走，超過自己能背的重量就不能飛
+            // （否則超重的商隊進入地圖後，可以改從地圖上飛走）
+            if (pawn.Spawned)
+            {
+                float carried = MassUtility.GearAndInventoryMass(pawn);
+                float capacity = MassUtility.Capacity(pawn);
+                if (carried > capacity)
+                {
+                    return "FFF.WorldFlight.Overweight".Translate(pawn.LabelShort, carried.ToStringMass(), capacity.ToStringMass());
+                }
+            }
             if (Props.skyfallerLeaving == null)
             {
                 return false;
             }
             foreach (WorldFlightWorker worker in Props.workers)
             {
-                AcceptanceReport report = worker.CanFly(pawn, parent);
+                AcceptanceReport report = inGroup ? worker.CanFlyInGroup(pawn, parent) : worker.CanFly(pawn, parent);
                 if (!report.Accepted)
                 {
                     return report;
@@ -250,208 +301,24 @@ namespace Fortified
             return caravan != null ? caravan.Tile : PlanetTile.Invalid;
         }
 
-        private static int DistanceBetween(PlanetTile from, PlanetTile to)
-        {
-            return Find.WorldGrid.TraversalDistanceBetween(from, to, passImpassable: true, int.MaxValue, canTraverseLayers: true);
-        }
-
-        // ── 選擇目的地 ──────────────────────────────────────────────
-
-        private void StartChoosingDestination()
+        /// <summary>單人起飛：選目的地。地圖上的指令改由 Command_WorldFlight 帶著全部選取的成員呼叫 WorldFlightGroup。</summary>
+        public void StartChoosingDestination()
         {
             Pawn pawn = Holder;
-            PlanetTile origin = OriginTile(pawn);
-            if (!origin.Valid)
+            if (pawn != null)
             {
-                return;
+                new WorldFlightGroup(new List<CompWorldFlight> { this }).StartChoosingDestination();
             }
-            bool fromMap = pawn.Spawned;
-            CameraJumper.TryJump(CameraJumper.GetWorldTarget(new GlobalTargetInfo(origin)));
-            Find.WorldSelector.ClearSelection();
-            Find.WorldTargeter.BeginTargeting(
-                ChoseWorldTarget,
-                canTargetTiles: true,
-                CompLaunchable.TargeterMouseAttachment,
-                closeWorldTabWhenFinished: fromMap,
-                onUpdate: delegate
-                {
-                    if (Find.WorldSelector.SelectedLayer == origin.Layer)
-                    {
-                        GenDraw.DrawWorldRadiusRing(origin, Mathf.Max(0, MaxDistance(Holder)));
-                    }
-                },
-                extraLabelGetter: target => TargetingLabel(target, origin),
-                canSelectTarget: null,
-                originForClosest: origin,
-                showCancelButton: true);
         }
 
-        private AcceptanceReport ValidateTarget(GlobalTargetInfo target, PlanetTile origin)
-        {
-            if (!target.IsValid)
-            {
-                return "MessageTransportPodsDestinationIsInvalid".Translate();
-            }
-            if (target.Tile.Layer != origin.Layer && (!Props.allowLayerChange || !origin.Layer.HasConnectionPathTo(target.Tile.Layer)))
-            {
-                return "TransportPodDestinationNoPath".Translate(target.Tile.Layer.Def.Named("LAYER"));
-            }
-            if (target.HasWorldObject && !target.WorldObject.def.validLaunchTarget)
-            {
-                return "MessageWorldObjectIsInvalid".Translate(target.WorldObject.Named("OBJECT"));
-            }
-            if (ModsConfig.OdysseyActive && target.HasWorldObject && target.WorldObject.RequiresSignalJammerToReach)
-            {
-                return "TransportPodDestinationRequiresSignalJammer".Translate();
-            }
-            if (DistanceBetween(origin, target.Tile) > MaxDistance(Holder))
-            {
-                return "TransportPodDestinationBeyondMaximumRange".Translate();
-            }
-            return true;
-        }
+        // ── 起飛（成本由 WorldFlightGroup 先扣好）────────────────────────────
 
-        private TaggedString TargetingLabel(GlobalTargetInfo target, PlanetTile origin)
-        {
-            if (!target.IsValid)
-            {
-                return null;
-            }
-            AcceptanceReport report = ValidateTarget(target, origin);
-            if (!report.Accepted)
-            {
-                GUI.color = ColorLibrary.RedReadable;
-                return report.Reason;
-            }
-            List<FloatMenuOption> options = GetOptionsForTile(target.Tile).ToList();
-            if (options.Count == 0)
-            {
-                GUI.color = ColorLibrary.RedReadable;
-                return "MessageTransportPodsDestinationIsInvalid".Translate();
-            }
-            string label = options.Count == 1 ? options[0].Label : string.Empty;
-            string cost = CostLabel(Holder, DistanceBetween(origin, target.Tile));
-            if (!cost.NullOrEmpty())
-            {
-                label = label.NullOrEmpty() ? cost : label + "\n" + cost;
-            }
-            return label;
-        }
-
-        private string CostLabel(Pawn pawn, int distance)
-        {
-            if (pawn == null)
-            {
-                return null;
-            }
-            List<string> parts = new List<string>();
-            foreach (WorldFlightWorker worker in Props.workers)
-            {
-                string part = worker.CostLabel(pawn, parent, distance);
-                if (!part.NullOrEmpty())
-                {
-                    parts.Add(part);
-                }
-            }
-            return parts.Count == 0 ? null : string.Join(", ", parts);
-        }
-
-        private bool ChoseWorldTarget(GlobalTargetInfo target)
+        /// <summary>從地圖起飛：裝進運輸艙、生成起飛 skyfaller。同一 groupID 的 skyfaller 離開地圖時合成一個 TravellingTransporters。</summary>
+        internal void LaunchFromMap(PlanetTile destinationTile, TransportersArrivalAction arrivalAction, int groupID)
         {
             Pawn pawn = Holder;
-            AcceptanceReport canLaunch = CanLaunchNow(pawn);
-            if (!canLaunch.Accepted)
-            {
-                if (!canLaunch.Reason.NullOrEmpty())
-                {
-                    Messages.Message(canLaunch.Reason, MessageTypeDefOf.RejectInput, historical: false);
-                }
-                return true;
-            }
-            AcceptanceReport valid = ValidateTarget(target, OriginTile(pawn));
-            if (!valid.Accepted)
-            {
-                Messages.Message(valid.Reason, MessageTypeDefOf.RejectInput, historical: false);
-                return false;
-            }
-            List<FloatMenuOption> options = GetOptionsForTile(target.Tile).ToList();
-            if (options.Count == 0)
-            {
-                Messages.Message("MessageTransportPodsDestinationIsInvalid".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-                return false;
-            }
-            if (options.Count == 1)
-            {
-                if (!options[0].Disabled)
-                {
-                    options[0].action();
-                    return true;
-                }
-                return false;
-            }
-            Find.WindowStack.Add(new FloatMenu(options));
-            return false;
-        }
-
-        // 和 CompLaunchable.GetTransportersFloatMenuOptionsAt 相同的選項來源（運輸艙版本，不是穿梭機版本），
-        // 但不提供「內容物將遺失」：那會直接殺死持有者。
-        private IEnumerable<FloatMenuOption> GetOptionsForTile(PlanetTile tile)
-        {
-            Pawn pawn = Holder;
-            if (pawn == null)
-            {
-                yield break;
-            }
-            List<IThingHolder> pods = new List<IThingHolder> { new WorldFlightPreviewPods(pawn) };
-            if (TransportersArrivalAction_FormCaravan.CanFormCaravanAt(pods, tile) && !Find.WorldObjects.AnySettlementBaseAt(tile) && !Find.WorldObjects.AnySiteAt(tile))
-            {
-                yield return new FloatMenuOption("FormCaravanHere".Translate(), delegate
-                {
-                    Launch(tile, new TransportersArrivalAction_FormCaravan("MessageTransportPodsArrived"));
-                });
-            }
-            List<WorldObject> worldObjects = Find.WorldObjects.AllWorldObjects;
-            for (int i = 0; i < worldObjects.Count; i++)
-            {
-                if (worldObjects[i].Tile != tile)
-                {
-                    continue;
-                }
-                foreach (FloatMenuOption option in worldObjects[i].GetTransportersFloatMenuOptions(pods, Launch))
-                {
-                    yield return option;
-                }
-            }
-        }
-
-        // ── 起飛 ────────────────────────────────────────────────────
-
-        public void Launch(PlanetTile destinationTile, TransportersArrivalAction arrivalAction)
-        {
-            Pawn pawn = Holder;
-            AcceptanceReport canLaunch = CanLaunchNow(pawn);
-            if (!canLaunch.Accepted)
-            {
-                if (!canLaunch.Reason.NullOrEmpty())
-                {
-                    Messages.Message(canLaunch.Reason, MessageTypeDefOf.RejectInput, historical: false);
-                }
-                return;
-            }
-            int distance = DistanceBetween(OriginTile(pawn), destinationTile);
-            if (distance > MaxDistance(pawn))
-            {
-                Messages.Message("TransportPodDestinationBeyondMaximumRange".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-                return;
-            }
-            if (!pawn.Spawned)
-            {
-                LaunchFromCaravan(pawn, pawn.GetCaravan(), destinationTile, arrivalAction, distance);
-                return;
-            }
             Map map = pawn.Map;
             IntVec3 cell = pawn.Position;
-            Current.Game.CurrentMap = map;
 
             ActiveTransporter activeTransporter = (ActiveTransporter)ThingMaker.MakeThing(parent.def.dropPodActive ?? ThingDefOf.ActiveDropPod);
             activeTransporter.Contents = new ActiveTransporterInfo();
@@ -461,12 +328,6 @@ namespace Fortified
             activeTransporter.Contents.openDelay = 0;
             activeTransporter.Contents.leaveSlag = false;
             activeTransporter.Rotation = pawn.Rotation;
-
-            // 成本在持有者還在地圖上時扣（靈能熵的門檻音效要用到地圖位置）
-            foreach (WorldFlightWorker worker in Props.workers)
-            {
-                worker.PayCost(pawn, parent, distance);
-            }
 
             pawn.DeSpawnOrDeselect();
             if (!activeTransporter.Contents.innerContainer.TryAdd(pawn))
@@ -479,25 +340,21 @@ namespace Fortified
             lastFlightTick = Find.TickManager.TicksGame;
 
             FlyShipLeaving leaving = (FlyShipLeaving)SkyfallerMaker.MakeSkyfaller(Props.skyfallerLeaving, activeTransporter);
-            leaving.groupID = Find.UniqueIDsManager.GetNextTransporterGroupID();
+            leaving.groupID = groupID;
             leaving.destinationTile = destinationTile;
             leaving.arrivalAction = arrivalAction;
             leaving.worldObjectDef = Props.worldObjectDef ?? WorldObjectDefOf.TravellingTransporters;
             GenSpawn.Spawn(leaving, cell, map);
-            CameraJumper.TryHideWorld();
         }
 
-        // 從商隊起飛：沒有地圖可以播起飛動畫，直接和原版 CaravanShuttleUtility.LaunchShuttle 一樣
+        // 從商隊起飛（一次一人）：沒有地圖可以播起飛動畫，直接和原版 CaravanShuttleUtility.LaunchShuttle 一樣
         // 建立 TravellingTransporters；降落時一樣走 dropPodFaller 的演出。
-        private void LaunchFromCaravan(Pawn pawn, Caravan caravan, PlanetTile destinationTile, TransportersArrivalAction arrivalAction, int distance)
+        internal void LaunchFromCaravan(PlanetTile destinationTile, TransportersArrivalAction arrivalAction)
         {
+            Pawn pawn = Holder;
+            Caravan caravan = pawn.GetCaravan();
             Find.WorldTargeter.StopTargeting();
             PlanetTile origin = caravan.Tile;
-
-            foreach (WorldFlightWorker worker in Props.workers)
-            {
-                worker.PayCost(pawn, parent, distance);
-            }
             lastFlightTick = Find.TickManager.TicksGame;
 
             // 隊伍裡還有人能帶貨就把貨留下，只有自己一人時連貨一起帶走
@@ -540,15 +397,55 @@ namespace Fortified
         }
     }
 
+    // 飛行指令。地圖上的版本（groupLaunch）：多選時同一種物品的指令合併成一個，按下去由
+    // ProcessGroupInput 帶著整隊（WorldFlightGroup.ForSelection）一起選目的地；只選一人時就是一人的隊伍。
+    // 商隊上的版本照一般 Command_Action 執行 action（Patch_WorldFlightCaravanGizmos 也會把 action 放進選單）。
+    public class Command_WorldFlight : Command_Action
+    {
+        public readonly CompWorldFlight comp;
+
+        private readonly bool groupLaunch;
+
+        public Command_WorldFlight(CompWorldFlight comp, bool groupLaunch)
+        {
+            this.comp = comp;
+            this.groupLaunch = groupLaunch;
+            // 地圖上的起飛在 ProcessGroupInput 做，不能讓原版再逐一執行每個成員的 action
+            action = groupLaunch ? delegate { } : comp.StartChoosingDestination;
+        }
+
+        public override bool GroupsWith(Gizmo other)
+        {
+            return groupLaunch && other is Command_WorldFlight command && command.groupLaunch && command.comp.parent.def == comp.parent.def;
+        }
+
+        public override bool InheritInteractionsFrom(Gizmo other) => !groupLaunch && base.InheritInteractionsFrom(other);
+
+        public override void ProcessGroupInput(Event ev, List<Gizmo> group)
+        {
+            base.ProcessGroupInput(ev, group);
+            if (!groupLaunch)
+            {
+                return;
+            }
+            Pawn pawn = comp.Holder;
+            if (pawn != null && pawn.Spawned)
+            {
+                // 和指令顯示的航程、能否起飛用同一隊；合併的指令就是這些人的
+                WorldFlightGroup.ForSelection(comp).StartChoosingDestination();
+            }
+        }
+    }
+
     // 選目的地時，原版的選項（組成商隊、拜訪聚落、降落在地圖…）會檢查「運輸艙」裡有沒有可擁有商隊的殖民者。
-    // 持有者此時還在地圖上，不能真的放進容器，所以用一個唯讀的假容器把他列出來。
+    // 飛行者此時還在地圖上，不能真的放進容器，所以用一個唯讀的假容器把他們列出來。
     internal class WorldFlightPreviewPods : IThingHolder
     {
         private readonly PreviewThingOwner owner;
 
-        public WorldFlightPreviewPods(Pawn pawn)
+        public WorldFlightPreviewPods(IEnumerable<Pawn> pawns)
         {
-            owner = new PreviewThingOwner(this, pawn);
+            owner = new PreviewThingOwner(this, pawns);
         }
 
         public IThingHolder ParentHolder => null;
@@ -563,9 +460,9 @@ namespace Fortified
         {
             private readonly List<Thing> things;
 
-            public PreviewThingOwner(IThingHolder holder, Thing thing) : base(holder)
+            public PreviewThingOwner(IThingHolder holder, IEnumerable<Pawn> pawns) : base(holder)
             {
-                things = new List<Thing> { thing };
+                things = new List<Thing>(pawns.Cast<Thing>());
             }
 
             public override int Count => things.Count;
