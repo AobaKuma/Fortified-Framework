@@ -94,5 +94,7 @@
   <!-- CompAlertEffector_ReleaseEntity : {0} count, {1} pawn kind label -->
   <!-- EN: Security response: {0} {1} released! -->
   <FFF_Alert_ReleaseEntity_Triggered>安全反制：{0} 台{1}已被释放。</FFF_Alert_ReleaseEntity_Triggered>
+  <FFF_Alert_AirSupport_Triggered>{0}：已呼叫火力支援！</FFF_Alert_AirSupport_Triggered>
+  <FFF_Alert_RaidWave_Triggered>{0}：已呼叫增援！</FFF_Alert_RaidWave_Triggered>
 
 </LanguageData>

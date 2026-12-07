@@ -410,7 +410,7 @@ namespace Fortified
                     presentation.launchSound?.PlayOneShotOnCamera();
                 }
                 Find.WindowStack.Add(presentation.MakeTakeoffCutscene(origin,
-                    CellRect.FromCellList(footprint).CenterVector3, finish, shipMap, shownCells));
+                    CellRect.FromCellList(shownCells).CenterVector3 - shipOffset.ToVector3(), finish, shipMap, shownCells));
             });
         }
 

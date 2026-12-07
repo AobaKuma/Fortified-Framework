@@ -357,7 +357,7 @@ namespace Fortified
                 {
                     HashSet<IntVec3> shown = new HashSet<IntVec3>(cells);
                     shown.UnionWith(ShipSeparationUtility.OuterAttachmentCells(shipMap, cells));
-                    Vector3 landingCenter = CellRect.FromCellList(cells).CenterVector3 + offset.ToVector3();
+                    Vector3 landingCenter = CellRect.FromCellList(shown).CenterVector3 + offset.ToVector3();
                     show = TransferEnvironment.Presentation(shipMap).MakeLandingCutscene(dest, landingCenter,
                         () => LongEventHandler.QueueLongEvent(() => FinishLanding(ship, shipMap, dest, cells, offset, moved), TransferText.Key("FFF.Transfer.Landing", ship), doAsynchronously: false, null),
                         shipMap, shown);
