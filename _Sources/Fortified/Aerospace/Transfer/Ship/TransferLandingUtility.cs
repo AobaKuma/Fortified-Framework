@@ -345,11 +345,15 @@ namespace Fortified
                 if (ShipRotationMath.Normalize(turns) != 0)
                 {
                     List<IntVec3> hull = HullCells(shipMap);
-                    if (ShipRotationUtility.Rotate(shipMap, hull, ShipRotationMath.Pivot(hull), turns) == null)
+                    IntVec3 pivot = ShipRotationMath.Pivot(hull);
+                    // 轉過去會出界時整體平移回地圖內；offset 是對著選位預覽（只轉不平移）算的，扣掉平移量
+                    if (!ShipRotationUtility.FitShift(shipMap, LandingCells(shipMap), pivot, turns, out IntVec3 shift)
+                        || ShipRotationUtility.Rotate(shipMap, hull, pivot, turns, shift) == null)
                     {
                         Messages.Message(TransferText.Key("FFF.Transfer.Land.CannotRotate", ship).Translate(), ship, MessageTypeDefOf.RejectInput, historical: false);
                         return;
                     }
+                    offset -= shift;
                 }
                 HashSet<IntVec3> cells = new HashSet<IntVec3>(HullCells(shipMap));
                 TransferLandingCutscene show = null;
@@ -552,12 +556,8 @@ namespace Fortified
             {
                 return;
             }
-            Thing blocker = ShipRotationUtility.Blocker(ship.Map, hullCells, turns);
-            if (blocker != null)
-            {
-                rotationBlock = TransferText.Key("FFF.Transfer.Land.CannotTurn", ship).Translate(blocker.LabelCap, blocker.def.size.x, blocker.def.size.z);
-            }
-            else if (ShipRotationMath.RotateCells(hullCells, pivot, turns).Any(c => !c.InBounds(ship.Map)))
+            // 比照原版逆重船任何東西都轉得過去；出界由 Land 平移處理，只有地圖放不下轉過的船體才擋
+            if (!ShipRotationUtility.FitShift(ship.Map, baseCells, pivot, turns, out _))
             {
                 rotationBlock = TransferText.Key("FFF.Transfer.Land.CannotRotate", ship).Translate();
             }

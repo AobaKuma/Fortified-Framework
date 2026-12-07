@@ -469,7 +469,6 @@
   <!-- EN: The ship will land at the nearest open spot. -->
   <FFF.Transfer.Land.WillMove>船會降落在最近的空位。</FFF.Transfer.Land.WillMove>
   <FFF.Transfer.Land.RotateHint>{0}／{1}：旋轉</FFF.Transfer.Land.RotateHint>
-  <FFF.Transfer.Land.CannotTurn>{0}（{1}×{2}）無法直角旋轉，此船只能轉 180°。</FFF.Transfer.Land.CannotTurn>
   <FFF.Transfer.Land.CannotRotate>船不能轉成這個方向。</FFF.Transfer.Land.CannotRotate>
   <!-- EN: Land at {0} -->
   <FFF.Transfer.Land.Gizmo>降落到{0}</FFF.Transfer.Land.Gizmo>

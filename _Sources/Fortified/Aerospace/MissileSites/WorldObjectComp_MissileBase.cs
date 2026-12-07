@@ -314,7 +314,8 @@ namespace Fortified
                     config,
                     parent.Faction,
                     worldObjectDef: Props.incomingWorldObjectDef,
-                    target: target);
+                    target: target,
+                    maxRange: Props.range);
                 budget -= tracks;
                 count++;
             }

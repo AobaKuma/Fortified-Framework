@@ -820,7 +820,8 @@ namespace Fortified
                     cfg,
                     source.Faction,
                     worldObjectDef: wc?.Props.incomingWorldObjectDef,
-                    target: target);
+                    target: target,
+                    maxRange: range);
 
                 if (wo != null)
                 {
@@ -896,7 +897,7 @@ namespace Fortified
                 if (launchDef == null) continue;
                 MapParent target = MissileDoctrine.Choose(source, source.Faction, cfg, targets);
                 WorldObject_IncomingMissile wo = IncomingMissileUtility.Make(source.Tile, target.Tile, cfg, source.Faction,
-                    worldObjectDef: wc?.Props.incomingWorldObjectDef, target: target);
+                    worldObjectDef: wc?.Props.incomingWorldObjectDef, target: target, maxRange: range);
                 if (wo == null) continue;
                 silo.NpcUnload();
                 silo.Notify_LaunchedExternally(now);

@@ -51,7 +51,7 @@ namespace Fortified
         public MirvRole mirvRole = MirvRole.None;
         /// <summary>子彈沿用母彈的世界速度倍率（RV／誘餌必須與母彈同速，否則 ETA 一眼識破）；≤0 = 依自己的設定。</summary>
         private float inheritedSpeedFactor = -1f;
-        /// <summary>子彈沿用母彈的射程上限（終端更新的射程檢查用）；-1 = 依自己的設定。</summary>
+        /// <summary>射程上限（終端更新的射程檢查用）：子彈沿用母彈的上限，發射方也可用 <see cref="LimitRange"/> 收緊；-1 = 依自己的設定。</summary>
         private int inheritedRange = -1;
         /// <summary>誘餌沿用母彈的終端更新次數（沒有導引也要跟著目標改飛，否則立刻露餡）；-1 = 依自己的設定。</summary>
         private int inheritedTerminalUpdates = -1;
@@ -63,6 +63,17 @@ namespace Fortified
         public float EffectiveSpeedFactor => inheritedSpeedFactor > 0f ? inheritedSpeedFactor : (config?.WorldSpeedFactor ?? 1f);
         /// <summary>實際使用的射程上限（0 = 不限）。</summary>
         public int EffectiveRange => inheritedRange >= 0 ? inheritedRange : (config != null ? config.Range : 0);
+
+        /// <summary>
+        /// 把整段航程（含終端更新改飛）限制在 <paramref name="maxRange"/> 地表格內，例如 NPC 導彈陣地的射程：
+        /// 否則導引彈會一路追著移動中的目標飛到彈體燃料耗盡，遠超陣地射程。≤ 0 不改變。
+        /// </summary>
+        public void LimitRange(int maxRange)
+        {
+            if (maxRange <= 0) { return; }
+            int current = EffectiveRange;
+            inheritedRange = current > 0 ? Mathf.Min(current, maxRange) : maxRange;
+        }
         private float BaseAngularSpeed => MissileWorldMotion.BaseAngularSpeed * EffectiveSpeedFactor;
 
         // ---- 飛彈行為（Fortified.MissileBehavior）----
