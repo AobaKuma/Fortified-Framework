@@ -33,6 +33,23 @@ namespace Fortified
         private float entryHeading;
         private bool scatterApplied;
 
+        private IntVec3 seekCenter = IntVec3.Invalid;
+        private float seekRadius;
+
+        /// <summary>
+        /// 導引頭的搜尋區域（單兵發射的本圖再入）：盤旋重找、末端重鎖與盤旋用完的後備落點都限制在這裡。
+        /// 沒有設定（世界打擊抵達）時全圖搜尋。
+        /// </summary>
+        public MissileSeekArea SeekArea
+        {
+            get => new MissileSeekArea(seekCenter, seekRadius);
+            set
+            {
+                seekCenter = value.center;
+                seekRadius = value.radius;
+            }
+        }
+
         public MissileConfig Config { get => config; set => config = value; }
         public Faction Attacker { get => attacker; set => attacker = value; }
         public bool BvrHandled { get => bvrHandled; set => bvrHandled = value; }
@@ -214,6 +231,8 @@ namespace Fortified
             Scribe_Values.Look(ref hasEntryHeading, "hasEntryHeading", false);
             Scribe_Values.Look(ref entryHeading, "entryHeading", 0f);
             Scribe_Values.Look(ref scatterApplied, "scatterApplied", false);
+            Scribe_Values.Look(ref seekCenter, "seekCenter", IntVec3.Invalid);
+            Scribe_Values.Look(ref seekRadius, "seekRadius", 0f);
         }
     }
 }

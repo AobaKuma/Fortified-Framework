@@ -225,6 +225,7 @@
   <FFF.ManPortableSAM.TargetLost>The target is gone or already engaged by another interceptor.</FFF.ManPortableSAM.TargetLost>
   <FFF.ManPortableSAM.TargetOption>{0} (arrives in {1}, hit chance {2})</FFF.ManPortableSAM.TargetOption>
   <FFF.ManPortableSAM.CannotIntercept>The next round loaded is a {0}, which cannot intercept. Fire it at a ground target first.</FFF.ManPortableSAM.CannotIntercept>
+  <FFF.ManPortableSAM.ThickRoof>Cannot launch a loitering munition from under a thick rock roof.</FFF.ManPortableSAM.ThickRoof>
   <FFF.TurretGun.Engaging>Engaging: {0}</FFF.TurretGun.Engaging>
   <FFF.TurretGun.TooClose>Target is too close: minimum range is {0} cells.</FFF.TurretGun.TooClose>
   <FFF.TurretGun.OutOfRange>Target is out of range: maximum range is {0} cells.</FFF.TurretGun.OutOfRange>

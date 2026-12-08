@@ -494,7 +494,8 @@ namespace Fortified
                 if (guidance == null || !guidance.CanRetargetInTerminal || !target.position.IsValid) { continue; }
 
                 if (!GuidanceType.TryPickTarget(config, map, missile.Attacker, out IntVec3 aim,
-                        claim: true, claimKey: TerminalClaimKey.For(missile.Attacker))) { continue; }
+                        claim: true, claimKey: TerminalClaimKey.For(missile.Attacker),
+                        area: MissileAirDefenseUtility.SeekAreaOf(missile))) { continue; }
                 if (!TerminalTiming.WithinShift(target.position, aim, tuning.terminalRetargetMaxShiftCells)) { continue; }
 
                 IntVec3 old = target.position;
@@ -562,7 +563,8 @@ namespace Fortified
                 return;
             }
 
-            if (!GuidanceType.TryPickTarget(config, map, missile.Attacker, out IntVec3 cell, claim: true)) { return; }
+            if (!GuidanceType.TryPickTarget(config, map, missile.Attacker, out IntVec3 cell, claim: true,
+                    area: MissileAirDefenseUtility.SeekAreaOf(missile))) { return; }
 
             target.position = MissileImpactUtility.ScatterCell(config, cell, map);
             target.terminalRetargeted = true; // 剛鎖定的俯衝點不再被末端重鎖改掉。
@@ -583,7 +585,8 @@ namespace Fortified
 
             AirDefenseTarget target = wave.targets[0];
             Faction attacker = target.Missile?.Attacker;
-            IntVec3 cell = GuidanceType.InertialTarget(map, attacker);
+            // 本圖再入的導彈落回射手指定點；其餘照舊用慣性落點。
+            IntVec3 cell = GuidanceType.FallbackCell(map, attacker, MissileAirDefenseUtility.SeekAreaOf(target.Missile));
             target.position = MissileImpactUtility.ScatterCell(target.Missile?.Config, cell, map);
             target.terminalRetargeted = true; // 盤旋全程都沒有目標：慣性俯衝，不再重鎖。
             if (Prefs.DevMode)

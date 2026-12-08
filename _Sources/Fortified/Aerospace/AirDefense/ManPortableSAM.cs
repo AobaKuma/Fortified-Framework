@@ -412,6 +412,12 @@ namespace Fortified
     public class VerbProperties_ManPortableMissile : VerbProperties
     {
         public ThingDef ammoDef;
+
+        /// <summary>本圖再入（<see cref="Verb_LaunchManPortableLoiter"/>）：導引頭只在指定點周圍這個半徑（格）內找目標。</summary>
+        public float seekRadius = 12f;
+
+        /// <summary>本圖再入：升空彈離開畫面後，再過多少 tick 再入。</summary>
+        public int reentryDelayTicks = 90;
     }
 
     /// <summary>
@@ -430,6 +436,72 @@ namespace Fortified
         }
 
         public override bool Available() => base.Available() && MatchesLoadedAmmo;
+    }
+
+    /// <summary>
+    /// 單兵發射的巡飛彈（DMSE docs/軍刀單兵發射_升空再入計畫.md）：不直射投射物，改從射手位置垂直升空，
+    /// <see cref="VerbProperties_ManPortableMissile.reentryDelayTicks"/> 後在指定點附近落回本圖；
+    /// 導引頭只在 <see cref="VerbProperties_ManPortableMissile.seekRadius"/> 內找目標，找到就進入 BVR 末端俯衝，
+    /// 找不到就盤旋（盤旋飛控），盤旋用完落在指定點。
+    /// 下一發彈藥的彈體沒有升空彈或落地導彈 def 時，照原版射出 defaultProjectile。射手在厚岩頂下不能發射。
+    /// </summary>
+    public class Verb_LaunchManPortableLoiter : Verb_LaunchManPortableMissile
+    {
+        private VerbProperties_ManPortableMissile Props => verbProps as VerbProperties_ManPortableMissile;
+
+        private CompManPortableSAM Launcher => DirectOwner as CompManPortableSAM;
+
+        private bool UnderThickRoof => caster != null && caster.Spawned && MissileImpactUtility.UnderThickRoof(caster.Position, caster.Map);
+
+        public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
+        {
+            if (UnderThickRoof)
+            {
+                if (showMessages)
+                {
+                    Messages.Message("FFF.ManPortableSAM.ThickRoof".Translate(), caster, MessageTypeDefOf.RejectInput, false);
+                }
+                return false;
+            }
+            return base.ValidateTarget(target, showMessages);
+        }
+
+        protected override bool TryCastShot()
+        {
+            CompManPortableSAM launcher = Launcher;
+            MissileConfig config = launcher?.NextConfig;
+            MissileBodyDef body = config?.body;
+            if (body?.launchProjectile == null || body.incomingSkyfaller == null || !caster.Spawned)
+            {
+                return base.TryCastShot();
+            }
+            if (UnderThickRoof) { return false; }
+            Map map = caster.Map;
+            IntVec3 aim = currentTarget.Cell;
+            if (!aim.IsValid || !aim.InBounds(map)) { return false; }
+
+            MapComponent_MissileLaunchQueue.Launch(map, new PendingMissileLaunch
+            {
+                def = body.launchProjectile,
+                cell = caster.Position,
+                rotation = caster.Rotation,
+                launcher = caster,
+                reentry = new LocalReentry
+                {
+                    config = config,
+                    incomingDef = body.incomingSkyfaller,
+                    aimCell = aim,
+                    seekRadius = Props?.seekRadius ?? 12f,
+                    origin = caster.Position,
+                    faction = caster.Faction,
+                    launcher = caster,
+                    delayTicks = Props?.reentryDelayTicks ?? 90,
+                },
+            });
+            // 原版 Verb_LaunchProjectile 在發射時扣一發；這裡不走原版，自己扣（同時彈出這一發的裝配設定）。
+            launcher.UsedOnce();
+            return true;
+        }
     }
 
     /// <summary>原版「裝填」選單只認 ammoDef；為 <see cref="CompProperties_ManPortableSAM.extraAmmoDefs"/> 補上右鍵裝填選項。</summary>

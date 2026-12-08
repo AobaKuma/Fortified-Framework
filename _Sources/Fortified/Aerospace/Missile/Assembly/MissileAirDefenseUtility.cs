@@ -68,6 +68,10 @@ namespace Fortified
             return true;
         }
 
+        /// <summary>導彈的導引頭搜尋區域（只有本圖再入的 <see cref="Projectile_MissileIncoming"/> 會有）。</summary>
+        public static MissileSeekArea SeekAreaOf(IIncomingMissile missile)
+            => missile is Projectile_MissileIncoming p ? p.SeekArea : MissileSeekArea.None;
+
         /// <summary>
         /// 負責攔截此導彈的防禦方：世界層已結算的導彈只找有末端武器的敵對陣營（能接戰的 CIWS，或註冊的
         /// <see cref="IMapAirEffector"/>），其餘找感測器。

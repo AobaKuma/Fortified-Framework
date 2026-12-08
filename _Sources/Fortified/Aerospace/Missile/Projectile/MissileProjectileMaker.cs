@@ -53,6 +53,24 @@ namespace Fortified
             return null;
         }
 
+        /// <summary>
+        /// 本圖再入：生成垂直升空的導彈（不給方位，升空後在畫面上消失），離場後經
+        /// <see cref="MapComponent_LocalReentry"/> 落回同一張地圖。
+        /// </summary>
+        public static Thing LaunchLocalReentry(ThingDef def, IntVec3 cell, Map map, Rot4 rotation, Thing launcher, LocalReentry reentry)
+        {
+            if (IsMissileProjectile(def))
+            {
+                Projectile_MissileLaunch missile = (Projectile_MissileLaunch)SpawnAscent(def, cell, map, rotation, launcher);
+                missile.reentry = reentry;
+                return missile;
+            }
+            // 不是發射 Projectile 的 def：不畫升空，直接排入再入。
+            ReportBadLaunchDef(def);
+            MapComponent_LocalReentry.Schedule(map, reentry);
+            return null;
+        }
+
         /// <summary>升空 def 必須是 <see cref="Projectile_MissileLaunch"/>（或子類）；給各發射器 CompProperties 的 ConfigErrors 用。</summary>
         public static string LaunchDefError(ThingDef def, string field)
             => def == null || IsMissileProjectile(def) ? null

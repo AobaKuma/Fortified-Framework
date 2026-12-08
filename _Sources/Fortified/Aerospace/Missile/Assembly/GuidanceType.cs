@@ -109,7 +109,7 @@ namespace Fortified
         /// 讓同一攻擊方不同型別的導引頭也互相避開。
         /// </param>
         public static bool TryPickTarget(MissileConfig config, Map map, Faction attacker, out IntVec3 cell, bool claim = false,
-            IMissileTrack track = null, float? approachHeading = null, object claimKey = null)
+            IMissileTrack track = null, float? approachHeading = null, object claimKey = null, MissileSeekArea area = default)
         {
             cell = IntVec3.Invalid;
             GuidanceType guidance = config?.TargetingGuidance;
@@ -124,10 +124,12 @@ namespace Fortified
                 ApproachHeading = approachHeading,
                 Track = track,
                 ClaimKey = claim ? (claimKey ?? guidance.GetType()) : null,
+                Area = area,
             };
             IntVec3 result = guidance.PickTarget(context);
             foreach (MissileBehaviorProps behavior in config.BehaviorProps) { behavior.ModifySeekResult(context, ref result); }
-            if (result.IsValid && result.InBounds(map))
+            // 有搜尋區域時，區域外的結果視同沒有目標（第三方導引頭不必自己檢查區域）。
+            if (result.IsValid && result.InBounds(map) && area.Contains(result))
             {
                 cell = result;
                 return true;
@@ -141,22 +143,26 @@ namespace Fortified
         /// 其餘情況直接回退慣性（與 <see cref="PickCell"/> 相同）。
         /// </summary>
         public static IntVec3 ArrivalCell(MissileConfig config, Map map, Faction attacker, out bool loiter,
-            IMissileTrack track = null, float? approachHeading = null)
+            IMissileTrack track = null, float? approachHeading = null, MissileSeekArea area = default)
         {
             loiter = false;
-            if (TryPickTarget(config, map, attacker, out IntVec3 cell, claim: true, track: track, approachHeading: approachHeading)) { return cell; }
+            if (TryPickTarget(config, map, attacker, out IntVec3 cell, claim: true, track: track, approachHeading: approachHeading, area: area)) { return cell; }
             if (config != null && config.LoiterTicks > 0) { loiter = true; }
-            return InertialTarget(map, attacker);
+            return FallbackCell(map, attacker, area);
         }
+
+        /// <summary>導引頭沒有目標時的後備落點：有搜尋區域時為區域中心（射手指定點），否則為慣性落點。</summary>
+        public static IntVec3 FallbackCell(Map map, Faction attacker, MissileSeekArea area)
+            => area.IsValid && area.center.InBounds(map) ? area.center : InertialTarget(map, attacker);
 
         // ---- 共用：厚岩頂 ----
 
         /// <summary>
-        /// 導引頭可否以該格為落點：能穿透厚岩頂，或該格不在厚岩頂下
+        /// 導引頭可否以該格為落點：在搜尋區域內（<see cref="MissileSeekContext.Area"/>），且能穿透厚岩頂，或該格不在厚岩頂下
         /// （不能穿透時打上去只會在岩層表面引爆，所以不鎖定）。
         /// </summary>
         public static bool Strikable(MissileSeekContext context, IntVec3 cell)
-            => context.CanPenetrateThickRoof || !MissileImpactUtility.UnderThickRoof(cell, context.Map);
+            => context.InArea(cell) && (context.CanPenetrateThickRoof || !MissileImpactUtility.UnderThickRoof(cell, context.Map));
 
         /// <summary>
         /// 對物件的瞄準格：<see cref="Thing.Position"/> 可打時用它，否則用占地中任一不在厚岩頂下的格
@@ -384,7 +390,7 @@ namespace Fortified
 
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
-            return InertialTarget(context.Map, context.Attacker);
+            return FallbackCell(context.Map, context.Attacker, context.Area);
         }
     }
 
@@ -551,7 +557,7 @@ namespace Fortified
 
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
-            return InertialTarget(context.Map, context.Attacker);
+            return FallbackCell(context.Map, context.Attacker, context.Area);
         }
     }
 
@@ -584,7 +590,7 @@ namespace Fortified
 
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
-            return InertialTarget(context.Map, context.Attacker);
+            return FallbackCell(context.Map, context.Attacker, context.Area);
         }
     }
 

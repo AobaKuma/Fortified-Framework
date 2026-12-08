@@ -194,7 +194,7 @@ namespace Fortified
             if (f.reversed)
             {
                 // 升空：沿用舊 ScorerProjectile / InterceptProjectile 的覆寫——曲線只在東/西朝向生效。
-                extraRotation = MissileDepartureKinematics.AscentCurveOffset(f, Rotation, t, ref drawLoc);
+                extraRotation = MissileDepartureKinematics.AscentCurveOffset(f, angle, t, ref drawLoc);
                 extraRotation += angle - Rotation.AsAngle;
                 return;
             }
@@ -310,7 +310,7 @@ namespace Fortified
                     if (hasDepartureHeading)
                     {
                         Vector3 center = AscentCenter;
-                        Vector3 pose = MissileDepartureKinematics.AscentPose(f, center, Rotation, ticksToImpact, angle, LeaveMapAfterTicks, out float nose);
+                        Vector3 pose = MissileDepartureKinematics.AscentPose(f, center, ticksToImpact, angle, LeaveMapAfterTicks, out float nose);
                         if (MissileDepartureKinematics.ShouldHandoff(f, ticksToImpact, LeaveMapAfterTicks, pose, center))
                         {
                             cruise = MissileDepartureKinematics.BeginCruise(f, departureHeading, pose, previousPose, nose, ticksToImpact, LeaveMapAfterTicks);

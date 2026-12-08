@@ -26,6 +26,9 @@ namespace Fortified
         // 對地離場
         public WorldObject worldObject;
 
+        /// <summary>本圖再入（單兵發射的巡飛彈）：垂直升空後落回同一張地圖。</summary>
+        public LocalReentry reentry;
+
         // 攔截
         public bool interceptor;
         public int targetId = -1;
@@ -65,6 +68,7 @@ namespace Fortified
             Scribe_References.Look(ref launcher, "launcher");
             Scribe_Values.Look(ref launcherLost, "launcherLost", false);
             Scribe_Deep.Look(ref worldObject, "worldObject");
+            Scribe_Deep.Look(ref reentry, "reentry");
             Scribe_Values.Look(ref interceptor, "interceptor", false);
             Scribe_Values.Look(ref targetId, "targetId", -1);
             Scribe_Values.Look(ref hitChance, "hitChance", 0f);
@@ -201,6 +205,10 @@ namespace Fortified
                 if (!launch.interceptor) { CompSiloHatch.For(building)?.Notify_LaunchSpawned(); }
             }
             IntVec3 cell = launch.cell.InBounds(map) ? launch.cell : launch.cell.ClampInsideMap(map);
+            if (launch.reentry != null)
+            {
+                return MissileProjectileMaker.LaunchLocalReentry(launch.def, cell, map, launch.rotation, launcher, launch.reentry);
+            }
             return launch.interceptor
                 ? MissileProjectileMaker.LaunchInterceptor(launch.def, cell, map, launch.rotation, launcher, launch.targetId, launch.hitChance,
                     launch.Heading, launch.hasLaunchAngle ? launch.launchAngle : (float?)null,

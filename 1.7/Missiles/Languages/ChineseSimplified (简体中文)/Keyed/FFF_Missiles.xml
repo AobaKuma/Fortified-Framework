@@ -456,6 +456,7 @@
   <FFF.ManPortableSAM.TargetOption>{0}（{1}后抵达，命中率 {2}）</FFF.ManPortableSAM.TargetOption>
   <!-- EN: The next round loaded is a {0}, which cannot intercept. Fire it at a ground target first. -->
   <FFF.ManPortableSAM.CannotIntercept>下一发装填的是{0}，无法用于拦截。请先对地面目标发射。</FFF.ManPortableSAM.CannotIntercept>
+  <FFF.ManPortableSAM.ThickRoof>在厚岩顶下无法发射巡飞弹。</FFF.ManPortableSAM.ThickRoof>
   <!-- EN: Engaging: {0} -->
   <FFF.TurretGun.Engaging>交战中：{0}</FFF.TurretGun.Engaging>
   <!-- EN: Target is too close: minimum range is {0} cells. -->
