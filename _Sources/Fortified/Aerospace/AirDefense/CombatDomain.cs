@@ -30,7 +30,8 @@ namespace Fortified
         {
             if (payload == null) { return CombatDomainDefOf.Air; }
             MissileConfig config = (payload as IIncomingMissile)?.Config;
-            AirTargetExtension props = payload.def?.GetModExtension<AirTargetExtension>();
+            AirTargetExtension props = AirPayloadAdapters.For(payload)?.TargetProps(payload)
+                ?? payload.def?.GetModExtension<AirTargetExtension>();
             if (config?.body != null) { return Resolve(config.body.domain); }
             if (props != null) { return Resolve(props.domain); }
             // 空投艙的 skyfaller 沒有屬性時，看艙裡的東西（例如其他 mod 的突擊艇建築）。

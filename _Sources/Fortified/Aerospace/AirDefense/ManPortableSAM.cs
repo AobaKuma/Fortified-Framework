@@ -36,6 +36,13 @@ namespace Fortified
         /// <summary>只接戰剩餘時間不超過此值的目標（ticks）。</summary>
         public int maxEtaTicks = 2400;
 
+        /// <summary>
+        /// 末端窗口（ticks）：已結束世界層飛行、正在俯衝的來襲導彈，原本只有 CIWS 能接戰（沒有 CIWS 就直接落地）。
+        /// 地圖上有玩家裝備者能接戰時，裝備者的陣營也算末端防禦方，波次至少保留這麼久，讓裝備者來得及瞄準與發射。
+        /// 要大於 aimTicks 加上攔截彈飛出地圖的時間。
+        /// </summary>
+        public int terminalWindowTicks = 600;
+
         /// <summary>導引頭參數：沿用火控雷達的命中率公式（隱身對衝、速度懲罰、導引時間）。</summary>
         public CompProperties_FireControlRadar seeker;
 
@@ -137,6 +144,33 @@ namespace Fortified
                     }
                 }
                 return Props.ammoDef;
+            }
+        }
+
+        /// <summary>
+        /// 能擔任末端防禦方：裝備者是玩家控制、在地圖上、沒倒下，且下一發能防空（冷卻中也算）。
+        /// 只算玩家：NPC 不會使用發射具，算進去只會讓來襲導彈晚一點落地。
+        /// </summary>
+        public bool ReadyForTerminalDefense
+        {
+            get
+            {
+                Pawn pawn = Wearer;
+                return pawn != null && pawn.Spawned && !pawn.Downed && pawn.IsColonistPlayerControlled
+                    && Props.interceptorSkyfaller != null && RemainingCharges > 0
+                    && MissileRoleExtension.RoleOf(NextAmmoDef) != MissileRole.Strike;
+            }
+        }
+
+        /// <summary>地圖上能擔任末端防禦方的單兵發射具（<see cref="ReadyForTerminalDefense"/>）。</summary>
+        public static IEnumerable<CompManPortableSAM> TerminalDefendersOn(Map map)
+        {
+            if (map == null) { yield break; }
+            IReadOnlyList<Pawn> pawns = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                CompManPortableSAM comp = WornBy(pawns[i]);
+                if (comp != null && comp.ReadyForTerminalDefense) { yield return comp; }
             }
         }
 

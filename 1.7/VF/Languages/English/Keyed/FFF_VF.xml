@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Vehicle Framework compatibility (FortifiedVF) -->
+  <FFF.VF.AerialVehicleHit>{0} was hit by {1}'s air defense but is still flying.</FFF.VF.AerialVehicleHit>
+  <FFF.VF.AerialVehicleDestroyed>{0} was shot down by {1}'s air defense.</FFF.VF.AerialVehicleDestroyed>
+  <FFF.VF.ShotDownReason>Shot down by {0}'s air defense.</FFF.VF.ShotDownReason>
+  <FFF.VF.LaunchAirspaceWarning>Route crosses restricted airspace and will be engaged in flight:\n{0}</FFF.VF.LaunchAirspaceWarning>
+  <FFF.VF.VehicleLandingIntercepted>{0} was hit by air defense while landing and is crashing.</FFF.VF.VehicleLandingIntercepted>
+</LanguageData>

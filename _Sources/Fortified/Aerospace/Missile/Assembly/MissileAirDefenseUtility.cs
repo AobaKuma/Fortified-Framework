@@ -83,7 +83,9 @@ namespace Fortified
             IEnumerable<Faction> ciws = comp.ciwsTurrets.Where(c => c.CanEngage).Select(c => c.parent.Faction);
             IEnumerable<Faction> registered = comp.map.GetComponent<MapComponent_AirEffectors>()?.MapEffectors
                 .Where(e => e.Source != null && e.Source.Spawned).Select(e => e.Source.Faction) ?? Enumerable.Empty<Faction>();
-            return ciws.Concat(registered).Where(f => f != null && f.HostileTo(missile.Attacker))
+            // 單兵防空發射具（刺針）：裝備者可手動射擊正在俯衝的導彈，不需要 CIWS。
+            IEnumerable<Faction> manPortable = CompManPortableSAM.TerminalDefendersOn(comp.map).Select(c => c.Wearer.Faction);
+            return ciws.Concat(registered).Concat(manPortable).Where(f => f != null && f.HostileTo(missile.Attacker))
                 .OrderByDescending(f => f.IsPlayer).FirstOrDefault();
         }
     }

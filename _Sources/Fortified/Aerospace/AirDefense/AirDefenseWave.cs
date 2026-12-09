@@ -120,8 +120,7 @@ namespace Fortified
             this.skyfaller = new ThingOwner<Thing>(this);
             this.skyfaller.TryAdd(faller);
 
-            AirTargetExtension tp = (faller != null && faller.def != null
-                ? faller.def.GetModExtension<AirTargetExtension>() : null) ?? AirTargetExtension.Default;
+            AirTargetExtension tp = AirTargetExtension.Of(faller);
             this.stealthLevel = tp.stealthLevel;
             this.speed = tp.speed;
             this.altitude = tp.altitude;
@@ -141,6 +140,8 @@ namespace Fortified
         public string DisplayLabel(int ticksToImpact)
         {
             Thing payload = Payload;
+            string adapted = AirPayloadAdapters.For(payload)?.Label(payload);
+            if (!adapted.NullOrEmpty()) { return adapted; }
             Thing inner = (payload as Skyfaller)?.innerContainer.FirstOrDefault();
             if ((inner ?? payload) is IAirContactLabel custom)
             {
@@ -161,11 +162,20 @@ namespace Fortified
         {
             get
             {
+                Thing payload = Payload;
+                IAirPayloadAdapter adapter = AirPayloadAdapters.For(payload);
+                if (adapter != null) { return adapter.PawnsAboard(payload).Where(p => p != null).ToList(); }
                 Skyfaller f = Skyfaller;
                 if (f == null || !f.innerContainer.Any) { return new List<Pawn>(); }
                 return AirDefenseDetectionUtility.PawnsIn(f.innerContainer.First()).ToList();
             }
         }
+
+        /// <summary>
+        /// true = 正在把未被攔截的來襲物放回地圖（<see cref="Resolve"/>）。在生成時攔截來襲物的補丁（例如 FortifiedVF 攔 VF 的
+        /// GenSpawn）看到它要放行，否則同一個來襲物會被再次收起。
+        /// </summary>
+        public static bool Releasing { get; private set; }
 
         /// <summary>未被攔截：讓持有的來襲物在落點重新生成並開始墜落。</summary>
         public void Resolve(AirDefenseWave wave)
@@ -173,7 +183,18 @@ namespace Fortified
             Thing f = Payload;
             if (f == null || map == null) { return; }
 
-            if (skyfaller.TryDrop(f, position, map, ThingPlaceMode.Direct, out Thing dropped))
+            bool placed;
+            Thing dropped;
+            Releasing = true;
+            try
+            {
+                placed = skyfaller.TryDrop(f, position, map, ThingPlaceMode.Direct, out dropped);
+            }
+            finally
+            {
+                Releasing = false;
+            }
+            if (placed)
             {
                 if (wave != null && wave.lord != null
                     && dropped is Skyfaller sf && sf.innerContainer.Any
@@ -196,6 +217,10 @@ namespace Fortified
         /// <inheritdoc cref="SpawnDebris(Map)"/>
         public void SpawnDebris(Map map, IntVec3 debrisCell)
         {
+            if (map != null && AirPayloadAdapters.For(Payload)?.TryResolveIntercept(this, map, debrisCell) == true)
+            {
+                return;
+            }
             if (Skyfaller?.innerContainer.FirstOrDefault() is IInterceptResolver resolver && resolver.TryResolveIntercept(this, map, debrisCell))
             {
                 return;
@@ -248,6 +273,11 @@ namespace Fortified
         /// <summary>清掉持有的來襲物（攔截成功、不落地、不留殘骸）。</summary>
         public void Discard()
         {
+            // 轉接器的來襲物（例如 VF 載具）被攔截也要有收場（墜毀），不能憑空消失。
+            if (map != null && AirPayloadAdapters.For(Payload)?.TryResolveIntercept(this, map, IntVec3.Invalid) == true)
+            {
+                return;
+            }
             HandleInterceptedPawns();
             TransportShip ship = Skyfaller?.innerContainer.FirstOrDefault().TryGetComp<CompShuttle>()?.shipParent;
             if (skyfaller != null)

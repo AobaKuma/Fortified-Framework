@@ -69,6 +69,23 @@ namespace Fortified
         /// </summary>
         public virtual bool CanRetargetInTerminal => false;
 
+        /// <summary>
+        /// 是否鎖定目標本身（DMSE docs/軍刀單兵發射_升空再入計畫.md §9）：true 時，選好落點後鎖定該格上的 pawn，
+        /// BVR 窗口內與可見飛行中跟著它移動（<see cref="MissileTargetTracking"/>）。預設 false（只選格）。
+        /// </summary>
+        public virtual bool LocksOnTarget => false;
+
+        /// <summary>
+        /// 鎖定中的目標還能不能追：活著、仍與攻擊方敵對的 pawn，且不在打不穿的厚岩頂下。
+        /// 不看搜尋區域（區域只限制選目標，鎖上之後目標跑出區域也繼續追）。
+        /// </summary>
+        public virtual bool CanKeepLock(MissileSeekContext context, Thing target)
+        {
+            if (!(target is Pawn pawn) || pawn.Dead || !pawn.Spawned || pawn.Map != context.Map) { return false; }
+            if (!IsHostileTarget(pawn.Faction, context.Attacker)) { return false; }
+            return context.CanPenetrateThickRoof || !MissileImpactUtility.UnderThickRoof(pawn.Position, context.Map);
+        }
+
         /// <summary>資訊卡用的選目標機制說明；null = 不顯示。</summary>
         public virtual string MechanismDescription => null;
 
@@ -611,7 +628,16 @@ namespace Fortified
     // ============================================================
     public class GuidanceType_Imaging : GuidanceType
     {
+        /// <summary>鎖定選中的敵人並追蹤它（移動目標）；false = 只打選目標當下的格。</summary>
+        public bool trackTarget = true;
+
         public override bool CanRetargetInTerminal => true;
+
+        public override bool LocksOnTarget => trackTarget;
+
+        /// <summary>影像尋標頭看不到屋頂下的目標：對方躲進屋頂下就失去鎖定。</summary>
+        public override bool CanKeepLock(MissileSeekContext context, Thing target)
+            => base.CanKeepLock(context, target) && !context.Map.roofGrid.Roofed(target.Position);
 
         public override string MechanismDescription => "FFF.Card.Guidance.Imaging".Translate();
 

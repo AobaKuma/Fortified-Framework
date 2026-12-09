@@ -231,7 +231,7 @@ namespace Fortified
 
         /// <summary>目標的末端攔截倍率（<see cref="AirTargetExtension.terminalInterceptFactor"/>）；空投艙等沒有擴充的目標為 1。</summary>
         public static float TargetFactor(Thing payload)
-            => Mathf.Max(0f, (payload?.def?.GetModExtension<AirTargetExtension>() ?? AirTargetExtension.Default).terminalInterceptFactor);
+            => Mathf.Max(0f, AirTargetExtension.Of(payload).terminalInterceptFactor);
 
         /// <summary>
         /// 修正鏈之後的最終命中率：乘上目標倍率（彈道導彈極難被迫近防禦擊落）與模組設定的整體倍率，夾在 0~1。

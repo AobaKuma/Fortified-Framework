@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Vehicle Framework 兼容层（FortifiedVF） -->
+  <FFF.VF.AerialVehicleHit>{0}被{1}的防空火力命中，但仍在飞行。</FFF.VF.AerialVehicleHit>
+  <FFF.VF.AerialVehicleDestroyed>{0}已被{1}的防空火力击落。</FFF.VF.AerialVehicleDestroyed>
+  <FFF.VF.ShotDownReason>遭{0}的防空火力击落。</FFF.VF.ShotDownReason>
+  <FFF.VF.LaunchAirspaceWarning>航线穿越管制空域，飞行中会遭到拦截：\n{0}</FFF.VF.LaunchAirspaceWarning>
+  <FFF.VF.VehicleLandingIntercepted>{0}在降落途中被防空火力命中，正在坠毁。</FFF.VF.VehicleLandingIntercepted>
+</LanguageData>
