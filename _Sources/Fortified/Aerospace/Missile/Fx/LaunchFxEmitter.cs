@@ -143,6 +143,16 @@ namespace Fortified
         /// <summary>機頭方向（0 = 北、順時針；貼圖機頭朝北）。</summary>
         private static Vector3 Forward(float rotation) => MissileMapEntryUtility.HeadingVector(rotation);
 
+        /// <summary>發射台前緣離發射點的距離（格）：尾焰最多噴到這裡。</summary>
+        private const float PadDepth = 1f;
+
+        /// <summary>噴口到發射台的可用長度（格）；不受地面限制時為無限大（見 <see cref="LaunchFxProfileDef.clipPlumeAtGround"/>）。</summary>
+        private float PlumeRoom(Vector3 nozzle, Vector3 f)
+        {
+            if (!profile.clipPlumeAtGround || f.z < 0.7f) { return float.PositiveInfinity; }
+            return Mathf.Max(0.3f, (nozzle.z - launchPos.z) / f.z + PadDepth * Scale);
+        }
+
         // ====================================================================
         //  每 tick
         // ====================================================================
@@ -570,6 +580,9 @@ namespace Fortified
             Vector3 f = Forward(curRot);
             Vector3 side = new Vector3(f.z, 0f, -f.x);
             Vector3 missileVel = curNozzle - prevNozzle;
+            const float smokeDrag = 0.08f;
+            // 阻力下的總行程約為初速 ÷ 阻力：離架前後不讓煙穿過發射台。
+            exhaust = Mathf.Min(exhaust, PlumeRoom(curNozzle, f) * smokeDrag);
             for (int i = 1; i <= count; i++)
             {
                 Vector3 p = dist > 0f ? from + seg * (i * step / dist) : curNozzle;
@@ -589,7 +602,7 @@ namespace Fortified
                     size = size0 * Rand.Range(0.8f, 1.2f),
                     growth = profile.smokeGrowth,
                     lifeTicks = Mathf.Max(30, Mathf.RoundToInt(life * Rand.Range(0.85f, 1.15f))),
-                    drag = 0.08f,
+                    drag = smokeDrag,
                     buoyancy = profile.buoyancy,
                     windFactor = 0.002f,
                     hotColor = profile.smokeHotColor,
@@ -980,6 +993,8 @@ namespace Fortified
             float speed = (curNozzle - prevNozzle).magnitude;
             float length = profile.coreLength * thrust * flicker * (1f + 0.3f * Mathf.Min(speed / 3f, 1f)) * scale
                            * (1f + (profile.mainPlumeScale - 1f) * main);
+            // 外焰長 = 1.8 × length。
+            length = Mathf.Min(length, PlumeRoom(pos, f) / 1.8f);
             float width = profile.plumeWidth * (0.6f + 0.4f * thrust) * scale * (1f + profile.mainPlumeWiden * main);
             Color flame = Color.Lerp(profile.flameColor, profile.mainFlameColor, main * 0.7f);
 

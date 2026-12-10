@@ -58,7 +58,7 @@
 # AssetBundle 的 .manifest 是 Unity 建置中繼資料。
 # RimWorld 的 ModAssetBundlesHandler 只載入「沒有副檔名」的檔案，
 # 因此 .manifest 一定不會被讀取，可安全排除。
-/1.6/AssetBundles/*.manifest
+**/AssetBundles/*.manifest
 
 # ═══════════════════════════════════════════════════════════
 #  開發用工具、腳本與其輸出報告
@@ -70,6 +70,7 @@
 *.bat
 *.ps1
 *.sh
+/Plans/
 
 # ═══════════════════════════════════════════════════════════
 #  貼圖最佳化快取
@@ -91,6 +92,7 @@
 *.zip
 *.7z
 *.rar
+*.stackdump
 
 # 1.7 上傳時原版會為每個載入資料夾烘焙資源包 Assets.zip，必須隨模組上傳；
 # 其附屬檔 Assets.zip.* 只供本機增量烘焙使用，原版上傳時同樣會排除。

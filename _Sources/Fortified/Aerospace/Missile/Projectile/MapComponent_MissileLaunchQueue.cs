@@ -202,7 +202,11 @@ namespace Fortified
             if (launcher is ThingWithComps building && building.Spawned && building.Map == map)
             {
                 CompLaunchBackblast.TryTrigger(building);
-                if (!launch.interceptor) { CompSiloHatch.For(building)?.Notify_LaunchSpawned(); }
+                if (!launch.interceptor)
+                {
+                    CompSiloHatch.For(building)?.Notify_LaunchSpawned();
+                    building.GetComp<CompMissileBodyRenderer>()?.Notify_LaunchSpawned();
+                }
             }
             IntVec3 cell = launch.cell.InBounds(map) ? launch.cell : launch.cell.ClampInsideMap(map);
             if (launch.reentry != null)
@@ -274,6 +278,22 @@ namespace Fortified
                 if (queue.pending[i].holdForAim && queue.pending[i].launcher == launcher) { n++; }
             }
             return n;
+        }
+
+        /// <summary>這座發射架已下令、還沒升空的離場彈彈體（沒有為 null；繪製時每幀呼叫，不配置清單）。</summary>
+        public static MissileBodyDef PendingDepartureBody(Thing launcher)
+        {
+            if (launcher == null || !launcher.Spawned) { return null; }
+            MapComponent_MissileLaunchQueue queue = For(launcher.Map);
+            if (queue == null) { return null; }
+            for (int i = 0; i < queue.pending.Count; i++)
+            {
+                if (queue.pending[i].launcher == launcher && queue.pending[i].worldObject is WorldObject_OutgoingMissile missile)
+                {
+                    return missile.config?.body;
+                }
+            }
+            return null;
         }
 
         /// <summary>這座發射架最晚一發瞄準完成還要多久（沒有瞄準中的發射時為 0）。</summary>
