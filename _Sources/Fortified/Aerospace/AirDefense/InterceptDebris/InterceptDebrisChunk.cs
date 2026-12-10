@@ -250,7 +250,7 @@ namespace Fortified
             }
             if (victim == null) { return; }
             float amount = Rand.Range(5f, 12f) * (hulk ? 1.5f : 1f);
-            victim.TakeDamage(new DamageInfo(DamageDefOf.Blunt, amount));
+            MissileDirectDamage.Apply(victim, new DamageInfo(DamageDefOf.Blunt, amount), cell);
         }
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)

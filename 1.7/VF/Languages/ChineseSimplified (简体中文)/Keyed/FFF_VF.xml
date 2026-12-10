@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- Vehicle Framework 兼容层（FortifiedVF） -->
+  <!-- Vehicle Framework 相容层（FortifiedVF） -->
   <FFF.VF.AerialVehicleHit>{0}被{1}的防空火力命中，但仍在飞行。</FFF.VF.AerialVehicleHit>
   <FFF.VF.AerialVehicleDestroyed>{0}已被{1}的防空火力击落。</FFF.VF.AerialVehicleDestroyed>
   <FFF.VF.ShotDownReason>遭{0}的防空火力击落。</FFF.VF.ShotDownReason>
   <FFF.VF.LaunchAirspaceWarning>航线穿越管制空域，飞行中会遭到拦截：\n{0}</FFF.VF.LaunchAirspaceWarning>
-  <FFF.VF.VehicleLandingIntercepted>{0}在降落途中被防空火力命中，正在坠毁。</FFF.VF.VehicleLandingIntercepted>
+  <FFF.VF.VehicleLandingIntercepted>{0}在降落途中被防空火力命中，正在坠落。</FFF.VF.VehicleLandingIntercepted>
+  <FFF.VF.Deploy>部署</FFF.VF.Deploy>
+  <FFF.VF.DeployDesc>部署载具设备(需要 {0})。部署期间无法移动。</FFF.VF.DeployDesc>
+  <FFF.VF.Stow>收起</FFF.VF.Stow>
+  <FFF.VF.StowDesc>收起载具设备，让载具能再移动。</FFF.VF.StowDesc>
+  <FFF.VF.DeployNeedsStop>请先停车并解除征召。</FFF.VF.DeployNeedsStop>
+  <FFF.VF.DeployNeedsOperator>需要有人坐在「{0}」位置。</FFF.VF.DeployNeedsOperator>
+  <FFF.VF.DeployedCannotMove>已部署：请先收起防空装备。</FFF.VF.DeployedCannotMove>
+  <FFF.VF.StateDeployed>防空：已部署</FFF.VF.StateDeployed>
+  <FFF.VF.StateDeploying>防空：部署中（剩 {0}）</FFF.VF.StateDeploying>
+  <FFF.VF.StateStowed>防空：已收起</FFF.VF.StateStowed>
+  <FFF.VF.AirDefenseState>防空武器：{0}</FFF.VF.AirDefenseState>
+  <FFF.VF.AirDefenseAmmo>货舱弹药（{0}）：{1}</FFF.VF.AirDefenseAmmo>
 </LanguageData>

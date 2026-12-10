@@ -296,8 +296,8 @@ namespace Fortified
                     int damage = Mathf.RoundToInt(flashBurnDamage * (1f - dist / flashR));
                     if (damage > 0)
                     {
-                        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage,
-                            MissileExplosion.DirectArmorPenetration(0f, DamageDefOf.Burn), -1f, instigator));
+                        MissileDirectDamage.Apply(pawn, new DamageInfo(DamageDefOf.Burn, damage,
+                            MissileExplosion.DirectArmorPenetration(0f, DamageDefOf.Burn), -1f, instigator), center);
                     }
                 }
             }

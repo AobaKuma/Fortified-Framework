@@ -139,7 +139,7 @@ namespace Fortified
 
         /// <summary>兩次取樣之間的角速度（弧度／tick）；只有一次取樣時為 0（當成靜止）。</summary>
         public float AngularSpeed => prevTick < 0 || lastTick <= prevTick ? 0f
-            : GenMath.SphericalDistance(prevSample.normalized, lastSample.normalized) / (lastTick - prevTick);
+            : MissileWorldUtility.SphericalDistance(prevSample.normalized, lastSample.normalized) / (lastTick - prevTick);
 
         public int TicksToArrival
         {

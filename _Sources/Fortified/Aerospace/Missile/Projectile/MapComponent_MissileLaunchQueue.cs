@@ -221,9 +221,9 @@ namespace Fortified
         /// <summary>人工瞄準中：砲頭轉向出發方位；操作員不在（砲頭不運作）時瞄準暫停，升空時刻跟著順延。</summary>
         private static void AimTick(PendingMissileLaunch launch, int now)
         {
-            CompTurretFacingRenderer facing = (launch.launcher as ThingWithComps)?.GetComp<CompTurretFacingRenderer>();
+            ITurretFacing facing = TurretFacing.For(launch.launcher);
             if (facing == null) { return; }
-            if (facing.Props.requireActive && !facing.DeviceActive)
+            if (!facing.CanTurn)
             {
                 if (launch.tick >= now) { launch.tick++; }
                 return;
@@ -237,10 +237,11 @@ namespace Fortified
         /// <summary>瞄準完成：升空角度與離架位置改用砲頭現在的角度（下令時記下的是瞄準前的角度）。</summary>
         private void FinishAim(PendingMissileLaunch launch)
         {
-            CompTurretFacingRenderer facing = (launch.launcher as ThingWithComps)?.GetComp<CompTurretFacingRenderer>();
+            ITurretFacing facing = TurretFacing.For(launch.launcher);
             if (facing == null) { return; }
             int slot = AimingRoundsFor(launch.launcher).IndexOf(launch);
-            if (slot >= 0 && facing.TryGetAimingRoundOffset(slot, out Vector3 offset))
+            CompTurretFacingRenderer renderer = facing as CompTurretFacingRenderer;
+            if (slot >= 0 && renderer != null && renderer.TryGetAimingRoundOffset(slot, out Vector3 offset))
             {
                 launch.launchOffset = offset;
                 launch.hasLaunchOffset = true;

@@ -171,7 +171,7 @@ namespace Fortified
         }
 
         /// <summary>有旋轉砲頭時採用砲頭實際角度；一般發射架沿用建築朝向。</summary>
-        protected float LauncherFacingAngle => parent.TryGetComp<CompTurretFacingRenderer>()?.CurRotation ?? MissileRackUtility.LaunchRotationOf(parent).AsAngle;
+        protected float LauncherFacingAngle => TurretFacing.For(parent)?.CurRotation ?? MissileRackUtility.LaunchRotationOf(parent).AsAngle;
 
         /// <summary>
         /// 可供世界打擊的在架彈藥（含被打擊任務保留者）：Rail 為容器中可進攻的導彈；
@@ -484,7 +484,7 @@ namespace Fortified
                 def = launchDef,
                 cell = LaunchCell,
                 rotation = MissileRackUtility.LaunchRotationOf(parent),
-                hasLaunchAngle = parent.TryGetComp<CompTurretFacingRenderer>() != null,
+                hasLaunchAngle = TurretFacing.For(parent) != null,
                 launchAngle = LauncherFacingAngle,
                 hasLaunchOffset = hasLaunchOffset,
                 launchOffset = hasLaunchOffset ? launchOffset : Vector3.zero,

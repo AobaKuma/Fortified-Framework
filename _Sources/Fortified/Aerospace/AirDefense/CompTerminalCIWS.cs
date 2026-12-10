@@ -256,7 +256,7 @@ namespace Fortified
             if (!cell.IsValid) { return; }
             CombatCompat.FaceTurret(parent, new LocalTargetInfo(cell));
             // 非 Building_TurretGun 的平台（例如野戰防空砲）由 CompTurretFacingRenderer 畫砲塔頭。
-            parent.GetComp<CompTurretFacingRenderer>()?.ForceFaceTarget(cell.ToVector3Shifted());
+            TurretFacing.For(parent)?.ForceFaceTarget(cell.ToVector3Shifted());
         }
 
         /// <summary>
@@ -298,7 +298,7 @@ namespace Fortified
             IntVec3 skyCell = CalculateAimCell(target, origin, map.Size, approach, Props.shotsPerBurst - burstShotsLeft, loitering);
             LocalTargetInfo skyTarget = new LocalTargetInfo(skyCell);
             lastAim = skyCell; // 供連射期間每 tick 持續朝向。
-            parent.GetComp<CompTurretFacingRenderer>()?.ForceFaceTarget(skyCell.ToVector3Shifted());
+            TurretFacing.For(parent)?.ForceFaceTarget(skyCell.ToVector3Shifted());
 
             // 砲塔轉向天空目標 + 槍口閃光 + 射擊音效。
             float muzzleScale = 9f;

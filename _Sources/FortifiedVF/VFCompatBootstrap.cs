@@ -47,6 +47,8 @@ namespace FortifiedVF
             AirDefenseExtensions.AddProvider(AerialVehicleTrackProvider.Instance);
             BlockadeHitUtility.RegisterTarget(AerialVehicleBlockadeTarget.Instance);
             AirPayloadAdapters.Register(VehicleSkyfallerPayloadAdapter.Instance);
+            MissileDirectDamage.Override = VehicleDirectDamage.Apply;
+            MissileDirectDamage.IsVehicle = VehicleDirectDamage.IsVehicle;
             Active = true;
             Log.Message("[Fortified] Vehicle Framework air defense compatibility active.");
         }

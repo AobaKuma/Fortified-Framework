@@ -143,10 +143,10 @@ namespace Fortified
             {
                 grid.GetTileNeighbors(cur, neighbors);
                 PlanetTile best = PlanetTile.Invalid;
-                float bestDist = GenMath.SphericalDistance(grid.GetTileCenter(cur).normalized, target);
+                float bestDist = MissileWorldUtility.SphericalDistance(grid.GetTileCenter(cur).normalized, target);
                 for (int i = 0; i < neighbors.Count; i++)
                 {
-                    float d = GenMath.SphericalDistance(grid.GetTileCenter(neighbors[i]).normalized, target);
+                    float d = MissileWorldUtility.SphericalDistance(grid.GetTileCenter(neighbors[i]).normalized, target);
                     if (d < bestDist)
                     {
                         bestDist = d;
@@ -194,7 +194,7 @@ namespace Fortified
                     pathCumulative = new List<float>(path.Count) { 0f };
                     for (int i = 1; i < path.Count; i++)
                     {
-                        float seg = GenMath.SphericalDistance(grid.GetTileCenter(path[i - 1]).normalized, grid.GetTileCenter(path[i]).normalized);
+                        float seg = MissileWorldUtility.SphericalDistance(grid.GetTileCenter(path[i - 1]).normalized, grid.GetTileCenter(path[i]).normalized);
                         pathCumulative.Add(pathCumulative[i - 1] + seg);
                     }
                 }

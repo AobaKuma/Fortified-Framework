@@ -332,8 +332,8 @@ namespace Fortified
             foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
             {
                 if (pawn.Dead || !pawn.Position.InHorDistOf(center, radius)) { continue; }
-                pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, pawnDamage,
-                    MissileExplosion.DirectArmorPenetration(0.3f, DamageDefOf.Burn), -1f, MissileImpactUtility.Instigator));
+                MissileDirectDamage.Apply(pawn, new DamageInfo(DamageDefOf.Burn, pawnDamage,
+                    MissileExplosion.DirectArmorPenetration(0.3f, DamageDefOf.Burn), -1f, MissileImpactUtility.Instigator), center);
             }
 
             int cells = Mathf.Max(1, Mathf.RoundToInt(radius));
@@ -387,8 +387,8 @@ namespace Fortified
             int damage = BladeDamage(N);
             for (int i = 0; i < blades; i++)
             {
-                nearest.TakeDamage(new DamageInfo(DamageDefOf.Cut, damage,
-                    MissileExplosion.DirectArmorPenetration(0.6f, DamageDefOf.Cut), -1f, MissileImpactUtility.Instigator));
+                MissileDirectDamage.Apply(nearest, new DamageInfo(DamageDefOf.Cut, damage,
+                    MissileExplosion.DirectArmorPenetration(0.6f, DamageDefOf.Cut), -1f, MissileImpactUtility.Instigator), center);
                 if (nearest.Dead) { break; }
             }
         }

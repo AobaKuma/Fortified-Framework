@@ -1,6 +1,6 @@
 # BVR 系統 × Vehicle Framework 完整相容計畫
 
-> 狀態：M1、M2 已實作並通過遊戲內自動測試（2026-12-08，`_Sources/FortifiedVF.AutoTest -WithDmse`，97 項全過）；M3 起未開始
+> 狀態：M1、M2、M3（改為傘兵，見 §6.7）、M4（見 §6.8）、M5 的雷達車、防空車、導彈發射車、電子戰車、砲塔方向（見 §6.9–§6.11、§6.13）已實作並通過遊戲內自動測試（2026-12-10，`_Sources/FortifiedVF.AutoTest -WithDmse`，154 項通過、0 失敗；傘兵一步因 VF 投放失敗而略過）；M5 的商隊節點延後（見 §6.12）；M6 未開始
 > 範圍：FFF Aerospace 的飛彈／BVR 防空／雷達／電子戰／封鎖空域／打擊規劃（`FFF_AerospaceFeatures.Missiles`）
 > 對象：Vehicle Framework（`SmashPhil.VehicleFramework`，本機原始碼 `Mods/Vehicle-Framework`，1.7.2537）
 
@@ -293,15 +293,110 @@ _Sources/FortifiedVF/FortifiedVF.csproj   只有 net10.0 → 1.7/VF/Assemblies�
 - **NPC 在空地被擊落時乘員被直接銷毀**：命中可能已打死乘員並留下故事，被故事引用的 pawn 被銷毀會讓下次存檔出現未存的參照。改為移出載具、交給世界 pawn 後殺死。
 - 測試飛機的乘員 `chanceToHit` 設 0：VF 的命中會依此機率改打乘員（單人駕駛被打死 → 不能動 → 擊落），讓「命中未擊落」與受傷檢查變成看運氣。
 
-仍待人工驗證：AI 空降（`PawnsArrivalModeWorker` 經 VF 降落、有 lord 的突襲）被放行後 lord 是否正常——核心 `Resolve` 只為原版 skyfaller 內的 pawn 補回 lord，VF 載具的乘員不在那條路上；墜毀後乘員的處置照 VF 原本的墜毀流程。
+AI 突襲與 lord（2026-12-10 查證）：VF 不會讓帶 lord 的載具降落。降落只發生在世界飛行抵達（`ArrivalAction_LoadMap` → `AerialVehicleArrivalModeWorker.VehicleArrived` 與 `ArrivalAction_LandToCell`）；VF 的載具突襲走地圖邊緣步行進場（`Patch_NpcAi`），VF 的 `PawnsArrivalModeWorker_Airdrop` 是運輸機飛越投下傘兵（`DropShip`／`Paratrooper`，屬 P2b 的範圍），都不經 `VehicleSkyfaller_Arriving`。核心 `Resolve` 的 `wave.lord` 只給原版空投艙用，VF 降落的波次沒有 lord，不需要補。別的 mod 若在降落前就把載具放進 lord：收起期間載具物件不變，原版 `Lord` 不會剔除未生成的成員，放行落地後仍在同一個 lord。自動測試加了這一項（突襲 lord 的唯一成員被收起、放行、落地後仍在 lord、期間無錯誤）。
+
+## 6.7 M3 實作紀錄（2026-12-10）：改做 VF 傘兵，掃射延後
+
+**原計畫的 P2b 在 VF 1.7 打不到東西**（查的是遊戲實際載入的工作坊 `Vehicles.dll`）：
+- 掃射的入口 `AerialVehicleArrivalAction_StrafeMap` 沒有任何地方建立；`VehicleSkyfallerMaker.MakeSkyfallerFlyOver` 只被它呼叫。
+- `VehicleSkyfaller_FlyOver.ExitMap` 先 Destroy 再 `throw new NotImplementedException("TODO")`——就算生成了，飛出地圖也會出錯。
+- 所以「活目標」核心改動（P2b 第 1 點）先不做，等 VF 完成掃射再回來。
+
+**改做 VF 實際會出現的空中威脅：傘兵突襲**（`PawnsArrivalModeDef ParatrooperDrop`，`PawnsArrivalModeWorker_Airdrop`，Paratroopers 功能旗標在正式版開啟）：
+- 運輸機（`DropShip`）只是 `AirdropManager` 裡的資料加音效，地圖上沒有物件，無從射擊。
+- 每個傘兵各自是一個原版 `Skyfaller`（`AirdropSkyfaller`，innerContainer 裝 pawn），經 `GenSpawn.Spawn` 生成。核心本來就會處理裝 pawn 的原版 skyfaller（收起、放行重生、`SpawnDebris` 殺死乘員並以殘骸空投落下屍體），所以只要在生成時收起。
+- `Patch_VehicleSkyfallerSpawn` 加一個分支：`AirdropSkyfaller` 且內容物可判定陣營（`AirDefenseDetectionUtility.GetDropFaction`，只裝物資的空投包沒有陣營）→ 與空投艙相同規則收起。核心不需改動。
+- 突襲的 lord 在 `Arrive` 之後就建立、傘兵當時還在運輸機裡，所以收起期間仍屬於 lord，放行落地後照常進攻。
+
+自動測試新增（真的觸發一次 `RaidEnemy` + `ParatrooperDrop`，玩家地圖上有測試雷達）：每個 VF 投下的傘兵都被收起、沒有人未經攔截落地；收起期間都在突襲 lord；中過程與末端攔截各打一個（乘員死亡、末端的屍體以殘骸空投落到地圖上）；其餘放行、不再被收起、落地且仍在 lord。harness 記錄 VF 每次投放的結果。
+
+這次測試另外抓到的核心問題：**世界球面距離偶爾是 NaN**。原版 `GenMath.SphericalDistance` 只在兩向量完全相等時回 0，幾乎相等時內積的浮點誤差略大於 1，`Acos` 回 NaN（測到的是航跡預測與實際位置重合時「誤差 NaN 格」）。NaN 會讓攔截解算、封鎖與航線檢查、導彈飛行的距離比較全部變成 false。核心新增 `MissileWorldUtility.SphericalDistance`（內積夾在 [-1, 1]），Aerospace 內 19 處呼叫全部改用它。
+
+觀察到的 VF 行為（不是本相容層造成）：VF 的投放點沿一條橫越地圖的線，每點要在 12 格內找到沒迷霧、可到達的格；找不到時 `OnFailureToDrop` 等 5 秒「真實時間」才讓 pawn 從邊緣走進來，期間 pawn 不在地圖、不在世界 pawn，存檔會出現未存參照、讀檔後 lord 遺失成員。某次測試 5 人突襲有 4 人投放失敗。測試在可用傘兵少於 3 個時記為 SKIP 並寫出失敗數。
+
+## 6.8 M4 實作紀錄（2026-12-10）：導彈對載具的傷害
+
+**查證（P4 各點）：**
+1. 爆炸：VF 已 patch `Explosion.AffectCell`（只讓載具邊緣格受爆）與 `DamageWorker.ExplosionDamageThing`（改道 `VehiclePawn.TryTakeDamage(dinfo, 格)`，並讓同一爆炸對載具的每個受爆邊緣格各算一次）。導彈爆炸走 `MissileExplosion.Do` → 原版 `GenExplosion`，所以已經落在正確元件上、元件裝甲照算。「每個邊緣格各吃一次」是 VF 的設計，不改。
+2. 直擊：問題在這裡。刀刃、溫壓、鎢針空爆、分段載荷的閃光灼傷、攔截殘骸都直接 `TakeDamage`，VF 的 `PreApplyDamage` 不知道來源格，就打在離 instigator（發射建築，可能在別張地圖）最近的格或隨機格。反碉堡的結構傷害只算 `Building`，載具不受。
+3. CE + VF：本機沒有 CE，未驗證；直擊路徑改走 `TryTakeDamage` 後，CE 的載具相容若 patch 的是 `PreApplyDamage` 就不會重複。留待有 CE 環境時跑 T9。
+4. 打擊規劃：所有瞄準都是選格（`canTargetLocations`），點在載具上就是打它所在的格，已可用。地圖上「追蹤移動中目標」對任何 pawn 都不存在，不是載具特有，不在本里程碑。
+5. 攔截殘骸：併入第 2 點。
+6. 世界層命中商隊：核心目前對任何商隊都沒有世界層傷害，不是載具特有，延後（另開功能）。
+
+**實作：**
+- 核心新增 `MissileDirectDamage`（`Aerospace/Common/MissileDirectDamage.cs`）：`Apply(受害者, 傷害, 爆心)`，以及兩個相容層掛鉤 `Override`、`IsVehicle`。原版行為不變（沒有掛鉤時就是 `TakeDamage`）。
+- 改走它的地方：`WarheadEffect_Thermobaric`、`WarheadEffect_KineticBlades`、鎢針空爆、分段載荷閃光灼傷、`InterceptDebrisChunk.DamageAt`；`PayloadEffect_BunkerBuster` 的結構傷害改成「建築或載具」。
+- FortifiedVF `Map/VehicleDirectDamage.cs`：受害者是生成中的 `VehiclePawn` → 取離爆心最近的佔用格，傷害方向設為「爆心 → 載具中心」（VF 依方向從那一側往內穿透），呼叫 `TryTakeDamage`。
+
+**自動測試**（新測試載具 `FFFVFTest_Tank`：3×3、無裝甲，前後各一排外部裝甲元件、內部車體）：北方刀刃只傷前裝甲、南方溫壓只傷後裝甲、北方導彈爆炸只傷前裝甲（VF 自己的改道）、南側反碉堡結構傷害落在後裝甲、載具仍在。
+
+**測試中看到的 VF 問題**：某次傘兵突襲 VF 把所有投放點都算在 (0,0,0)，5 次投放全部失敗。傘兵步驟在 VF 一個都沒投下時記 SKIP。
+
+## 6.9 M5 實作紀錄（2026-12-10）：載具防空平台，第一部分
+
+**核心不需改動**：`IAirSensor`（感測器）與 `IMapAirEffector`（地圖層點防禦武器）本來就是給第三方用的擴充點，向 `MapComponent_AirEffectors` 註冊即可；框架負責挑目標、擲骰、攔截特效、戰情終端的自動接戰與禁射。
+
+**FortifiedVF `Platforms/`：**
+- `CompVehicleDeployment`：部署／收起。玩家載具要停住、未徵召、（若有 `operatorRole`）操作員在位才能部署，經 `deployTicks` 完成；部署（含部署中）不能徵召——玩家載具要徵召才能下移動命令，所以也不能移動。收起立即生效。NPC 載具沒在移動就算部署。存檔保存狀態。
+- `CompVehicleSearchRadar`：繼承出貨的 `CompSearchRadar`（欄位與計算完全沿用，警報、電子戰、戰情室都當一般雷達看），`Active` 再加上「已部署」。
+- `CompVehicleAirDefense`：`IMapAirEffector`。命中率、冷卻、中過程／末端可否接戰、每發從載具貨艙扣 `ammoDef`、開火音效。
+- `Patch_VehicleCanDraft`：`VehiclePawn.CanDraft` postfix，部署中的玩家載具不能徵召。
+- 翻譯：部署、收起、狀態、彈藥（英、繁中、簡中）。
+
+**踩到的坑：**
+- FortifiedVF 的類別**不能繼承 VF 的型別**。FFF 常排在 VF 前面載入；第一版的 comp 繼承 VF 的 `VehicleComp`，載入 FortifiedVF 時解析不到基底類別，整個組件被拒絕（`ReflectionTypeLoadException`），連既有的 M1–M4 功能都失效。改成 `ThingComp`，徵召限制改用 Harmony。之後新增的類別也要遵守。
+- VF 讓 NPC 載具一直保持徵召，所以 NPC 的「部署」只看有沒有在移動。
+
+**自動測試**（測試載具 `FFFVFTest_RadarTruck`：需要操作員、部署 300 ticks；`FFFVFTest_SamTruck`：部署 60 ticks、必中、每發一個鋼鐵）：收起時雷達關閉；沒操作員不能部署；部署中不能徵召、雷達仍關；部署完成後是地圖上的運作中感測器、有世界探測距離；收起立即關閉、可徵召；停著的 NPC 雷達車算部署；防空車收起時不能開火、已註冊；部署後打下一架被收起的敵方降落機（VF 墜機）、扣一個鋼鐵、進入冷卻；沒彈藥不能開火；部署中的雷達車存讀檔後仍部署、仍不能徵召。另外 M4 坦克步驟的空地條件放寬（某張地圖找不到 15×15 空地而 SKIP）。
+
+**M5 其餘：** 砲塔頭方向見 §6.13；載具商隊節點延後（見 §6.12）。TEL 見 §6.10，電子戰車見 §6.11。
+
+## 6.10 M5 實作紀錄（2026-12-10）：導彈發射車（TEL）
+
+**查證**：打擊規劃與控制台找發射源是靠 `MapComponent_StrikePlanner.launchers`（`CompMissileLauncher_WorldTargeting`，核心型別、不綁建築），發射流程也只用 `parent` 的位置、朝向與地圖。唯一綁建築的是發射軌（`CompMissileLauncher_Rail`）從 `parent` 的 `IThingHolder` 容器拿導彈；原版 `Pawn.GetDirectlyHeldThings` 回 null。另外發射軌把容器裡「不是攔截彈」的東西都當對地彈——彈架有儲存篩選所以沒問題，載具貨艙則會把鋼鐵、食物當導彈。
+
+**核心改動**（`CompMissileRailLauncher.cs`）：`HeldContainer` 改成 `protected virtual`，新增 `protected virtual bool IsStrikeRound(Thing)`。彈架行為不變。
+
+**FortifiedVF `Platforms/CompVehicleMissileLauncher.cs`**：繼承發射軌（核心型別，不違反「不繼承 VF 型別」）。容器改成載具貨艙；`missiles`（與彈架儲存篩選同格式的 `ThingFilter`）決定哪些貨物算導彈，沒設時帶導彈設定（`CompMissileConfig` 或 `MissileItemExtension`）的物品才算；`Active` 再加上「已部署」。選靶、打擊規劃、波次、導引通道、升空與世界航跡全部沿用。
+
+**自動測試**（`FFFVFTest_TelTruck`；發射、飛行與彈體 def 在執行時從內容 mod 的發射軌複製，沒有 DMSE 時 SKIP；這次用到 `DMSE_Launch_Loiter` / `DMSE_WorldObject_Loiter` 與 `DMSE_Missile_Sabre`）：貨艙裡只有導彈算彈藥、鋼鐵不算；打擊規劃列為發射源；有發射設定；收起時不能發射；部署後對鄰格發射成功、導彈用掉、鋼鐵不動、進入冷卻；導彈升空進入世界。
+
+**小問題（未改）**：收起時發射失敗的原因沿用核心的「裝置不可用（無電力、損壞或已關閉）」，對載具不夠準確；要改需要核心讓 `Active` 失敗時能帶原因。
+
+## 6.11 M5 實作紀錄（2026-12-10）：電子戰車與反輻射目標
+
+**電子戰車**（`Platforms/CompVehicleJammer.cs`）：繼承出貨的干擾站 `CompJammer`（世界層干擾圈、導引破壞、通訊台停用、戰情室），`Active` 加上「已部署」。干擾圈以載具所在地圖的 tile 為中心，與干擾站相同。
+
+**查到的缺口與核心改動：**
+- 反輻射尋標頭只掃建築（`HostileBuildings`），雷達車、干擾車開機也打不到。新增 `GuidanceType.HostileEmitters`：敵對建築，加上帶 `CompSearchRadar`／`CompFireControlRadar`／`CompJammer` 的生成中 pawn（一般 pawn 沒有這些 comp，行為不變）；`BestRadarCell` 改用它，`RadarPowerLevel`、`PowerDraw` 的參數從 `Building` 放寬為 `ThingWithComps`。電磁訊號退化與最大建築仍只看建築。
+- 反輻射看的是 `ActiveForSeeker`，不是 `Active`，而且不能覆寫——收起的雷達車／干擾車仍會被當成開機。`CompAirDefenseDevice.ActiveForSeeker` 改成 virtual；雷達車與干擾車都加上「已部署」。
+
+**自動測試**（`FFFVFTest_JammerTruck`：部署 60 ticks、干擾等級 3，高於測試雷達）：註冊為地圖干擾機；收起時不干擾、不發射、反輻射看不到；部署後干擾、停用通訊、世界層干擾看得到它、成為反輻射彈的最佳目標；收起後立即停止。
+
+## 6.12 M5 決定（2026-12-10）：載具商隊防空節點延後
+
+P3-5（部署過雷達／防空車的載具商隊作為世界層 `IAirDefense` 節點）經使用者同意延後，原因：
+- 世界層防空節點整套綁在 `MapParent` 上：`AirDefenseNode.parent`、鎖定與發射紀錄（`lockNode`、`launchNode`，會存檔）、警戒階段（`StateOf(MapParent)`）、封鎖圈、世界圈繪製、公開事件 API 的 `Site`，約 40 處。商隊（`Caravan`／`VehicleCaravan`）不是 `MapParent`，要支援就得把節點改成 `WorldObject`，牽動存檔與其他 mod 讀的事件 API。
+- 目前沒有東西會飛向商隊：核心對商隊沒有世界層傷害（§6.8 第 6 點），NPC 打擊只選據點。商隊節點唯一的作用是攔截從附近經過的航跡（例如飛向殖民地的導彈），收益小於風險。
+
+**何時回來做**：等「世界層導彈能打擊商隊」做出來（商隊成為目標），節點才有實際用途；那時一併評估把節點泛化為 `WorldObject`。另一個較輕的選項（只在 FortifiedVF 做、不進核心網路的獨立屏障：沒有警戒、世界圈、戰情室）也一併記在這裡備查。
+
+## 6.13 M5 實作紀錄（2026-12-10）：砲塔頭方向
+
+- **核心**：新增 `AirDefense/ITurretFacing.cs`（`CurRotation`、`TurnSpeedDegPerTick`、`CanTurn`、`ForceFaceTarget`、`IsFacing`）與 `TurretFacing.For(thing)`（第一個實作它的 comp）。`CompTurretFacingRenderer` 實作它。原本直接取 `CompTurretFacingRenderer` 的地方改走介面：攔截發射架的升空角度與「轉到了才發射」（`AirDefense/CompMissileLauncher`）、打擊發射架的升空角度（`Missile/CompMissileLauncher`）、發射佇列的人工瞄準與瞄準完成（`MapComponent_MissileLaunchQueue`）、CIWS、砲擊（`CompArtilleryStrike`）。架上導彈的畫面位置（ammo offset）仍只屬於 `CompTurretFacingRenderer`；`CompBuildingTurretGun` 只用在建築上，沒改。
+- **FortifiedVF**：`Platforms/CompVehicleTurretFacing`（ThingComp，不繼承 VF 型別）轉的是 VF 砲塔（`turretKey`），自己不畫圖。只在部署時轉；有外部指令朝指令，否則（`trackAirTargets`）朝本陣營最近的被收起目標，再沒有就依 `idleSpinDegPerTick` 空轉（雷達天線）。角度用 VF 的 `AngleToPoint`（0 = 北、順時針，與原版相同），同時寫 `TurretRotation` 與 `TurretRotationTargeted`，VF 自己的轉向不會把它轉回去。一般 ThingComp 在 VF 載具上每 tick 都會跑（`RecacheCompTickers` 只略過按需 tick 的 `VehicleComp`）。
+- `CompVehicleAirDefense` 開火時對砲塔頭下 60 ticks 的指令，朝它打的落點。
+- **測試**：三台測試車加上同一個 VF 測試砲塔（`FFFVFTest_Turret`）。雷達車部署後天線會轉、收起後停；防空車擊落降落後砲塔朝向落點；TEL 收起時不聽瞄準指令，部署後轉到正東（90 度，驗證 VF 與原版角度一致）。新增 6 項，全過。
+- **注意**：VF 砲塔 def 要寫 `graphicClass` 為 `Vehicles.Graphic_Turret`，否則 VF 每幀畫砲塔時 NullReference，日誌被洗滿、測試停在一半。
 
 ## 7. 建議順序與里程碑
 
 1. **M1（P1 + P5-1）**：世界層追蹤、攔截、墜機、封鎖、起飛警告。這一步做完就已經是玩家最有感的部分（VF 飛機會被 BVR 打下來）。
 2. **M2（P2a，先驗證 §5-1）**：地圖層空降攔截。（已完成，見 §6.6）
-3. **M3（P2b）**：活目標（掃射機）——核心改動最大，單獨一個里程碑。
+3. **M3（P2b）**：活目標（掃射機）——核心改動最大，單獨一個里程碑。（VF 1.7 的掃射尚未完成，改做傘兵，見 §6.7；活目標延後到 VF 完成掃射）
 4. **M4（P4）**：傷害與打擊載具。
-5. **M5（P3）**：載具平台。
+5. **M5（P3）**：載具平台。（雷達車、防空車、TEL、電子戰車、砲塔方向已完成，見 §6.9–§6.11、§6.13；商隊節點延後，見 §6.12）
 6. **M6（P6 + 文件）**：多人、效能、使用說明、工作坊說明。
 
 ## 8. 後續（不在本計畫）

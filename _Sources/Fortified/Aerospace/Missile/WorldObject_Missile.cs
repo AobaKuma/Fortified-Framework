@@ -110,7 +110,7 @@ namespace Fortified
         /// <summary>本航段進度在 <paramref name="ticks"/> 後的值（速度隨航線進度變化時逐段積分）。</summary>
         private float AdvanceProgress(float progress, int ticks)
         {
-            float angle = Mathf.Max(0.0000001f, GenMath.SphericalDistance(Start.normalized, End.normalized));
+            float angle = Mathf.Max(0.0000001f, MissileWorldUtility.SphericalDistance(Start.normalized, End.normalized));
             float leg = CurrentLegLength;
             float baseSpeed = BaseAngularSpeed;
             while (ticks > 0 && progress < 1f)
@@ -124,7 +124,7 @@ namespace Fortified
 
         private int VariableTicksToArrival()
         {
-            float angle = Mathf.Max(0.0000001f, GenMath.SphericalDistance(Start.normalized, End.normalized));
+            float angle = Mathf.Max(0.0000001f, MissileWorldUtility.SphericalDistance(Start.normalized, End.normalized));
             float leg = CurrentLegLength;
             float baseSpeed = BaseAngularSpeed;
             float progress = CurrentProgress;
@@ -342,7 +342,7 @@ namespace Fortified
             ? BaseAngularSpeed * Behaviors.SpeedFactorAt(RouteProgress)
             : BaseAngularSpeed;
         private float TraveledPctStepPerTick => AngularSpeed / Mathf.Max(0.0000001f,
-            GenMath.SphericalDistance(Start.normalized, End.normalized));
+            MissileWorldUtility.SphericalDistance(Start.normalized, End.normalized));
         private int TicksSinceMotion => lastMotionTick < 0 ? 0 : Mathf.Max(0, Find.TickManager.TicksGame - lastMotionTick);
         private float CurrentProgress => VariableSpeed
             ? AdvanceProgress(traveledPct, TicksSinceMotion)

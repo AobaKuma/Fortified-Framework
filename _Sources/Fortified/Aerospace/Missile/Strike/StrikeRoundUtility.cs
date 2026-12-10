@@ -180,7 +180,7 @@ namespace Fortified
         public static int FlightTicks(MissileConfig config, PlanetTile from, PlanetTile to)
         {
             if (!from.Valid || !to.Valid) { return 0; }
-            float angle = GenMath.SphericalDistance(MissileWorldUtility.TileCenter(from).normalized,
+            float angle = MissileWorldUtility.SphericalDistance(MissileWorldUtility.TileCenter(from).normalized,
                 MissileWorldUtility.TileCenter(to).normalized);
             return Mathf.CeilToInt(angle / Mathf.Max(1e-9f, MissileWorldMotion.AngularSpeed(config)));
         }

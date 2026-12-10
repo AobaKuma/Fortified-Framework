@@ -6,4 +6,16 @@
   <FFF.VF.ShotDownReason>Shot down by {0}'s air defense.</FFF.VF.ShotDownReason>
   <FFF.VF.LaunchAirspaceWarning>Route crosses restricted airspace and will be engaged in flight:\n{0}</FFF.VF.LaunchAirspaceWarning>
   <FFF.VF.VehicleLandingIntercepted>{0} was hit by air defense while landing and is crashing.</FFF.VF.VehicleLandingIntercepted>
+  <FFF.VF.Deploy>Deploy</FFF.VF.Deploy>
+  <FFF.VF.DeployDesc>Set up this vehicle's air defense equipment. Takes {0}. While deployed the vehicle cannot be drafted or moved; stow it first.</FFF.VF.DeployDesc>
+  <FFF.VF.Stow>Stow</FFF.VF.Stow>
+  <FFF.VF.StowDesc>Pack up the air defense equipment so the vehicle can move again. Its radar and weapons go offline at once.</FFF.VF.StowDesc>
+  <FFF.VF.DeployNeedsStop>Stop the vehicle and undraft it first.</FFF.VF.DeployNeedsStop>
+  <FFF.VF.DeployNeedsOperator>Needs someone in the {0} seat.</FFF.VF.DeployNeedsOperator>
+  <FFF.VF.DeployedCannotMove>Deployed: stow the air defense equipment first.</FFF.VF.DeployedCannotMove>
+  <FFF.VF.StateDeployed>Air defense: deployed</FFF.VF.StateDeployed>
+  <FFF.VF.StateDeploying>Air defense: deploying ({0} left)</FFF.VF.StateDeploying>
+  <FFF.VF.StateStowed>Air defense: stowed</FFF.VF.StateStowed>
+  <FFF.VF.AirDefenseState>Air defense weapon: {0}</FFF.VF.AirDefenseState>
+  <FFF.VF.AirDefenseAmmo>Ammo ({0}) in cargo: {1}</FFF.VF.AirDefenseAmmo>
 </LanguageData>

@@ -288,6 +288,22 @@ namespace Fortified
             }
         }
 
+        /// <summary>
+        /// 反輻射候選：敵對建築，加上帶雷達或干擾機 comp 的生成中 pawn（FortifiedVF 的雷達車、干擾車；一般 pawn 沒有這些 comp）。
+        /// </summary>
+        public static IEnumerable<ThingWithComps> HostileEmitters(MissileSeekContext context)
+        {
+            foreach (Building b in HostileBuildings(context)) { yield return b; }
+            IReadOnlyList<Pawn> pawns = context.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (!IsHostileTarget(p.Faction, context.Attacker)) { continue; }
+                if (p.TryGetComp<CompSearchRadar>() == null && p.TryGetComp<CompFireControlRadar>() == null && p.TryGetComp<CompJammer>() == null) { continue; }
+                if (AimCell(context, p).IsValid) { yield return p; }
+            }
+        }
+
         /// <summary>慣性制導不鎖敵：以地圖中心為均值，在內切圓中取二維截斷正態分布。</summary>
         public static IntVec3 InertialTarget(Map map, Faction attacker)
         {
@@ -355,7 +371,7 @@ namespace Fortified
         /// 建築目前的耗電量（瓦）；未通電或為發電設施時為 0。
         /// 電網正要開啟的建築（<see cref="PowerStarting"/>）以額定耗電計。
         /// </summary>
-        public static float PowerDraw(Building b)
+        public static float PowerDraw(ThingWithComps b)
         {
             CompPowerTrader power = b.TryGetComp<CompPowerTrader>();
             if (power == null) { return 0f; }
@@ -449,7 +465,7 @@ namespace Fortified
 
         public static IntVec3 BestRadarCell(MissileSeekContext context)
         {
-            Building bestRadar = SpreadBest(context, HostileBuildings(context).Where(b => RadarPowerLevel(b) >= 0),
+            ThingWithComps bestRadar = SpreadBest(context, HostileEmitters(context).Where(b => RadarPowerLevel(b) >= 0),
                 (a, b) =>
                 {
                     int pa = RadarPowerLevel(a), pb = RadarPowerLevel(b);
@@ -459,7 +475,7 @@ namespace Fortified
         }
 
         /// <summary>建築上開機且未豁免的雷達中最高的功率等級；沒有則 -1。</summary>
-        private static int RadarPowerLevel(Building b)
+        private static int RadarPowerLevel(ThingWithComps b)
         {
             int level = -1;
             CompSearchRadar sr = b.TryGetComp<CompSearchRadar>();
