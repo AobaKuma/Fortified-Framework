@@ -30,6 +30,28 @@ namespace Fortified
         void NotifyManoeuvre();
     }
 
+    /// <summary>
+    /// 導引頭的搜尋區域：圓心 <see cref="center"/>、半徑 <see cref="radius"/>（格）。
+    /// <c>default</c>（半徑 0）表示沒有區域，全圖搜尋。
+    /// </summary>
+    public readonly struct MissileSeekArea
+    {
+        public readonly IntVec3 center;
+        public readonly float radius;
+
+        public MissileSeekArea(IntVec3 center, float radius)
+        {
+            this.center = center;
+            this.radius = radius;
+        }
+
+        public static MissileSeekArea None => default;
+
+        public bool IsValid => radius > 0f && center.IsValid;
+
+        public bool Contains(IntVec3 cell) => !IsValid || cell.InHorDistOf(center, radius);
+    }
+
     /// <summary>導引頭選目標時可取得的全部資訊。</summary>
     public sealed class MissileSeekContext
     {
@@ -47,6 +69,12 @@ namespace Fortified
 
         /// <summary>非 null 表示實際鎖定：同一鍵的導引頭會分散目標並登記；null 表示只查詢。</summary>
         public object ClaimKey { get; set; }
+
+        /// <summary>搜尋區域（單兵發射的巡飛彈只在射手指定點附近找目標）；沒有區域時全圖搜尋。</summary>
+        public MissileSeekArea Area { get; set; }
+
+        /// <summary>該格是否在搜尋區域內（沒有區域時一律 true）。</summary>
+        public bool InArea(IntVec3 cell) => Area.Contains(cell);
 
         /// <summary>純查詢用的情境：不穿透厚岩頂、不登記鎖定。</summary>
         public static MissileSeekContext Query(Map map, Faction attacker)

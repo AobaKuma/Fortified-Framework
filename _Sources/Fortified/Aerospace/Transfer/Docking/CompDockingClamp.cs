@@ -203,11 +203,16 @@ namespace Fortified
             {
                 return null;
             }
-            List<CompTransferConsole> consoles = MapComponent_PileNetwork.For(parent.Map).Consoles;
+            MapComponent_PileNetwork piles = MapComponent_PileNetwork.For(parent.Map);
+            if (piles == null)
+            {
+                return null;
+            }
+            List<CompTransferConsole> consoles = piles.Consoles;
             for (int i = 0; i < consoles.Count; i++)
             {
                 CompTransferConsole c = consoles[i];
-                if (c.State == TransferConsoleState.Countdown && MapComponent_PileNetwork.For(parent.Map).NetworkContaining(c.parent) == net)
+                if (c.State == TransferConsoleState.Countdown && piles.NetworkContaining(c.parent) == net)
                 {
                     return c;
                 }

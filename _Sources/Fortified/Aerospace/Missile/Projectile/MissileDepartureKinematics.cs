@@ -81,28 +81,33 @@ namespace Fortified
 
         /// <summary>
         /// 升空段的繪製位置與機頭角：DrawPos 再套用舊 ScorerProjectile／InterceptProjectile 的曲線規則
-        /// （z 位置曲線與旋轉曲線只在東／西朝向生效）。
+        /// （z 位置曲線與旋轉曲線依發射角的東西分量生效，見 <see cref="AscentCurveOffset"/>）。
         /// </summary>
-        public static Vector3 AscentPose(MissileFlightExtension f, Vector3 center, Rot4 rot, int ticksToImpact, float angle,
+        public static Vector3 AscentPose(MissileFlightExtension f, Vector3 center, int ticksToImpact, float angle,
             int leaveMapAfterTicks, out float rotation)
         {
             Vector3 pos = AscentDrawPos(f, center, ticksToImpact, angle, leaveMapAfterTicks);
-            rotation = angle + AscentCurveOffset(f, rot, Progress(ticksToImpact, leaveMapAfterTicks), ref pos);
+            rotation = angle + AscentCurveOffset(f, angle, Progress(ticksToImpact, leaveMapAfterTicks), ref pos);
             return pos;
         }
 
-        /// <summary>升空曲線：修改 <paramref name="pos"/> 的 z，回傳額外旋轉。</summary>
-        public static float AscentCurveOffset(MissileFlightExtension f, Rot4 rot, float t, ref Vector3 pos)
+        /// <summary>
+        /// 升空曲線：修改 <paramref name="pos"/> 的 z，回傳額外旋轉。
+        /// 依實際發射角 <paramref name="angle"/> 的東西分量 sin(angle) 套用（正東 = +1、正西 = −1、南北 = 0），
+        /// 所以東向、西向發射都往畫面上方（高度）仰起，與舊版 Rot4 東／西規則在四個正方向完全相同。
+        /// 以前只看建築的 Rot4：砲塔式發射架的發射角可以與建築朝向相反，結果機頭往下仰、彈體卻往上爬（2026-12-08 回報）。
+        /// </summary>
+        public static float AscentCurveOffset(MissileFlightExtension f, float angle, float t, ref Vector3 pos)
         {
+            float east = Mathf.Sin(angle * Mathf.Deg2Rad);
             float extra = 0f;
-            if (f.zPositionCurve != null && (rot == Rot4.East || rot == Rot4.West))
+            if (f.zPositionCurve != null)
             {
-                pos.z += f.zPositionCurve.Evaluate(t);
+                pos.z += f.zPositionCurve.Evaluate(t) * Mathf.Abs(east);
             }
             if (f.rotationCurve != null)
             {
-                if (rot == Rot4.East) { extra += f.rotationCurve.Evaluate(t); }
-                else if (rot == Rot4.West) { extra -= f.rotationCurve.Evaluate(t); }
+                extra += f.rotationCurve.Evaluate(t) * east;
             }
             return extra;
         }
@@ -306,7 +311,7 @@ namespace Fortified
             MissileCruiseState cruise = default;
             for (int tick = 1, tti = 0; tick <= leave + f.maxCruiseTicks + 1; tick++)
             {
-                Vector3 previous = AscentPose(f, center, rot, tti, angle, leave, out _);
+                Vector3 previous = AscentPose(f, center, tti, angle, leave, out _);
                 tti++;
                 if (cruise.active)
                 {
@@ -314,7 +319,7 @@ namespace Fortified
                     if (!InMap(cruise.pos, mapSize) || cruise.ticks >= f.maxCruiseTicks) { return tick; }
                     continue;
                 }
-                Vector3 pose = AscentPose(f, center, rot, tti, angle, leave, out float nose);
+                Vector3 pose = AscentPose(f, center, tti, angle, leave, out float nose);
                 if (ShouldHandoff(f, tti, leave, pose, center))
                 {
                     cruise = BeginCruise(f, heading.Value, pose, previous, nose, tti, leave);

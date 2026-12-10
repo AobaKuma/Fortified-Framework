@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- 大地圖飛行（服裝／裝備） -->
+  <FFF.WorldFlight.Label>飛行</FFF.WorldFlight.Label>
+  <FFF.WorldFlight.Desc>起飛並前往大地圖上的其他地點。</FFF.WorldFlight.Desc>
+  <FFF.WorldFlight.Range>目前航程：{0} 格</FFF.WorldFlight.Range>
+  <FFF.WorldFlight.Cooldown>充能中：{0}</FFF.WorldFlight.Cooldown>
+  <FFF.WorldFlight.Roofed>無法在屋頂下起飛。</FFF.WorldFlight.Roofed>
+  <FFF.WorldFlight.Incapable>{0}現在無法飛行。</FFF.WorldFlight.Incapable>
+
+  <FFF.WorldFlight.LabelWithPawn>{0}（{1}）</FFF.WorldFlight.LabelWithPawn>
+  <FFF.WorldFlight.ChoosePawnDesc>選擇一名商隊成員飛往大地圖上的其他地點。</FFF.WorldFlight.ChoosePawnDesc>
+  <FFF.WorldFlight.NoneCanFly>這支商隊目前沒有人能飛行。</FFF.WorldFlight.NoneCanFly>
+  <FFF.WorldFlight.LastOwner>{0}是唯一能帶領這支商隊的人，其他成員會被留在原地。</FFF.WorldFlight.LastOwner>
+  <FFF.WorldFlight.Overweight>{0}身上的東西太重，無法起飛（{1} / {2}）。</FFF.WorldFlight.Overweight>
+  <FFF.WorldFlight.GroupDesc>同時選取多名帶著同一種飛行裝備的人，就能一起起飛前往同一個目的地；現在無法飛行的人會留在原地。</FFF.WorldFlight.GroupDesc>
+
+  <FFF.WorldFlight.NeedPsylink>需要 {0} 級靈能連結。</FFF.WorldFlight.NeedPsylink>
+  <FFF.WorldFlight.NotEnoughEntropy>剩餘的靈能熵容量不足。</FFF.WorldFlight.NotEnoughEntropy>
+  <FFF.WorldFlight.EntropyCost>靈能熵：+{0}</FFF.WorldFlight.EntropyCost>
+  <FFF.WorldFlight.EntropyDesc>需要 {0} 級靈能連結。每飛行一格增加 {1} 點靈能熵，航程受剩餘的熵容量限制。</FFF.WorldFlight.EntropyDesc>
+  <FFF.WorldFlight.EntropyCostGroup>靈能熵：每人用掉剩餘容量的 {0}</FFF.WorldFlight.EntropyCostGroup>
+  <FFF.WorldFlight.EntropyGroupDesc>一起起飛時，航程以全員剩餘靈能熵容量的平均值計算，靈能熵依各人的剩餘容量按比例分攤。</FFF.WorldFlight.EntropyGroupDesc>
+
+  <FFF.WorldFlight.NotEnoughCharges>{0}的裝填次數不足。</FFF.WorldFlight.NotEnoughCharges>
+  <FFF.WorldFlight.ChargeCost>裝填次數：{0} / {1}</FFF.WorldFlight.ChargeCost>
+  <FFF.WorldFlight.ChargeDesc>起飛消耗 {0} 次，每飛行一格再消耗 {1} 次。</FFF.WorldFlight.ChargeDesc>
+
+</LanguageData>

@@ -115,7 +115,7 @@ namespace Fortified
             {
                 Vector3 s = Start, e = End;
                 if (s == e) { return 1f; }
-                float dist = GenMath.SphericalDistance(s.normalized, e.normalized);
+                float dist = MissileWorldUtility.SphericalDistance(s.normalized, e.normalized);
                 if (dist == 0f) { return 1f; }
                 // 與導彈相同的換算（MissileWorldMotion）：角速度 = 1 / (每弧度格數 × 每格 tick)
                 float angularSpeed = 1f / Mathf.Max(0.001f,

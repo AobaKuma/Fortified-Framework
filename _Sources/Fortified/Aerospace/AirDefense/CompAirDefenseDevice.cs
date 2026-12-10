@@ -27,7 +27,8 @@ namespace Fortified
         /// 給反輻射導引頭判斷雷達是否開機：同 <see cref="Active"/>，但電網正要開啟的裝置也算
         /// （見 <see cref="GuidanceType.PowerStarting"/>；導彈抵達時才生成的地圖上，雷達在抵達那一 tick 都還沒通電）。
         /// </summary>
-        public bool ActiveForSeeker => Operational(countPowerStarting: true);
+        /// <remarks>virtual：子類加上自己的運作條件時（例如 FortifiedVF 載具要部署）兩者要一起改。</remarks>
+        public virtual bool ActiveForSeeker => Operational(countPowerStarting: true);
 
         // 可運作判定用到的 comp：建築的 comp 組成在生成後不變，第一次判定時取一次即可
         //（火控每 tick 對每座發射器判定，數十座時每次 6 個 GetComp 的線性搜尋很可觀）。

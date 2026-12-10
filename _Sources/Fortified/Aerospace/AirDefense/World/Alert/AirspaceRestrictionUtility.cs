@@ -157,8 +157,8 @@ namespace Fortified
         {
             if (point == Vector3.zero || a == Vector3.zero || b == Vector3.zero) { return float.MaxValue; }
             Vector3 p = point.normalized, u = a.normalized, v = b.normalized;
-            float best = Mathf.Min(GenMath.SphericalDistance(p, u), GenMath.SphericalDistance(p, v));
-            float arc = GenMath.SphericalDistance(u, v);
+            float best = Mathf.Min(MissileWorldUtility.SphericalDistance(p, u), MissileWorldUtility.SphericalDistance(p, v));
+            float arc = MissileWorldUtility.SphericalDistance(u, v);
             if (arc > 0.00001f)
             {
                 Vector3 normal = Vector3.Cross(u, v).normalized;
@@ -167,7 +167,7 @@ namespace Fortified
                 if (projected.sqrMagnitude > 1e-10f)
                 {
                     projected.Normalize();
-                    if (GenMath.SphericalDistance(u, projected) + GenMath.SphericalDistance(projected, v) <= arc + 0.0001f)
+                    if (MissileWorldUtility.SphericalDistance(u, projected) + MissileWorldUtility.SphericalDistance(projected, v) <= arc + 0.0001f)
                     {
                         best = Mathf.Min(best, Mathf.Asin(Mathf.Clamp01(Mathf.Abs(off))));
                     }

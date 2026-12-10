@@ -68,6 +68,10 @@ namespace Fortified
             return true;
         }
 
+        /// <summary>導彈的導引頭搜尋區域（只有本圖再入的 <see cref="Projectile_MissileIncoming"/> 會有）。</summary>
+        public static MissileSeekArea SeekAreaOf(IIncomingMissile missile)
+            => missile is Projectile_MissileIncoming p ? p.SeekArea : MissileSeekArea.None;
+
         /// <summary>
         /// 負責攔截此導彈的防禦方：世界層已結算的導彈只找有末端武器的敵對陣營（能接戰的 CIWS，或註冊的
         /// <see cref="IMapAirEffector"/>），其餘找感測器。
@@ -79,7 +83,9 @@ namespace Fortified
             IEnumerable<Faction> ciws = comp.ciwsTurrets.Where(c => c.CanEngage).Select(c => c.parent.Faction);
             IEnumerable<Faction> registered = comp.map.GetComponent<MapComponent_AirEffectors>()?.MapEffectors
                 .Where(e => e.Source != null && e.Source.Spawned).Select(e => e.Source.Faction) ?? Enumerable.Empty<Faction>();
-            return ciws.Concat(registered).Where(f => f != null && f.HostileTo(missile.Attacker))
+            // 單兵防空發射具（刺針）：裝備者可手動射擊正在俯衝的導彈，不需要 CIWS。
+            IEnumerable<Faction> manPortable = CompManPortableSAM.TerminalDefendersOn(comp.map).Select(c => c.Wearer.Faction);
+            return ciws.Concat(registered).Concat(manPortable).Where(f => f != null && f.HostileTo(missile.Attacker))
                 .OrderByDescending(f => f.IsPlayer).FirstOrDefault();
         }
     }

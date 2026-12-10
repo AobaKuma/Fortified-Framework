@@ -129,8 +129,8 @@ namespace Fortified
         public IEnumerable<ThingWithComps> Devices(EWDeviceGroup group)
         {
             MapComponent_AirDefense bvr = map.GetComponent<MapComponent_AirDefense>();
-            IEnumerable<ThingWithComps> search = bvr.searchRadars.Select(r => r.parent);
-            IEnumerable<ThingWithComps> fireControl = bvr.fireControlRadars.Select(r => r.parent);
+            IEnumerable<ThingWithComps> search = bvr?.searchRadars.Select(r => r.parent) ?? Enumerable.Empty<ThingWithComps>();
+            IEnumerable<ThingWithComps> fireControl = bvr?.fireControlRadars.Select(r => r.parent) ?? Enumerable.Empty<ThingWithComps>();
             IEnumerable<ThingWithComps> jam = jammers.Select(j => j.parent);
             IEnumerable<ThingWithComps> devices;
             switch (group)

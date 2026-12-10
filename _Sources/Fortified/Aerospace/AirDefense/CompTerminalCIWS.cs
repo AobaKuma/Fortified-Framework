@@ -231,7 +231,7 @@ namespace Fortified
 
         /// <summary>目標的末端攔截倍率（<see cref="AirTargetExtension.terminalInterceptFactor"/>）；空投艙等沒有擴充的目標為 1。</summary>
         public static float TargetFactor(Thing payload)
-            => Mathf.Max(0f, (payload?.def?.GetModExtension<AirTargetExtension>() ?? AirTargetExtension.Default).terminalInterceptFactor);
+            => Mathf.Max(0f, AirTargetExtension.Of(payload).terminalInterceptFactor);
 
         /// <summary>
         /// 修正鏈之後的最終命中率：乘上目標倍率（彈道導彈極難被迫近防禦擊落）與模組設定的整體倍率，夾在 0~1。
@@ -256,7 +256,7 @@ namespace Fortified
             if (!cell.IsValid) { return; }
             CombatCompat.FaceTurret(parent, new LocalTargetInfo(cell));
             // 非 Building_TurretGun 的平台（例如野戰防空砲）由 CompTurretFacingRenderer 畫砲塔頭。
-            parent.GetComp<CompTurretFacingRenderer>()?.ForceFaceTarget(cell.ToVector3Shifted());
+            TurretFacing.For(parent)?.ForceFaceTarget(cell.ToVector3Shifted());
         }
 
         /// <summary>
@@ -298,7 +298,7 @@ namespace Fortified
             IntVec3 skyCell = CalculateAimCell(target, origin, map.Size, approach, Props.shotsPerBurst - burstShotsLeft, loitering);
             LocalTargetInfo skyTarget = new LocalTargetInfo(skyCell);
             lastAim = skyCell; // 供連射期間每 tick 持續朝向。
-            parent.GetComp<CompTurretFacingRenderer>()?.ForceFaceTarget(skyCell.ToVector3Shifted());
+            TurretFacing.For(parent)?.ForceFaceTarget(skyCell.ToVector3Shifted());
 
             // 砲塔轉向天空目標 + 槍口閃光 + 射擊音效。
             float muzzleScale = 9f;

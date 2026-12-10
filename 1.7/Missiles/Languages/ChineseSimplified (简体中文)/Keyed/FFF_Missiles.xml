@@ -445,9 +445,9 @@
   <!-- EN: fire SAM -->
   <FFF.ManPortableSAM.Fire>发射防空导弹</FFF.ManPortableSAM.Fire>
   <!-- EN: Lock onto an incoming threat that your radar network is tracking on this map and fire a light surface-to-air missile at it. The wielder stands still while locking on; no fire-control channel is used.\n\nMissiles loaded: {0} -->
-  <FFF.ManPortableSAM.FireDesc>锁定雷达网正在本地图追踪的来袭威胁，并对它发射一枚轻型防空导弹。锁定期间装备者会站在原地；不占用火控通道。\n\n已装填导弹：{0}</FFF.ManPortableSAM.FireDesc>
+  <FFF.ManPortableSAM.FireDesc>锁定本地图的来袭威胁（雷达网正在追踪的目标，或已进入末端俯冲的导弹），并对它发射一枚轻型防空导弹。锁定期间装备者会站在原地；不占用火控通道。\n\n已装填导弹：{0}</FFF.ManPortableSAM.FireDesc>
   <!-- EN: No radar-tracked incoming threat in range. -->
-  <FFF.ManPortableSAM.NoTargets>射程内没有雷达正在追踪的来袭威胁。</FFF.ManPortableSAM.NoTargets>
+  <FFF.ManPortableSAM.NoTargets>射程内没有来袭威胁：没有雷达追踪中的目标，也没有正在末端俯冲的导弹。</FFF.ManPortableSAM.NoTargets>
   <!-- EN: The wielder cannot fire right now. -->
   <FFF.ManPortableSAM.NotReady>装备者目前无法发射。</FFF.ManPortableSAM.NotReady>
   <!-- EN: The target is gone or already engaged by another interceptor. -->
@@ -456,6 +456,7 @@
   <FFF.ManPortableSAM.TargetOption>{0}（{1}后抵达，命中率 {2}）</FFF.ManPortableSAM.TargetOption>
   <!-- EN: The next round loaded is a {0}, which cannot intercept. Fire it at a ground target first. -->
   <FFF.ManPortableSAM.CannotIntercept>下一发装填的是{0}，无法用于拦截。请先对地面目标发射。</FFF.ManPortableSAM.CannotIntercept>
+  <FFF.ManPortableSAM.ThickRoof>在厚岩顶下无法发射巡飞弹。</FFF.ManPortableSAM.ThickRoof>
   <!-- EN: Engaging: {0} -->
   <FFF.TurretGun.Engaging>交战中：{0}</FFF.TurretGun.Engaging>
   <!-- EN: Target is too close: minimum range is {0} cells. -->
@@ -663,7 +664,7 @@
   <!-- EN: The ground station sends continuous corrections. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight. -->
   <FFF.Card.Guidance.RadioCommand>由地面持续发送修正指令。对地打击时以惯性选点。飞行期间持续占用火控通道。</FFF.Card.Guidance.RadioCommand>
   <!-- EN: Locks only onto enemy creatures in the open (not under a roof), preferring higher combat power, then larger body size. Falls back to inertial guidance if none are found. -->
-  <FFF.Card.Guidance.Imaging>只锁定露天（无屋顶）的敌方生物，先比战力、再比体型；找不到时退回惯性落点。</FFF.Card.Guidance.Imaging>
+  <FFF.Card.Guidance.Imaging>只锁定露天（无屋顶）的敌方生物，先比战力、再比体型；锁定后会追踪移动中的目标，并沿它的路径预留提前量，直到目标死亡或躲进屋顶下；找不到时退回惯性落点。</FFF.Card.Guidance.Imaging>
   <!-- EN: Fire-and-forget: locks onto the largest enemy building, then the largest enemy creature. Falls back to inertial guidance if there are neither. -->
   <FFF.Card.Guidance.ActiveRadar>射后不理：锁定占地最大的敌方建筑，其次是体型最大的敌方生物；都没有则退回惯性落点。</FFF.Card.Guidance.ActiveRadar>
   <!-- EN: Built for moving targets on the world map (ships, mobile bases): the flight path corrects more often, with {0} extra terminal updates. On arrival it hits the toughest enemy building first, then the largest enemy creature. -->

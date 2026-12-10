@@ -86,10 +86,11 @@ namespace Fortified
 			if (!parent.IsHashIntervalTick(60)) return; // 每秒一次粗粒度檢查，減輕 tick 負擔
 
 			TryRegenerate(pawn);
-			if (Props.eatsFood)
+			// 會進食的 AMO 走 JobGiver_GetFoodAMO；不進食的才從體內口糧艙補能量。
+			if (!Props.eatsFood)
 			{
-                TryConsumeRationForEnergy(pawn);
-            }
+				TryConsumeRationForEnergy(pawn);
+			}
 		}
 
 		private static FieldInfo selfShutdown = AccessTools.Field(typeof(Need_MechEnergy), "selfShutdown");

@@ -210,6 +210,7 @@ namespace Fortified
 
         private static void HandleException(Exception ex)
         {
+            TransferPawnsInTransit.Clear();
             Log.Error("[Fortified] Exception during transfer ship separation: " + ex);
         }
 
@@ -373,6 +374,7 @@ namespace Fortified
             finally
             {
                 GravshipPlacementUtility.placingGravship = false;
+                TransferPawnsInTransit.Clear();
             }
             FinalizeShip(shipMap, origin, snap, spawned, shipOffset, newMap: true);
 
@@ -410,7 +412,7 @@ namespace Fortified
                     presentation.launchSound?.PlayOneShotOnCamera();
                 }
                 Find.WindowStack.Add(presentation.MakeTakeoffCutscene(origin,
-                    CellRect.FromCellList(footprint).CenterVector3, finish, shipMap, shownCells));
+                    CellRect.FromCellList(shownCells).CenterVector3 - shipOffset.ToVector3(), finish, shipMap, shownCells));
             });
         }
 
@@ -908,6 +910,8 @@ namespace Fortified
                 p.PreSwapMap();
                 if (p.Spawned)
                 {
+                    // 放回船上之前仍算在信徒數內（見 TransferPawnsInTransit）
+                    TransferPawnsInTransit.Add(p);
                     p.DeSpawn(DestroyMode.WillReplace);
                 }
             }
@@ -1398,6 +1402,7 @@ namespace Fortified
             finally
             {
                 GravshipPlacementUtility.placingGravship = false;
+                TransferPawnsInTransit.Clear();
             }
             FinalizeShip(to, from, snap, spawned, offset, newMap: false);
             RelinkPocketMaps(from, to, snap);

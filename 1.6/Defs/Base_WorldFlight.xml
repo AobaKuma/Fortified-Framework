@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    大地圖飛行（CompProperties_WorldFlight，服裝或裝備皆可）用的起飛／降落 skyfaller。
+    服裝或裝備的 ThingDef 這樣接：
+      <dropPodFaller>FFF_WorldFlightIncoming</dropPodFaller>   降落演出
+      <dropPodActive>FFF_WorldFlightActive</dropPodActive>     落地後的隱形容器
+      comps 裡 CompProperties_WorldFlight 的 <skyfallerLeaving>FFF_WorldFlightLeaving</skyfallerLeaving>
+    軌跡全部由 skyfaller 欄位決定，子模組可以繼承下面的抽象基底改 speed、zPositionCurve、音效等。
+
+    軌跡以外的演出用 Fortified.WorldFlightEffectExtension（掛在 skyfaller 的 modExtensions；不掛 = 預設行為）。
+    曲線的 x 是 skyfaller 的 TimeInAnimation，和 zPositionCurve 一樣：起飛、降落都是 0→1
+    （起飛時 ticksToImpactRange 的地面等待期間略小於 0）：
+      <modExtensions>
+        <li Class="Fortified.WorldFlightEffectExtension">
+          <flecks>                              不寫 = 預設排氣（火光＋煙）；寫空的 <flecks /> = 不排氣
+            <li>
+              <fleckDef>FireGlow</fleckDef>
+              <interval>2</interval>            每幾 tick 一次
+              <count>1</count>
+              <scale>0.5~0.7</scale>
+              <offset>(0, 0, -0.3)</offset>     相對飛行者（x 右、z 上）
+              <atGround>false</atGround>        true = 在地面起飛點／落點產生
+              <timeRange>0~1</timeRange>        只在這段動畫時間產生
+              <velocityAngle>170~190</velocityAngle>
+              <velocitySpeed>0.5~1</velocitySpeed>
+              <rotationRate>0~0</rotationRate>
+            </li>
+          </flecks>
+          <flightEffecter>...</flightEffecter>  飛行中持續、跟著飛行者
+          <spawnEffecter>...</spawnEffecter>    出現時在地面格子播一次
+          <impactEffecter>...</impactEffecter>  降落著地時播一次
+          <vanillaImpactEffects>true</vanillaImpactEffects>   著地時原版運輸艙的塵土與閃光
+          <rotatePawn>false</rotatePawn>        把 skyfaller 的 rotationCurve／rotateGraphicTowardsDirection 套到飛行者
+          <pawnRotationCurve>...</pawnRotationCurve>          額外旋轉角度（度）
+          <pawnScaleCurve>...</pawnScaleCurve>  飛行者縮放，例：起飛時越飛越小
+        </li>
+      </modExtensions>
+    原版 skyfaller 本身也有 cameraShake、motesPerCell、explosionRadius／explosionDamage、shrapnel 等欄位可用。
+  -->
+
+  <!-- 功能開關（Fortified/Docs/FeatureSwitch_Usage.md）：其他模組的服裝或裝備用到 CompProperties_WorldFlight 時自動啟用，
+       啟用後才掛裝備／商隊飛行指令與飛行中 pawn 演出的 Harmony 補丁（Patch_WorldFlight*）。 -->
+  <Fortified.FFF_FeatureDef>
+    <defName>FFF_Feature_WorldFlight</defName>
+    <label>world flight</label>
+    <description>Apparel or equipment that lets its wearer or wielder fly across the world map, with takeoff and landing animations. Flight conditions and costs (psychic entropy, fuel charges, ...) come from flight workers. Caravans with a flier get a fly command on the world map.</description>
+    <harmonyCategory>FFF.WorldFlight</harmonyCategory>
+    <autoEnableIfDefUses>
+      <li>Fortified.CompProperties_WorldFlight</li>
+    </autoEnableIfDefUses>
+  </Fortified.FFF_FeatureDef>
+
+  <ThingDef Name="FFF_WorldFlightLeavingBase" ParentName="SkyfallerBase" Abstract="True">
+    <thingClass>Fortified.WorldFlightLeaving</thingClass>
+    <!-- 只有容器裡找不到 pawn 時才會畫這張圖 -->
+    <graphicData>
+      <texPath>Things/Special/DropPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>1.9</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Accelerate</movementType>
+      <reversed>true</reversed>
+      <speed>0.8</speed>
+      <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+      <shadowSize>(1.2, 1.2)</shadowSize>
+      <anticipationSound>DropPod_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+      <ticksToImpactRange><min>-60</min><max>-60</max></ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef Name="FFF_WorldFlightIncomingBase" ParentName="SkyfallerBase" Abstract="True">
+    <thingClass>Fortified.WorldFlightIncoming</thingClass>
+    <graphicData>
+      <texPath>Things/Special/DropPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>1.9</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <speed>0.8</speed>
+      <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+      <shadowSize>(1.2, 1.2)</shadowSize>
+      <anticipationSound>DropPod_Fall</anticipationSound>
+      <anticipationSoundTicks>100</anticipationSoundTicks>
+      <impactSound>DropPod_Impact</impactSound>
+      <motesPerCell>0</motesPerCell>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_WorldFlightLeavingBase">
+    <defName>FFF_WorldFlightLeaving</defName>
+    <label>flier (leaving)</label>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_WorldFlightIncomingBase">
+    <defName>FFF_WorldFlightIncoming</defName>
+    <label>flier (incoming)</label>
+  </ThingDef>
+
+  <!-- 落地後由原版 ActiveTransporter 放出飛行者；不繪製、不可選，openDelay 由 Comp 設為 0 -->
+  <ThingDef>
+    <defName>FFF_WorldFlightActive</defName>
+    <label>flier</label>
+    <category>Item</category>
+    <thingClass>ActiveTransporter</thingClass>
+    <drawerType>None</drawerType>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Special/DropPod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.9</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+  </ThingDef>
+
+</Defs>

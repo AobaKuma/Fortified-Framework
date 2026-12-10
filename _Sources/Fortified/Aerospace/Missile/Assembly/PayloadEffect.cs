@@ -96,19 +96,20 @@ namespace Fortified
                 damageAmount, armorPenetration);
 
             // 取快照：傷害可能摧毀建築而改動格子上的物件清單。
-            List<Building> buildings = new List<Building>();
+            // 載具（FortifiedVF）同樣是硬目標，一併吃結構傷害，落在離爆心最近的格。
+            List<Thing> structures = new List<Thing>();
             foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, structureRadius, true))
             {
                 if (!cell.InBounds(map)) { continue; }
                 foreach (Thing t in cell.GetThingList(map))
                 {
-                    if (t is Building b && !buildings.Contains(b)) { buildings.Add(b); }
+                    if ((t is Building || MissileDirectDamage.Vehicle(t)) && !structures.Contains(t)) { structures.Add(t); }
                 }
             }
-            foreach (Building b in buildings)
+            foreach (Thing b in structures)
             {
-                if (b.Destroyed || !b.def.useHitPoints) { continue; }
-                b.TakeDamage(new DamageInfo(DamageDefOf.Bomb, structureDamage, armorPenetration, -1f, MissileImpactUtility.Instigator));
+                if (b.Destroyed || (b is Building && !b.def.useHitPoints)) { continue; }
+                MissileDirectDamage.Apply(b, new DamageInfo(DamageDefOf.Bomb, structureDamage, armorPenetration, -1f, MissileImpactUtility.Instigator), center);
             }
         }
     }
@@ -311,7 +312,7 @@ namespace Fortified
                         instigator: MissileImpactUtility.Instigator,
                         hitPart: null,
                         weapon: null);
-                    pawn.TakeDamage(dinfo);
+                    MissileDirectDamage.Apply(pawn, dinfo, center);
                     if (pawn.Dead) { break; }
                 }
             }

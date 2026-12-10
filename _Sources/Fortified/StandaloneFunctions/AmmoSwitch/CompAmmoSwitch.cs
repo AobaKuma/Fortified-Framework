@@ -6,6 +6,9 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.Sound;
+#if MULTIPLAYER
+using Multiplayer.API;
+#endif
 
 namespace Fortified
 {
@@ -178,12 +181,12 @@ namespace Fortified
                         {
                             foreach (var kv in compPawnMap)
                             {
-                                kv.Key.QueueSwitchJob(kv.Value, -1);
+                                kv.Key.RequestSwitch(null, kv.Value, -1);
                             }
                         }
                         else
                         {
-                            foreach (var c in selectedComps) c.SetAmmo(-1, startCooldown: true);
+                            foreach (var c in selectedComps) c.RequestSwitch(null, null, -1);
                         }
                     }, baseProjectile?.uiIcon ?? BaseContent.BadTex, Color.white, extraPartWidth: 29f, extraPartOnGUI: (Rect r) => Widgets.InfoCardButton(r.x + 5f, r.y + (r.height - 24f) / 2f, baseProjectile)));
                 }
@@ -200,12 +203,12 @@ namespace Fortified
                         {
                             foreach (var kv in compPawnMap)
                             {
-                                kv.Key.QueueSwitchJob(kv.Value, idx);
+                                kv.Key.RequestSwitch(null, kv.Value, idx);
                             }
                         }
                         else
                         {
-                            foreach (var c in selectedComps) c.SetAmmo(idx, startCooldown: true);
+                            foreach (var c in selectedComps) c.RequestSwitch(null, null, idx);
                         }
                     }, ammo.ResolveIcon(), Color.white, extraPartWidth: 29f, extraPartOnGUI: (Rect r) => Widgets.InfoCardButton(r.x + 5f, r.y + (r.height - 24f) / 2f, projectileForCard)));
                 }
@@ -351,6 +354,64 @@ namespace Fortified
             }
         }
 
+        /// <summary>
+        /// Switches ammo for the given holder: pawns walk through <see cref="JobDriver_SwitchAmmo"/>,
+        /// anything else (turrets) switches on the spot. Synced in Multiplayer.
+        /// </summary>
+        public void RequestSwitch(Thing user, int index)
+        {
+            RequestSwitch(user, user as Pawn, index);
+        }
+
+        /// <summary>
+        /// Player-issued ammo switch, synced in Multiplayer. <paramref name="worker"/> runs the switch job;
+        /// when null the ammo changes on the spot. <paramref name="user"/> is the pawn or turret holding the
+        /// weapon, or null when the weapon itself lies on the map.
+        /// </summary>
+        public void RequestSwitch(Thing user, Pawn worker, int index)
+        {
+            // The weapon inside a pawn's equipment or a turret is not spawned, so the sync sends the spawned
+            // holder instead and every client looks the comp up again from it.
+            Thing anchor = parent.Spawned ? parent : user;
+            if (anchor == null || FindForHolder(anchor) != this)
+            {
+                // A holder type the lookup can't map back to this comp: switch locally, unsynced.
+                if (worker != null) QueueSwitchJob(worker, index);
+                else SwitchInstantly(user ?? parent, index);
+                return;
+            }
+            if (worker != null) SyncedQueueSwitchJob(anchor, worker, index);
+            else SyncedSwitchInstantly(anchor, index);
+        }
+
+        /// <summary>
+        /// Finds the ammo switch comp of a holder: the thing's own comp, a pawn's primary weapon, or a turret's gun.
+        /// </summary>
+        public static CompAmmoSwitch FindForHolder(Thing holder)
+        {
+            CompAmmoSwitch own = holder?.TryGetComp<CompAmmoSwitch>();
+            if (own != null) return own;
+            if (holder is Pawn pawn) return pawn.equipment?.Primary?.TryGetComp<CompAmmoSwitch>();
+            if (holder is Building_TurretGun turret) return turret.gun?.TryGetComp<CompAmmoSwitch>();
+            return null;
+        }
+
+#if MULTIPLAYER
+        [SyncMethod]
+#endif
+        private static void SyncedQueueSwitchJob(Thing anchor, Pawn worker, int index)
+        {
+            FindForHolder(anchor)?.QueueSwitchJob(worker, index);
+        }
+
+#if MULTIPLAYER
+        [SyncMethod]
+#endif
+        private static void SyncedSwitchInstantly(Thing anchor, int index)
+        {
+            FindForHolder(anchor)?.SwitchInstantly(anchor, index);
+        }
+
         public string GetAmmoTooltip(int index)
         {
             // Special-case for -1: represent using the weapon/verb default projectile
@@ -426,91 +487,85 @@ namespace Fortified
             return user.Faction == Faction.OfPlayer;
         }
 
+        private const int GizmoGroupKeySeed = 0x4A3D5F11;
+
+        /// <summary>
+        /// Gizmo group key shared by every holder of the same weapon def. Label and icon follow the
+        /// current ammo, so without this a multi-selection with mixed ammo would split into several buttons.
+        /// </summary>
+        public int GizmoGroupKey => Gen.HashCombineInt(GizmoGroupKeySeed, parent.def.shortHash);
+
 		public virtual Gizmo GetSwitchGizmo(Thing user)
 		{
-			Command_Action command = new Command_Action
+			Command_AmmoSwitch command = new Command_AmmoSwitch(this, user)
 			{
 				defaultLabel = "FFF.AmmoSwitch.Label".Translate(CurrentLabel),
 				defaultDesc = GetGizmoDesc(),
-				icon = CurrentIcon
+				icon = CurrentIcon,
+				groupKeyIgnoreContent = GizmoGroupKey
 			};
 			// Non-player units still show the gizmo so the current ammo is visible, but it cannot be used.
 			if (!PlayerCanSwitch(user))
 			{
 				command.Disable("FFF.AmmoSwitch.NotPlayerControlled".Translate());
 			}
-			command.action = delegate
-			{
-				if (!PlayerCanSwitch(user)) return;
-				List<FloatMenuOption> list = new List<FloatMenuOption>();
-                // Add an option for using the weapon's base/verb default projectile,
-                // unless the def opted out of the implicit default entry.
-                if (AllowsDefaultAmmo)
-                {
-                    var baseVerb = parent?.GetComp<CompEquippable>()?.AllVerbs?.FirstOrDefault() as Verb_LaunchProjectile;
-                    ThingDef baseProjectile = baseVerb?.Projectile;
-                    FloatMenuOption defaultOption = new FloatMenuOption("FFF.AmmoSwitch.DefaultAmmo".Translate(), delegate
-                    {
-                        if (user is Pawn pawn)
-                        {
-                            QueueSwitchJob(pawn, -1);
-                        }
-                        else
-                        {
-                            SwitchInstantly(user, -1);
-                        }
-                    }, baseProjectile?.uiIcon ?? BaseContent.BadTex, Color.white, extraPartWidth: 29f, extraPartOnGUI: (Rect r) => Widgets.InfoCardButton(r.x + 5f, r.y + (r.height - 24f) / 2f, baseProjectile));
-                    defaultOption.tooltip = new TipSignal(GetAmmoTooltip(-1));
-                    if (SelectedIndex == -1) defaultOption.Disabled = true;
-                    list.Add(defaultOption);
-                }
-				for (int i = 0; i < OptionCount; i++)
-				{
-					int idx = i;
-					AmmoOption ammo = GetAmmoAt(idx);
-					if (ammo == null) continue;
-					string label = ammo.ResolveLabel();
-					Texture2D icon = ammo.ResolveIcon();
-
-					// Get projectile for info card: use ammo's projectile if not default, otherwise try base verb projectile
-					ThingDef projectileForCard = null;
-					if (!ammo.useDefaultProjectile)
-					{
-						projectileForCard = ammo.projectileDef;
-					}
-					else
-					{
-						// Try to get base projectile from parent weapon's verb
-						var verb = parent?.GetComp<CompEquippable>()?.AllVerbs?.FirstOrDefault() as Verb_LaunchProjectile;
-						if (verb != null)
-						{
-							projectileForCard = verb.Projectile;
-						}
-					}
-
-					FloatMenuOption option = new FloatMenuOption(label, delegate
-					{
-						if(user is Pawn pawn)
-						{
-							QueueSwitchJob(pawn, idx);
-						}
-						else
-						{
-							SwitchInstantly(user, idx);
-						}
-					}, icon, Color.white, extraPartWidth: 29f, extraPartOnGUI: (Rect r) => Widgets.InfoCardButton(r.x + 5f, r.y + (r.height - 24f) / 2f, projectileForCard));
-					option.tooltip = new TipSignal(GetAmmoTooltip(idx));
-					if (idx == SelectedIndex)
-					{
-						option.Disabled = true;
-					}
-					list.Add(option);
-				}
-				if (list.Count == 0) return;
-				Find.WindowStack.Add(new FloatMenu(list));
-			};
 			return command;
 		}
+
+        /// <summary>
+        /// Builds the ammo menu for a click on the switch gizmo. <paramref name="targets"/> holds this comp's
+        /// own command plus the grouped commands of every other selected holder of the same weapon def;
+        /// picking an entry switches all of them.
+        /// </summary>
+        public virtual List<FloatMenuOption> GetSwitchMenuOptions(IReadOnlyList<Command_AmmoSwitch> targets)
+        {
+            List<FloatMenuOption> list = new List<FloatMenuOption>();
+            var baseVerb = parent?.GetComp<CompEquippable>()?.AllVerbs?.FirstOrDefault() as Verb_LaunchProjectile;
+            ThingDef baseProjectile = baseVerb?.Projectile;
+
+            // Option for the weapon's base/verb default projectile, unless the def opted out of the implicit default entry.
+            if (AllowsDefaultAmmo)
+            {
+                list.Add(MakeSwitchOption(targets, -1, "FFF.AmmoSwitch.DefaultAmmo".Translate(), baseProjectile?.uiIcon ?? BaseContent.BadTex, baseProjectile));
+            }
+            for (int i = 0; i < OptionCount; i++)
+            {
+                AmmoOption ammo = GetAmmoAt(i);
+                if (ammo == null) continue;
+                // Info card shows the ammo's own projectile, or the base verb's when the option keeps the default one.
+                ThingDef projectileForCard = ammo.useDefaultProjectile ? baseProjectile : ammo.projectileDef;
+                list.Add(MakeSwitchOption(targets, i, ammo.ResolveLabel(), ammo.ResolveIcon(), projectileForCard));
+            }
+            return list;
+        }
+
+        private FloatMenuOption MakeSwitchOption(IReadOnlyList<Command_AmmoSwitch> targets, int idx, string label, Texture2D icon, ThingDef projectileForCard)
+        {
+            int alreadyOn = targets.Count(t => t.comp.SelectedIndex == idx);
+            // With several holders selected, show how many of them already use this ammo.
+            if (targets.Count > 1 && alreadyOn > 0)
+            {
+                label += $" ({alreadyOn}/{targets.Count})";
+            }
+            FloatMenuOption option = new FloatMenuOption(label, delegate
+            {
+                foreach (Command_AmmoSwitch t in targets)
+                {
+                    // Holders already on this ammo are skipped so pawns don't run a pointless switch job.
+                    if (t.comp.SelectedIndex != idx)
+                    {
+                        t.comp.RequestSwitch(t.user, idx);
+                    }
+                }
+            }, icon, Color.white, extraPartWidth: 29f, extraPartOnGUI: (Rect r) => Widgets.InfoCardButton(r.x + 5f, r.y + (r.height - 24f) / 2f, projectileForCard));
+            option.tooltip = new TipSignal(GetAmmoTooltip(idx));
+            // Greyed out only once every selected holder already uses it.
+            if (alreadyOn == targets.Count)
+            {
+                option.Disabled = true;
+            }
+            return option;
+        }
 
         public override void PostExposeData()
         {
@@ -595,59 +650,4 @@ namespace Fortified
 	public class CompSwitchableAmmo : ThingComp
 	{
 	}
-
-	/*public class Command_AmmoSwitch : Command_Action
-    {
-        public CompAmmoSwitch comp;
-        public LocalTargetInfo messageTarget;
-
-        public void OpenCurrentProjectileInfoCard()
-        {
-            if (comp?.CurrentProjectile == null)
-            {
-                Messages.Message("目前彈種未設定投射物。", MessageTypeDefOf.RejectInput, false);
-                return;
-            }
-
-            Find.WindowStack.Add(new Dialog_InfoCard(comp.CurrentProjectile));
-        }
-
-        public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
-        {
-            get
-            {
-                if (comp == null || !comp.HasAnyAmmoOption) yield break;
-
-                for (int i = 0; i < comp.OptionCount; i++)
-                {
-                    int idx = i;
-                    AmmoOption ammo = comp.GetAmmoAt(idx);
-
-                    if (ammo == null) continue;
-                    if (idx == comp.SelectedIndex) continue;
-
-                    string label = ammo.ResolveLabel();
-
-                    FloatMenuOption opt;
-                    Texture2D icon = ammo.ResolveIcon();
-                    if (icon != null)
-                    {
-                        opt = new FloatMenuOption(label, () => SelectAmmo(idx), icon, Color.white);
-                    }
-                    else
-                    {
-                        opt = new FloatMenuOption(label, () => SelectAmmo(idx));
-                    }
-
-                    opt.tooltip = new TipSignal(comp.GetAmmoTooltip(idx));
-                    yield return opt;
-                }
-            }
-        }
-
-        private void SelectAmmo(int index)
-        {
-            comp.SetAmmo(index, startCooldown: true);
-        }
-    }*/
 }

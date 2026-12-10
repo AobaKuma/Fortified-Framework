@@ -33,6 +33,59 @@ namespace Fortified
         private float entryHeading;
         private bool scatterApplied;
 
+        private IntVec3 seekCenter = IntVec3.Invalid;
+        private float seekRadius;
+
+        // 移動目標鎖定（MissileTargetTracking）：鎖定的目標與命中偏移（落點 − 目標位置）。
+        private Thing lockedTarget;
+        private IntVec3 lockOffset;
+        private int trackStepCooldown;
+
+        /// <summary>導引頭鎖定、正在追蹤的目標；沒有鎖定為 null。</summary>
+        public Thing LockedTarget => lockedTarget;
+
+        /// <summary>命中偏移：落點相對鎖定目標的位移。</summary>
+        public IntVec3 LockOffset => lockOffset;
+
+        /// <summary>
+        /// 鎖定 <paramref name="seekerCell"/>（導引頭選中的格）上的目標，<paramref name="aimCell"/> 為套用命中偏移後的落點。
+        /// 導引頭不鎖定或格上沒有可鎖定的目標時清除鎖定並回傳 false。收起在 BVR 時傳入目標地圖。
+        /// </summary>
+        public bool TryLockAt(IntVec3 seekerCell, IntVec3 aimCell, Map map)
+        {
+            lockedTarget = MissileTargetTracking.FindLockable(config, map, attacker, seekerCell);
+            lockOffset = lockedTarget != null ? aimCell - lockedTarget.Position : IntVec3.Zero;
+            if (lockedTarget != null && Prefs.DevMode)
+            {
+                Log.Message($"[Fortified] {LabelCap} 鎖定 {lockedTarget.LabelShort}（{lockedTarget.Position}，偏移 {lockOffset}）。");
+            }
+            return lockedTarget != null;
+        }
+
+        public void ClearLock()
+        {
+            if (lockedTarget != null && Prefs.DevMode)
+            {
+                Log.Message($"[Fortified] {LabelCap} 失去對 {lockedTarget.LabelShort} 的鎖定。");
+            }
+            lockedTarget = null;
+            lockOffset = IntVec3.Zero;
+        }
+
+        /// <summary>
+        /// 導引頭的搜尋區域（單兵發射的本圖再入）：盤旋重找、末端重鎖與盤旋用完的後備落點都限制在這裡。
+        /// 沒有設定（世界打擊抵達）時全圖搜尋。
+        /// </summary>
+        public MissileSeekArea SeekArea
+        {
+            get => new MissileSeekArea(seekCenter, seekRadius);
+            set
+            {
+                seekCenter = value.center;
+                seekRadius = value.radius;
+            }
+        }
+
         public MissileConfig Config { get => config; set => config = value; }
         public Faction Attacker { get => attacker; set => attacker = value; }
         public bool BvrHandled { get => bvrHandled; set => bvrHandled = value; }
@@ -109,7 +162,10 @@ namespace Fortified
         {
             if (scatterApplied || !Spawned || config == null || !config.Valid) { return; }
             scatterApplied = true;
+            IntVec3 seekerCell = Position;
             IntVec3 cell = MissileImpactUtility.ScatterCell(config, Position, Map);
+            // 移動目標鎖定：鎖定導引頭選中的格上的目標，偏移保留為相對目標的位移。
+            if (lockedTarget == null) { TryLockAt(seekerCell, cell, Map); }
             if (cell == Position) { return; }
             Position = cell;
             if (hasEntryHeading)
@@ -131,6 +187,7 @@ namespace Fortified
                     if (!Spawned) { return; } // 已被 BVR 收起。
                 }
             }
+            TrackLockedTarget();
             Vector3 before = DrawPos;
             base.Tick();
 
@@ -143,6 +200,29 @@ namespace Fortified
                     InterceptedByShield(contact);
                 }
             }
+        }
+
+        /// <summary>
+        /// 可見飛行中追蹤鎖定的目標：每 <see cref="MissileTargetTracking.FlightStepTicks"/> ticks 最多把落點往目標的預測位置
+        /// （剩餘飛行時間的路徑提前量）移動一格；失去鎖定後落點不再移動。
+        /// </summary>
+        private void TrackLockedTarget()
+        {
+            if (lockedTarget == null || hasImpacted || !Spawned) { return; }
+            if (!MissileTargetTracking.CanKeepLock(config, attacker, lockedTarget, Map))
+            {
+                ClearLock();
+                return;
+            }
+            if (trackStepCooldown > 0)
+            {
+                trackStepCooldown--;
+                return;
+            }
+            IntVec3 want = MissileTargetTracking.AimCell(lockedTarget, lockOffset, ticksToImpact, Map);
+            if (want == Position) { return; }
+            Position = MissileTargetTracking.StepToward(Position, want);
+            trackStepCooldown = MissileTargetTracking.FlightStepTicks - 1;
         }
 
         /// <summary>被高角護盾擋下：在碰觸點完整引爆（不套用命中偏移、不歸因），波次打擊記為護盾擋下。</summary>
@@ -214,6 +294,12 @@ namespace Fortified
             Scribe_Values.Look(ref hasEntryHeading, "hasEntryHeading", false);
             Scribe_Values.Look(ref entryHeading, "entryHeading", 0f);
             Scribe_Values.Look(ref scatterApplied, "scatterApplied", false);
+            Scribe_Values.Look(ref seekCenter, "seekCenter", IntVec3.Invalid);
+            Scribe_Values.Look(ref seekRadius, "seekRadius", 0f);
+            if (Scribe.mode == LoadSaveMode.Saving && lockedTarget != null && lockedTarget.Destroyed) { lockedTarget = null; }
+            Scribe_References.Look(ref lockedTarget, "lockedTarget");
+            Scribe_Values.Look(ref lockOffset, "lockOffset", IntVec3.Zero);
+            Scribe_Values.Look(ref trackStepCooldown, "trackStepCooldown", 0);
         }
     }
 }

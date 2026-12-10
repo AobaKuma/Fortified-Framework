@@ -34,11 +34,21 @@ namespace Fortified
             return tile.Valid ? Find.WorldGrid.GetTileCenter(tile) : Vector3.zero;
         }
 
+        /// <summary>
+        /// 兩個單位向量的球面夾角（弧度）。取代 <c>GenMath.SphericalDistance</c>：它只在兩向量完全相等時回 0，
+        /// 幾乎相等時內積的浮點誤差會略大於 1，<c>Acos</c> 回 NaN（2026-12-10 自動測試：航跡預測與實際位置重合時距離變 NaN），
+        /// 讓距離比較全部變成 false。這裡先把內積夾在 [-1, 1]。
+        /// </summary>
+        public static float SphericalDistance(Vector3 normalizedA, Vector3 normalizedB)
+        {
+            return Mathf.Acos(Mathf.Clamp(Vector3.Dot(normalizedA, normalizedB), -1f, 1f));
+        }
+
         /// <summary>兩個世界座標之間的地表等效格數（不含圖層成本）。</summary>
         public static float SurfaceTilesBetween(Vector3 a, Vector3 b)
         {
             if (a == Vector3.zero || b == Vector3.zero) { return 0f; }
-            return Find.WorldGrid.ApproxDistanceInTiles(GenMath.SphericalDistance(a.normalized, b.normalized));
+            return Find.WorldGrid.ApproxDistanceInTiles(MissileWorldUtility.SphericalDistance(a.normalized, b.normalized));
         }
 
         /// <summary>射程距離：地表等效格數，跨圖層時加上 <see cref="CrossLayerRangeCost"/>。</summary>

@@ -9,7 +9,7 @@ namespace Fortified
         public static bool TrySolve(IAirDefenseTrack track, Vector3 origin, float interceptorSpeed, out int ticks, out Vector3 point)
         {
             if (track.VariableSpeed) { return TrySolveGeneral(track, origin, interceptorSpeed, out ticks, out point); }
-            float distance = GenMath.SphericalDistance(origin.normalized, track.PositionAt(0).normalized);
+            float distance = MissileWorldUtility.SphericalDistance(origin.normalized, track.PositionAt(0).normalized);
             ticks = Mathf.Max(1, Mathf.CeilToInt(distance / Mathf.Max(0.0000001f, track.AngularSpeed + interceptorSpeed)));
             point = track.PositionAt(ticks);
             return ticks < track.TicksToArrival - AirDefenseTuningDef.Current.minInterceptMarginTicks;
@@ -29,7 +29,7 @@ namespace Fortified
             if (eta <= 0) { return false; }
 
             float Gap(int ahead)
-                => GenMath.SphericalDistance(origin.normalized, track.PositionAt(ahead).normalized) - speed * ahead;
+                => MissileWorldUtility.SphericalDistance(origin.normalized, track.PositionAt(ahead).normalized) - speed * ahead;
 
             if (Gap(eta) > 0f) { return false; }   // the target outruns the interceptor
 

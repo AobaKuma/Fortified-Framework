@@ -35,7 +35,7 @@ namespace Fortified
 
         public float AngularSpeed
             => arrivalTick <= spawnTick ? 0f
-                : GenMath.SphericalDistance(startPos.normalized, endPos.normalized) / (arrivalTick - spawnTick);
+                : MissileWorldUtility.SphericalDistance(startPos.normalized, endPos.normalized) / (arrivalTick - spawnTick);
 
         public int TicksToArrival => Mathf.Max(0, arrivalTick - Find.TickManager.TicksGame);
 

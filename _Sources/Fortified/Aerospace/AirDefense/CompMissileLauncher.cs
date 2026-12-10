@@ -129,7 +129,8 @@ namespace Fortified
 
             // 初始升空角沿用建築朝向；具旋轉砲頭的發射架採用砲頭角度。heading 留給升空後的攔截航線。
             heading ??= MissileProjectileMaker.IncomingBearing(target, parent.Position);
-            float launchAngle = parent.TryGetComp<CompTurretFacingRenderer>()?.CurRotation ?? MissileRackUtility.LaunchRotationOf(parent).AsAngle;
+            ITurretFacing turret = TurretFacing.For(parent);
+            float launchAngle = turret?.CurRotation ?? MissileRackUtility.LaunchRotationOf(parent).AsAngle;
             CompTurretFacingRenderer facing = parent.TryGetComp<CompTurretFacingRenderer>();
             MapComponent_StrikePlanner planner = StrikeReservation.PlannerFor(parent);
             ThingOwner owner = HeldContainer;
@@ -167,7 +168,7 @@ namespace Fortified
                     def = round.launchDef,
                     cell = parent.Position,
                     rotation = MissileRackUtility.LaunchRotationOf(parent),
-                    hasLaunchAngle = facing != null,
+                    hasLaunchAngle = turret != null,
                     launchAngle = launchAngle,
                     hasLaunchOffset = round.hasLaunchOffset,
                     launchOffset = round.launchOffset,
@@ -218,13 +219,13 @@ namespace Fortified
         {
             roundsFired = 0;
             lastSpawnTick = now;
-            CompTurretFacingRenderer facing = parent.TryGetComp<CompTurretFacingRenderer>();
+            ITurretFacing facing = TurretFacing.For(parent);
             float? heading = MissileProjectileMaker.IncomingBearing(target, parent.Position);
             if (facing != null && heading.HasValue)
             {
                 Vector3 aimPoint = parent.DrawPos + MissileMapEntryUtility.HeadingVector(heading.Value) * 10f;
                 facing.ForceFaceTarget(aimPoint, 2);
-                float tolerance = Mathf.Max(1f, facing.Props.rotationSpeedDegPerTick * 0.5f);
+                float tolerance = Mathf.Max(1f, facing.TurnSpeedDegPerTick * 0.5f);
                 if (!facing.IsFacing(aimPoint, tolerance)) { return false; }
             }
 

@@ -63,7 +63,14 @@ namespace Fortified
 
         public override int SalvoIntervalTicks => Props.salvoIntervalTicks;
 
-        private ThingOwner HeldContainer => (parent as IThingHolder)?.GetDirectlyHeldThings();
+        /// <summary>
+        /// 放實體導彈的容器：預設是 parent 自己（<see cref="Building_MissileRack"/>）。
+        /// 載具發射車（FortifiedVF）改成載具貨艙——原版 Pawn 的 <c>GetDirectlyHeldThings</c> 回 null。
+        /// </summary>
+        protected virtual ThingOwner HeldContainer => (parent as IThingHolder)?.GetDirectlyHeldThings();
+
+        /// <summary>容器裡的物品是否算本平台的對地彈。彈架的儲存篩選只放得進導彈；共用貨艙的子類要再篩一次。</summary>
+        protected virtual bool IsStrikeRound(Thing thing) => MissileRoleExtension.CanStrike(thing);
 
         public override IEnumerable<Thing> StrikeRounds
         {
@@ -73,7 +80,7 @@ namespace Fortified
                 if (owner == null) { yield break; }
                 for (int i = 0; i < owner.Count; i++)
                 {
-                    if (MissileRoleExtension.CanStrike(owner[i])) { yield return owner[i]; }
+                    if (IsStrikeRound(owner[i])) { yield return owner[i]; }
                 }
             }
         }
@@ -109,7 +116,7 @@ namespace Fortified
         /// </summary>
         public override MissileConfig BuildFiringConfig(Thing round)
         {
-            if (!Holds(round) || !MissileRoleExtension.CanStrike(round))
+            if (!Holds(round) || !IsStrikeRound(round))
             {
                 return null;
             }

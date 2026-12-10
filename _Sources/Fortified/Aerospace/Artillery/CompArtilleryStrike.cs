@@ -823,7 +823,7 @@ namespace Fortified
             {
                 top.CurRotation = angleDeg;
             }
-            CompTurretFacingRenderer head = parent.GetComp<CompTurretFacingRenderer>();
+            ITurretFacing head = TurretFacing.For(parent);
             if (head != null)
             {
                 head.ForceFaceTarget(parent.DrawPos + Quaternion.Euler(0f, angleDeg, 0f) * Vector3.forward * 10f);
@@ -836,7 +836,7 @@ namespace Fortified
             get
             {
                 if (float.IsNaN(aimAngle)) { return true; }
-                CompTurretFacingRenderer head = parent.GetComp<CompTurretFacingRenderer>();
+                ITurretFacing head = TurretFacing.For(parent);
                 return head == null || Mathf.Abs(Mathf.DeltaAngle(head.CurRotation, aimAngle)) <= Props.aimToleranceDeg;
             }
         }

@@ -95,6 +95,11 @@ public class CompBulletproofPlate : ThingComp, IReplenishable
     {
         absorbed = false;
 
+        // Unworn plates (on the ground, in storage) still take deterioration damage; nothing to protect.
+        if (Wearer == null)
+        {
+            return;
+        }
         if (currentDurability <= 0)
         {
             return;

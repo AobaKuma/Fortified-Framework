@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- 大地圖飛行（服裝／裝備） -->
+  <FFF.WorldFlight.Label>Fly</FFF.WorldFlight.Label>
+  <FFF.WorldFlight.Desc>Take off and fly to another location on the world map.</FFF.WorldFlight.Desc>
+  <FFF.WorldFlight.Range>Current range: {0} tiles</FFF.WorldFlight.Range>
+  <FFF.WorldFlight.Cooldown>Recharging: {0}</FFF.WorldFlight.Cooldown>
+  <FFF.WorldFlight.Roofed>Cannot take off under a roof.</FFF.WorldFlight.Roofed>
+  <FFF.WorldFlight.Incapable>{0} cannot fly right now.</FFF.WorldFlight.Incapable>
+
+  <FFF.WorldFlight.LabelWithPawn>{0} ({1})</FFF.WorldFlight.LabelWithPawn>
+  <FFF.WorldFlight.ChoosePawnDesc>Choose a caravan member to fly to another location on the world map.</FFF.WorldFlight.ChoosePawnDesc>
+  <FFF.WorldFlight.NoneCanFly>No one in this caravan can fly right now.</FFF.WorldFlight.NoneCanFly>
+  <FFF.WorldFlight.LastOwner>{0} is the only one who can lead this caravan; the rest would be left behind.</FFF.WorldFlight.LastOwner>
+  <FFF.WorldFlight.Overweight>{0} is carrying too much to fly ({1} / {2}).</FFF.WorldFlight.Overweight>
+  <FFF.WorldFlight.GroupDesc>Select several fliers with the same flight gear to take off together for one destination; anyone who cannot fly right now stays behind.</FFF.WorldFlight.GroupDesc>
+
+  <FFF.WorldFlight.NeedPsylink>Requires psylink level {0}.</FFF.WorldFlight.NeedPsylink>
+  <FFF.WorldFlight.NotEnoughEntropy>Not enough free psychic entropy capacity.</FFF.WorldFlight.NotEnoughEntropy>
+  <FFF.WorldFlight.EntropyCost>Psychic entropy: +{0}</FFF.WorldFlight.EntropyCost>
+  <FFF.WorldFlight.EntropyDesc>Requires psylink level {0}. Each tile flown adds {1} psychic entropy; range is limited by free entropy capacity.</FFF.WorldFlight.EntropyDesc>
+  <FFF.WorldFlight.EntropyCostGroup>Psychic entropy: {0} of each flier's free capacity</FFF.WorldFlight.EntropyCostGroup>
+  <FFF.WorldFlight.EntropyGroupDesc>Flying together, range is based on the fliers' average free entropy capacity, and the entropy is shared out in proportion to each one's free capacity.</FFF.WorldFlight.EntropyGroupDesc>
+
+  <FFF.WorldFlight.NotEnoughCharges>{0} does not have enough charges.</FFF.WorldFlight.NotEnoughCharges>
+  <FFF.WorldFlight.ChargeCost>Charges: {0} / {1}</FFF.WorldFlight.ChargeCost>
+  <FFF.WorldFlight.ChargeDesc>Takeoff uses {0} charge(s), plus {1} per tile flown.</FFF.WorldFlight.ChargeDesc>
+
+</LanguageData>

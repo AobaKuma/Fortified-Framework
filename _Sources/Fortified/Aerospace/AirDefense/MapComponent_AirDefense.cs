@@ -47,6 +47,14 @@ namespace Fortified
                     max = c.Props.terminalWindowTicks;
                 }
             }
+            // 單兵防空發射具：保留足夠的時間讓裝備者瞄準、發射（沒有 CIWS 時窗口原本是 0，導彈立刻落地）。
+            foreach (CompManPortableSAM sam in CompManPortableSAM.TerminalDefendersOn(map))
+            {
+                if (sam.Wearer.Faction == defender && sam.Props.terminalWindowTicks > max)
+                {
+                    max = sam.Props.terminalWindowTicks;
+                }
+            }
             return max;
         }
 
@@ -209,8 +217,7 @@ namespace Fortified
         /// </summary>
         public int ComputeWarningWindow(Thing faller, int targetCount, Faction defender)
         {
-            AirTargetExtension tp = (faller != null && faller.def != null
-                ? faller.def.GetModExtension<AirTargetExtension>() : null) ?? AirTargetExtension.Default;
+            AirTargetExtension tp = AirTargetExtension.Of(faller);
 
             float window = 0f;
             bool any = false;
@@ -304,6 +311,9 @@ namespace Fortified
                 }
 
                 int terminalWindow = TerminalWindowTicks(wave.defenderFaction);
+
+                // 移動目標鎖定：已鎖定的導彈落點跟著目標移動（在重鎖與分流之前，CIWS 本 tick 就用新落點瞄準）。
+                TrackLockedTargets(wave);
 
                 // 末端重鎖：只改落點，不改 tickToImpact／目標集合／末端分流（在分流之前做，CIWS 本 tick 就用新落點瞄準）。
                 TryTerminalRetarget(wave, timeLeft, terminalWindow);
@@ -489,18 +499,25 @@ namespace Fortified
                 IIncomingMissile missile = target.Missile;
                 // 分導群組成員共用落點，不各自重鎖（計畫 §6.6）。
                 if (missile != null && missile.MirvGroupId >= 0) { continue; }
+                // 正在追蹤鎖定目標的導彈不重鎖。
+                if (missile is Projectile_MissileIncoming tracking && tracking.LockedTarget != null) { continue; }
                 MissileConfig config = missile?.Config;
                 GuidanceType guidance = config?.TargetingGuidance;
                 if (guidance == null || !guidance.CanRetargetInTerminal || !target.position.IsValid) { continue; }
 
                 if (!GuidanceType.TryPickTarget(config, map, missile.Attacker, out IntVec3 aim,
-                        claim: true, claimKey: TerminalClaimKey.For(missile.Attacker))) { continue; }
+                        claim: true, claimKey: TerminalClaimKey.For(missile.Attacker),
+                        area: MissileAirDefenseUtility.SeekAreaOf(missile))) { continue; }
                 if (!TerminalTiming.WithinShift(target.position, aim, tuning.terminalRetargetMaxShiftCells)) { continue; }
 
                 IntVec3 old = target.position;
                 target.position = MissileImpactUtility.ScatterCell(config, aim, map); // 命中偏移只套這一次。
                 // 落地時不再偏移（正常流程抵達時已設；直接生成的後備目標在這裡補上，避免落地再偏移一次）。
-                if (missile is Projectile_MissileIncoming projectile) { projectile.LandingScatterApplied = true; }
+                if (missile is Projectile_MissileIncoming projectile)
+                {
+                    projectile.LandingScatterApplied = true;
+                    projectile.TryLockAt(aim, target.position, map);
+                }
                 if (Prefs.DevMode && old != target.position)
                 {
                     Log.Message($"[Fortified BVR] 末端重鎖 #{target.id}（{guidance.GetType().Name}）：{old} → {target.position}（剩餘 {timeLeft} ticks）");
@@ -511,6 +528,27 @@ namespace Fortified
         // ====================================================================
         //  盤旋飛控：導引頭找不到目標時在目標上空等待
         // ====================================================================
+
+        /// <summary>
+        /// 移動目標鎖定（BVR 窗口內，導彈收起中）：落點每 tick 更新為鎖定目標目前的格加上命中偏移；
+        /// 失去鎖定時落點停在最後的位置，並允許再做一次末端重鎖。盤旋中的波次還沒有目標，不處理。
+        /// </summary>
+        private void TrackLockedTargets(AirDefenseWave wave)
+        {
+            if (wave.loitering) { return; }
+            for (int i = 0; i < wave.targets.Count; i++)
+            {
+                AirDefenseTarget target = wave.targets[i];
+                if (!(target.Missile is Projectile_MissileIncoming missile) || missile.LockedTarget == null) { continue; }
+                if (!MissileTargetTracking.CanKeepLock(missile.Config, missile.Attacker, missile.LockedTarget, map))
+                {
+                    missile.ClearLock();
+                    target.terminalRetargeted = false;
+                    continue;
+                }
+                target.position = MissileTargetTracking.AimCell(missile.LockedTarget, missile.LockOffset, 0, map);
+            }
+        }
 
         /// <summary>
         /// 建立一個盤旋波次。防禦方可以為 null（沒有防空時導彈仍然滯空等待目標）；
@@ -562,10 +600,12 @@ namespace Fortified
                 return;
             }
 
-            if (!GuidanceType.TryPickTarget(config, map, missile.Attacker, out IntVec3 cell, claim: true)) { return; }
+            if (!GuidanceType.TryPickTarget(config, map, missile.Attacker, out IntVec3 cell, claim: true,
+                    area: MissileAirDefenseUtility.SeekAreaOf(missile))) { return; }
 
             target.position = MissileImpactUtility.ScatterCell(config, cell, map);
             target.terminalRetargeted = true; // 剛鎖定的俯衝點不再被末端重鎖改掉。
+            (missile as Projectile_MissileIncoming)?.TryLockAt(cell, target.position, map);
             wave.loitering = false;
             wave.tickToImpact = now + AirDefenseTuningDef.Current.loiterDiveTicks;
             if (Prefs.DevMode)
@@ -583,7 +623,8 @@ namespace Fortified
 
             AirDefenseTarget target = wave.targets[0];
             Faction attacker = target.Missile?.Attacker;
-            IntVec3 cell = GuidanceType.InertialTarget(map, attacker);
+            // 本圖再入的導彈落回射手指定點；其餘照舊用慣性落點。
+            IntVec3 cell = GuidanceType.FallbackCell(map, attacker, MissileAirDefenseUtility.SeekAreaOf(target.Missile));
             target.position = MissileImpactUtility.ScatterCell(target.Missile?.Config, cell, map);
             target.terminalRetargeted = true; // 盤旋全程都沒有目標：慣性俯衝，不再重鎖。
             if (Prefs.DevMode)
@@ -748,7 +789,7 @@ namespace Fortified
         private static float TargetSize(AirDefenseTarget target)
         {
             Thing thing = target.skyfaller != null && target.skyfaller.Count > 0 ? target.skyfaller[0] : null;
-            return (thing?.def.GetModExtension<AirTargetExtension>() ?? AirTargetExtension.Default).distanceLevel;
+            return AirTargetExtension.Of(thing).distanceLevel;
         }
 
         // 火力通道在「鎖定階段」（lockUntil >= 0）與「攔截彈在飛」（midcourseEngagedUntil > now）期間均占用；

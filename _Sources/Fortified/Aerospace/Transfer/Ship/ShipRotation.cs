@@ -48,7 +48,8 @@ namespace Fortified
 
         /// <summary>
         /// 多格東西旋轉後的新位置：原本佔的矩形整塊轉過去，再找出新朝向下佔同一塊矩形的位置。
-        /// 非方形而且不能轉（<paramref name="rotatable"/> = false）的東西轉奇數次時沒有解（回傳 false），180° 則照樣（形狀不變）。
+        /// 朝向比照原版逆重船（Gravship.GetPlacementValues）：能轉的跟著轉；不能轉的方形東西朝向不變（只搬位置）；
+        /// 不能轉的非方形東西照樣改朝向（原版對非方形建築也是這樣），否則佔的矩形對不上。因此任何東西都轉得過去。
         /// </summary>
         public static bool RotatedPlacement(IntVec3 pos, Rot4 rot, IntVec2 size, bool rotatable, IntVec3 pivot, int turns, out IntVec3 newPos, out Rot4 newRot)
         {
@@ -60,11 +61,7 @@ namespace Fortified
                 return true;
             }
             bool square = size.x == size.z;
-            if (!rotatable && !square && turns % 2 == 1)
-            {
-                return false;
-            }
-            newRot = rotatable ? RotateRot(rot, turns) : rot;
+            newRot = rotatable || !square ? RotateRot(rot, turns) : rot;
             CellRect before = GenAdj.OccupiedRect(pos, rot, size);
             IntVec3 a = RotateCell(new IntVec3(before.minX, 0, before.minZ), pivot, turns);
             IntVec3 b = RotateCell(new IntVec3(before.maxX, 0, before.maxZ), pivot, turns);
@@ -91,7 +88,7 @@ namespace Fortified
     /// <list type="bullet">
     /// <item>地形（底層、地基、頂層）、屋頂逐格座標變換；舊位置鋪回這張地圖的虛空（<see cref="TransferEnvironment.VoidTerrain(Map)"/>）。</item>
     /// <item>東西（建築、物品、Pawn、藍圖、框架，以及掛在船體牆上的附掛物）先全部移出地圖（建築用 <see cref="DestroyMode.WillReplace"/>：
-    /// 結構樁連結、施工單、材料原樣保留），再放到轉過的位置；能轉的建築朝向跟著轉，非方形又不能轉的只能轉 180°。</item>
+    /// 結構樁連結、施工單、材料原樣保留），再放到轉過的位置；朝向比照原版逆重船（見 <see cref="ShipRotationMath.RotatedPlacement"/>），任何東西都能轉 90°。</item>
     /// <item>儲存區、種植區等區域逐格搬；船上的指派（拆除、採收等）取消。</item>
     /// <item>其他模組的逐格資料（例如 DepthRim 的艙室水位與艙壓）由 <see cref="HullRotated"/> 事件照對應的格子搬。</item>
     /// </list>
@@ -117,21 +114,39 @@ namespace Fortified
         /// <summary>船體轉好、東西都放回去之後呼叫：其他模組照 <see cref="HullRotation.mapping"/> 搬自己的逐格資料。訂閱前先 <c>-=</c> 一次。</summary>
         public static event Action<HullRotation> HullRotated;
 
-        /// <summary>這具船體轉 <paramref name="turns"/> 次能不能轉：非方形又不能轉的建築擋住奇數次。回傳擋住的東西（可以轉時 null）。</summary>
+        /// <summary>
+        /// 這具船體轉 <paramref name="turns"/> 次能不能轉，回傳擋住的東西（可以轉時 null）。
+        /// 比照原版逆重船後非方形又不能轉的建築也會改朝向（<see cref="ShipRotationMath.RotatedPlacement"/>），已經沒有東西會擋；保留給既有呼叫端。
+        /// </summary>
         public static Thing Blocker(Map map, ICollection<IntVec3> cells, int turns)
         {
-            if (ShipRotationMath.Normalize(turns) % 2 == 0)
-            {
-                return null;
-            }
-            foreach (Thing t in ThingsOn(map, cells))
-            {
-                if (t.def.size.x != t.def.size.z && !t.def.rotatable && !(t is Pawn))
-                {
-                    return t;
-                }
-            }
             return null;
+        }
+
+        /// <summary>
+        /// 船體以 <paramref name="pivot"/> 轉 <paramref name="turns"/> 次之後要再平移多少才完全落在地圖內（含附掛物格）。
+        /// 原版逆重船存的是相對座標、放到目的地時才轉，不會有出界問題；這裡在船體地圖上原地轉，靠平移達到同樣效果。
+        /// 已經在界內時回傳 <see cref="IntVec3.Zero"/>；地圖放不下時回傳 false。
+        /// </summary>
+        public static bool FitShift(Map map, IEnumerable<IntVec3> cells, IntVec3 pivot, int turns, out IntVec3 shift)
+        {
+            shift = IntVec3.Zero;
+            List<IntVec3> rotated = ShipRotationMath.RotateCells(cells, pivot, turns);
+            if (rotated.Count == 0)
+            {
+                return true;
+            }
+            CellRect r = CellRect.FromCellList(rotated);
+            // 留一格邊：地圖最外圈不能蓋東西
+            int minX = 1, minZ = 1, maxX = map.Size.x - 2, maxZ = map.Size.z - 2;
+            if (r.Width > maxX - minX + 1 || r.Height > maxZ - minZ + 1)
+            {
+                return false;
+            }
+            int dx = r.minX < minX ? minX - r.minX : r.maxX > maxX ? maxX - r.maxX : 0;
+            int dz = r.minZ < minZ ? minZ - r.minZ : r.maxZ > maxZ ? maxZ - r.maxZ : 0;
+            shift = new IntVec3(dx, 0, dz);
+            return true;
         }
 
         /// <summary>格子上的東西，加上掛在這些東西上的附掛物（附掛物跟著牆走，格子可能在船體外側）。</summary>
@@ -186,13 +201,19 @@ namespace Fortified
         /// </summary>
         public static HashSet<IntVec3> Rotate(Map map, ICollection<IntVec3> cells, IntVec3 pivot, int turns)
         {
+            return Rotate(map, cells, pivot, turns, IntVec3.Zero);
+        }
+
+        /// <summary>同上，轉完再整體平移 <paramref name="shift"/>（見 <see cref="FitShift"/>）。</summary>
+        public static HashSet<IntVec3> Rotate(Map map, ICollection<IntVec3> cells, IntVec3 pivot, int turns, IntVec3 shift)
+        {
             turns = ShipRotationMath.Normalize(turns);
             HashSet<IntVec3> source = new HashSet<IntVec3>(cells);
-            if (turns == 0)
+            if (turns == 0 && shift == IntVec3.Zero)
             {
                 return source;
             }
-            Dictionary<IntVec3, IntVec3> mapping = source.ToDictionary(c => c, c => ShipRotationMath.RotateCell(c, pivot, turns));
+            Dictionary<IntVec3, IntVec3> mapping = source.ToDictionary(c => c, c => ShipRotationMath.RotateCell(c, pivot, turns) + shift);
             if (mapping.Values.Any(c => !c.InBounds(map)))
             {
                 return null;
@@ -209,11 +230,11 @@ namespace Fortified
             {
                 IntVec2 size = t is Pawn ? IntVec2.One : t.def.size;
                 bool rotatable = t is Pawn || t.def.rotatable;
-                if (!ShipRotationMath.RotatedPlacement(t.Position, t.Rotation, size, rotatable, pivot, turns, out IntVec3 pos, out Rot4 rot) || !pos.InBounds(map))
+                if (!ShipRotationMath.RotatedPlacement(t.Position, t.Rotation, size, rotatable, pivot, turns, out IntVec3 pos, out Rot4 rot) || !(pos + shift).InBounds(map))
                 {
                     return null;
                 }
-                placements[t] = (pos, rot);
+                placements[t] = (pos + shift, rot);
             }
 
             // 逐格資料
@@ -245,6 +266,8 @@ namespace Fortified
             foreach (Pawn p in things.OfType<Pawn>().Where(p => p.Spawned).ToList())
             {
                 drafted[p] = p.Drafted;
+                // 放回之前仍算在信徒數內（見 TransferPawnsInTransit）
+                TransferPawnsInTransit.Add(p);
                 p.DeSpawn();
             }
             List<Thing> pawnsMoved = things.Where(t => t is Pawn).ToList();
@@ -255,7 +278,7 @@ namespace Fortified
                     && ShipRotationMath.RotatedPlacement(t.Position, t.Rotation, t.def.size, t.def.rotatable, pivot, turns, out IntVec3 pos, out Rot4 rot))
                 {
                     // Pawn 放下的東西（1×1 物品，一定轉得過去）
-                    placements[t] = (pos, rot);
+                    placements[t] = (pos + shift, rot);
                 }
             }
             things = things.Where(t => placements.ContainsKey(t)).ToList();
@@ -317,6 +340,7 @@ namespace Fortified
                     p.drafter.Drafted = true;
                 }
             }
+            TransferPawnsInTransit.Clear();
 
             MapComponent_PileNetwork.For(map)?.MarkDirty();
             if (HullRotated != null)

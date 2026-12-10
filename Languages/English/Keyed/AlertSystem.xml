@@ -53,5 +53,7 @@
 
   <!-- CompAlertEffector_ReleaseEntity : {0} count, {1} pawn kind label -->
   <FFF_Alert_ReleaseEntity_Triggered>Security response: {0} {1} released!</FFF_Alert_ReleaseEntity_Triggered>
+  <FFF_Alert_AirSupport_Triggered>{0}: fire mission called in!</FFF_Alert_AirSupport_Triggered>
+  <FFF_Alert_RaidWave_Triggered>{0}: reinforcements called in!</FFF_Alert_RaidWave_Triggered>
 
 </LanguageData>

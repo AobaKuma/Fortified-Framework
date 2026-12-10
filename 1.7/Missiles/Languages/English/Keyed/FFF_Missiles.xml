@@ -219,12 +219,13 @@
   <FFF.EW.Roe.ChannelCapDesc>Limits how many fire-control channels air defense may hold, leaving the rest for artillery and strike guidance. At 0, no interceptors are launched.</FFF.EW.Roe.ChannelCapDesc>
   <FFF.EW.Roe.Intercept>Intercept</FFF.EW.Roe.Intercept>
   <FFF.ManPortableSAM.Fire>fire SAM</FFF.ManPortableSAM.Fire>
-  <FFF.ManPortableSAM.FireDesc>Lock onto an incoming threat that your radar network is tracking on this map and fire a light surface-to-air missile at it. The wielder stands still while locking on; no fire-control channel is used.\n\nMissiles loaded: {0}</FFF.ManPortableSAM.FireDesc>
-  <FFF.ManPortableSAM.NoTargets>No radar-tracked incoming threat in range.</FFF.ManPortableSAM.NoTargets>
+  <FFF.ManPortableSAM.FireDesc>Lock onto an incoming threat on this map, either one your radar network is tracking or a missile already in its final dive, and fire a light surface-to-air missile at it. The wielder stands still while locking on; no fire-control channel is used.\n\nMissiles loaded: {0}</FFF.ManPortableSAM.FireDesc>
+  <FFF.ManPortableSAM.NoTargets>No incoming threat in range: nothing tracked by radar and no missile in its final dive.</FFF.ManPortableSAM.NoTargets>
   <FFF.ManPortableSAM.NotReady>The wielder cannot fire right now.</FFF.ManPortableSAM.NotReady>
   <FFF.ManPortableSAM.TargetLost>The target is gone or already engaged by another interceptor.</FFF.ManPortableSAM.TargetLost>
   <FFF.ManPortableSAM.TargetOption>{0} (arrives in {1}, hit chance {2})</FFF.ManPortableSAM.TargetOption>
   <FFF.ManPortableSAM.CannotIntercept>The next round loaded is a {0}, which cannot intercept. Fire it at a ground target first.</FFF.ManPortableSAM.CannotIntercept>
+  <FFF.ManPortableSAM.ThickRoof>Cannot launch a loitering munition from under a thick rock roof.</FFF.ManPortableSAM.ThickRoof>
   <FFF.TurretGun.Engaging>Engaging: {0}</FFF.TurretGun.Engaging>
   <FFF.TurretGun.TooClose>Target is too close: minimum range is {0} cells.</FFF.TurretGun.TooClose>
   <FFF.TurretGun.OutOfRange>Target is out of range: maximum range is {0} cells.</FFF.TurretGun.OutOfRange>
@@ -326,7 +327,7 @@
   <FFF.Card.Guidance.Laser>Locks onto the most recent laser designation your side placed on the target map. Falls back to inertial guidance if there is none.</FFF.Card.Guidance.Laser>
   <FFF.Card.Guidance.FireControl>Mainly for air-defense interception, guided by fire-control radar illumination. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight.</FFF.Card.Guidance.FireControl>
   <FFF.Card.Guidance.RadioCommand>The ground station sends continuous corrections. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight.</FFF.Card.Guidance.RadioCommand>
-  <FFF.Card.Guidance.Imaging>Locks only onto enemy creatures in the open (not under a roof), preferring higher combat power, then larger body size. Falls back to inertial guidance if none are found.</FFF.Card.Guidance.Imaging>
+  <FFF.Card.Guidance.Imaging>Locks only onto enemy creatures in the open (not under a roof), preferring higher combat power, then larger body size. Once locked, it tracks the target as it moves and leads it along its path, until the target dies or hides under a roof. Falls back to inertial guidance if none are found.</FFF.Card.Guidance.Imaging>
   <FFF.Card.Guidance.ActiveRadar>Fire-and-forget: locks onto the largest enemy building, then the largest enemy creature. Falls back to inertial guidance if there are neither.</FFF.Card.Guidance.ActiveRadar>
   <FFF.Card.Guidance.AntiShip>Built for moving targets on the world map (ships, mobile bases): the flight path corrects more often, with {0} extra terminal updates. On arrival it hits the toughest enemy building first, then the largest enemy creature.</FFF.Card.Guidance.AntiShip>
   <FFF.Card.PartSlot>Part slot</FFF.Card.PartSlot>

@@ -139,7 +139,7 @@ namespace Fortified
         }
 
         private static AirTrackSignature SignatureOf(Thing payload)
-            => (payload?.def?.GetModExtension<AirTargetExtension>() ?? AirTargetExtension.Default).Signature;
+            => AirTargetExtension.Of(payload).Signature;
 
         /// <summary>來襲物的陣營：導彈看發射方；空投艙看艙體、內容物與乘員。</summary>
         public static Faction AttackerOf(Thing payload)
@@ -147,6 +147,8 @@ namespace Fortified
             if (payload is IIncomingMissile missile) { return missile.Attacker; }
             if (payload == null) { return null; }
             if (payload.Faction != null) { return payload.Faction; }
+            IAirPayloadAdapter adapter = AirPayloadAdapters.For(payload);
+            if (adapter != null) { return adapter.FactionOf(payload) ?? adapter.PawnsAboard(payload).FirstOrDefault(p => p?.Faction != null)?.Faction; }
             if (payload is Skyfaller faller && faller.innerContainer.Any)
             {
                 Thing inner = faller.innerContainer.First();

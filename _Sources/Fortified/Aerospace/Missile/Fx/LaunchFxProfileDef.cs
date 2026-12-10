@@ -15,6 +15,8 @@ namespace Fortified
         public float coreLength = 2.5f;
         /// <summary>外焰寬度；核心 = 0.35 倍、光暈直徑 = 2.5 倍。</summary>
         public float plumeWidth = 0.9f;
+        /// <summary>垂直發射：剛離架時尾焰與煙被地面擋住，長度不超過噴口到發射台的距離，不會畫到發射台下方。</summary>
+        public bool clipPlumeAtGround;
         public Color coreColor = new Color(1f, 0.97f, 0.85f, 1f);
         public Color flameColor = new Color(1f, 0.62f, 0.22f, 1f);
 

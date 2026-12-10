@@ -26,6 +26,9 @@ namespace Fortified
         // 對地離場
         public WorldObject worldObject;
 
+        /// <summary>本圖再入（單兵發射的巡飛彈）：垂直升空後落回同一張地圖。</summary>
+        public LocalReentry reentry;
+
         // 攔截
         public bool interceptor;
         public int targetId = -1;
@@ -65,6 +68,7 @@ namespace Fortified
             Scribe_References.Look(ref launcher, "launcher");
             Scribe_Values.Look(ref launcherLost, "launcherLost", false);
             Scribe_Deep.Look(ref worldObject, "worldObject");
+            Scribe_Deep.Look(ref reentry, "reentry");
             Scribe_Values.Look(ref interceptor, "interceptor", false);
             Scribe_Values.Look(ref targetId, "targetId", -1);
             Scribe_Values.Look(ref hitChance, "hitChance", 0f);
@@ -198,9 +202,17 @@ namespace Fortified
             if (launcher is ThingWithComps building && building.Spawned && building.Map == map)
             {
                 CompLaunchBackblast.TryTrigger(building);
-                if (!launch.interceptor) { CompSiloHatch.For(building)?.Notify_LaunchSpawned(); }
+                if (!launch.interceptor)
+                {
+                    CompSiloHatch.For(building)?.Notify_LaunchSpawned();
+                    building.GetComp<CompMissileBodyRenderer>()?.Notify_LaunchSpawned();
+                }
             }
             IntVec3 cell = launch.cell.InBounds(map) ? launch.cell : launch.cell.ClampInsideMap(map);
+            if (launch.reentry != null)
+            {
+                return MissileProjectileMaker.LaunchLocalReentry(launch.def, cell, map, launch.rotation, launcher, launch.reentry);
+            }
             return launch.interceptor
                 ? MissileProjectileMaker.LaunchInterceptor(launch.def, cell, map, launch.rotation, launcher, launch.targetId, launch.hitChance,
                     launch.Heading, launch.hasLaunchAngle ? launch.launchAngle : (float?)null,
@@ -213,9 +225,9 @@ namespace Fortified
         /// <summary>人工瞄準中：砲頭轉向出發方位；操作員不在（砲頭不運作）時瞄準暫停，升空時刻跟著順延。</summary>
         private static void AimTick(PendingMissileLaunch launch, int now)
         {
-            CompTurretFacingRenderer facing = (launch.launcher as ThingWithComps)?.GetComp<CompTurretFacingRenderer>();
+            ITurretFacing facing = TurretFacing.For(launch.launcher);
             if (facing == null) { return; }
-            if (facing.Props.requireActive && !facing.DeviceActive)
+            if (!facing.CanTurn)
             {
                 if (launch.tick >= now) { launch.tick++; }
                 return;
@@ -229,10 +241,11 @@ namespace Fortified
         /// <summary>瞄準完成：升空角度與離架位置改用砲頭現在的角度（下令時記下的是瞄準前的角度）。</summary>
         private void FinishAim(PendingMissileLaunch launch)
         {
-            CompTurretFacingRenderer facing = (launch.launcher as ThingWithComps)?.GetComp<CompTurretFacingRenderer>();
+            ITurretFacing facing = TurretFacing.For(launch.launcher);
             if (facing == null) { return; }
             int slot = AimingRoundsFor(launch.launcher).IndexOf(launch);
-            if (slot >= 0 && facing.TryGetAimingRoundOffset(slot, out Vector3 offset))
+            CompTurretFacingRenderer renderer = facing as CompTurretFacingRenderer;
+            if (slot >= 0 && renderer != null && renderer.TryGetAimingRoundOffset(slot, out Vector3 offset))
             {
                 launch.launchOffset = offset;
                 launch.hasLaunchOffset = true;
@@ -265,6 +278,22 @@ namespace Fortified
                 if (queue.pending[i].holdForAim && queue.pending[i].launcher == launcher) { n++; }
             }
             return n;
+        }
+
+        /// <summary>這座發射架已下令、還沒升空的離場彈彈體（沒有為 null；繪製時每幀呼叫，不配置清單）。</summary>
+        public static MissileBodyDef PendingDepartureBody(Thing launcher)
+        {
+            if (launcher == null || !launcher.Spawned) { return null; }
+            MapComponent_MissileLaunchQueue queue = For(launcher.Map);
+            if (queue == null) { return null; }
+            for (int i = 0; i < queue.pending.Count; i++)
+            {
+                if (queue.pending[i].launcher == launcher && queue.pending[i].worldObject is WorldObject_OutgoingMissile missile)
+                {
+                    return missile.config?.body;
+                }
+            }
+            return null;
         }
 
         /// <summary>這座發射架最晚一發瞄準完成還要多久（沒有瞄準中的發射時為 0）。</summary>

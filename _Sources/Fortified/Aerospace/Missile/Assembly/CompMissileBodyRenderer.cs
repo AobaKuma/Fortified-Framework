@@ -26,6 +26,15 @@ namespace Fortified
         /// </summary>
         public GraphicData overlay;
 
+        /// <summary>
+        /// 升空彈從架上彈體的繪製位置（<see cref="drawOffset"/>）起飛，而不是從建築中心。
+        /// 有出井段（<see cref="MissileFlightExtension.emergeTicks"/>）的彈體不適用。
+        /// </summary>
+        public bool launchFromRenderedBody;
+
+        /// <summary>升空後這段時間不畫新裝好的彈體（上帝模式會即時重裝，畫面上會像是沒有離架）。</summary>
+        public int postLaunchHideTicks;
+
         public CompProperties_MissileBodyRenderer()
         {
             compClass = typeof(CompMissileBodyRenderer);
@@ -41,6 +50,15 @@ namespace Fortified
         {
             graphic = null;
 
+            // 已下令但還在發射排程等時段：彈藥雖已扣除，彈體仍在架上。
+            MissileBodyDef queued = MapComponent_MissileLaunchQueue.PendingDepartureBody(parent);
+            if (queued != null)
+            {
+                graphic = queued.incomingSkyfaller?.graphic;
+                return graphic != null;
+            }
+            if (Find.TickManager.TicksGame < hideUntilTick) { return false; }
+
             CompMissileLauncher_Ballistic launcher = parent?.TryGetComp<CompMissileLauncher_Ballistic>();
             if (launcher == null || !launcher.IsLoaded) { return false; }
 
@@ -49,6 +67,24 @@ namespace Fortified
 
             graphic = body.incomingSkyfaller?.graphic;
             return graphic != null;
+        }
+
+        /// <summary>純視覺，不存檔。</summary>
+        private int hideUntilTick = -1;
+
+        /// <summary>升空彈已生成（由發射排程呼叫）。</summary>
+        public void Notify_LaunchSpawned() => hideUntilTick = Find.TickManager.TicksGame + Props.postLaunchHideTicks;
+
+        /// <summary><paramref name="launchDef"/> 從架上起飛時相對建築中心的偏移。</summary>
+        public bool TryGetLaunchOffset(ThingDef launchDef, out Vector3 offset)
+        {
+            offset = Vector3.zero;
+            if (!Props.launchFromRenderedBody) { return false; }
+            MissileFlightExtension flight = launchDef?.GetModExtension<MissileFlightExtension>();
+            if (flight != null && flight.emergeTicks > 0) { return false; }
+            offset = Props.drawOffset;
+            offset.y = 0f;
+            return true;
         }
 
         private Graphic overlayGraphic;

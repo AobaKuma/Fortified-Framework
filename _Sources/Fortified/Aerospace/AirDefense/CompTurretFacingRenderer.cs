@@ -109,7 +109,7 @@ namespace Fortified
         }
     }
 
-    public class CompTurretFacingRenderer : ThingComp
+    public class CompTurretFacingRenderer : ThingComp, ITurretFacing
     {
         public CompProperties_TurretFacingRenderer Props => (CompProperties_TurretFacingRenderer)props;
 
@@ -130,6 +130,10 @@ namespace Fortified
 
         /// <summary>目前砲塔頭的繪製朝向（度，0 = 北）。</summary>
         public float CurRotation => curRotation;
+
+        public float TurnSpeedDegPerTick => Props.rotationSpeedDegPerTick;
+
+        public bool CanTurn => !Props.requireActive || DeviceActive;
 
         /// <summary>
         /// 讓砲塔頭在 <paramref name="holdTicks"/> 內朝向指定位置轉動（依 rotationSpeedDegPerTick 平滑轉向）。

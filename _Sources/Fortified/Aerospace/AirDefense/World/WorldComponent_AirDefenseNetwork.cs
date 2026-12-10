@@ -877,7 +877,7 @@ namespace Fortified
             int now = Find.TickManager.TicksGame;
             Vector3 end = MissileWorldUtility.TileCenter(map.Tile);
             Vector3 center = node.Center;
-            float angle = GenMath.SphericalDistance(center.normalized, end.normalized);
+            float angle = MissileWorldUtility.SphericalDistance(center.normalized, end.normalized);
             float range = node.DetectionRange(AirTargetExtension.Default);
             if (angle <= 0.000001f || range <= 0f) { return; }
 

@@ -35,6 +35,9 @@ namespace Fortified
         // 離場方向與引擎效果：船沿推進方向（運作中引擎的推力加權朝向）移動，引擎火焰與排氣跟著船體
         private TransferShipSurvey survey;
         private Vector3 thrustDirection = Vector3.forward;
+        // 擷取地圖（船體地圖）座標 → 顯示地圖座標的平移：center 是顯示格子外框中心在顯示地圖上的位置。
+        // 引擎火焰與排氣用的是船體地圖上的引擎位置，要加上這段平移才會跟擷取的船體影像對齊
+        private Vector3 captureShift;
         private readonly TransferEngineEffects engineEffects = new TransferEngineEffects();
         private const float IgnitionTime = 0.08f;
 
@@ -120,6 +123,7 @@ namespace Fortified
         {
         }
 
+        /// <param name="center">顯示格子（<paramref name="cells"/>）外框中心落在 <paramref name="displayMap"/> 上的位置。</param>
         public TransferTakeoffCutscene(Map displayMap, Vector3 center, Action onComplete,
             Map captureMap = null, HashSet<IntVec3> cells = null)
         {
@@ -171,7 +175,9 @@ namespace Fortified
             {
                 Current.Game.CurrentMap = captureMap;
                 captureMap.mapDrawer.RegenerateEverythingNow();
-                bounds = CellRect.FromCellList(cells).ExpandedBy(2);
+                CellRect shownRect = CellRect.FromCellList(cells);
+                bounds = shownRect.ExpandedBy(2);
+                captureShift = (center - shownRect.CenterVector3).WithY(0f);
                 // 地圖只繪製主鏡頭視野內的區塊；原版 BeginGravshipRender 會設定 GravshipCaptureBounds 讓擷取範圍一併繪製，
                 // BeginTerrainRender 不會，所以這裡自己設定，並把鏡頭移到船體中心
                 GravshipCapturer.GravshipCaptureBounds = bounds;
@@ -290,7 +296,7 @@ namespace Fortified
                 {
                     // 淡出時火焰與排氣一起收掉
                     engineEffects.Begin(displayMap);
-                    engineEffects.DrawEngines(survey, FlameAt(progress) * (1f - fade), 1f - fade, offset);
+                    engineEffects.DrawEngines(survey, FlameAt(progress) * (1f - fade), 1f - fade, offset + captureShift);
                     engineEffects.End();
                 }
                 DrawExtras(offset, progress);

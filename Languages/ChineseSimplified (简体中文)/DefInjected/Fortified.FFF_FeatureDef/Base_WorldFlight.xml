@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: world flight -->
+  <FFF_Feature_WorldFlight.label>大地图飞行</FFF_Feature_WorldFlight.label>
+  <!-- EN: Apparel or equipment that lets its wearer or wielder fly across the world map, with takeoff and landing animations. Flight conditions and costs (psychic entropy, fuel charges, ...) come from flight workers. Caravans with a flier get a fly command on the world map. -->
+  <FFF_Feature_WorldFlight.description>让穿戴者或持有者在大地图上飞行的服装或装备，包括起飞与降落动画。飞行条件与成本（心灵熵、燃料装填……）由飞行 worker 决定。商队里有飞行者时，大地图上的商队会出现飞行指令。</FFF_Feature_WorldFlight.description>
+</LanguageData>

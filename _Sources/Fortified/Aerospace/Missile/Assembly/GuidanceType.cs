@@ -69,6 +69,23 @@ namespace Fortified
         /// </summary>
         public virtual bool CanRetargetInTerminal => false;
 
+        /// <summary>
+        /// 是否鎖定目標本身（DMSE docs/軍刀單兵發射_升空再入計畫.md §9）：true 時，選好落點後鎖定該格上的 pawn，
+        /// BVR 窗口內與可見飛行中跟著它移動（<see cref="MissileTargetTracking"/>）。預設 false（只選格）。
+        /// </summary>
+        public virtual bool LocksOnTarget => false;
+
+        /// <summary>
+        /// 鎖定中的目標還能不能追：活著、仍與攻擊方敵對的 pawn，且不在打不穿的厚岩頂下。
+        /// 不看搜尋區域（區域只限制選目標，鎖上之後目標跑出區域也繼續追）。
+        /// </summary>
+        public virtual bool CanKeepLock(MissileSeekContext context, Thing target)
+        {
+            if (!(target is Pawn pawn) || pawn.Dead || !pawn.Spawned || pawn.Map != context.Map) { return false; }
+            if (!IsHostileTarget(pawn.Faction, context.Attacker)) { return false; }
+            return context.CanPenetrateThickRoof || !MissileImpactUtility.UnderThickRoof(pawn.Position, context.Map);
+        }
+
         /// <summary>資訊卡用的選目標機制說明；null = 不顯示。</summary>
         public virtual string MechanismDescription => null;
 
@@ -109,7 +126,7 @@ namespace Fortified
         /// 讓同一攻擊方不同型別的導引頭也互相避開。
         /// </param>
         public static bool TryPickTarget(MissileConfig config, Map map, Faction attacker, out IntVec3 cell, bool claim = false,
-            IMissileTrack track = null, float? approachHeading = null, object claimKey = null)
+            IMissileTrack track = null, float? approachHeading = null, object claimKey = null, MissileSeekArea area = default)
         {
             cell = IntVec3.Invalid;
             GuidanceType guidance = config?.TargetingGuidance;
@@ -124,10 +141,12 @@ namespace Fortified
                 ApproachHeading = approachHeading,
                 Track = track,
                 ClaimKey = claim ? (claimKey ?? guidance.GetType()) : null,
+                Area = area,
             };
             IntVec3 result = guidance.PickTarget(context);
             foreach (MissileBehaviorProps behavior in config.BehaviorProps) { behavior.ModifySeekResult(context, ref result); }
-            if (result.IsValid && result.InBounds(map))
+            // 有搜尋區域時，區域外的結果視同沒有目標（第三方導引頭不必自己檢查區域）。
+            if (result.IsValid && result.InBounds(map) && area.Contains(result))
             {
                 cell = result;
                 return true;
@@ -141,22 +160,26 @@ namespace Fortified
         /// 其餘情況直接回退慣性（與 <see cref="PickCell"/> 相同）。
         /// </summary>
         public static IntVec3 ArrivalCell(MissileConfig config, Map map, Faction attacker, out bool loiter,
-            IMissileTrack track = null, float? approachHeading = null)
+            IMissileTrack track = null, float? approachHeading = null, MissileSeekArea area = default)
         {
             loiter = false;
-            if (TryPickTarget(config, map, attacker, out IntVec3 cell, claim: true, track: track, approachHeading: approachHeading)) { return cell; }
+            if (TryPickTarget(config, map, attacker, out IntVec3 cell, claim: true, track: track, approachHeading: approachHeading, area: area)) { return cell; }
             if (config != null && config.LoiterTicks > 0) { loiter = true; }
-            return InertialTarget(map, attacker);
+            return FallbackCell(map, attacker, area);
         }
+
+        /// <summary>導引頭沒有目標時的後備落點：有搜尋區域時為區域中心（射手指定點），否則為慣性落點。</summary>
+        public static IntVec3 FallbackCell(Map map, Faction attacker, MissileSeekArea area)
+            => area.IsValid && area.center.InBounds(map) ? area.center : InertialTarget(map, attacker);
 
         // ---- 共用：厚岩頂 ----
 
         /// <summary>
-        /// 導引頭可否以該格為落點：能穿透厚岩頂，或該格不在厚岩頂下
+        /// 導引頭可否以該格為落點：在搜尋區域內（<see cref="MissileSeekContext.Area"/>），且能穿透厚岩頂，或該格不在厚岩頂下
         /// （不能穿透時打上去只會在岩層表面引爆，所以不鎖定）。
         /// </summary>
         public static bool Strikable(MissileSeekContext context, IntVec3 cell)
-            => context.CanPenetrateThickRoof || !MissileImpactUtility.UnderThickRoof(cell, context.Map);
+            => context.InArea(cell) && (context.CanPenetrateThickRoof || !MissileImpactUtility.UnderThickRoof(cell, context.Map));
 
         /// <summary>
         /// 對物件的瞄準格：<see cref="Thing.Position"/> 可打時用它，否則用占地中任一不在厚岩頂下的格
@@ -265,6 +288,22 @@ namespace Fortified
             }
         }
 
+        /// <summary>
+        /// 反輻射候選：敵對建築，加上帶雷達或干擾機 comp 的生成中 pawn（FortifiedVF 的雷達車、干擾車；一般 pawn 沒有這些 comp）。
+        /// </summary>
+        public static IEnumerable<ThingWithComps> HostileEmitters(MissileSeekContext context)
+        {
+            foreach (Building b in HostileBuildings(context)) { yield return b; }
+            IReadOnlyList<Pawn> pawns = context.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (!IsHostileTarget(p.Faction, context.Attacker)) { continue; }
+                if (p.TryGetComp<CompSearchRadar>() == null && p.TryGetComp<CompFireControlRadar>() == null && p.TryGetComp<CompJammer>() == null) { continue; }
+                if (AimCell(context, p).IsValid) { yield return p; }
+            }
+        }
+
         /// <summary>慣性制導不鎖敵：以地圖中心為均值，在內切圓中取二維截斷正態分布。</summary>
         public static IntVec3 InertialTarget(Map map, Faction attacker)
         {
@@ -332,7 +371,7 @@ namespace Fortified
         /// 建築目前的耗電量（瓦）；未通電或為發電設施時為 0。
         /// 電網正要開啟的建築（<see cref="PowerStarting"/>）以額定耗電計。
         /// </summary>
-        public static float PowerDraw(Building b)
+        public static float PowerDraw(ThingWithComps b)
         {
             CompPowerTrader power = b.TryGetComp<CompPowerTrader>();
             if (power == null) { return 0f; }
@@ -384,7 +423,7 @@ namespace Fortified
 
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
-            return InertialTarget(context.Map, context.Attacker);
+            return FallbackCell(context.Map, context.Attacker, context.Area);
         }
     }
 
@@ -426,7 +465,7 @@ namespace Fortified
 
         public static IntVec3 BestRadarCell(MissileSeekContext context)
         {
-            Building bestRadar = SpreadBest(context, HostileBuildings(context).Where(b => RadarPowerLevel(b) >= 0),
+            ThingWithComps bestRadar = SpreadBest(context, HostileEmitters(context).Where(b => RadarPowerLevel(b) >= 0),
                 (a, b) =>
                 {
                     int pa = RadarPowerLevel(a), pb = RadarPowerLevel(b);
@@ -436,7 +475,7 @@ namespace Fortified
         }
 
         /// <summary>建築上開機且未豁免的雷達中最高的功率等級；沒有則 -1。</summary>
-        private static int RadarPowerLevel(Building b)
+        private static int RadarPowerLevel(ThingWithComps b)
         {
             int level = -1;
             CompSearchRadar sr = b.TryGetComp<CompSearchRadar>();
@@ -551,7 +590,7 @@ namespace Fortified
 
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
-            return InertialTarget(context.Map, context.Attacker);
+            return FallbackCell(context.Map, context.Attacker, context.Area);
         }
     }
 
@@ -584,7 +623,7 @@ namespace Fortified
 
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
-            return InertialTarget(context.Map, context.Attacker);
+            return FallbackCell(context.Map, context.Attacker, context.Area);
         }
     }
 
@@ -605,7 +644,16 @@ namespace Fortified
     // ============================================================
     public class GuidanceType_Imaging : GuidanceType
     {
+        /// <summary>鎖定選中的敵人並追蹤它（移動目標）；false = 只打選目標當下的格。</summary>
+        public bool trackTarget = true;
+
         public override bool CanRetargetInTerminal => true;
+
+        public override bool LocksOnTarget => trackTarget;
+
+        /// <summary>影像尋標頭看不到屋頂下的目標：對方躲進屋頂下就失去鎖定。</summary>
+        public override bool CanKeepLock(MissileSeekContext context, Thing target)
+            => base.CanKeepLock(context, target) && !context.Map.roofGrid.Roofed(target.Position);
 
         public override string MechanismDescription => "FFF.Card.Guidance.Imaging".Translate();
 

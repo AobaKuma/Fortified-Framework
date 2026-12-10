@@ -23,9 +23,10 @@ namespace Fortified
             Faction attacker,
             ThingDef incomingDef = null,
             WorldObjectDef worldObjectDef = null,
-            MapParent target = null)
+            MapParent target = null,
+            int maxRange = 0)
         {
-            WorldObject_IncomingMissile wo = Make(source, destination, config, attacker, incomingDef, worldObjectDef, target);
+            WorldObject_IncomingMissile wo = Make(source, destination, config, attacker, incomingDef, worldObjectDef, target, maxRange);
             if (wo != null) { Find.WorldObjects.Add(wo); }
             return wo;
         }
@@ -41,7 +42,8 @@ namespace Fortified
             Faction attacker,
             ThingDef incomingDef = null,
             WorldObjectDef worldObjectDef = null,
-            MapParent target = null)
+            MapParent target = null,
+            int maxRange = 0)
         {
             WorldObjectDef woDef = worldObjectDef ?? DefaultWorldObjectDef;
             if (woDef == null)
@@ -59,6 +61,7 @@ namespace Fortified
                 ?? (config != null && config.body != null ? config.body.incomingSkyfaller : null)
                 ?? DefaultIncomingDef;
             if (attacker != null) { wo.SetFaction(attacker); }
+            wo.LimitRange(maxRange);
             return wo;
         }
     }

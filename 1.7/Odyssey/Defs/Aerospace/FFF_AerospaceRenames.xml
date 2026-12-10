@@ -33,7 +33,7 @@
       <li><oldTypeName>DMSE.PlaceWorker_StructuralPile</oldTypeName><newType>Fortified.PlaceWorker_StructuralPile</newType></li>
       <li><oldTypeName>DMSE.PlaceWorker_TransferEngine</oldTypeName><newType>Fortified.PlaceWorker_TransferEngine</newType></li>
       <li><oldTypeName>DMSE.RemovablePlatformExtension</oldTypeName><newType>Fortified.RemovablePlatformExtension</newType></li>
-      <li><oldTypeName>DMSE.SectionLayer_PlatformHull</oldTypeName><newType>Fortified.SectionLayer_PlatformHull</newType></li>
+      <li><oldTypeName>DMSE.SectionLayer_PlatformHull</oldTypeName><newType>Fortified.SectionLayer_AngledHull</newType></li>
       <li><oldTypeName>DMSE.TransferEnvironmentExtension</oldTypeName><newType>Fortified.TransferEnvironmentExtension</newType></li>
       <li><oldTypeName>DMSE.TransferFlightTuningDef</oldTypeName><newType>Fortified.TransferFlightTuningDef</newType></li>
       <li><oldTypeName>DMSE.TransferFuelSourceExtension</oldTypeName><newType>Fortified.TransferFuelSourceExtension</newType></li>

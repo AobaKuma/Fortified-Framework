@@ -39,6 +39,17 @@ namespace Fortified
 
         public static readonly AirTargetExtension Default = new AirTargetExtension();
 
+        /// <summary>
+        /// 地圖層來襲物的目標特性：註冊的轉接器（<see cref="IAirPayloadAdapter"/>）優先，再看來襲物的 def；都沒有時為 <see cref="Default"/>。
+        /// </summary>
+        public static AirTargetExtension Of(Thing payload)
+        {
+            if (payload == null) { return Default; }
+            return AirPayloadAdapters.For(payload)?.TargetProps(payload)
+                ?? payload.def?.GetModExtension<AirTargetExtension>()
+                ?? Default;
+        }
+
         public AirTrackSignature Signature => new AirTrackSignature
         {
             distanceLevel = distanceLevel,

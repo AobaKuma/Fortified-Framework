@@ -14,6 +14,9 @@ namespace Fortified
     /// </summary>
     public class Projectile_MissileLaunch : Projectile_MissileBase, IInterceptorShot
     {
+        /// <summary>本圖再入（單兵發射的巡飛彈）：離場後經 <see cref="MapComponent_LocalReentry"/> 落回同一張地圖。</summary>
+        public LocalReentry reentry;
+
         /// <summary>對地發射：離場後加入世界的航跡物件。</summary>
         public WorldObject worldObject;
 
@@ -46,7 +49,9 @@ namespace Fortified
         protected override void LeaveMap()
         {
             if (isInterceptor) { ResolveIntercept(Map, targetId, hitChance); }
+            Map map = Map;
             base.LeaveMap();
+            if (reentry != null) { MapComponent_LocalReentry.Schedule(map, reentry); }
             // 出圖不切鏡頭；只有電視制導抵達選點時才跳到目標地圖。
             if (worldObject != null) { Find.WorldObjects.Add(worldObject); }
         }
@@ -77,6 +82,7 @@ namespace Fortified
         {
             base.ExposeData();
             Scribe_Deep.Look(ref worldObject, "worldObject");
+            Scribe_Deep.Look(ref reentry, "reentry");
             Scribe_Values.Look(ref isInterceptor, "isInterceptor", false);
             Scribe_Values.Look(ref targetId, "targetId", -1);
             Scribe_Values.Look(ref hitChance, "hitChance", 0.9f);

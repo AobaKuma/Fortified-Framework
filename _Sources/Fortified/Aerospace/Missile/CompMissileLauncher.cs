@@ -171,7 +171,7 @@ namespace Fortified
         }
 
         /// <summary>有旋轉砲頭時採用砲頭實際角度；一般發射架沿用建築朝向。</summary>
-        protected float LauncherFacingAngle => parent.TryGetComp<CompTurretFacingRenderer>()?.CurRotation ?? MissileRackUtility.LaunchRotationOf(parent).AsAngle;
+        protected float LauncherFacingAngle => TurretFacing.For(parent)?.CurRotation ?? MissileRackUtility.LaunchRotationOf(parent).AsAngle;
 
         /// <summary>
         /// 可供世界打擊的在架彈藥（含被打擊任務保留者）：Rail 為容器中可進攻的導彈；
@@ -451,7 +451,7 @@ namespace Fortified
 
             if (!channelsBooked)
             {
-                parent.Map.GetComponent<MapComponent_StrikePlanner>().AddGuidanceHold(parent.Faction,
+                parent.Map.GetComponent<MapComponent_StrikePlanner>()?.AddGuidanceHold(parent.Faction,
                     now + AirDefenseTuningDef.Current.strikeGuidanceTicks, config?.StrikeChannelCost ?? 1);
             }
             ConsumeAmmo(round);
@@ -477,6 +477,11 @@ namespace Fortified
                 CompMissileRackRenderer rackRenderer = parent.TryGetComp<CompMissileRackRenderer>();
                 hasLaunchOffset = rackRenderer != null && rackRenderer.TryGetRenderedAmmoOffset(round, out launchOffset);
             }
+            if (!hasLaunchOffset)
+            {
+                CompMissileBodyRenderer bodyRenderer = parent.TryGetComp<CompMissileBodyRenderer>();
+                hasLaunchOffset = bodyRenderer != null && bodyRenderer.TryGetLaunchOffset(launchDef, out launchOffset);
+            }
             // 發射井：先下令開蓋；發射排程會扣住升空彈直到井蓋全開（CompSiloHatch）。
             CompSiloHatch.For(parent)?.RequestLaunchOpen();
             return MapComponent_MissileLaunchQueue.Launch(parent.Map, new PendingMissileLaunch
@@ -484,7 +489,7 @@ namespace Fortified
                 def = launchDef,
                 cell = LaunchCell,
                 rotation = MissileRackUtility.LaunchRotationOf(parent),
-                hasLaunchAngle = parent.TryGetComp<CompTurretFacingRenderer>() != null,
+                hasLaunchAngle = TurretFacing.For(parent) != null,
                 launchAngle = LauncherFacingAngle,
                 hasLaunchOffset = hasLaunchOffset,
                 launchOffset = hasLaunchOffset ? launchOffset : Vector3.zero,

@@ -130,7 +130,7 @@ namespace Fortified
             {
                 f.TryAffectGoodwillWith(Faction.OfPlayer, f.GoodwillToMakeHostile(Faction.OfPlayer), true);
             }
-            Current.Game.GetComponent<GameComponent_StrikeMapTimers>().times.SetOrAdd(map, Find.TickManager.TicksGame + (GenDate.TicksPerDay * 2));
+            Current.Game.GetComponent<GameComponent_StrikeMapTimers>()?.times.SetOrAdd(map, Find.TickManager.TicksGame + (GenDate.TicksPerDay * 2));
 
             ThingDef def = IncomingThingDef;
 
