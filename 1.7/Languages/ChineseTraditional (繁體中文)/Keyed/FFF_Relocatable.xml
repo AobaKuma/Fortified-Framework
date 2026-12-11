@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FFF.Relocate.Command>搬移</FFF.Relocate.Command>
+  <FFF.Relocate.CommandDesc>指定新的位置與朝向，殖民者會把這座建築推過去。內容物與狀態都會保留。</FFF.Relocate.CommandDesc>
+  <FFF.Relocate.Cancel>取消搬移</FFF.Relocate.Cancel>
+  <FFF.Relocate.CancelDesc>取消這座建築的搬移命令。</FFF.Relocate.CancelDesc>
+  <FFF.Relocate.Pending>待搬移到 {0}</FFF.Relocate.Pending>
+  <FFF.Relocate.NotOurs>不是我方的建築</FFF.Relocate.NotOurs>
+  <FFF.Relocate.NeedsResearch>需要研究：{0}</FFF.Relocate.NeedsResearch>
+  <FFF.Relocate.Linked>與結構連結的建築不能搬移</FFF.Relocate.Linked>
+  <FFF.Relocate.NoRotate>這座建築不能轉向</FFF.Relocate.NoRotate>
+  <FFF.Relocate.Report>正在搬移{0}。</FFF.Relocate.Report>
+  <FFF.Relocate.NoRoom>目標附近放不下{0}，先停在原地。</FFF.Relocate.NoRoom>
+  <FFF.Relocate.PlacedNearby>目標被佔了，{0}放在附近。</FFF.Relocate.PlacedNearby>
+  <FFF.Relocate.AlertLabel>搬移中斷</FFF.Relocate.AlertLabel>
+  <FFF.Relocate.AlertDesc>有建築推到一半停在路上。任何會搬運的殖民者都會接手推到目標。</FFF.Relocate.AlertDesc>
+</LanguageData>

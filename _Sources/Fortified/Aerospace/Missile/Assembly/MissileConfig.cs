@@ -40,6 +40,21 @@ namespace Fortified
             return c;
         }
 
+        /// <summary>空對空高度包絡：導引頭優先，其次任何有填的部件；null = 不能空對空。</summary>
+        public AirToAirEnvelope AirToAirEnvelope
+        {
+            get
+            {
+                AirToAirEnvelope guidance = PartFor(MissilePartCategoryDefOf.Guidance)?.airToAirEnvelope;
+                if (guidance != null) { return guidance; }
+                for (int i = 0; i < parts.Count; i++)
+                {
+                    if (parts[i]?.airToAirEnvelope != null) { return parts[i].airToAirEnvelope; }
+                }
+                return null;
+            }
+        }
+
         public MissilePartDef PartFor(MissilePartCategoryDef cat)
         {
             for (int i = 0; i < parts.Count; i++)

@@ -71,15 +71,6 @@ namespace Fortified
     /// </summary>
     public class CompMissileCookOff : CompExplosive
     {
-        private struct Yield
-        {
-            public float radius;
-            public int damage;
-            public DamageDef damageDef;
-            public float fireChance;
-            public GasType? gas;
-        }
-
         private static readonly List<MissileConfig> tmpConfigs = new List<MissileConfig>();
 
         public CompProperties_MissileCookOff CookOffProps => (CompProperties_MissileCookOff)props;
@@ -139,53 +130,11 @@ namespace Fortified
             if (silo != null) { outConfigs.Add(silo.config); }
         }
 
-        private Yield ComputeYield()
+        private MissileCookOffYield ComputeYield()
         {
-            CompProperties_MissileCookOff p = CookOffProps;
-            Yield y = new Yield { damage = -1, damageDef = p.explosiveDamageType, fireChance = p.chanceToStartFire };
             CollectConfigs(tmpConfigs);
-            if (tmpConfigs.Count == 0) { return y; }
-
-            float sumSq = 0f;
-            float largest = -1f;
-            int maxDamage = -1;
-            for (int i = 0; i < tmpConfigs.Count; i++)
-            {
-                MissileConfig cfg = tmpConfigs[i];
-                if (cfg?.body == null)
-                {
-                    sumSq += p.fallbackMissileRadius * p.fallbackMissileRadius;
-                    if (p.fallbackMissileRadius > largest) { largest = p.fallbackMissileRadius; }
-                    continue;
-                }
-
-                float r = cfg.ExplosionRadius;
-                float dmg = cfg.DamageAmount;
-                DamageDef def = cfg.DamageDef;
-                for (int k = 0; k < cfg.parts.Count; k++)
-                {
-                    MissileCookOffExtension ext = cfg.parts[k]?.GetModExtension<MissileCookOffExtension>();
-                    if (ext == null) { continue; }
-                    r = (r + ext.radiusOffset) * ext.radiusFactor;
-                    dmg *= ext.damageFactor;
-                    if (ext.damageDef != null) { def = ext.damageDef; }
-                    if (ext.chanceToStartFire > y.fireChance) { y.fireChance = ext.chanceToStartFire; }
-                    if (ext.postExplosionGasType.HasValue) { y.gas = ext.postExplosionGasType; }
-                }
-                r = Mathf.Max(0.5f, r);
-                sumSq += r * r;
-                int dmgInt = Mathf.Max(1, Mathf.RoundToInt(dmg * p.damageFactor));
-                if (dmgInt > maxDamage) { maxDamage = dmgInt; }
-                if (r > largest)
-                {
-                    largest = r;
-                    y.damageDef = def ?? p.explosiveDamageType;
-                }
-            }
+            MissileCookOffYield y = MissileCookOffYield.Compute(tmpConfigs, CookOffProps);
             tmpConfigs.Clear();
-
-            y.radius = Mathf.Min(p.missileRadiusFactor * Mathf.Sqrt(sumSq), p.maxExplosiveRadius);
-            y.damage = maxDamage;
             return y;
         }
 
@@ -201,7 +150,7 @@ namespace Fortified
         {
             Map map = parent.MapHeld;
             IntVec3 cell = parent.PositionHeld;
-            Yield y = ComputeYield();
+            MissileCookOffYield y = ComputeYield();
             if (StoredMissileCount <= 0 || y.radius <= 0f || map == null)
             {
                 StopWick();
@@ -219,19 +168,7 @@ namespace Fortified
                 parent.Kill();
             }
 
-            CompProperties_Explosive p = Props;
-            if (p.explosionEffect != null)
-            {
-                Effecter effecter = p.explosionEffect.Spawn();
-                effecter.Trigger(new TargetInfo(cell, map), new TargetInfo(cell, map));
-                effecter.Cleanup();
-            }
-            GenExplosion.DoExplosion(cell, map, y.radius, y.damageDef ?? DamageDefOf.Bomb, parent,
-                damAmount: y.damage, armorPenetration: p.armorPenetrationBase, explosionSound: p.explosionSound,
-                postExplosionGasType: y.gas, postExplosionGasAmount: p.postExplosionGasAmount,
-                applyDamageToExplosionCellsNeighbors: p.applyDamageToExplosionCellsNeighbors,
-                chanceToStartFire: y.fireChance, damageFalloff: p.damageFalloff,
-                doVisualEffects: p.doVisualEffects, doSoundEffects: p.doSoundEffects, propagationSpeed: p.propagationSpeed);
+            y.Detonate(cell, map, parent, Props);
         }
 
         public override void CompTick()
@@ -280,6 +217,84 @@ namespace Fortified
         public override void PostDestroy(DestroyMode mode, Map previousMap)
         {
             // 原版在這裡依 explodeOnKilled 引爆；平台被其他方式擊毀時導彈已掉出容器，不再另外爆炸（掉出的導彈仍在原地）。
+        }
+    }
+
+    /// <summary>
+    /// 一堆導彈一起殉爆的威力：半徑取各彈半徑的平方和開根號（乘 <see cref="CompProperties_MissileCookOff.missileRadiusFactor"/>，有上限），
+    /// 傷害取最大的一枚，傷害類型取半徑最大的那枚。發射平台與墜毀的飛行器共用。讀不到構型的導彈以 null 佔位（用 fallbackMissileRadius）。
+    /// </summary>
+    public struct MissileCookOffYield
+    {
+        public float radius;
+        public int damage;
+        public DamageDef damageDef;
+        public float fireChance;
+        public GasType? gas;
+
+        public static MissileCookOffYield Compute(List<MissileConfig> configs, CompProperties_MissileCookOff p)
+        {
+            MissileCookOffYield y = new MissileCookOffYield { damage = -1, damageDef = p.explosiveDamageType, fireChance = p.chanceToStartFire };
+            if (configs == null || configs.Count == 0) { return y; }
+
+            float sumSq = 0f;
+            float largest = -1f;
+            int maxDamage = -1;
+            for (int i = 0; i < configs.Count; i++)
+            {
+                MissileConfig cfg = configs[i];
+                if (cfg?.body == null)
+                {
+                    sumSq += p.fallbackMissileRadius * p.fallbackMissileRadius;
+                    if (p.fallbackMissileRadius > largest) { largest = p.fallbackMissileRadius; }
+                    continue;
+                }
+
+                float r = cfg.ExplosionRadius;
+                float dmg = cfg.DamageAmount;
+                DamageDef def = cfg.DamageDef;
+                for (int k = 0; k < cfg.parts.Count; k++)
+                {
+                    MissileCookOffExtension ext = cfg.parts[k]?.GetModExtension<MissileCookOffExtension>();
+                    if (ext == null) { continue; }
+                    r = (r + ext.radiusOffset) * ext.radiusFactor;
+                    dmg *= ext.damageFactor;
+                    if (ext.damageDef != null) { def = ext.damageDef; }
+                    if (ext.chanceToStartFire > y.fireChance) { y.fireChance = ext.chanceToStartFire; }
+                    if (ext.postExplosionGasType.HasValue) { y.gas = ext.postExplosionGasType; }
+                }
+                r = Mathf.Max(0.5f, r);
+                sumSq += r * r;
+                int dmgInt = Mathf.Max(1, Mathf.RoundToInt(dmg * p.damageFactor));
+                if (dmgInt > maxDamage) { maxDamage = dmgInt; }
+                if (r > largest)
+                {
+                    largest = r;
+                    y.damageDef = def ?? p.explosiveDamageType;
+                }
+            }
+
+            y.radius = Mathf.Min(p.missileRadiusFactor * Mathf.Sqrt(sumSq), p.maxExplosiveRadius);
+            y.damage = maxDamage;
+            return y;
+        }
+
+        /// <summary>在 <paramref name="cell"/> 引爆（特效、聲音與其他參數取自 <paramref name="p"/>）。</summary>
+        public void Detonate(IntVec3 cell, Map map, Thing instigator, CompProperties_Explosive p)
+        {
+            if (map == null || radius <= 0f) { return; }
+            if (p.explosionEffect != null)
+            {
+                Effecter effecter = p.explosionEffect.Spawn();
+                effecter.Trigger(new TargetInfo(cell, map), new TargetInfo(cell, map));
+                effecter.Cleanup();
+            }
+            GenExplosion.DoExplosion(cell, map, radius, damageDef ?? DamageDefOf.Bomb, instigator,
+                damAmount: damage, armorPenetration: p.armorPenetrationBase, explosionSound: p.explosionSound,
+                postExplosionGasType: gas, postExplosionGasAmount: p.postExplosionGasAmount,
+                applyDamageToExplosionCellsNeighbors: p.applyDamageToExplosionCellsNeighbors,
+                chanceToStartFire: fireChance, damageFalloff: p.damageFalloff,
+                doVisualEffects: p.doVisualEffects, doSoundEffects: p.doSoundEffects, propagationSpeed: p.propagationSpeed);
         }
     }
 }

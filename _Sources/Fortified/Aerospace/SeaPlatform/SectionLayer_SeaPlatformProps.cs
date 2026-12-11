@@ -227,7 +227,7 @@ namespace Fortified
             bool west = PropsAt(c + IntVec3.West, map) != null;
             bool east = PropsAt(c + IntVec3.East, map) != null;
             string path;
-            if (west && east)
+            if (west && east && !props.sideLoopTexPaths.NullOrEmpty())
             {
                 path = props.sideLoopTexPaths[Mathf.Abs(c.GetHashCode()) % props.sideLoopTexPaths.Count];
             }

@@ -70,6 +70,8 @@
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <!-- 轉移船、結構樁、平台拆除（2026-11 從 DMSE 移入）只支援 1.7，且依賴 Odyssey API -->
     <Compile Remove="Aerospace\**" />
+    <!-- 建築推移（CompRelocatable）只支援 1.7 -->
+    <Compile Remove="StandaloneFunctions\Relocatable\**" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4850" />

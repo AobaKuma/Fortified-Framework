@@ -151,78 +151,20 @@ namespace Fortified
         public override void Trigger(AirSupportDef def, Thing triggerer, Map map, LocalTargetInfo target)
         {
             if (flyByThingDef == null) return;
-
-            int totalBurstingTime = (burstCount - 1) * burstInterval;
-            int vehicleFlightTime = (int)((target.Cell.ToVector3Shifted() - def.tempOriginCache).Yto0().magnitude * 60 / flyByThingDef.skyfaller.speed);
-            int actualFlyByTick = Find.TickManager.TicksGame + delayRange.RandomInRange + Mathf.Max(vehicleFlightTime, totalBurstingTime);
-
-            var vehicleSpawnTick = actualFlyByTick - vehicleFlightTime;
-            var d = new AirSupportData_SpawnFlyBy()
+            AirSupportPlanner.PlanStrafe(new StrafeParams
             {
-                thingDef = flyByThingDef,
-                map = map,
-                target = target.Cell,
-                triggerTick = vehicleSpawnTick,
-                triggerer = triggerer,
-                triggerFaction = triggerer?.Faction,
-                origin = def.tempOriginCache
-            };
-            var c = GenRadial.NumCellsInRadius(spreadRadius);
-
-            int delay = actualFlyByTick - lastShotDelayRange.RandomInRange;
-
-            for (int i = 0; i < burstCount; i++)
-            {
-                for (int j = 0; j < singleBurstCount; j++)
-                {
-                    LocalTargetInfo tg = GenRadial.RadialPattern[Rand.RangeInclusive(0, c)] + target.Cell;
-
-                    if (target.HasThing && Rand.Chance(intendedTargetChance))
-                    {
-                        tg = target;
-                    }
-
-                    if (!tg.Cell.InBounds(map))
-                    {
-                        j--;
-                        continue;
-                    }
-                    var index = (i * singleBurstCount + j) % projOffsets.Count;
-
-                    if (delay > vehicleSpawnTick)
-                    {
-                        d.attachedDatas.Add(new AirSupportData_LaunchProjectileFromPlane()
-                        {
-                            projectileDef = ProjectileDef,
-                            map = map,
-                            target = tg,
-                            triggerTick = delay,
-                            triggerer = triggerer,
-                            triggerFaction = triggerer?.Faction,
-                            origin = def.tempOriginCache,
-                            soundDef = soundDef,
-                            offset = projOffsets[index]
-                        });
-                    }
-                    else
-                    {
-                        var ang = (target.Cell.ToVector3Shifted() - def.tempOriginCache).Yto0().AngleFlat();
-                        GameComponent_CAS.AddData(new AirSupportData_LaunchProjectileOnEdge()
-                        {
-                            projectileDef = ProjectileDef,
-                            map = map,
-                            target = tg,
-                            triggerTick = delay,
-                            triggerer = triggerer,
-                            triggerFaction = triggerer?.Faction,
-                            origin = def.tempOriginCache + projOffsets[index].RotatedBy(ang),
-                            soundDef = soundDef,
-                        });
-                    }
-                }
-                delay -= burstInterval;
-            }
-            GameComponent_CAS.AddData(d);
+                projectileDef = ProjectileDef,
+                flyByThingDef = flyByThingDef,
+                spreadRadius = spreadRadius,
+                intendedTargetChance = intendedTargetChance,
+                burstCount = burstCount,
+                burstInterval = burstInterval,
+                singleBurstCount = singleBurstCount,
+                delayRange = delayRange,
+                lastShotDelayRange = lastShotDelayRange,
+                soundDef = soundDef,
+                projOffsets = projOffsets,
+            }, def.tempOriginCache, map, target, triggerer, triggerer?.Faction);
         }
 
         public override void DrawHighlight(Map map, IntVec3 callerPos, LocalTargetInfo target)

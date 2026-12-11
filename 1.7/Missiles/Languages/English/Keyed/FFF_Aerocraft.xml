@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Aerocraft -->
+  <FFF.Aerocraft.Tab>Airframe</FFF.Aerocraft.Tab>
+  <FFF.Aerocraft.Kind>Takeoff and landing: {0}</FFF.Aerocraft.Kind>
+  <FFF.Aerocraft.Kind.Launched>rail launch</FFF.Aerocraft.Kind.Launched>
+  <FFF.Aerocraft.Kind.Runway>runway</FFF.Aerocraft.Kind.Runway>
+  <FFF.Aerocraft.Kind.Vtol>vertical takeoff and landing</FFF.Aerocraft.Kind.Vtol>
+  <FFF.Aerocraft.Speed>Cruise speed: {0} ticks per tile</FFF.Aerocraft.Speed>
+  <FFF.Aerocraft.Altitude>Cruise altitude: {0} m</FFF.Aerocraft.Altitude>
+  <FFF.Aerocraft.Fuel>Fuel: {0} / {1}</FFF.Aerocraft.Fuel>
+  <FFF.Aerocraft.Range>Usable range (after return reserve): {0} tiles</FFF.Aerocraft.Range>
+  <FFF.Aerocraft.Hitpoints>Airframe integrity: {0} / {1}</FFF.Aerocraft.Hitpoints>
+  <FFF.Aerocraft.Sorties>Sorties: {0}</FFF.Aerocraft.Sorties>
+  <FFF.Aerocraft.Wear>Wear: {0}</FFF.Aerocraft.Wear>
+  <FFF.Aerocraft.Home>Home base: {0}</FFF.Aerocraft.Home>
+  <FFF.Aerocraft.None>none</FFF.Aerocraft.None>
+  <FFF.Aerocraft.Empty>(empty)</FFF.Aerocraft.Empty>
+  <FFF.Aerocraft.Hardpoints>Hardpoints: {0} / {1}</FFF.Aerocraft.Hardpoints>
+  <FFF.Aerocraft.World.Evaded>{0} evaded an interception by {1}.</FFF.Aerocraft.World.Evaded>
+  <FFF.Aerocraft.World.Damaged>{0} was hit and damaged by {1}.</FFF.Aerocraft.World.Damaged>
+  <FFF.Aerocraft.World.Destroyed>{0} was shot down by {1}.</FFF.Aerocraft.World.Destroyed>
+  <FFF.Aerocraft.World.OutOfFuel>{0} ran out of fuel and crashed.</FFF.Aerocraft.World.OutOfFuel>
+
+  <!-- Launch and recovery gates -->
+  <FFF.Aerocraft.Gate.Clear>Takeoff and landing area: clear</FFF.Aerocraft.Gate.Clear>
+  <FFF.Aerocraft.Gate.Blocked>Takeoff and landing area: {0} cells blocked</FFF.Aerocraft.Gate.Blocked>
+  <FFF.Aerocraft.Gate.OutOfBounds>Takeoff and landing area: the runway extends off the map</FFF.Aerocraft.Gate.OutOfBounds>
+  <FFF.Aerocraft.Gate.NoMap>Not on a map</FFF.Aerocraft.Gate.NoMap>
+  <FFF.Aerocraft.Gate.WrongAirframe>{0} cannot take off or land here.</FFF.Aerocraft.Gate.WrongAirframe>
+  <FFF.Aerocraft.Gate.NotAerocraft>{0} is not an aircraft.</FFF.Aerocraft.Gate.NotAerocraft>
+  <FFF.Aerocraft.Gate.WrongKind>{0} uses a different takeoff and landing method than this facility.</FFF.Aerocraft.Gate.WrongKind>
+  <FFF.Aerocraft.Gate.TooShort>The clear area is too short: {0} needs {1} cells.</FFF.Aerocraft.Gate.TooShort>
+  <FFF.Aerocraft.Gate.AlertLabel>Takeoff area blocked</FFF.Aerocraft.Gate.AlertLabel>
+  <FFF.Aerocraft.Gate.AlertDesc>A facility with a scheduled takeoff or landing does not have a clear area. Roofs, walls and buildings, trees or rock chunks are in the takeoff run or climb-out area and must be removed first. Select the facility to see the blocked cells in red.</FFF.Aerocraft.Gate.AlertDesc>
+
+  <!-- Sortie and world flight -->
+  <FFF.Aerocraft.Sortie.Label>Sortie</FFF.Aerocraft.Sortie.Label>
+  <FFF.Aerocraft.Sortie.Desc>Launch the aircraft on this rail and pick its first waypoint on the world map. It loiters once it gets there and flies home by itself when it has only enough fuel left for the trip back.</FFF.Aerocraft.Sortie.Desc>
+  <FFF.Aerocraft.Sortie.NoAirframe>There is no aircraft on the rail.</FFF.Aerocraft.Sortie.NoAirframe>
+  <FFF.Aerocraft.Sortie.NoLaunchDef>This aircraft has no launch method set.</FFF.Aerocraft.Sortie.NoLaunchDef>
+  <FFF.Aerocraft.Sortie.LowFuel>Fuel is below the return reserve.</FFF.Aerocraft.Sortie.LowFuel>
+  <FFF.Aerocraft.Sortie.Damaged>The airframe is too badly damaged (below 30% integrity).</FFF.Aerocraft.Sortie.Damaged>
+  <FFF.Aerocraft.Sortie.NoTarget>No waypoint selected.</FFF.Aerocraft.Sortie.NoTarget>
+  <FFF.Aerocraft.Sortie.OtherLayer>Cannot fly to another layer.</FFF.Aerocraft.Sortie.OtherLayer>
+  <FFF.Aerocraft.Sortie.OutOfRange>Out of range: not enough fuel for the round trip.</FFF.Aerocraft.Sortie.OutOfRange>
+  <FFF.Aerocraft.Sortie.TargetLabel>{0} tiles away, round trip uses {1} fuel</FFF.Aerocraft.Sortie.TargetLabel>
+  <FFF.Aerocraft.Sortie.LoiterTime>Can loiter there for {0}</FFF.Aerocraft.Sortie.LoiterTime>
+
+  <FFF.Aerocraft.World.Mode.Transit>Flying to waypoint</FFF.Aerocraft.World.Mode.Transit>
+  <FFF.Aerocraft.World.Mode.Loiter>Loitering in place</FFF.Aerocraft.World.Mode.Loiter>
+  <FFF.Aerocraft.World.Mode.Returning>Returning home</FFF.Aerocraft.World.Mode.Returning>
+  <FFF.Aerocraft.World.Endurance>Can loiter {0} more before it must return</FFF.Aerocraft.World.Endurance>
+  <FFF.Aerocraft.World.MoveTo>Move to...</FFF.Aerocraft.World.MoveTo>
+  <FFF.Aerocraft.World.MoveToDesc>Pick a new waypoint. The aircraft loiters once it gets there.</FFF.Aerocraft.World.MoveToDesc>
+  <FFF.Aerocraft.World.Loiter>Loiter here</FFF.Aerocraft.World.Loiter>
+  <FFF.Aerocraft.World.LoiterDesc>Stop and circle over the current position.</FFF.Aerocraft.World.LoiterDesc>
+  <FFF.Aerocraft.World.Return>Return home</FFF.Aerocraft.World.Return>
+  <FFF.Aerocraft.World.ReturnDesc>Fly back to the home base and land.</FFF.Aerocraft.World.ReturnDesc>
+  <FFF.Aerocraft.World.NoHomeShort>No home base.</FFF.Aerocraft.World.NoHomeShort>
+  <FFF.Aerocraft.World.NoFuelToReturn>Not enough fuel to return home from there.</FFF.Aerocraft.World.NoFuelToReturn>
+  <FFF.Aerocraft.World.Bingo>{0} has only enough fuel left to get home and is returning.</FFF.Aerocraft.World.Bingo>
+  <FFF.Aerocraft.World.BingoWarn>{0} has only enough fuel left to get home. Order it to return.</FFF.Aerocraft.World.BingoWarn>
+  <FFF.Aerocraft.World.Landing>{0} is coming in to land.</FFF.Aerocraft.World.Landing>
+  <FFF.Aerocraft.World.NoHome>{0} has no home base left to land at and crashed.</FFF.Aerocraft.World.NoHome>
+
+  <!-- Data link -->
+  <FFF.Aerocraft.Link.StationInfo>Data link range {0} tiles, {1} control channels</FFF.Aerocraft.Link.StationInfo>
+  <FFF.Aerocraft.Link.Channels>Control channels in use: {0} / {1}</FFF.Aerocraft.Link.Channels>
+  <FFF.Aerocraft.Link.Jammed>Jammed: data link range reduced (jamming {0})</FFF.Aerocraft.Link.Jammed>
+  <FFF.Aerocraft.Link.NoStation>No ground control station is online.</FFF.Aerocraft.Link.NoStation>
+  <FFF.Aerocraft.Link.NoChannel>All control channels are in use.</FFF.Aerocraft.Link.NoChannel>
+  <FFF.Aerocraft.Link.NoStationInRange>The launch site is outside every ground control station's data link range.</FFF.Aerocraft.Link.NoStationInRange>
+  <FFF.Aerocraft.Link.Behavior>On link loss: {0}</FFF.Aerocraft.Link.Behavior>
+  <FFF.Aerocraft.Link.Behavior.ReturnHome>return home</FFF.Aerocraft.Link.Behavior.ReturnHome>
+  <FFF.Aerocraft.Link.Behavior.Loiter>loiter until out of fuel</FFF.Aerocraft.Link.Behavior.Loiter>
+  <FFF.Aerocraft.Link.Behavior.SelfDestruct>self-destruct</FFF.Aerocraft.Link.Behavior.SelfDestruct>
+  <FFF.Aerocraft.Link.BehaviorDesc>Choose what the aircraft does by itself when its data link is cut. It cannot be given orders while the link is down.</FFF.Aerocraft.Link.BehaviorDesc>
+  <FFF.Aerocraft.Link.Lost>{0} lost contact with ground control. If the link is not back within {1}, it will {2}.</FFF.Aerocraft.Link.Lost>
+  <FFF.Aerocraft.Link.Restored>{0} is back in contact with ground control.</FFF.Aerocraft.Link.Restored>
+  <FFF.Aerocraft.Link.SelfDestructed>{0} lost its data link and self-destructed.</FFF.Aerocraft.Link.SelfDestructed>
+  <FFF.Aerocraft.Link.NoOrders>The data link is down; it cannot take orders.</FFF.Aerocraft.Link.NoOrders>
+  <FFF.Aerocraft.Link.LostInspect>Link lost: will {1} in {0}</FFF.Aerocraft.Link.LostInspect>
+  <FFF.Aerocraft.Link.LostActed>Link lost: acting on its own</FFF.Aerocraft.Link.LostActed>
+  <FFF.Aerocraft.Link.Ok>Data link: {0} / {1} tiles from ground control</FFF.Aerocraft.Link.Ok>
+  <FFF.Aerocraft.World.LostLetter>{0} shot down</FFF.Aerocraft.World.LostLetter>
+  <FFF.Aerocraft.World.LostLetterText>{0} was shot down over the world map by {1}'s air defense. The airframe and everything it carried are lost. It was on sortie number {2}.</FFF.Aerocraft.World.LostLetterText>
+  <!-- Hardpoints and world strike -->
+  <FFF.Missile.LaunchedBy>Launched by: {0}</FFF.Missile.LaunchedBy>
+  <FFF.Aerocraft.Arm.Label>Arm: {0}</FFF.Aerocraft.Arm.Label>
+  <FFF.Aerocraft.Arm.Desc>Choose which missile to load on the hardpoints of the UAV on this rail. Colonists bring it from the ground or from storage racks until every hardpoint is full. Only ground-attack missiles whose body allows air launch and whose size fits the hardpoint can be loaded.</FFF.Aerocraft.Arm.Desc>
+  <FFF.Aerocraft.Arm.Inspect>Arming: {0}</FFF.Aerocraft.Arm.Inspect>
+  <FFF.Aerocraft.Arm.Off>none</FFF.Aerocraft.Arm.Off>
+  <FFF.Aerocraft.Arm.Any>any compatible ground-attack missile</FFF.Aerocraft.Arm.Any>
+  <FFF.Aerocraft.Arm.Unload>Unload hardpoints</FFF.Aerocraft.Arm.Unload>
+  <FFF.Aerocraft.Arm.UnloadDesc>Drop every missile on the hardpoints next to the rail and stop arming.</FFF.Aerocraft.Arm.UnloadDesc>
+  <FFF.Aerocraft.Arm.NoSlot>No such hardpoint</FFF.Aerocraft.Arm.NoSlot>
+  <FFF.Aerocraft.Arm.SlotTaken>The hardpoint is already loaded</FFF.Aerocraft.Arm.SlotTaken>
+  <FFF.Aerocraft.Arm.NotAirLaunchable>{0} cannot be air-launched</FFF.Aerocraft.Arm.NotAirLaunchable>
+  <FFF.Aerocraft.Arm.WrongSize>the hardpoints do not take {0}</FFF.Aerocraft.Arm.WrongSize>
+  <FFF.Aerocraft.Arm.Failed>Could not load it</FFF.Aerocraft.Arm.Failed>
+  <FFF.Aerocraft.Arm.NeedsResearch>Requires research: {0}</FFF.Aerocraft.Arm.NeedsResearch>
+  <FFF.Aerocraft.Arm.NoMissile>No missile of the chosen kind to load</FFF.Aerocraft.Arm.NoMissile>
+  <FFF.Aerocraft.Strike.Fire>Fire missile...</FFF.Aerocraft.Strike.Fire>
+  <FFF.Aerocraft.Strike.FireDesc>Fire a ground-attack missile from a hardpoint at a world target in range of where the UAV is now. The missile enters the target map from the UAV's direction.
+
+Missiles that need mid-course guidance use one of the UAV's guidance channels: {0} / {1}.</FFF.Aerocraft.Strike.FireDesc>
+  <FFF.Aerocraft.Strike.NotAirborne>The UAV is not in the air</FFF.Aerocraft.Strike.NotAirborne>
+  <FFF.Aerocraft.Strike.NoMissile>No ground-attack missile on the hardpoints</FFF.Aerocraft.Strike.NoMissile>
+  <FFF.Aerocraft.Strike.NotStrike>{0} cannot attack ground targets</FFF.Aerocraft.Strike.NotStrike>
+  <FFF.Aerocraft.Strike.NoGuidanceChannel>All {0} guidance channels are busy: wait for the last guided missile to finish</FFF.Aerocraft.Strike.NoGuidanceChannel>
+  <FFF.Aerocraft.Strike.OwnSite>Cannot attack our own base</FFF.Aerocraft.Strike.OwnSite>
+  <FFF.Aerocraft.Strike.MissionLabel>{0} air-launched {1}</FFF.Aerocraft.Strike.MissionLabel>
+  <FFF.Aerocraft.Strike.OnboardLock>Onboard lock: the target is within the UAV's sensor range</FFF.Aerocraft.Strike.OnboardLock>
+  <!-- Air-to-air -->
+  <FFF.Aerocraft.AirToAir.Label>Air-to-air attack...</FFF.Aerocraft.AirToAir.Label>
+  <FFF.Aerocraft.AirToAir.Desc>Fire an interceptor from a hardpoint at a detected enemy air target (missile or aircraft). Whether it can be hit depends on the meeting point: it must be in range, and the target's altitude when they meet must be within the missile's air-launch altitude band, which is measured from the UAV's own altitude.
+
+Missiles that need mid-course guidance use one of the UAV's guidance channels: {0} / {1}.</FFF.Aerocraft.AirToAir.Desc>
+  <FFF.Aerocraft.AirToAir.PickTarget>Pick a detected air target</FFF.Aerocraft.AirToAir.PickTarget>
+  <FFF.Aerocraft.AirToAir.Solution>Meets in {0}, hit chance {1}
+Altitude band: {2} to {3}</FFF.Aerocraft.AirToAir.Solution>
+  <FFF.Aerocraft.AirToAir.NoTarget>No air target here</FFF.Aerocraft.AirToAir.NoTarget>
+  <FFF.Aerocraft.AirToAir.NotDetected>We have not detected this target</FFF.Aerocraft.AirToAir.NotDetected>
+  <FFF.Aerocraft.AirToAir.Friendly>Cannot attack our own or allied aircraft</FFF.Aerocraft.AirToAir.Friendly>
+  <FFF.Aerocraft.AirToAir.Decoy>Known decoy</FFF.Aerocraft.AirToAir.Decoy>
+  <FFF.Aerocraft.AirToAir.NoMissile>No air-to-air interceptor on the hardpoints</FFF.Aerocraft.AirToAir.NoMissile>
+  <FFF.Aerocraft.AirToAir.WrongDomain>This missile cannot hit this kind of target</FFF.Aerocraft.AirToAir.WrongDomain>
+  <FFF.Aerocraft.AirToAir.NoSolution>No solution: the missile cannot catch the target before it arrives</FFF.Aerocraft.AirToAir.NoSolution>
+  <FFF.Aerocraft.AirToAir.OutOfRange>Out of range: meeting point {0} tiles away, range {1} tiles</FFF.Aerocraft.AirToAir.OutOfRange>
+  <FFF.Aerocraft.AirToAir.TooHigh>Target too high: must be at or below {0}</FFF.Aerocraft.AirToAir.TooHigh>
+  <FFF.Aerocraft.AirToAir.TooLow>Target too low: must be at or above {0}</FFF.Aerocraft.AirToAir.TooLow>
+  <FFF.Aerocraft.AirToAir.NoKnownTargets>No detected enemy air targets</FFF.Aerocraft.AirToAir.NoKnownTargets>
+  <!-- Site attack -->
+  <FFF.Aerocraft.World.Mode.Striking>Heading to attack a site</FFF.Aerocraft.World.Mode.Striking>
+  <FFF.Aerocraft.World.Mode.OverSite>Over a site</FFF.Aerocraft.World.Mode.OverSite>
+  <FFF.Aerocraft.Site.Attack>Attack site...</FFF.Aerocraft.Site.Attack>
+  <FFF.Aerocraft.Site.AttackDesc>Fly over the chosen site, open its map, and attack targets on it from above with hardpoint missiles or gun pods.
+
+Missiles and strafing runs enter the map from the direction the drone came from; to use another side, first fly to a tile next to the site and then give the order. While over the site, its world air defense keeps trying to shoot the drone down.</FFF.Aerocraft.Site.AttackDesc>
+  <FFF.Aerocraft.Site.NoSite>No site to attack here</FFF.Aerocraft.Site.NoSite>
+  <FFF.Aerocraft.Site.NoWeapons>No weapon that can attack a map (strike missile or loaded gun pod)</FFF.Aerocraft.Site.NoWeapons>
+  <FFF.Aerocraft.Site.Gone>The site was gone when {0} arrived.</FFF.Aerocraft.Site.Gone>
+  <FFF.Aerocraft.Site.Arrived>{0} is over {1} and ready to attack.</FFF.Aerocraft.Site.Arrived>
+  <FFF.Aerocraft.Site.Left>{0} has left the site.</FFF.Aerocraft.Site.Left>
+  <FFF.Aerocraft.Site.Winchester>{0} is out of weapons and has left the site.</FFF.Aerocraft.Site.Winchester>
+  <FFF.Aerocraft.Site.Retreat>{0} is badly damaged and has left the site.</FFF.Aerocraft.Site.Retreat>
+  <FFF.Aerocraft.Site.NotOver>Not over a site</FFF.Aerocraft.Site.NotOver>
+  <FFF.Aerocraft.Site.NoTarget>The target is not on the site map</FFF.Aerocraft.Site.NoTarget>
+  <FFF.Aerocraft.Site.Fire>Fire at map...</FFF.Aerocraft.Site.Fire>
+  <FFF.Aerocraft.Site.FireDesc>Pick a spot on the site map and fire a hardpoint missile at it. The missile enters from the map edge the drone approached from, and its seeker finds a target near the chosen spot; TV-guided missiles hit the chosen spot directly. The site's air defense can intercept it.</FFF.Aerocraft.Site.FireDesc>
+  <FFF.Aerocraft.Site.FreeAttack>Free attack</FFF.Aerocraft.Site.FreeAttack>
+  <FFF.Aerocraft.Site.FreeAttackDesc>When on, the drone regularly uses its hardpoint missiles' seekers to look for targets around the middle of the map and fires on its own when one is found. TV-guided missiles and gun pods are never used automatically.</FFF.Aerocraft.Site.FreeAttackDesc>
+  <FFF.Aerocraft.Site.FreeAttackOn>Free attack: on</FFF.Aerocraft.Site.FreeAttackOn>
+  <FFF.Aerocraft.Site.Leave>Leave site</FFF.Aerocraft.Site.Leave>
+  <FFF.Aerocraft.Site.LeaveDesc>Leave the site: return home if there is a home base, otherwise circle where it is. The site map is still kept for two days.</FFF.Aerocraft.Site.LeaveDesc>
+  <FFF.Aerocraft.Site.ShowMap>Show site map</FFF.Aerocraft.Site.ShowMap>
+  <FFF.Aerocraft.Site.ShowMapDesc>Switch to the map of the site this drone is attacking.</FFF.Aerocraft.Site.ShowMapDesc>
+  <FFF.Aerocraft.Site.InspectHeading>Heading to attack: {0}</FFF.Aerocraft.Site.InspectHeading>
+  <FFF.Aerocraft.Site.InspectOver>Over {0}</FFF.Aerocraft.Site.InspectOver>
+  <FFF.Aerocraft.Pod.NotAccepted>This hardpoint cannot take a gun pod</FFF.Aerocraft.Pod.NotAccepted>
+  <FFF.Aerocraft.Pod.Empty>Gun pods are out of ammo</FFF.Aerocraft.Pod.Empty>
+  <FFF.Aerocraft.Pod.Cooldown>Circling back for another run: {0}</FFF.Aerocraft.Pod.Cooldown>
+  <FFF.Aerocraft.Pod.Strafe>Strafe... ({0} runs left)</FFF.Aerocraft.Pod.Strafe>
+  <FFF.Aerocraft.Pod.StrafeDesc>Pick a target on the site map. The drone makes one low pass and fires its gun pods. It enters from the map edge it approached from, flies straight over the target and leaves from the far side.
+
+After each run it must circle back before the next one, and for a while the site's air defense finds it easier to hit.</FFF.Aerocraft.Pod.StrafeDesc>
+  <FFF.Aerocraft.Pod.ExposedInspect>Just made a low pass, easier to hit: {0}</FFF.Aerocraft.Pod.ExposedInspect>
+  <!-- Recovery net and crashes -->
+  <FFF.Aerocraft.Recovery.Occupied>The net already holds an aircraft or one is coming in</FFF.Aerocraft.Recovery.Occupied>
+  <FFF.Aerocraft.Recovery.NotAllowed>Storage settings do not allow {0}</FFF.Aerocraft.Recovery.NotAllowed>
+  <FFF.Aerocraft.Recovery.Incoming>Coming in: {0}</FFF.Aerocraft.Recovery.Incoming>
+  <FFF.Aerocraft.Recovery.Approach>{0} is on approach to {1} for recovery.</FFF.Aerocraft.Recovery.Approach>
+  <FFF.Aerocraft.Recovery.Caught>{1} caught {0}.</FFF.Aerocraft.Recovery.Caught>
+  <FFF.Aerocraft.World.Crashed>{0} crashed at {1}.</FFF.Aerocraft.World.Crashed>
+  <FFF.Aerocraft.World.CrashedCookOff>{0} crashed at {1}, and the missiles it carried cooked off.</FFF.Aerocraft.World.CrashedCookOff>
+  <!-- Runway -->
+  <FFF.Aerocraft.Runway.NoAircraft>No aircraft on the runway head</FFF.Aerocraft.Runway.NoAircraft>
+  <FFF.Aerocraft.Runway.WrongFacing>The aircraft is not facing down the runway: turn it with Move</FFF.Aerocraft.Runway.WrongFacing>
+  <FFF.Aerocraft.Runway.PawnsInWay>Someone is on the runway: {0}</FFF.Aerocraft.Runway.PawnsInWay>
+  <FFF.Aerocraft.Runway.NoRoof>No roofs over runway</FFF.Aerocraft.Runway.NoRoof>
+  <FFF.Aerocraft.Runway.NoRoofDesc>Add the runway lane and climb-out area to the no-roof area so colonists never roof it over.</FFF.Aerocraft.Runway.NoRoofDesc>
+  <FFF.Aerocraft.Runway.Parked>Parked: {0}</FFF.Aerocraft.Runway.Parked>
+  <FFF.Aerocraft.Runway.ParkedWrongFacing>Parked: {0} (facing the wrong way, cannot take off)</FFF.Aerocraft.Runway.ParkedWrongFacing>
+  <FFF.Aerocraft.Runway.NotOnRunway>Park on a runway head facing down the runway to take off</FFF.Aerocraft.Runway.NotOnRunway>
+  <FFF.Aerocraft.Runway.FuelLine>Aircraft fuel: {0} / {1}</FFF.Aerocraft.Runway.FuelLine>
+  <FFF.Aerocraft.Runway.TurnToTakeOff>Facing a different way from the runway head: turn it to take off</FFF.Aerocraft.Runway.TurnToTakeOff>
+  <FFF.Aerocraft.Runway.BlockingRunway>Parked in a runway lane, blocking that runway</FFF.Aerocraft.Runway.BlockingRunway>
+  <FFF.Aerocraft.Runway.MustPark>Aircraft can only stand on a runway head or a hangar pad</FFF.Aerocraft.Runway.MustPark>
+  <FFF.Aerocraft.Runway.AlertLabel>Aircraft on runway</FFF.Aerocraft.Runway.AlertLabel>
+  <FFF.Aerocraft.Runway.AlertDesc>An aircraft is parked in a runway lane, so that runway cannot be used. Move it onto a hangar pad, or turn it and push it back onto the runway head.</FFF.Aerocraft.Runway.AlertDesc>
+  <FFF.Aerocraft.Runway.GoAround>Someone is on {1}'s runway; {0} goes around and will try again.</FFF.Aerocraft.Runway.GoAround>
+  <FFF.Aerocraft.Runway.Emergency>No runway is free; {0} makes an emergency landing.</FFF.Aerocraft.Runway.Emergency>
+  <FFF.Aerocraft.Runway.NoStrip>Nowhere to put down; {0} crashed.</FFF.Aerocraft.Runway.NoStrip>
+  <FFF.Aerocraft.Runway.Landing>{0} is landing on {1}.</FFF.Aerocraft.Runway.Landing>
+  <FFF.Aerocraft.Pod.Configure>Pods...</FFF.Aerocraft.Pod.Configure>
+  <FFF.Aerocraft.Pod.ConfigureDesc>Fit or remove gun and rocket pods on hardpoints that take pods. (For now this costs nothing; pod items and a fitting job come later.)</FFF.Aerocraft.Pod.ConfigureDesc>
+  <FFF.Aerocraft.Pod.Remove>Hardpoint {0}: remove {1}</FFF.Aerocraft.Pod.Remove>
+  <FFF.Aerocraft.Pod.Mount>Hardpoint {0}: fit {1}</FFF.Aerocraft.Pod.Mount>
+  <FFF.Aerocraft.Pod.NoSlots>No hardpoint takes pods</FFF.Aerocraft.Pod.NoSlots>
+  <FFF.Aerocraft.Pod.InspectLine>Hardpoint {0}: {1} ({2} / {3} runs left)</FFF.Aerocraft.Pod.InspectLine>
+</LanguageData>

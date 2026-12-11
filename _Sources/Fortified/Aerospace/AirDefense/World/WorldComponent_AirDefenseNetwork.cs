@@ -70,6 +70,11 @@ namespace Fortified
         /// <summary>目前是否在掃描（有航跡在飛）。</summary>
         public bool ScanActive => Find.TickManager.TicksGame <= scanActiveUntil;
 
+        private int scanCount;
+
+        /// <summary>這次遊戲階段（不存檔）實際執行過的掃描次數；開發工具確認網路有沒有休眠用。</summary>
+        public int ScanCount => scanCount;
+
         /// <summary>這個據點的抽象節點目前是否參與掃描（測試與開發工具用）。</summary>
         public bool NodeScanActive(MapParent parent)
             => parent != null && nodeActiveUntil.TryGetValue(parent.ID, out int until) && until >= Find.TickManager.TicksGame;
@@ -111,7 +116,9 @@ namespace Fortified
         {
             get
             {
-                List<WorldObject> objects = Find.WorldObjects.AllWorldObjects;
+                // 航跡登記表只含實作 IAirTrack 的物件；失效（剛換世界）時退回走全部世界物件。
+                List<WorldObject> objects = AirTrackRegistry.TryGet(out List<WorldObject> registered)
+                    ? registered : Find.WorldObjects.AllWorldObjects;
                 for (int i = 0; i < objects.Count; i++)
                 {
                     WorldObject o = objects[i];
@@ -119,7 +126,7 @@ namespace Fortified
                     if (o is IAirDefenseTrack own) { yield return own; }
                     else if (o is IAirTrack air) { yield return ExternalFor(air); }
                 }
-                List<IAirTrack> provided = AirDefenseExtensions.CollectProvidedTracks();
+                List<IAirTrack> provided = AirDefenseExtensions.ProvidedTracksThisTick();
                 for (int i = 0; i < provided.Count; i++)
                 {
                     WorldObject self = provided[i]?.Self;
@@ -130,8 +137,8 @@ namespace Fortified
         }
 
         /// <summary>只有飛彈：導引干擾與玩家飛彈警示只對它們有意義。</summary>
-        public IEnumerable<WorldObject_Missile> MissileTracks => Find.WorldObjects.AllWorldObjects.OfType<WorldObject_Missile>()
-            .Where(t => !t.Destroyed);
+        public IEnumerable<WorldObject_Missile> MissileTracks => (AirTrackRegistry.TryGet(out List<WorldObject> registered)
+            ? registered : Find.WorldObjects.AllWorldObjects).OfType<WorldObject_Missile>().Where(t => !t.Destroyed);
         public IEnumerable<IAirDefenseTrack> PlayerIncoming => Tracks.Where(t => t.State.detectedByFaction == Faction.OfPlayer
             && TargetFaction(t) == Faction.OfPlayer).OrderBy(t => t.TicksToArrival);
         public static Faction TargetFaction(IAirDefenseTrack track) => track.TargetParent?.Faction
@@ -400,6 +407,11 @@ namespace Fortified
         {
             presenceCheckDue = false;
             pendingTracks.Clear();
+            if (Prefs.DevMode)
+            {
+                string mismatch = AirTrackRegistry.Verify();
+                if (mismatch != null) { Log.ErrorOnce("[Fortified] air track registry out of sync: " + mismatch, 0x41545247); }
+            }
             List<IAirDefenseTrack> live = Tracks.ToList();
             PruneExternal(live);
             if (live.Count == 0) { return; }
@@ -445,10 +457,17 @@ namespace Fortified
 
         /// <summary>
         /// 讓掃描保持到下一次長週期檢查，並把這條航線在那之前會進入其探測範圍（或以它為目的地）的抽象節點標成活躍。
+        /// 常駐航跡（<see cref="IAirTrack.Persistent"/>）例外：只有它會進入某個非友方節點的範圍時才延長掃描，
+        /// 否則一架在自家上空盤旋的無人機就會讓網路永遠不休眠。
         /// </summary>
         private void ActivateNodesFor(IAirDefenseTrack track, int now)
         {
             int nextCheck = NextPresenceCheck(now);
+            if (track.Persistent)
+            {
+                if (ActivatePersistent(track, now, nextCheck) && scanActiveUntil < nextCheck) { scanActiveUntil = nextCheck; }
+                return;
+            }
             if (scanActiveUntil < nextCheck) { scanActiveUntil = nextCheck; }
             int until = nextCheck + Mathf.Max(1, AirDefenseTuningDef.Current.scanIntervalTicks);
             // 封鎖違規者只由封鎖據點接戰：直接啟動它們，不看航線與探測半徑。
@@ -525,6 +544,56 @@ namespace Fortified
         }
 
         /// <summary>
+        /// 常駐航跡的節點啟動：沿預測窗口取樣，啟動會看到它的節點；回傳是否有<b>非友方</b>節點會看到它（決定要不要延長掃描）。
+        /// 不與齊射去重共用（常駐航跡很少），已活躍的節點也要判定，才知道它是否在非友方節點的範圍內。
+        /// </summary>
+        private bool ActivatePersistent(IAirDefenseTrack track, int now, int nextCheck)
+        {
+            int until = nextCheck + Mathf.Max(1, AirDefenseTuningDef.Current.scanIntervalTicks);
+            int horizon = Mathf.Clamp(track.TicksToArrival, 0, until - now);
+            Vector3 start = track.PositionAt(0);
+            float straight = MissileWorldUtility.SurfaceTilesBetween(start, track.PositionAt(horizon));
+            int steps = Mathf.Clamp(Mathf.CeilToInt(straight), 1, 96);
+            pathScratch.Clear();
+            pathScratch.Add(start);
+            float longest = 0f, pathLength = 0f;
+            for (int i = 1; i <= steps; i++)
+            {
+                Vector3 point = track.PositionAt(Mathf.RoundToInt((float)horizon * i / steps));
+                float segment = MissileWorldUtility.SurfaceTilesBetween(pathScratch[i - 1], point);
+                pathLength += segment;
+                longest = Mathf.Max(longest, segment);
+                pathScratch.Add(point);
+            }
+            float slack = ActivationPaddingTiles + longest * 0.5f;
+            bool hostileSees = false;
+            foreach (AirDefenseNode node in nodes)
+            {
+                if (node.defense == null || node.parent == null || node.parent.Destroyed) { continue; }
+                bool near = node.DestinationIs(track);
+                if (!near)
+                {
+                    float reach = node.EquipmentDetectionRange(track.TargetProps, track) + slack;
+                    Vector3 center = node.Center;
+                    float fromStart = MissileWorldUtility.SurfaceTilesBetween(center, start);
+                    if (fromStart <= reach) { near = true; }
+                    else if (fromStart <= pathLength + reach)
+                    {
+                        for (int i = 1; i < pathScratch.Count && !near; i++)
+                        {
+                            near = MissileWorldUtility.SurfaceTilesBetween(center, pathScratch[i]) <= reach;
+                        }
+                    }
+                }
+                if (!near) { continue; }
+                int id = node.parent.ID;
+                if (!nodeActiveUntil.TryGetValue(id, out int known) || known < until) { nodeActiveUntil[id] = until; }
+                if (!AirDefenseAlertPolicy.IsFriendly(node.faction, track.Attacker)) { hostileSees = true; }
+            }
+            return hostileSees;
+        }
+
+        /// <summary>
         /// NPC 節點套用警戒階段（docs/NPC防空警戒五階段_執行計畫.md §3）。只套用在節點陣營等於據點陣營的情況；
         /// 玩家節點、或別的陣營放在這張地圖上的裝置維持舊規則。
         /// </summary>
@@ -588,7 +657,9 @@ namespace Fortified
             if (presenceCheckDue || now % PresenceCheckIntervalTicks == 0) { CheckPresence(now); }
             if (now % Mathf.Max(1, AirDefenseTuningDef.Current.scanIntervalTicks) != 0) return;
             if (pendingTracks.Count > 0) { ActivatePending(now); }
-            if (now > scanActiveUntil) return;
+            // 有在空的機載感測器時照常掃描：它們不在任何地圖上，不會喚醒節點。
+            if (now > scanActiveUntil && !AerocraftSensors.AnyActive) return;
+            scanCount++;
             // 先做干擾機進圈判定：被判定消失的彈不會先被鎖定、白射一枚攔截彈（docs/電子戰建築_實作計畫.md §3.2）。
             JammerUtility.ProcessTracks(MissileTracks);
             RebuildScanNodes();
@@ -615,20 +686,23 @@ namespace Fortified
             }
             // 數據鏈：任何會觀測它的節點看到就算該陣營偵測到，不要求「目的地節點」自己看到。
             AirDefenseNode detector = Observe(track, now);
-            if (detector == null)
+            // 機載感測器（在空的 UAV）：只負責看見，不是節點。
+            WorldObject_Aerocraft eye = AerocraftSensors.Observe(track, now, detector?.faction);
+            Faction seenBy = eye != null ? eye.Faction : detector?.faction;
+            if (seenBy == null)
             {
                 state.ClearLock();
                 state.detectedByFaction = null;
                 return;
             }
-            state.detectedByFaction = detector.faction;
+            state.detectedByFaction = seenBy;
             if (state.firstDetectedTick < 0) { state.firstDetectedTick = now; }
-            if (detector.faction.IsPlayer && !state.playerNotified)
+            if (seenBy.IsPlayer && !state.playerNotified)
             {
                 state.playerNotified = true;
                 // 一小時內的後續偵測改用訊息，不再每發一封信件並暫停遊戲。
                 MissileAlertThrottle.Notify("Detected", "FFF.BVR.World.DetectedLetter".Translate(),
-                    "FFF.BVR.World.DetectedLetterText".Translate(track.Self.Label, detector.parent.Label,
+                    "FFF.BVR.World.DetectedLetterText".Translate(track.Self.Label, eye != null ? eye.Label : detector.parent.Label,
                         track.TicksToArrival.ToStringTicksToPeriod()), LetterDefOf.ThreatBig,
                     new GlobalTargetInfo(track.Self));
             }
@@ -721,7 +795,7 @@ namespace Fortified
                 return;
             }
             if (!effector.TryFire(engagement, now, point)) return;
-            WorldObject_Interceptor interceptor = Launch(node, track, effector, shot, chance, ticks, point, now, usesChannel: true);
+            WorldObject_Interceptor interceptor = Launch(AirLaunchOrigin.Of(node), track, effector.Source, shot, chance, ticks, point, now, usesChannel: true);
             state.ClearLock();
             state.interceptor = interceptor;
             state.interceptAttempts++;
@@ -776,7 +850,7 @@ namespace Fortified
                     if (!AirDefenseHooks.WorldAllows(AirCombatEventKind.InterceptorLaunched, track, node.faction, node.parent, node.local?.map,
                         shot.Loadout, effector.Source, chance)) { continue; }
                     if (!effector.TryFire(engagement, now, point)) { continue; }
-                    Launch(node, track, effector, shot, chance, ticks, point, now, usesChannel: false);
+                    Launch(AirLaunchOrigin.Of(node), track, effector.Source, shot, chance, ticks, point, now, usesChannel: false);
                     track.State.interceptAttempts++;
                     if (track.Self.Destroyed) { return true; }
                 }
@@ -804,16 +878,54 @@ namespace Fortified
         /// <summary>
         /// 武器已開火：瞬間命中當場結算並回傳 null；否則產生攔截物，到時由 <see cref="Resolve"/> 結算。
         /// </summary>
-        private WorldObject_Interceptor Launch(AirDefenseNode node, IAirDefenseTrack track, IAirEffector effector, AirEffectorShot shot,
+        /// <summary>攔截彈的發射點：陣地節點，或空中的飛行器（<see cref="Node"/> 為 null）。</summary>
+        internal struct AirLaunchOrigin
+        {
+            public Vector3 Center;
+            public PlanetTile Tile;
+            public Faction Faction;
+            public MapParent Parent;
+            public Map Map;
+            public AirDefenseNode Node;
+            public WorldObject Aerocraft;
+
+            public static AirLaunchOrigin Of(AirDefenseNode node) => new AirLaunchOrigin
+            {
+                Center = node.Center, Tile = node.Tile, Faction = node.faction, Parent = node.parent, Map = node.local?.map, Node = node,
+            };
+        }
+
+        /// <summary>
+        /// 從空中的飛行器對一條航跡發射攔截彈（docs/固定翼UAV_出擊回收_實作計畫.md §5.3.1）：
+        /// 從飛行器當下位置解會合點，走與陣地相同的攔截物與結算（<see cref="Resolve"/>）；不佔陣地火力通道、不鎖定。
+        /// 呼叫端負責彈藥、射程、射高與命中率；無解時回傳 null。
+        /// </summary>
+        public WorldObject_Interceptor LaunchAirToAir(IAerocraft from, IAirDefenseTrack target, AirEffectorShot shot, float chance)
+        {
+            if (from?.Self == null || target?.Self == null || target.Self.Destroyed || shot == null) { return null; }
+            Vector3 center = from.PositionAt(0);
+            int ticks = 0;
+            Vector3 point = target.PositionAt(0);
+            if (shot.AngularSpeed > 0f && !InterceptSolver.TrySolveGeneral(target, center, shot.AngularSpeed, out ticks, out point)) { return null; }
+            var origin = new AirLaunchOrigin { Center = center, Tile = from.Self.Tile, Faction = from.Faction, Aerocraft = from.Self };
+            int now = Find.TickManager.TicksGame;
+            WorldObject_Interceptor interceptor = Launch(origin, target, from.Airframe, shot, chance, ticks, point, now, usesChannel: false);
+            AirTrackState state = target.State;
+            if (interceptor != null && (state.interceptor == null || state.interceptor.Destroyed)) { state.interceptor = interceptor; }
+            state.interceptAttempts++;
+            return interceptor;
+        }
+
+        private WorldObject_Interceptor Launch(AirLaunchOrigin origin, IAirDefenseTrack track, Thing source, AirEffectorShot shot,
             float chance, int ticks, Vector3 point, int now, bool usesChannel)
         {
-            void Announce() => AirDefenseHooks.WorldEvent(AirCombatEventKind.InterceptorLaunched, track, node.faction, node.parent, node.local?.map,
-                shot.Loadout, effector.Source, chance);
-            BlockadeViolatorTrack.Of(track)?.NotifyEngaged(node);
+            void Announce() => AirDefenseHooks.WorldEvent(AirCombatEventKind.InterceptorLaunched, track, origin.Faction, origin.Parent, origin.Map,
+                shot.Loadout, source, chance);
+            if (origin.Node != null) { BlockadeViolatorTrack.Of(track)?.NotifyEngaged(origin.Node); }
             if (shot.AngularSpeed <= 0f)
             {
                 Announce();
-                RollShot(track, node.faction, node.parent, chance, shot.ExtraRolls, point, AirTrackDisplay.CurrentLift(track));
+                RollShot(track, origin.Faction, origin.Parent, chance, shot.ExtraRolls, point, AirTrackDisplay.CurrentLift(track));
                 return null;
             }
             WorldObjectDef def = shot.ShotDef ?? DefDatabase<WorldObjectDef>.GetNamedSilentFail("FFF_Interceptor");
@@ -823,15 +935,16 @@ namespace Fortified
                 // 彈藥已經扣了：沒有可用的攔截物定義時當場結算，這一發不會憑空消失。
                 Log.ErrorOnce($"[Fortified BVR] {def?.defName ?? "FFF_Interceptor"} is not a {nameof(WorldObject_Interceptor)} world object.", 0x424c53);
                 Announce();
-                RollShot(track, node.faction, node.parent, chance, shot.ExtraRolls, point, AirTrackDisplay.CurrentLift(track));
+                RollShot(track, origin.Faction, origin.Parent, chance, shot.ExtraRolls, point, AirTrackDisplay.CurrentLift(track));
                 return null;
             }
-            interceptor.Tile = node.Tile;
-            interceptor.SetFaction(node.faction);
-            interceptor.launchNode = node.parent;
+            interceptor.Tile = origin.Tile;
+            interceptor.SetFaction(origin.Faction);
+            interceptor.launchNode = origin.Parent;
+            interceptor.launchAerocraft = origin.Aerocraft;
             interceptor.launchTick = now;
             interceptor.interceptTick = now + ticks;
-            interceptor.start = node.Center;
+            interceptor.start = origin.Center;
             interceptor.end = point;
             interceptor.target = track.Self;
             interceptor.targetDestination = track.Destination;

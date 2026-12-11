@@ -222,7 +222,23 @@ namespace Fortified
         public static AngledHullExtension HullExtensionAt(IntVec3 c, Map map)
         {
             Building edifice = c.GetEdificeSafe(map);
-            return edifice == null ? null : extByDefIndex[edifice.def.index];
+            if (edifice == null)
+            {
+                return null;
+            }
+            int index = edifice.def.index;
+            if (index < extByDefIndex.Length)
+            {
+                return extByDefIndex[index];
+            }
+            // 啟動後才加入 DefDatabase 的 ThingDef（其他模組執行期產生的定義），index 超出建表時的長度
+            return ExtensionForLateDef(edifice.def);
+        }
+
+        private static AngledHullExtension ExtensionForLateDef(ThingDef def)
+        {
+            AngledHullExtension ext = def.GetModExtension<AngledHullExtension>();
+            return ext != null && !ext.texPathPrefix.NullOrEmpty() && matsByPrefix.ContainsKey(ext.texPathPrefix) ? ext : null;
         }
 
         /// <summary>同一組斜角貼圖（前綴相同）的牆。</summary>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 建築推移（CompRelocatable）：任何建築加上這個元件，殖民者就能把它推到新位置。 -->
+  <Fortified.FFF_FeatureDef>
+    <defName>FFF_Feature_Relocatable</defName>
+    <label>building relocation</label>
+    <description>Colonists push buildings that cannot be uninstalled to a new spot, keeping their contents.</description>
+    <harmonyCategory>FFF.Relocatable</harmonyCategory>
+    <autoEnableIfDefUses>
+      <li>Fortified.CompProperties_Relocatable</li>
+    </autoEnableIfDefUses>
+  </Fortified.FFF_FeatureDef>
+
+  <JobDef>
+    <defName>FFF_RelocateBuilding</defName>
+    <driverClass>Fortified.JobDriver_Relocate</driverClass>
+    <reportString>moving TargetA.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>FFF_Relocate</defName>
+    <label>push buildings to new spots</label>
+    <giverClass>Fortified.WorkGiver_Relocate</giverClass>
+    <workType>Hauling</workType>
+    <verb>push</verb>
+    <gerund>pushing</gerund>
+    <priorityInType>60</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

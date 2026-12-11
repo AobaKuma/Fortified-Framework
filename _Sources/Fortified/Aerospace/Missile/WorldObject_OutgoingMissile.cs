@@ -21,6 +21,9 @@ namespace Fortified
         /// </summary>
         public Thing launcherThing;
 
+        /// <summary>沒有發射建築時的發射者稱呼（例：從飛行器掛點發射的「UAV 名稱」）；只用於顯示。</summary>
+        public string launchedByLabel;
+
         /// <summary>升空彈實際生成的 tick（發射排程可能比發射當下晚幾個 tick；-1 = 未知，視同發射當下）。</summary>
         public int launchSpawnTick = -1;
 
@@ -64,6 +67,7 @@ namespace Fortified
             // 誘餌用它模仿的落地彈（雷達特徵與進圖外觀）。
             c.skyfallerIncoming = child.mimicIncoming ?? child.config?.body?.incomingSkyfaller ?? skyfallerIncoming;
             c.launcherThing = launcherThing;
+            c.launchedByLabel = launchedByLabel;
             c.launchSpawnTick = launchSpawnTick;
             if (inheritsRole)
             {
@@ -78,6 +82,7 @@ namespace Fortified
             Scribe_Defs.Look(ref skyfallerIncoming, "skyfallerIncoming");
             if (Scribe.mode == LoadSaveMode.Saving && launcherThing != null && launcherThing.Destroyed) { launcherThing = null; }
             Scribe_References.Look(ref launcherThing, "launcherThing");
+            Scribe_Values.Look(ref launchedByLabel, "launchedByLabel");
             Scribe_Values.Look(ref launchSpawnTick, "launchSpawnTick", -1);
             Scribe_Values.Look(ref strikeMissionId, "strikeMissionId", -1);
             Scribe_Values.Look(ref strikeWave, "strikeWave", -1);
@@ -101,6 +106,16 @@ namespace Fortified
                     if (legacyInit >= 0) { initialTile = new PlanetTile(legacyInit); }
                 }
             }
+        }
+
+        public override string GetInspectString()
+        {
+            string text = base.GetInspectString();
+            if (!launchedByLabel.NullOrEmpty() && Faction == Faction.OfPlayer)
+            {
+                text += "\n" + "FFF.Missile.LaunchedBy".Translate(launchedByLabel);
+            }
+            return text;
         }
 
         protected override void OnIntercepted(Faction by)

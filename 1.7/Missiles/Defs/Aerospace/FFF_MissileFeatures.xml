@@ -33,4 +33,23 @@
       <li>Fortified.SeaPlatformPillarExtension</li>
     </autoEnableIfDefUses>
   </Fortified.FFF_FeatureDef>
+
+  <Fortified.FFF_FeatureDef>
+    <defName>FFF_Feature_Aerocraft</defName>
+    <label>aerocraft</label>
+    <description>Fixed-wing and VTOL aircraft: airframe data, launch and recovery gates, and aircraft as world air tracks.</description>
+    <harmonyCategory>FFF.Aerocraft</harmonyCategory>
+    <dependsOn>
+      <li>FFF_Feature_Missiles</li>
+    </dependsOn>
+    <autoEnableIfDefUses>
+      <li>Fortified.AerocraftExtension</li>
+      <li>Fortified.CompProperties_Aerocraft</li>
+      <li>Fortified.CompProperties_AirGate</li>
+      <li>Fortified.WorldObject_Aerocraft</li>
+      <li>Fortified.Building_AerocraftLauncher</li>
+      <li>Fortified.Projectile_AerocraftLanding</li>
+      <li>Fortified.CompProperties_AerocraftGroundStation</li>
+    </autoEnableIfDefUses>
+  </Fortified.FFF_FeatureDef>
 </Defs>

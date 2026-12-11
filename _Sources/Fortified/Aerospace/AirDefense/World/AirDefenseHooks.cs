@@ -35,6 +35,8 @@ namespace Fortified
         public bool VariableSpeed => Inner.VariableSpeed;
         public int TicksToArrival => Inner.TicksToArrival;
         public int RouteRevision => Inner.RouteRevision;
+        public bool Persistent => Inner.Persistent;
+        public HoldFireClassDef HoldFireClass => Inner.HoldFireClass;
         public float AltitudeAt(int ticksAhead) => Inner.AltitudeAt(ticksAhead);
         public bool ModifiesDefense => Inner.ModifiesDefense;
         public UnityEngine.Vector3 PositionAt(int ticksAhead) => Inner.PositionAt(ticksAhead);
@@ -104,6 +106,30 @@ namespace Fortified
                 Signature = (track != null ? track.TargetProps : props ?? AirTargetExtension.Default).Signature,
                 Site = node?.parent,
                 Map = node?.local?.map,
+                Track = Public(track),
+                TargetObject = track?.Self,
+                TargetLoadout = target,
+                InterceptorLoadout = interceptor,
+                Sensor = sensor,
+                EtaTicks = eta,
+            }, value);
+        }
+
+        /// <summary>沒有陣地節點的世界層數值（飛行器空射）：防守方與發射點由呼叫端給。</summary>
+        public static float WorldStat(AirDefenseStat stat, float value, Faction defender, MapParent site, IAirDefenseTrack track,
+            IMissileLoadout interceptor = null, Thing sensor = null, int eta = 0)
+        {
+            IMissileLoadout target = track?.Loadout;
+            if (!AirDefensePipeline.MayModify(track, target, interceptor)) { return value; }
+            return AirDefensePipeline.Evaluate(new AirDefenseQuery
+            {
+                Stat = stat,
+                Layer = AirCombatLayer.World,
+                Defender = defender,
+                Attacker = track?.Attacker,
+                Signature = (track != null ? track.TargetProps : AirTargetExtension.Default).Signature,
+                Site = site,
+                Map = site?.Map,
                 Track = Public(track),
                 TargetObject = track?.Self,
                 TargetLoadout = target,

@@ -15,10 +15,13 @@ namespace Fortified
         /// </summary>
         public const string Missiles = "FFF_Feature_Missiles";
         public const string SeaPlatform = "FFF_Feature_SeaPlatform";
+        /// <summary>固定翼與垂直起降飛行器：資料、出擊閘門、世界航跡（依賴 <see cref="Missiles"/>）。</summary>
+        public const string Aerocraft = "FFF_Feature_Aerocraft";
 
         /// <summary>Harmony 補丁的分類（<see cref="FFF_FeatureDef.harmonyCategory"/>）。</summary>
         public const string TransferPatches = "FFF.Transfer";
         public const string MissilePatches = "FFF.Missiles";
         public const string SeaPlatformPatches = "FFF.SeaPlatform";
+        public const string AerocraftPatches = "FFF.Aerocraft";
     }
 }

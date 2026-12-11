@@ -38,7 +38,7 @@ namespace Fortified
             vector = vector.Yto0();
             angle = vector.AngleFlat();
             shadowGraphic = ext?.shadowGraphic?.Graphic;
-            if (exactPos == Vector3.negativeInfinity) exactPos = Position.ToVector3Shifted();
+            if (float.IsInfinity(exactPos.x)) exactPos = Position.ToVector3Shifted();
             if (!respawningAfterLoad) InitAge();
             exactPos.y = Altitudes.AltitudeFor(def.altitudeLayer);
         }
@@ -91,6 +91,10 @@ namespace Fortified
             base.ExposeData();
             Scribe_Values.Look(ref ageTicks, "ageTicks");
             Scribe_Values.Look(ref vector, "vector");
+            // 存位置：讀檔後從原處接著飛。舊存檔沒有這個鍵，SpawnSetup 改從所在格接著飛。
+            bool hasPos = !float.IsInfinity(exactPos.x);
+            Scribe_Values.Look(ref hasPos, "fffHasExactPos");
+            if (hasPos) { Scribe_Values.Look(ref exactPos, "fffExactPos"); }
         }
     }
 

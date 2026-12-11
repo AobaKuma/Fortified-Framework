@@ -14,6 +14,8 @@ namespace Fortified
         /// <summary>目標航跡的世界物件；<see cref="WorldComponent_AirDefenseNetwork.TrackOf"/> 取得航跡。</summary>
         public WorldObject target;
         public MapParent launchNode;
+        /// <summary>從飛行器空射時的發射者（<see cref="launchNode"/> 為 null）；不佔陣地火力通道。</summary>
+        public WorldObject launchAerocraft;
         public PlanetTile targetDestination = PlanetTile.Invalid;
         public float hitChance, payloadCapacity;
         public MissilePartDef warhead;
@@ -84,11 +86,14 @@ namespace Fortified
                 MapParent liveNode = launchNode != null && !launchNode.Destroyed ? launchNode : null;
                 Scribe_References.Look(ref liveTarget, "target");
                 Scribe_References.Look(ref liveNode, "launchNode");
+                WorldObject liveCraft = launchAerocraft != null && !launchAerocraft.Destroyed ? launchAerocraft : null;
+                Scribe_References.Look(ref liveCraft, "launchAerocraft");
             }
             else
             {
                 Scribe_References.Look(ref target, "target");
                 Scribe_References.Look(ref launchNode, "launchNode");
+                Scribe_References.Look(ref launchAerocraft, "launchAerocraft");
             }
         }
     }

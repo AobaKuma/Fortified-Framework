@@ -164,10 +164,7 @@ namespace Fortified
             child.childDepth = childDepth + 1;
             float progress = CurrentProgress;
             float leg = CurrentLegLength;
-            child.hasLegStart = true;
-            child.legStart = Vector3.Slerp(Start, End, progress);
-            child.legLength = leg * (1f - progress);
-            child.rangeSpent = rangeSpent + leg * progress;
+            child.BeginFromAir(Vector3.Slerp(Start, End, progress), Tile, leg * (1f - progress), rangeSpent + leg * progress);
             child.inheritedSpeedFactor = EffectiveSpeedFactor;
             child.inheritedRange = EffectiveRange;
             child.terminalUpdatesUsed = terminalUpdatesUsed;
@@ -190,6 +187,25 @@ namespace Fortified
             CopyToChild(child, inheritsRole);
             Find.WorldObjects.Add(child);
             return child;
+        }
+
+        /// <summary>
+        /// 從空中出發（還沒加入世界前呼叫，<see cref="destinationTile"/> 要先設好）：第一段航程從 <paramref name="position"/> 起算，
+        /// 不經地圖升空。分導子彈與飛行器掛點發射都用它；<see cref="ArrivalHeading"/> 因此是「出發點 → 目標」的方向。
+        /// <paramref name="legLength"/> &lt; 0 = 依出發點到目標的距離（跨圖層加成本）；<paramref name="rangeSpent"/> = 之前已用掉的射程。
+        /// </summary>
+        public void BeginFromAir(Vector3 position, PlanetTile tile, float legLength = -1f, float rangeSpent = 0f)
+        {
+            Tile = tile;
+            hasLegStart = true;
+            legStart = position;
+            if (legLength < 0f)
+            {
+                legLength = MissileWorldUtility.SurfaceTilesBetween(position, End);
+                if (tile.Valid && destinationTile.Valid && !MissileWorldUtility.SameLayer(tile, destinationTile)) { legLength += MissileWorldUtility.CrossLayerRangeCost; }
+            }
+            this.legLength = legLength;
+            this.rangeSpent = rangeSpent;
         }
 
         /// <summary>子類複製自己的欄位到子彈。</summary>

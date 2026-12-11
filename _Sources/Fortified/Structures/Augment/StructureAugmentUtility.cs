@@ -260,7 +260,7 @@ namespace Fortified.Structures
             if (entry.powerSource == null) return;
             foreach (IntVec3 c in GenAdj.CellsAdjacentCardinal(thing))
             {
-                if (!Fits(map, entry.powerSource, c, Rot4.North, c.Roofed(map), false)) continue;
+                if (!c.InBounds(map) || !Fits(map, entry.powerSource, c, Rot4.North, c.Roofed(map), false)) continue;
                 Thing source = ThingMaker.MakeThing(entry.powerSource, entry.powerSource.MadeFromStuff ? GenStuff.DefaultStuffFor(entry.powerSource) : null);
                 if (faction != null) source.SetFaction(faction);
                 GenSpawn.Spawn(source, c, map, WipeMode.Vanish);

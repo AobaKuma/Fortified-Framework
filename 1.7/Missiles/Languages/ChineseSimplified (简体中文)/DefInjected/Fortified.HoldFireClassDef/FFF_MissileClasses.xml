@@ -3,4 +3,5 @@
   <Loitering.label>巡飞弹</Loitering.label>
   <DropPod.label>空投舱</DropPod.label>
   <Ballistic.label>弹道导弹</Ballistic.label>
+  <Aerocraft.label>飞行器（无人机）</Aerocraft.label>
 </LanguageData>

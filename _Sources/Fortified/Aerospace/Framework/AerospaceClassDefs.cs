@@ -42,6 +42,9 @@ namespace Fortified
         /// <summary>可以裝盤旋部件（原本只有巡飛彈）。</summary>
         public bool allowsLoiter;
 
+        /// <summary>可以掛在飛行器掛點上、從空中發射（預設不行：避免把彈道彈掛上無人機）。</summary>
+        public bool allowsAirLaunch;
+
         /// <summary>打擊規劃時佔用的地面通道數（原本彈道彈 2、其餘 1）。</summary>
         public int groundChannelCost = 1;
 

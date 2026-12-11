@@ -60,6 +60,12 @@ namespace Fortified
         /// <summary>機動計數：增加時，飛向舊會合點的在飛攔截彈判定目標脫離。</summary>
         int RouteRevision => 0;
 
+        /// <summary>
+        /// 常駐航跡（例如盤旋的無人機）：沒有抵達時刻，<see cref="TicksToArrival"/> 只是有上限的預測窗口。
+        /// 為 true 時，網路只在它會進入某個非友方節點的探測範圍時才為它保持掃描，自家上空或遠離所有雷達盤旋時網路照常休眠。
+        /// </summary>
+        bool Persistent => false;
+
         /// <summary>裝配；非飛彈為 null。</summary>
         IMissileLoadout Loadout => null;
 
@@ -923,15 +929,42 @@ namespace Fortified
             EnsureLoaded();
             if (providers.Count == 0) { return none; }
             List<IAirTrack> collected = new List<IAirTrack>();
+            Collect(collected);
+            return collected;
+        }
+
+        private static readonly List<IAirTrack> cachedProvided = new List<IAirTrack>();
+        private static int cachedProvidedTick = -1;
+        private static World cachedProvidedWorld;
+
+        /// <summary>
+        /// 網路內部用：同一個 tick（同一個世界）只問一次來源，之後重用同一份清單。呼叫者不可修改或保留它。
+        /// 外部模組請用 <see cref="CollectProvidedTracks"/>（每次回傳新清單）。
+        /// </summary>
+        internal static List<IAirTrack> ProvidedTracksThisTick()
+        {
+            EnsureLoaded();
+            if (providers.Count == 0) { return none; }
+            int now = Find.TickManager?.TicksGame ?? -1;
+            World world = Find.World;
+            if (now == cachedProvidedTick && world == cachedProvidedWorld) { return cachedProvided; }
+            cachedProvided.Clear();
+            Collect(cachedProvided);
+            cachedProvidedTick = now;
+            cachedProvidedWorld = world;
+            return cachedProvided;
+        }
+
+        private static void Collect(List<IAirTrack> into)
+        {
             for (int i = 0; i < providers.Count; i++)
             {
-                try { providers[i].CollectTracks(collected); }
+                try { providers[i].CollectTracks(into); }
                 catch (Exception e)
                 {
                     Log.ErrorOnce($"[Fortified] air track provider {providers[i].GetType()} threw: {e}", providers[i].GetType().GetHashCode() ^ 0x415450);
                 }
             }
-            return collected;
         }
     }
 }

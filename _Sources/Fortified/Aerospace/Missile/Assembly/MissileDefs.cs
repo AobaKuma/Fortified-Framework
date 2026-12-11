@@ -341,6 +341,9 @@ namespace Fortified
         /// </summary>
         public MissilePartDef sharedTextFrom;
 
+        /// <summary>從飛行器空射打空中目標的高度包絡；null = 這個部件不提供空對空能力（docs/固定翼UAV_出擊回收_實作計畫.md §5.3.1）。</summary>
+        public AirToAirEnvelope airToAirEnvelope;
+
         private Texture2D iconInt;
         public Texture2D Icon
         {

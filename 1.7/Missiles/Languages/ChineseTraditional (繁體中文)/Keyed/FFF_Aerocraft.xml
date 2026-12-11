@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 飛行器 -->
+  <FFF.Aerocraft.Tab>機體</FFF.Aerocraft.Tab>
+  <FFF.Aerocraft.Kind>起降方式：{0}</FFF.Aerocraft.Kind>
+  <FFF.Aerocraft.Kind.Launched>發射架彈射</FFF.Aerocraft.Kind.Launched>
+  <FFF.Aerocraft.Kind.Runway>跑道起降</FFF.Aerocraft.Kind.Runway>
+  <FFF.Aerocraft.Kind.Vtol>垂直起降</FFF.Aerocraft.Kind.Vtol>
+  <FFF.Aerocraft.Speed>巡航速度：每格 {0} ticks</FFF.Aerocraft.Speed>
+  <FFF.Aerocraft.Altitude>巡航高度：{0} 公尺</FFF.Aerocraft.Altitude>
+  <FFF.Aerocraft.Fuel>油量：{0} / {1}</FFF.Aerocraft.Fuel>
+  <FFF.Aerocraft.Range>可用航程（扣除返航保留）：{0} 格</FFF.Aerocraft.Range>
+  <FFF.Aerocraft.Hitpoints>機體耐久：{0} / {1}</FFF.Aerocraft.Hitpoints>
+  <FFF.Aerocraft.Sorties>出擊次數：{0}</FFF.Aerocraft.Sorties>
+  <FFF.Aerocraft.Wear>磨損：{0}</FFF.Aerocraft.Wear>
+  <FFF.Aerocraft.Home>母基地：{0}</FFF.Aerocraft.Home>
+  <FFF.Aerocraft.None>無</FFF.Aerocraft.None>
+  <FFF.Aerocraft.Empty>（空）</FFF.Aerocraft.Empty>
+  <FFF.Aerocraft.Hardpoints>掛點：{0} / {1}</FFF.Aerocraft.Hardpoints>
+  <FFF.Aerocraft.World.Evaded>{0} 閃過了 {1} 的攔截。</FFF.Aerocraft.World.Evaded>
+  <FFF.Aerocraft.World.Damaged>{0} 被 {1} 擊中受損。</FFF.Aerocraft.World.Damaged>
+  <FFF.Aerocraft.World.Destroyed>{0} 被 {1} 擊落。</FFF.Aerocraft.World.Destroyed>
+  <FFF.Aerocraft.World.OutOfFuel>{0} 燃料耗盡，墜毀了。</FFF.Aerocraft.World.OutOfFuel>
+
+  <!-- 出擊閘門 -->
+  <FFF.Aerocraft.Gate.Clear>起降淨空：無阻礙</FFF.Aerocraft.Gate.Clear>
+  <FFF.Aerocraft.Gate.Blocked>起降淨空：{0} 格受阻</FFF.Aerocraft.Gate.Blocked>
+  <FFF.Aerocraft.Gate.OutOfBounds>起降淨空：滑跑區超出地圖</FFF.Aerocraft.Gate.OutOfBounds>
+  <FFF.Aerocraft.Gate.NoMap>不在地圖上</FFF.Aerocraft.Gate.NoMap>
+  <FFF.Aerocraft.Gate.WrongAirframe>{0} 不能在這裡起降。</FFF.Aerocraft.Gate.WrongAirframe>
+  <FFF.Aerocraft.Gate.NotAerocraft>{0} 不是飛行器。</FFF.Aerocraft.Gate.NotAerocraft>
+  <FFF.Aerocraft.Gate.WrongKind>{0} 的起降方式與這座設施不符。</FFF.Aerocraft.Gate.WrongKind>
+  <FFF.Aerocraft.Gate.TooShort>淨空區太短：{0} 需要 {1} 格。</FFF.Aerocraft.Gate.TooShort>
+  <FFF.Aerocraft.Gate.AlertLabel>起降區受阻</FFF.Aerocraft.Gate.AlertLabel>
+  <FFF.Aerocraft.Gate.AlertDesc>有排定起降的設施淨空不足。屋頂、牆與建築、樹木或碎石擋在滑跑區或爬升區內，清除後才能起降。選取設施可看到受阻的格子（紅色）。</FFF.Aerocraft.Gate.AlertDesc>
+
+  <!-- 出擊與世界飛行 -->
+  <FFF.Aerocraft.Sortie.Label>出擊</FFF.Aerocraft.Sortie.Label>
+  <FFF.Aerocraft.Sortie.Desc>讓架上的機體升空，在世界地圖上選第一個航點。到了航點會原地盤旋，油量降到只夠返航時自動返航。</FFF.Aerocraft.Sortie.Desc>
+  <FFF.Aerocraft.Sortie.NoAirframe>架上沒有機體。</FFF.Aerocraft.Sortie.NoAirframe>
+  <FFF.Aerocraft.Sortie.NoLaunchDef>這種機體沒有設定升空方式。</FFF.Aerocraft.Sortie.NoLaunchDef>
+  <FFF.Aerocraft.Sortie.LowFuel>油量不足返航保留量。</FFF.Aerocraft.Sortie.LowFuel>
+  <FFF.Aerocraft.Sortie.Damaged>機體損傷太重（耐久低於 30%）。</FFF.Aerocraft.Sortie.Damaged>
+  <FFF.Aerocraft.Sortie.NoTarget>沒有選擇航點。</FFF.Aerocraft.Sortie.NoTarget>
+  <FFF.Aerocraft.Sortie.OtherLayer>不能飛到其他圖層。</FFF.Aerocraft.Sortie.OtherLayer>
+  <FFF.Aerocraft.Sortie.OutOfRange>超出航程：油量不夠往返。</FFF.Aerocraft.Sortie.OutOfRange>
+  <FFF.Aerocraft.Sortie.TargetLabel>距離 {0} 格，往返油耗 {1}</FFF.Aerocraft.Sortie.TargetLabel>
+  <FFF.Aerocraft.Sortie.LoiterTime>到達後可盤旋 {0}</FFF.Aerocraft.Sortie.LoiterTime>
+
+  <FFF.Aerocraft.World.Mode.Transit>飛往航點</FFF.Aerocraft.World.Mode.Transit>
+  <FFF.Aerocraft.World.Mode.Loiter>原地盤旋中</FFF.Aerocraft.World.Mode.Loiter>
+  <FFF.Aerocraft.World.Mode.Returning>返航中</FFF.Aerocraft.World.Mode.Returning>
+  <FFF.Aerocraft.World.Endurance>扣除返航後還可盤旋 {0}</FFF.Aerocraft.World.Endurance>
+  <FFF.Aerocraft.World.MoveTo>移動至……</FFF.Aerocraft.World.MoveTo>
+  <FFF.Aerocraft.World.MoveToDesc>選一個新航點，飛到後原地盤旋。</FFF.Aerocraft.World.MoveToDesc>
+  <FFF.Aerocraft.World.Loiter>盤旋（此處）</FFF.Aerocraft.World.Loiter>
+  <FFF.Aerocraft.World.LoiterDesc>停在目前位置上空盤旋。</FFF.Aerocraft.World.LoiterDesc>
+  <FFF.Aerocraft.World.Return>返航</FFF.Aerocraft.World.Return>
+  <FFF.Aerocraft.World.ReturnDesc>飛回母基地並降落。</FFF.Aerocraft.World.ReturnDesc>
+  <FFF.Aerocraft.World.NoHomeShort>沒有母基地。</FFF.Aerocraft.World.NoHomeShort>
+  <FFF.Aerocraft.World.NoFuelToReturn>油量不夠從這裡返航。</FFF.Aerocraft.World.NoFuelToReturn>
+  <FFF.Aerocraft.World.Bingo>{0} 油量只剩返航所需，自動返航。</FFF.Aerocraft.World.Bingo>
+  <FFF.Aerocraft.World.BingoWarn>{0} 油量只剩返航所需，請下令返航。</FFF.Aerocraft.World.BingoWarn>
+  <FFF.Aerocraft.World.Landing>{0} 正在降落。</FFF.Aerocraft.World.Landing>
+  <FFF.Aerocraft.World.NoHome>{0} 的母基地已不在，無處降落，墜毀了。</FFF.Aerocraft.World.NoHome>
+
+  <!-- 資料鏈 -->
+  <FFF.Aerocraft.Link.StationInfo>資料鏈範圍 {0} 格，{1} 個控制通道</FFF.Aerocraft.Link.StationInfo>
+  <FFF.Aerocraft.Link.Channels>控制通道使用中：{0} / {1}</FFF.Aerocraft.Link.Channels>
+  <FFF.Aerocraft.Link.Jammed>受到干擾：資料鏈範圍縮短（干擾 {0}）</FFF.Aerocraft.Link.Jammed>
+  <FFF.Aerocraft.Link.NoStation>沒有在線的地面控制站。</FFF.Aerocraft.Link.NoStation>
+  <FFF.Aerocraft.Link.NoChannel>控制通道已滿。</FFF.Aerocraft.Link.NoChannel>
+  <FFF.Aerocraft.Link.NoStationInRange>發射點不在任何地面控制站的資料鏈範圍內。</FFF.Aerocraft.Link.NoStationInRange>
+  <FFF.Aerocraft.Link.Behavior>失聯時：{0}</FFF.Aerocraft.Link.Behavior>
+  <FFF.Aerocraft.Link.Behavior.ReturnHome>返航</FFF.Aerocraft.Link.Behavior.ReturnHome>
+  <FFF.Aerocraft.Link.Behavior.Loiter>原地盤旋到油盡</FFF.Aerocraft.Link.Behavior.Loiter>
+  <FFF.Aerocraft.Link.Behavior.SelfDestruct>自毀</FFF.Aerocraft.Link.Behavior.SelfDestruct>
+  <FFF.Aerocraft.Link.BehaviorDesc>切換資料鏈中斷後機體自己做的事。失聯期間不能下令。</FFF.Aerocraft.Link.BehaviorDesc>
+  <FFF.Aerocraft.Link.Lost>{0} 與地面控制站失聯。{1}內沒有恢復就會{2}。</FFF.Aerocraft.Link.Lost>
+  <FFF.Aerocraft.Link.Restored>{0} 的資料鏈已恢復。</FFF.Aerocraft.Link.Restored>
+  <FFF.Aerocraft.Link.SelfDestructed>{0} 失聯後自毀了。</FFF.Aerocraft.Link.SelfDestructed>
+  <FFF.Aerocraft.Link.NoOrders>資料鏈中斷，不能下令。</FFF.Aerocraft.Link.NoOrders>
+  <FFF.Aerocraft.Link.LostInspect>失聯：{0}後{1}</FFF.Aerocraft.Link.LostInspect>
+  <FFF.Aerocraft.Link.LostActed>失聯：正在執行失聯行為</FFF.Aerocraft.Link.LostActed>
+  <FFF.Aerocraft.Link.Ok>資料鏈：距控制站 {0} / {1} 格</FFF.Aerocraft.Link.Ok>
+  <FFF.Aerocraft.World.LostLetter>{0} 被擊落</FFF.Aerocraft.World.LostLetter>
+  <FFF.Aerocraft.World.LostLetterText>{0} 在世界地圖上被 {1} 的防空擊落，機體與掛載一併損失。這是它的第 {2} 次出擊。</FFF.Aerocraft.World.LostLetterText>
+  <!-- 掛點與世界打擊 -->
+  <FFF.Missile.LaunchedBy>發射者：{0}</FFF.Missile.LaunchedBy>
+  <FFF.Aerocraft.Arm.Label>掛彈：{0}</FFF.Aerocraft.Arm.Label>
+  <FFF.Aerocraft.Arm.Desc>選擇架上無人機的掛點要掛哪一種彈。殖民者會從地上或儲存彈架取來掛上，直到掛點掛滿。只能掛彈體允許空射、尺寸符合掛點的對地飛彈。</FFF.Aerocraft.Arm.Desc>
+  <FFF.Aerocraft.Arm.Inspect>掛彈：{0}</FFF.Aerocraft.Arm.Inspect>
+  <FFF.Aerocraft.Arm.Off>不掛彈</FFF.Aerocraft.Arm.Off>
+  <FFF.Aerocraft.Arm.Any>任何相容的對地彈</FFF.Aerocraft.Arm.Any>
+  <FFF.Aerocraft.Arm.Unload>卸下掛彈</FFF.Aerocraft.Arm.Unload>
+  <FFF.Aerocraft.Arm.UnloadDesc>把掛點上的飛彈全部卸到發射架旁的地上，並停止掛彈。</FFF.Aerocraft.Arm.UnloadDesc>
+  <FFF.Aerocraft.Arm.NoSlot>沒有這個掛點</FFF.Aerocraft.Arm.NoSlot>
+  <FFF.Aerocraft.Arm.SlotTaken>掛點已有飛彈</FFF.Aerocraft.Arm.SlotTaken>
+  <FFF.Aerocraft.Arm.NotAirLaunchable>{0} 不能空射</FFF.Aerocraft.Arm.NotAirLaunchable>
+  <FFF.Aerocraft.Arm.WrongSize>掛點不接受{0}</FFF.Aerocraft.Arm.WrongSize>
+  <FFF.Aerocraft.Arm.Failed>掛不上去</FFF.Aerocraft.Arm.Failed>
+  <FFF.Aerocraft.Arm.NeedsResearch>需要研究：{0}</FFF.Aerocraft.Arm.NeedsResearch>
+  <FFF.Aerocraft.Arm.NoMissile>沒有可掛的指定彈種</FFF.Aerocraft.Arm.NoMissile>
+  <FFF.Aerocraft.Strike.Fire>發射飛彈…</FFF.Aerocraft.Strike.Fire>
+  <FFF.Aerocraft.Strike.FireDesc>從無人機目前的位置發射掛點上的對地飛彈，打擊射程內的世界目標。飛彈從無人機的方向飛入目標地圖。
+
+需要中途導引的飛彈會佔用無人機的導引通道：{0} / {1}。</FFF.Aerocraft.Strike.FireDesc>
+  <FFF.Aerocraft.Strike.NotAirborne>無人機不在空中</FFF.Aerocraft.Strike.NotAirborne>
+  <FFF.Aerocraft.Strike.NoMissile>掛點上沒有對地飛彈</FFF.Aerocraft.Strike.NoMissile>
+  <FFF.Aerocraft.Strike.NotStrike>{0} 不能打地面目標</FFF.Aerocraft.Strike.NotStrike>
+  <FFF.Aerocraft.Strike.NoGuidanceChannel>導引通道已滿（{0} 條）：等上一枚導引彈飛完</FFF.Aerocraft.Strike.NoGuidanceChannel>
+  <FFF.Aerocraft.Strike.OwnSite>不能打自己的基地</FFF.Aerocraft.Strike.OwnSite>
+  <FFF.Aerocraft.Strike.MissionLabel>{0} 空射{1}</FFF.Aerocraft.Strike.MissionLabel>
+  <FFF.Aerocraft.Strike.OnboardLock>機載鎖定：目標在無人機感測器範圍內</FFF.Aerocraft.Strike.OnboardLock>
+  <!-- 空對空 -->
+  <FFF.Aerocraft.AirToAir.Label>空對空攻擊…</FFF.Aerocraft.AirToAir.Label>
+  <FFF.Aerocraft.AirToAir.Desc>用掛點上的攔截彈打我方已探明的敵方空中目標（導彈或飛機）。能不能打看會合點：會合點要在射程內，目標在會合時的高度要在彈的空射高度範圍內；這個範圍以無人機自己的高度為基準。
+
+需要中途導引的彈會佔用無人機的導引通道：{0} / {1}。</FFF.Aerocraft.AirToAir.Desc>
+  <FFF.Aerocraft.AirToAir.PickTarget>選擇已探明的空中目標</FFF.Aerocraft.AirToAir.PickTarget>
+  <FFF.Aerocraft.AirToAir.Solution>會合：{0}後　命中率：{1}
+可打高度：{2}～{3}</FFF.Aerocraft.AirToAir.Solution>
+  <FFF.Aerocraft.AirToAir.NoTarget>這裡沒有可打的空中目標</FFF.Aerocraft.AirToAir.NoTarget>
+  <FFF.Aerocraft.AirToAir.NotDetected>目標未被我方探明</FFF.Aerocraft.AirToAir.NotDetected>
+  <FFF.Aerocraft.AirToAir.Friendly>不能打自己人或友軍</FFF.Aerocraft.AirToAir.Friendly>
+  <FFF.Aerocraft.AirToAir.Decoy>已識破的誘餌</FFF.Aerocraft.AirToAir.Decoy>
+  <FFF.Aerocraft.AirToAir.NoMissile>掛點上沒有能空對空的攔截彈</FFF.Aerocraft.AirToAir.NoMissile>
+  <FFF.Aerocraft.AirToAir.WrongDomain>這枚彈打不到這種目標</FFF.Aerocraft.AirToAir.WrongDomain>
+  <FFF.Aerocraft.AirToAir.NoSolution>無解：追不上目標，或來不及在它抵達前會合</FFF.Aerocraft.AirToAir.NoSolution>
+  <FFF.Aerocraft.AirToAir.OutOfRange>超出射程：會合點 {0} 格，射程 {1} 格</FFF.Aerocraft.AirToAir.OutOfRange>
+  <FFF.Aerocraft.AirToAir.TooHigh>目標太高：需 ≤ {0}</FFF.Aerocraft.AirToAir.TooHigh>
+  <FFF.Aerocraft.AirToAir.TooLow>目標太低：需 ≥ {0}</FFF.Aerocraft.AirToAir.TooLow>
+  <FFF.Aerocraft.AirToAir.NoKnownTargets>沒有已探明的敵方空中目標</FFF.Aerocraft.AirToAir.NoKnownTargets>
+  <!-- 進站攻擊 -->
+  <FFF.Aerocraft.World.Mode.Striking>飛往攻擊站點</FFF.Aerocraft.World.Mode.Striking>
+  <FFF.Aerocraft.World.Mode.OverSite>在站點上空</FFF.Aerocraft.World.Mode.OverSite>
+  <FFF.Aerocraft.Site.Attack>進站攻擊…</FFF.Aerocraft.Site.Attack>
+  <FFF.Aerocraft.Site.AttackDesc>飛到選定的站點上空，打開它的地圖，然後從上空用掛點飛彈或砲莢攻擊地圖上的目標。
+
+飛彈與掃射都從無人機飛來的方向進入地圖；想換邊，先飛到站點旁邊的格子再下令。待在站點上空時，站點的世界層防空會持續嘗試擊落無人機。</FFF.Aerocraft.Site.AttackDesc>
+  <FFF.Aerocraft.Site.NoSite>這裡沒有可以進站攻擊的站點</FFF.Aerocraft.Site.NoSite>
+  <FFF.Aerocraft.Site.NoWeapons>沒有能攻擊地圖的武器（對地掛點飛彈或有彈藥的砲莢）</FFF.Aerocraft.Site.NoWeapons>
+  <FFF.Aerocraft.Site.Gone>{0} 抵達時站點已經不在了。</FFF.Aerocraft.Site.Gone>
+  <FFF.Aerocraft.Site.Arrived>{0} 已在 {1} 上空，可以下令攻擊。</FFF.Aerocraft.Site.Arrived>
+  <FFF.Aerocraft.Site.Left>{0} 離開站點上空。</FFF.Aerocraft.Site.Left>
+  <FFF.Aerocraft.Site.Winchester>{0} 的武器已經打光，離開站點上空。</FFF.Aerocraft.Site.Winchester>
+  <FFF.Aerocraft.Site.Retreat>{0} 受損嚴重，離開站點上空。</FFF.Aerocraft.Site.Retreat>
+  <FFF.Aerocraft.Site.NotOver>不在站點上空</FFF.Aerocraft.Site.NotOver>
+  <FFF.Aerocraft.Site.NoTarget>目標不在站點地圖上</FFF.Aerocraft.Site.NoTarget>
+  <FFF.Aerocraft.Site.Fire>發射到地圖…</FFF.Aerocraft.Site.Fire>
+  <FFF.Aerocraft.Site.FireDesc>在站點地圖上選一個位置，發射一枚掛點飛彈。飛彈從無人機進場方向的地圖邊緣飛入，導引頭在選定位置附近自己找目標；電視導引的彈直接打選定的位置。站點的防空可以攔截它。</FFF.Aerocraft.Site.FireDesc>
+  <FFF.Aerocraft.Site.FreeAttack>自由攻擊</FFF.Aerocraft.Site.FreeAttack>
+  <FFF.Aerocraft.Site.FreeAttackDesc>開啟時，無人機定期用掛點飛彈的導引頭在地圖中央一帶找目標，找到就自己發射。電視導引的彈與砲莢不會自動使用。</FFF.Aerocraft.Site.FreeAttackDesc>
+  <FFF.Aerocraft.Site.FreeAttackOn>自由攻擊：開啟</FFF.Aerocraft.Site.FreeAttackOn>
+  <FFF.Aerocraft.Site.Leave>離場</FFF.Aerocraft.Site.Leave>
+  <FFF.Aerocraft.Site.LeaveDesc>離開站點上空：有母基地就返航，否則在原地盤旋。站點地圖照常保留兩天。</FFF.Aerocraft.Site.LeaveDesc>
+  <FFF.Aerocraft.Site.ShowMap>查看站點地圖</FFF.Aerocraft.Site.ShowMap>
+  <FFF.Aerocraft.Site.ShowMapDesc>切換到無人機正在攻擊的站點地圖。</FFF.Aerocraft.Site.ShowMapDesc>
+  <FFF.Aerocraft.Site.InspectHeading>正飛往攻擊：{0}</FFF.Aerocraft.Site.InspectHeading>
+  <FFF.Aerocraft.Site.InspectOver>正在 {0} 上空</FFF.Aerocraft.Site.InspectOver>
+  <FFF.Aerocraft.Pod.NotAccepted>這個掛點不能裝砲莢</FFF.Aerocraft.Pod.NotAccepted>
+  <FFF.Aerocraft.Pod.Empty>砲莢沒有彈藥</FFF.Aerocraft.Pod.Empty>
+  <FFF.Aerocraft.Pod.Cooldown>正在繞回來重新進場：{0}</FFF.Aerocraft.Pod.Cooldown>
+  <FFF.Aerocraft.Pod.Strafe>掃射…（剩 {0} 趟）</FFF.Aerocraft.Pod.Strafe>
+  <FFF.Aerocraft.Pod.StrafeDesc>在站點地圖上選一個目標，無人機低空飛過一趟並用砲莢射擊。飛行路線從進場方向的地圖邊緣進入，直線穿過目標，從對邊離開。
+
+每趟之後要繞回來才能再進場；掃射後一段時間內，站點防空更容易擊中它。</FFF.Aerocraft.Pod.StrafeDesc>
+  <FFF.Aerocraft.Pod.ExposedInspect>剛低空掃射過，容易被擊中：{0}</FFF.Aerocraft.Pod.ExposedInspect>
+  <!-- 回收網與墜毀 -->
+  <FFF.Aerocraft.Recovery.Occupied>網上已有機體或正在回收</FFF.Aerocraft.Recovery.Occupied>
+  <FFF.Aerocraft.Recovery.NotAllowed>儲存設定不允許{0}</FFF.Aerocraft.Recovery.NotAllowed>
+  <FFF.Aerocraft.Recovery.Incoming>正在進場：{0}</FFF.Aerocraft.Recovery.Incoming>
+  <FFF.Aerocraft.Recovery.Approach>{0}正在進場，準備撞{1}回收。</FFF.Aerocraft.Recovery.Approach>
+  <FFF.Aerocraft.Recovery.Caught>{1}接住了{0}。</FFF.Aerocraft.Recovery.Caught>
+  <FFF.Aerocraft.World.Crashed>{0}墜毀在{1}。</FFF.Aerocraft.World.Crashed>
+  <FFF.Aerocraft.World.CrashedCookOff>{0}墜毀在{1}，掛載的飛彈跟著殉爆。</FFF.Aerocraft.World.CrashedCookOff>
+  <!-- 跑道 -->
+  <FFF.Aerocraft.Runway.NoAircraft>跑道頭上沒有飛機</FFF.Aerocraft.Runway.NoAircraft>
+  <FFF.Aerocraft.Runway.WrongFacing>飛機機頭沒有朝跑道方向：用「搬移」把它轉過來</FFF.Aerocraft.Runway.WrongFacing>
+  <FFF.Aerocraft.Runway.PawnsInWay>跑道淨空區有人：{0}</FFF.Aerocraft.Runway.PawnsInWay>
+  <FFF.Aerocraft.Runway.NoRoof>淨空區禁止屋頂</FFF.Aerocraft.Runway.NoRoof>
+  <FFF.Aerocraft.Runway.NoRoofDesc>把跑道淨空區與爬升區加進禁止屋頂區，殖民者不會在上面蓋屋頂。</FFF.Aerocraft.Runway.NoRoofDesc>
+  <FFF.Aerocraft.Runway.Parked>停放中：{0}</FFF.Aerocraft.Runway.Parked>
+  <FFF.Aerocraft.Runway.ParkedWrongFacing>停放中：{0}（機頭朝向不對，不能起飛）</FFF.Aerocraft.Runway.ParkedWrongFacing>
+  <FFF.Aerocraft.Runway.NotOnRunway>要停在跑道頭上、機頭朝跑道方向才能起飛</FFF.Aerocraft.Runway.NotOnRunway>
+  <FFF.Aerocraft.Runway.FuelLine>機體油量：{0} / {1}</FFF.Aerocraft.Runway.FuelLine>
+  <FFF.Aerocraft.Runway.TurnToTakeOff>機頭朝向與跑道頭不同：轉過來才能起飛</FFF.Aerocraft.Runway.TurnToTakeOff>
+  <FFF.Aerocraft.Runway.BlockingRunway>停在跑道淨空區裡，擋住了跑道</FFF.Aerocraft.Runway.BlockingRunway>
+  <FFF.Aerocraft.Runway.MustPark>飛機只能停在跑道頭或停機坪上</FFF.Aerocraft.Runway.MustPark>
+  <FFF.Aerocraft.Runway.AlertLabel>跑道上停著飛機</FFF.Aerocraft.Runway.AlertLabel>
+  <FFF.Aerocraft.Runway.AlertDesc>有飛機停在跑道淨空區裡，那條跑道不能起降。用「搬移」把它推到停機坪，或轉向後推回跑道頭。</FFF.Aerocraft.Runway.AlertDesc>
+  <FFF.Aerocraft.Runway.GoAround>{1}的淨空區有人，{0}復飛，稍後再試。</FFF.Aerocraft.Runway.GoAround>
+  <FFF.Aerocraft.Runway.Emergency>沒有可用的跑道，{0}迫降。</FFF.Aerocraft.Runway.Emergency>
+  <FFF.Aerocraft.Runway.NoStrip>找不到能迫降的地方，{0}墜毀。</FFF.Aerocraft.Runway.NoStrip>
+  <FFF.Aerocraft.Runway.Landing>{0}正在降落到{1}。</FFF.Aerocraft.Runway.Landing>
+  <FFF.Aerocraft.Pod.Configure>砲莢…</FFF.Aerocraft.Pod.Configure>
+  <FFF.Aerocraft.Pod.ConfigureDesc>在接受砲莢的掛點裝上或拆下機砲莢、火箭莢。（暫行：不耗材料，砲莢物品與掛裝工作之後才有。）</FFF.Aerocraft.Pod.ConfigureDesc>
+  <FFF.Aerocraft.Pod.Remove>掛點 {0}：拆下{1}</FFF.Aerocraft.Pod.Remove>
+  <FFF.Aerocraft.Pod.Mount>掛點 {0}：裝上{1}</FFF.Aerocraft.Pod.Mount>
+  <FFF.Aerocraft.Pod.NoSlots>沒有接受砲莢的掛點</FFF.Aerocraft.Pod.NoSlots>
+  <FFF.Aerocraft.Pod.InspectLine>掛點 {0}：{1}（剩 {2} / {3} 趟）</FFF.Aerocraft.Pod.InspectLine>
+</LanguageData>

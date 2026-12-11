@@ -1,0 +1,235 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Fortified
+{
+    /// <summary>
+    /// 掛點：每個掛點掛一枚飛彈物品（docs/固定翼UAV_出擊回收_實作計畫.md §4.2）。飛彈物品保管在 <see cref="CompAerocraft.Stores"/>，
+    /// <see cref="AerocraftState.hardpoints"/> 記哪個掛點掛哪一枚。掛點編號依 <see cref="AerocraftExtension.hardpoints"/> 展開（count 個連號）。
+    /// </summary>
+    public static class AerocraftHardpoints
+    {
+        /// <summary>第 <paramref name="slot"/> 個掛點的規格；超出範圍為 null。</summary>
+        public static AerocraftHardpointSpec SpecFor(AerocraftExtension ext, int slot)
+        {
+            if (ext == null || slot < 0) { return null; }
+            int n = 0;
+            foreach (AerocraftHardpointSpec h in ext.hardpoints)
+            {
+                if (h == null) { continue; }
+                n += h.count;
+                if (slot < n) { return h; }
+            }
+            return null;
+        }
+
+        public static Thing StoreAt(CompAerocraft comp, int slot) => comp?.State.hardpoints.Find(h => h.slot == slot)?.store;
+
+        public static AerocraftHardpoint PodAt(CompAerocraft comp, int slot) => comp?.State.hardpoints.Find(h => h.slot == slot && h.pod != null);
+
+        /// <summary>掛點上的砲莢（依掛點編號）。</summary>
+        public static IEnumerable<AerocraftHardpoint> Pods(CompAerocraft comp)
+        {
+            if (comp == null) { yield break; }
+            foreach (AerocraftHardpoint h in comp.State.hardpoints.OrderBy(h => h.slot))
+            {
+                if (h.pod != null) { yield return h; }
+            }
+        }
+
+        /// <summary>還有彈藥的砲莢。</summary>
+        public static IEnumerable<AerocraftHardpoint> ArmedPods(CompAerocraft comp) => Pods(comp).Where(h => h.podPasses > 0);
+
+        /// <summary>這個掛點能不能裝 <paramref name="pod"/>：掛點接受砲莢、空著。</summary>
+        public static bool CanMountPod(CompAerocraft comp, AerocraftWeaponPodDef pod, int slot, out string reason)
+        {
+            reason = null;
+            AerocraftHardpointSpec spec = SpecFor(comp?.Ext, slot);
+            if (spec == null || pod == null) { reason = "FFF.Aerocraft.Arm.NoSlot".Translate(); return false; }
+            if (!spec.acceptsPods) { reason = "FFF.Aerocraft.Pod.NotAccepted".Translate(); return false; }
+            if (StoreAt(comp, slot) != null || PodAt(comp, slot) != null) { reason = "FFF.Aerocraft.Arm.SlotTaken".Translate(); return false; }
+            return true;
+        }
+
+        /// <summary>裝上砲莢並裝滿彈藥（整補的材料消耗留到 P7）。</summary>
+        public static bool MountPod(CompAerocraft comp, AerocraftWeaponPodDef pod, int slot, out string reason)
+        {
+            if (!CanMountPod(comp, pod, slot, out reason)) { return false; }
+            comp.State.hardpoints.RemoveAll(h => h.slot == slot);
+            comp.State.hardpoints.Add(new AerocraftHardpoint { slot = slot, pod = pod, podPasses = pod.passes });
+            return true;
+        }
+
+        /// <summary>拆下砲莢（砲莢是 Def，不留物品）。</summary>
+        public static bool UnmountPod(CompAerocraft comp, int slot) => comp != null && comp.State.hardpoints.RemoveAll(h => h.slot == slot && h.pod != null) > 0;
+
+        /// <summary>機體的掛點總數。</summary>
+        public static int SlotCount(AerocraftExtension ext)
+        {
+            int n = 0;
+            if (ext?.hardpoints == null) { return 0; }
+            foreach (AerocraftHardpointSpec h in ext.hardpoints) { n += Mathf.Max(0, h?.count ?? 0); }
+            return n;
+        }
+
+        /// <summary>補滿所有砲莢。</summary>
+        public static void RefillPods(CompAerocraft comp)
+        {
+            foreach (AerocraftHardpoint h in Pods(comp)) { h.podPasses = h.pod.passes; }
+        }
+
+        /// <summary>掛點上現有的飛彈（依掛點編號）。</summary>
+        public static IEnumerable<AerocraftHardpoint> Loaded(CompAerocraft comp)
+        {
+            if (comp == null) { yield break; }
+            foreach (AerocraftHardpoint h in comp.State.hardpoints.OrderBy(h => h.slot))
+            {
+                if (h.store != null && !h.store.Destroyed) { yield return h; }
+            }
+        }
+
+        public static int LoadedCount(CompAerocraft comp) => Loaded(comp).Count();
+
+        /// <summary>這枚飛彈物品本身能不能掛在飛行器上（不看掛點是否有空）。</summary>
+        public static bool IsAirLaunchable(Thing missile)
+        {
+            MissileBodyDef body = MissileItemExtension.BodyOf(missile);
+            return body?.sizeClass != null && body.sizeClass.allowsAirLaunch && MissileItemExtension.ConfigFor(missile) != null;
+        }
+
+        /// <summary>掛上去有用：對地彈，或能空對空的攔截彈。</summary>
+        public static bool IsUsableFromAir(Thing missile)
+            => IsAirLaunchable(missile) && (MissileRoleExtension.CanStrike(missile) || WorldObject_Aerocraft.CanAirToAir(missile));
+
+        /// <summary>這枚飛彈能不能掛到第 <paramref name="slot"/> 個掛點。</summary>
+        public static bool CanMount(CompAerocraft comp, Thing missile, int slot, out string reason)
+        {
+            reason = null;
+            AerocraftHardpointSpec spec = SpecFor(comp?.Ext, slot);
+            if (spec == null) { reason = "FFF.Aerocraft.Arm.NoSlot".Translate(); return false; }
+            if (StoreAt(comp, slot) != null || PodAt(comp, slot) != null) { reason = "FFF.Aerocraft.Arm.SlotTaken".Translate(); return false; }
+            MissileBodyDef body = MissileItemExtension.BodyOf(missile);
+            if (body?.sizeClass == null || !body.sizeClass.allowsAirLaunch || MissileItemExtension.ConfigFor(missile) == null)
+            {
+                reason = "FFF.Aerocraft.Arm.NotAirLaunchable".Translate(missile?.LabelShort ?? "?");
+                return false;
+            }
+            if (!spec.sizeClasses.Contains(body.sizeClass)) { reason = "FFF.Aerocraft.Arm.WrongSize".Translate(body.sizeClass.label); return false; }
+            return true;
+        }
+
+        /// <summary>第一個能掛這枚飛彈的空掛點；沒有為 -1。</summary>
+        public static int FirstFreeSlotFor(CompAerocraft comp, Thing missile)
+        {
+            int slots = comp?.Ext?.HardpointCount ?? 0;
+            for (int i = 0; i < slots; i++)
+            {
+                if (CanMount(comp, missile, i, out _)) { return i; }
+            }
+            return -1;
+        }
+
+        public static bool HasFreeSlot(CompAerocraft comp)
+        {
+            int slots = comp?.Ext?.HardpointCount ?? 0;
+            for (int i = 0; i < slots; i++)
+            {
+                if (SpecFor(comp.Ext, i) is AerocraftHardpointSpec spec && !spec.sizeClasses.NullOrEmpty() && StoreAt(comp, i) == null && PodAt(comp, i) == null) { return true; }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 掛上一枚（堆疊只取一枚）。飛彈可以在地圖上、在任何容器裡（小人手上、彈架）。成功回傳掛上的那一枚。
+        /// </summary>
+        public static Thing Mount(CompAerocraft comp, Thing missile, int slot, out string reason)
+        {
+            if (!CanMount(comp, missile, slot, out reason)) { return null; }
+            Thing one = missile;
+            if (missile.holdingOwner != null)
+            {
+                if (missile.holdingOwner.TryTransferToContainer(missile, comp.Stores, 1, out Thing moved) <= 0 || moved == null)
+                {
+                    reason = "FFF.Aerocraft.Arm.Failed".Translate();
+                    return null;
+                }
+                one = moved;
+            }
+            else
+            {
+                if (missile.stackCount > 1) { one = missile.SplitOff(1); }
+                if (one.Spawned) { one.DeSpawn(); }
+                if (!comp.Stores.TryAdd(one))
+                {
+                    reason = "FFF.Aerocraft.Arm.Failed".Translate();
+                    return null;
+                }
+            }
+            comp.State.hardpoints.RemoveAll(h => h.slot == slot);
+            comp.State.hardpoints.Add(new AerocraftHardpoint { slot = slot, store = one });
+            return one;
+        }
+
+        /// <summary>從掛點取下（不放到任何地方：呼叫端負責交給下一個保管者或銷毀）。</summary>
+        public static Thing Unmount(CompAerocraft comp, int slot)
+        {
+            AerocraftHardpoint h = comp?.State.hardpoints.Find(x => x.slot == slot && x.pod == null);
+            if (h == null) { return null; }
+            comp.State.hardpoints.Remove(h);
+            Thing t = h.store;
+            if (t != null && comp.Stores.Contains(t)) { comp.Stores.Remove(t); }
+            return t;
+        }
+
+        /// <summary>把所有掛點上的飛彈放到地上（<paramref name="cell"/> 附近）。回傳放下的數量。</summary>
+        public static int DropAll(CompAerocraft comp, IntVec3 cell, Map map)
+        {
+            int n = 0;
+            foreach (AerocraftHardpoint h in Loaded(comp).ToList())
+            {
+                Thing t = Unmount(comp, h.slot);
+                if (t != null && GenPlace.TryPlaceThing(t, cell, map, ThingPlaceMode.Near)) { n++; }
+            }
+            return n;
+        }
+
+        /// <summary>同一種彈（彈體＋零件相同）的分組鍵。</summary>
+        public static string GroupKey(Thing missile) => StrikeRoundUtility.GroupKey(MissileItemExtension.ConfigFor(missile), missile);
+
+        public static string GroupLabel(Thing missile) => StrikeRoundUtility.GroupLabel(MissileItemExtension.ConfigFor(missile), missile);
+
+        private static List<ThingDef> missileDefs;
+
+        /// <summary>可能是飛彈物品的 ThingDef（有裝配設定或宣告了彈體）。</summary>
+        public static List<ThingDef> MissileItemDefs => missileDefs ??= DefDatabase<ThingDef>.AllDefsListForReading
+            .Where(d => d.category == ThingCategory.Item && (d.HasComp(typeof(CompMissileConfig)) || d.HasModExtension<MissileItemExtension>()))
+            .ToList();
+
+        /// <summary>地圖上（地面與玩家的純儲存彈架裡）可以掛上飛行器而且有用（對地或空對空）的飛彈。</summary>
+        public static IEnumerable<Thing> AvailableOnMap(Map map)
+        {
+            if (map == null) { yield break; }
+            foreach (ThingDef d in MissileItemDefs)
+            {
+                foreach (Thing t in map.listerThings.ThingsOfDef(d))
+                {
+                    if (t.Spawned && IsUsableFromAir(t)) { yield return t; }
+                }
+            }
+            IReadOnlyList<IMissileRack> racks = MapComponent_MissileRacks.For(map)?.Racks;
+            if (racks == null) { yield break; }
+            for (int i = 0; i < racks.Count; i++)
+            {
+                Thing b = racks[i].RackThing;
+                if (b == null || !b.Spawned || b.Faction != Faction.OfPlayer || WorkGiver_LoadMissileLauncher.IsLauncher(b) || b is Building_AerocraftLauncher) { continue; }
+                foreach (Thing t in racks[i].HeldThings)
+                {
+                    if (IsUsableFromAir(t)) { yield return t; }
+                }
+            }
+        }
+    }
+}
