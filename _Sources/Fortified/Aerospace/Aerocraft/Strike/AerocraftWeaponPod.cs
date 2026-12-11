@@ -36,7 +36,10 @@ namespace Fortified
         public int singleBurstCount = 1;
         public IntRange delayRange = new IntRange(120, 150);
         public IntRange lastShotDelayRange = new IntRange(30, 70);
+        /// <summary>每一發的射擊聲。</summary>
         public SoundDef soundDef;
+        /// <summary>下令後飛機進場的聲音。</summary>
+        public SoundDef passSound;
         public List<Vector3> projOffsets = new List<Vector3> { Vector3.zero };
 
         public StrafeParams Params(ThingDef flyBy) => new StrafeParams

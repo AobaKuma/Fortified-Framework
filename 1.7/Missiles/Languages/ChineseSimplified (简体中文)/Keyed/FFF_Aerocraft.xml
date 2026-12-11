@@ -196,12 +196,12 @@
   <FFF.Aerocraft.AirToAir.TooHigh>目标太高：需 ≤ {0}</FFF.Aerocraft.AirToAir.TooHigh>
   <FFF.Aerocraft.AirToAir.TooLow>目标太低：需 ≥ {0}</FFF.Aerocraft.AirToAir.TooLow>
   <FFF.Aerocraft.AirToAir.NoKnownTargets>没有已探明的敌方空中目标</FFF.Aerocraft.AirToAir.NoKnownTargets>
-  <!-- 进站攻击 -->
+  <!-- 近空支援 -->
   <FFF.Aerocraft.World.Mode.Striking>飞往攻击站点</FFF.Aerocraft.World.Mode.Striking>
   <FFF.Aerocraft.World.Mode.OverSite>在站点上空</FFF.Aerocraft.World.Mode.OverSite>
-  <FFF.Aerocraft.Site.Attack>进站攻击…</FFF.Aerocraft.Site.Attack>
+  <FFF.Aerocraft.Site.Attack>近空支援…</FFF.Aerocraft.Site.Attack>
   <FFF.Aerocraft.Site.AttackDesc>飞到选定的站点上空，从空中攻击地图上的目标。</FFF.Aerocraft.Site.AttackDesc>
-  <FFF.Aerocraft.Site.NoSite>这里没有可以进站攻击的站点</FFF.Aerocraft.Site.NoSite>
+  <FFF.Aerocraft.Site.NoSite>这里没有可以执行近空支援的站点</FFF.Aerocraft.Site.NoSite>
   <FFF.Aerocraft.Site.NoWeapons>没有能攻击地图的武器</FFF.Aerocraft.Site.NoWeapons>
   <FFF.Aerocraft.Site.Gone>{0} 抵达时站点已经不在了。</FFF.Aerocraft.Site.Gone>
   <FFF.Aerocraft.Site.Arrived>{0} 已在 {1} 上空，可以下令攻击。</FFF.Aerocraft.Site.Arrived>
@@ -210,11 +210,13 @@
   <FFF.Aerocraft.Site.Retreat>{0} 受损严重，离开站点上空。</FFF.Aerocraft.Site.Retreat>
   <FFF.Aerocraft.Site.NotOver>不在站点上空</FFF.Aerocraft.Site.NotOver>
   <FFF.Aerocraft.Site.NoTarget>目标不在站点地图上</FFF.Aerocraft.Site.NoTarget>
-  <FFF.Aerocraft.Site.Fire>发射到地图…</FFF.Aerocraft.Site.Fire>
   <FFF.Aerocraft.Site.FireDesc>在站点地图上选一个位置，发射一枚挂点导弹。</FFF.Aerocraft.Site.FireDesc>
   <FFF.Aerocraft.Site.FreeAttack>自由攻击</FFF.Aerocraft.Site.FreeAttack>
-  <FFF.Aerocraft.Site.FreeAttackDesc>无人机会自己找目标并发射挂点导弹。</FFF.Aerocraft.Site.FreeAttackDesc>
+  <FFF.Aerocraft.Site.FreeAttackDesc>无人机会自己找目标，发射挂点导弹或用炮荚扫射。</FFF.Aerocraft.Site.FreeAttackDesc>
   <FFF.Aerocraft.Site.FreeAttackOn>自由攻击：开启</FFF.Aerocraft.Site.FreeAttackOn>
+  <FFF.Aerocraft.Site.FreeAttackNoTarget>找不到可以攻击的目标</FFF.Aerocraft.Site.FreeAttackNoTarget>
+  <FFF.Aerocraft.Pod.Queued>排队中的扫射：{0} 趟</FFF.Aerocraft.Pod.Queued>
+  <FFF.Aerocraft.Pod.QueueFull>剩余的趟数都已经下令</FFF.Aerocraft.Pod.QueueFull>
   <FFF.Aerocraft.Site.Leave>离场</FFF.Aerocraft.Site.Leave>
   <FFF.Aerocraft.Site.LeaveDesc>离开站点上空并返航。</FFF.Aerocraft.Site.LeaveDesc>
   <FFF.Aerocraft.Site.ShowMap>查看站点地图</FFF.Aerocraft.Site.ShowMap>
@@ -224,7 +226,7 @@
   <FFF.Aerocraft.Pod.NotAccepted>这个挂点不能装炮荚</FFF.Aerocraft.Pod.NotAccepted>
   <FFF.Aerocraft.Pod.Empty>炮荚没有弹药</FFF.Aerocraft.Pod.Empty>
   <FFF.Aerocraft.Pod.Cooldown>正在绕回来重新进场：{0}</FFF.Aerocraft.Pod.Cooldown>
-  <FFF.Aerocraft.Pod.Strafe>扫射…（剩 {0} 趟）</FFF.Aerocraft.Pod.Strafe>
+  <FFF.Aerocraft.Pod.Strafe>{0}：剩 {1} 趟</FFF.Aerocraft.Pod.Strafe>
   <FFF.Aerocraft.Pod.StrafeDesc>在站点地图上选一个目标，低空飞过一趟并用炮荚扫射。</FFF.Aerocraft.Pod.StrafeDesc>
   <FFF.Aerocraft.Pod.ExposedInspect>容易被击中：{0}</FFF.Aerocraft.Pod.ExposedInspect>
   <!-- 回收网与坠毁 -->

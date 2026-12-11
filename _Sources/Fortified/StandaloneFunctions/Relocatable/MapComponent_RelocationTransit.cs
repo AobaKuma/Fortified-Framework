@@ -183,6 +183,9 @@ namespace Fortified
             }
         }
 
+        /// <summary>搬運中的建築畫在其他建築與物品之上、站立的人之下。</summary>
+        private static float MovingAltitude => AltitudeLayer.LayingPawn.AltitudeFor();
+
         public override void MapComponentUpdate()
         {
             if (map != Find.CurrentMap) { return; }
@@ -214,7 +217,7 @@ namespace Fortified
                 }
                 e.drawPos = e.drawPos == Vector3.zero ? want : Vector3.Lerp(e.drawPos, want, Mathf.Clamp01(Time.deltaTime * 6f));
                 Vector3 loc = e.drawPos;
-                loc.y = b.def.Altitude;
+                loc.y = MovingAltitude;
                 b.Graphic?.Draw(loc, rot, b);
                 if (e.Interrupted)
                 {
@@ -266,7 +269,7 @@ namespace Fortified
             }
             e.drawPos = center;
             Vector3 loc = center;
-            loc.y = b.def.Altitude;
+            loc.y = MovingAltitude;
             b.Graphic?.Draw(loc, Rot4.North, b, e.drawAngle);
         }
 

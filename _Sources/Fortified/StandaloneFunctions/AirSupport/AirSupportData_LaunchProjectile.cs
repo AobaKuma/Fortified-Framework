@@ -119,7 +119,7 @@ namespace Fortified
             var zEdge = origin.z > target.Cell.z ? map.Size.z - 0.01f : 0.01f;
 
             var xDifference = Math.Abs((xEdge - target.Cell.x) / (origin.x - target.Cell.x));
-            var zDifference = Math.Abs((-target.Cell.z) / (origin.z - target.Cell.z));
+            var zDifference = Math.Abs((zEdge - target.Cell.z) / (origin.z - target.Cell.z));
 
             var deltaZ = origin - target.Cell.ToVector3Shifted();
             var deltaX = deltaZ * xDifference + target.Cell.ToVector3Shifted();

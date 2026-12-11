@@ -196,12 +196,12 @@ Altitude band: {2} to {3}</FFF.Aerocraft.AirToAir.Solution>
   <FFF.Aerocraft.AirToAir.TooHigh>Target too high: must be at or below {0}</FFF.Aerocraft.AirToAir.TooHigh>
   <FFF.Aerocraft.AirToAir.TooLow>Target too low: must be at or above {0}</FFF.Aerocraft.AirToAir.TooLow>
   <FFF.Aerocraft.AirToAir.NoKnownTargets>No detected enemy air targets</FFF.Aerocraft.AirToAir.NoKnownTargets>
-  <!-- Site attack -->
+  <!-- Close air support -->
   <FFF.Aerocraft.World.Mode.Striking>Heading to attack a site</FFF.Aerocraft.World.Mode.Striking>
   <FFF.Aerocraft.World.Mode.OverSite>Over a site</FFF.Aerocraft.World.Mode.OverSite>
-  <FFF.Aerocraft.Site.Attack>Attack site...</FFF.Aerocraft.Site.Attack>
+  <FFF.Aerocraft.Site.Attack>Close air support...</FFF.Aerocraft.Site.Attack>
   <FFF.Aerocraft.Site.AttackDesc>Fly over the chosen site and attack targets on its map from above.</FFF.Aerocraft.Site.AttackDesc>
-  <FFF.Aerocraft.Site.NoSite>No site to attack here</FFF.Aerocraft.Site.NoSite>
+  <FFF.Aerocraft.Site.NoSite>No site here for close air support</FFF.Aerocraft.Site.NoSite>
   <FFF.Aerocraft.Site.NoWeapons>No weapon that can attack a map</FFF.Aerocraft.Site.NoWeapons>
   <FFF.Aerocraft.Site.Gone>The site was gone when {0} arrived.</FFF.Aerocraft.Site.Gone>
   <FFF.Aerocraft.Site.Arrived>{0} is over {1} and ready to attack.</FFF.Aerocraft.Site.Arrived>
@@ -210,11 +210,13 @@ Altitude band: {2} to {3}</FFF.Aerocraft.AirToAir.Solution>
   <FFF.Aerocraft.Site.Retreat>{0} is badly damaged and has left the site.</FFF.Aerocraft.Site.Retreat>
   <FFF.Aerocraft.Site.NotOver>Not over a site</FFF.Aerocraft.Site.NotOver>
   <FFF.Aerocraft.Site.NoTarget>The target is not on the site map</FFF.Aerocraft.Site.NoTarget>
-  <FFF.Aerocraft.Site.Fire>Fire at map...</FFF.Aerocraft.Site.Fire>
   <FFF.Aerocraft.Site.FireDesc>Pick a spot on the site map and fire a hardpoint missile at it.</FFF.Aerocraft.Site.FireDesc>
   <FFF.Aerocraft.Site.FreeAttack>Free attack</FFF.Aerocraft.Site.FreeAttack>
-  <FFF.Aerocraft.Site.FreeAttackDesc>The drone looks for targets and fires its hardpoint missiles on its own.</FFF.Aerocraft.Site.FreeAttackDesc>
+  <FFF.Aerocraft.Site.FreeAttackDesc>The drone looks for targets on its own, firing hardpoint missiles or strafing with its pods.</FFF.Aerocraft.Site.FreeAttackDesc>
   <FFF.Aerocraft.Site.FreeAttackOn>Free attack: on</FFF.Aerocraft.Site.FreeAttackOn>
+  <FFF.Aerocraft.Site.FreeAttackNoTarget>No target to attack</FFF.Aerocraft.Site.FreeAttackNoTarget>
+  <FFF.Aerocraft.Pod.Queued>Strafing runs queued: {0}</FFF.Aerocraft.Pod.Queued>
+  <FFF.Aerocraft.Pod.QueueFull>All remaining runs are already ordered</FFF.Aerocraft.Pod.QueueFull>
   <FFF.Aerocraft.Site.Leave>Leave site</FFF.Aerocraft.Site.Leave>
   <FFF.Aerocraft.Site.LeaveDesc>Leave the site and return home.</FFF.Aerocraft.Site.LeaveDesc>
   <FFF.Aerocraft.Site.ShowMap>Show site map</FFF.Aerocraft.Site.ShowMap>
@@ -224,7 +226,7 @@ Altitude band: {2} to {3}</FFF.Aerocraft.AirToAir.Solution>
   <FFF.Aerocraft.Pod.NotAccepted>This hardpoint cannot take a gun pod</FFF.Aerocraft.Pod.NotAccepted>
   <FFF.Aerocraft.Pod.Empty>Gun pods are out of ammo</FFF.Aerocraft.Pod.Empty>
   <FFF.Aerocraft.Pod.Cooldown>Circling back for another run: {0}</FFF.Aerocraft.Pod.Cooldown>
-  <FFF.Aerocraft.Pod.Strafe>Strafe... ({0} runs left)</FFF.Aerocraft.Pod.Strafe>
+  <FFF.Aerocraft.Pod.Strafe>{0}: {1} runs left</FFF.Aerocraft.Pod.Strafe>
   <FFF.Aerocraft.Pod.StrafeDesc>Pick a target on the site map for one low strafing pass.</FFF.Aerocraft.Pod.StrafeDesc>
   <FFF.Aerocraft.Pod.ExposedInspect>Easier to hit: {0}</FFF.Aerocraft.Pod.ExposedInspect>
   <!-- Recovery net and crashes -->
