@@ -308,7 +308,7 @@ namespace Fortified
             {
                 defaultLabel = GizmoLabel,
                 defaultDesc = GizmoDesc + "\n\n" + "FFF.Strike.ChannelCost".Translate(BuildFiringConfig(NextRound)?.StrikeChannelCost ?? 1),
-                icon = CompLaunchable.LaunchCommandTex,
+                icon = StrikeTextures.Launch,
                 action = () =>
                 {
                     CameraJumper.TryJump(CameraJumper.GetWorldTarget(parent), CameraJumper.MovementMode.Pan);

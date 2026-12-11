@@ -40,7 +40,28 @@ namespace Fortified
     [StaticConstructorOnStartup]
     public static class StrikeTextures
     {
-        public static readonly Texture2D Cancel = ContentFinder<Texture2D>.Get("UI/Designators/Cancel");
+        /// <summary>取消打擊任務。</summary>
+        public static readonly Texture2D CancelMission = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/CancelMission");
+        /// <summary>飛彈組裝台：取消訂單。</summary>
+        public static readonly Texture2D CancelMissile = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/CancelMissile");
+        /// <summary>火砲：停止射擊。</summary>
+        public static readonly Texture2D ArtilleryStop = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/ArtilleryStop");
+        /// <summary>單座發射架的發射鈕。</summary>
+        public static readonly Texture2D Launch = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/Launch");
+        /// <summary>規劃波次打擊、開啟任務視窗。</summary>
+        public static readonly Texture2D Schedule = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/ScheduleSalvo");
+        /// <summary>發射第一波。</summary>
+        public static readonly Texture2D LaunchSalvo = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/LaunchSalvo");
+        /// <summary>發射後續各波。</summary>
+        public static readonly Texture2D LaunchNextWave = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/LaunchNextWave");
+        /// <summary>飛彈組裝台：開啟組裝視窗。</summary>
+        public static readonly Texture2D BuildMissile = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/BuildMissile");
+        /// <summary>火砲：選世界目標開火。</summary>
+        public static readonly Texture2D ArtilleryFire = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/Artillery_AimPosition");
+        /// <summary>火砲射擊模式：校射。</summary>
+        public static readonly Texture2D ArtilleryRanging = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/Artillery_AimShot");
+        /// <summary>火砲射擊模式：效力射。</summary>
+        public static readonly Texture2D ArtilleryEffect = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/Artillery_VolleyFire");
     }
 
     /// <summary>
@@ -911,7 +932,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Strike.Console.Plan".Translate(),
                     defaultDesc = "FFF.Strike.Console.PlanDesc".Translate(),
-                    icon = CompLaunchable.LaunchCommandTex,
+                    icon = StrikeTextures.Schedule,
                     action = BeginTargeting,
                 };
                 string reason = CannotPlanReason();
@@ -939,7 +960,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Strike.Console.Open".Translate(),
                 defaultDesc = "FFF.Strike.Console.OpenDesc".Translate(),
-                icon = CompLaunchable.LaunchCommandTex,
+                icon = StrikeTextures.Schedule,
                 action = () => Find.WindowStack.Add(new Dialog_StrikePlan(this, mission)),
             };
 
@@ -950,7 +971,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Strike.Console.FireWave".Translate(next + 1),
                     defaultDesc = "FFF.Strike.Console.FireWaveDesc".Translate(),
-                    icon = TexCommand.Attack,
+                    icon = next == 0 ? StrikeTextures.LaunchSalvo : StrikeTextures.LaunchNextWave,
                     action = () => TryFireFromUI(next, Event.current != null && Event.current.shift),
                 };
                 string blocked = CannotFireReason(next, partial: false);
@@ -962,7 +983,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Strike.Console.Cancel".Translate(),
                 defaultDesc = "FFF.Strike.Console.CancelDesc".Translate(),
-                icon = StrikeTextures.Cancel,
+                icon = StrikeTextures.CancelMission,
                 action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                     "FFF.Strike.Console.CancelConfirm".Translate(mission.Label), () => CancelMission(), destructive: true)),
             };

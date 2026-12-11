@@ -290,7 +290,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Bench.Open".Translate(),
                 defaultDesc = "FFF.Bench.OpenDesc".Translate(),
-                icon = parent.def.uiIcon,
+                icon = StrikeTextures.BuildMissile,
                 action = () => Find.WindowStack.Add(new Dialog_MissileAssemblyBench(this))
             };
             if (OrderActive)
@@ -299,7 +299,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Bench.CancelOrder".Translate(),
                     defaultDesc = "FFF.Bench.CancelOrderDesc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel"),
+                    icon = StrikeTextures.CancelMissile,
                     action = CancelOrder
                 };
             }

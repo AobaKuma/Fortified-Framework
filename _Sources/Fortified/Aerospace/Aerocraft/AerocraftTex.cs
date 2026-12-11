@@ -19,6 +19,12 @@ namespace Fortified
         public static readonly Texture2D PlanRoute = Icon("PlanRoute");
         public static readonly Texture2D Bombard = Icon("Bombard");
         public static readonly Texture2D Strafe = Icon("Strafe");
+        /// <summary>空對空攻擊。</summary>
+        public static readonly Texture2D AntiAir = Icon("AntiAir");
+        /// <summary>空射對地飛彈。</summary>
+        public static readonly Texture2D Missile = Icon("Missile");
+        /// <summary>卸下掛彈。</summary>
+        public static readonly Texture2D UnloadAmmo = Icon("UnloadAmmo");
         public static readonly Texture2D SupplyAmmo = Icon("SupplyAmmo");
         public static readonly Texture2D SupplyFuel = Icon("SupplyFuel");
         public static readonly Texture2D SupplyRepair = Icon("SupplyRepair");

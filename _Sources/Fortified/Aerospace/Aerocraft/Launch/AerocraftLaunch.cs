@@ -314,7 +314,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Aerocraft.Arm.Unload".Translate(),
                     defaultDesc = "FFF.Aerocraft.Arm.UnloadDesc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/DropCarriedPawn", false) ?? BaseContent.BadTex,
+                    icon = AerocraftTex.UnloadAmmo,
                     action = () =>
                     {
                         SetArming(false);

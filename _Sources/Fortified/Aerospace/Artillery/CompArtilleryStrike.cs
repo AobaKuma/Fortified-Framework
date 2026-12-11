@@ -450,7 +450,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Artillery.Stop".Translate(),
                     defaultDesc  = BuildStopDesc(),
-                    icon         = TexCommand.ClearPrioritizedWork,
+                    icon         = StrikeTextures.ArtilleryStop,
                     action       = StopSustainedFire,
                 };
             }
@@ -461,7 +461,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Artillery.Fire".Translate(),
                     defaultDesc  = "FFF.Artillery.FireDesc".Translate(),
-                    icon         = CompLaunchable.LaunchCommandTex,
+                    icon         = StrikeTextures.ArtilleryFire,
                 };
 
                 if (!CanFireGizmo(out string reason))
@@ -479,7 +479,7 @@ namespace Fortified
                     ? "FFF.Artillery.ModeEffect".Translate()
                     : "FFF.Artillery.ModeRanging".Translate(),
                 defaultDesc  = "FFF.Artillery.ModeDesc".Translate(),
-                icon         = ContentFinder<Texture2D>.Get("UI/Commands/FireAtWill"),
+                icon         = fireForEffect ? StrikeTextures.ArtilleryEffect : StrikeTextures.ArtilleryRanging,
                 isActive     = () => fireForEffect,
                 toggleAction = () => SetFireForEffect(!fireForEffect),
                 alsoClickIfOtherInGroupClicked = false,

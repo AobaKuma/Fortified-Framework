@@ -207,7 +207,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.Strike.Fire".Translate(),
                 defaultDesc = "FFF.Aerocraft.Strike.FireDesc".Translate(GuidanceChannelsUsed, GuidanceChannelsTotal),
-                icon = CompLaunchable.LaunchCommandTex,
+                icon = AerocraftTex.Missile,
                 action = OpenFireMenu,
             };
             string reason = strike.Count > 0 ? null

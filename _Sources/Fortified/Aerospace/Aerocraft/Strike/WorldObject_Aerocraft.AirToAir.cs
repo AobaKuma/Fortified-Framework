@@ -245,7 +245,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.AirToAir.Label".Translate(),
                 defaultDesc = "FFF.Aerocraft.AirToAir.Desc".Translate(GuidanceChannelsUsed, GuidanceChannelsTotal),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/Attack", false) ?? CompLaunchable.LaunchCommandTex,
+                icon = AerocraftTex.AntiAir,
                 action = OpenAirToAirMenu,
             };
             string reason = null;
