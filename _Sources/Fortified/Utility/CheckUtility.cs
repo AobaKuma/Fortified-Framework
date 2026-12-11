@@ -186,6 +186,11 @@ public static partial class CheckUtility
     }
     public static bool Wearable(CompMechApparel comp, ThingWithComps equipment)
     {
+        if (!ApparelUtility.HasPartsToWear(comp.ParentPawn, equipment.def))
+        {
+            return false;
+        }
+
         if (comp.Props.ApparelLayerBlackLists.NullOrEmpty())
         {
             return true;

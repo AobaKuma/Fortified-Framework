@@ -13,6 +13,8 @@ namespace Fortified
 	{
         public bool canUseOnDead = false;
 
+        public float resurrectChance = 0f;
+
         public HediffDef addHediff;
 
         public int useDuration = 180;
@@ -65,9 +67,19 @@ namespace Fortified
 
         public virtual AcceptanceReport CanUseOn(Pawn pawn)
         {
-            if (!Props.canUseOnDead && pawn.Dead)
+            if (Props.canUseOnDead)
             {
-                return "PawnIsDead".Translate(pawn);
+                if (!pawn.Dead)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                if (pawn.Dead)
+                {
+                    return "PawnIsDead".Translate(pawn);
+                }
             }
             if (pawn is ArtificialOrganism amo)
             {
@@ -122,6 +134,17 @@ namespace Fortified
                     {
                         OrderForceTarget(selPawn, targetPawn.Dead ? targetPawn.Corpse : targetPawn);
                     }
+                }, null, delegate (LocalTargetInfo target)
+                {
+                    if(target.Thing is Corpse corpse && CanUseOn(corpse.InnerPawn))
+                    {
+                        return true;
+                    }
+                    if (target.Thing is Pawn pawn && CanUseOn(pawn))
+                    {
+                        return true;
+                    }
+                    return false;
                 });
             }), selPawn, parent);
         }
@@ -134,6 +157,10 @@ namespace Fortified
 
         public virtual void UsedBy(ArtificialOrganism amo)
         {
+            if(amo.Dead && Rand.Chance(Props.resurrectChance))
+            {
+                ResurrectionUtility.TryResurrect(amo);
+            }
             if(Props.addHediff != null)
             {
                 Hediff hediff = amo.health.GetOrAddHediff(Props.addHediff);

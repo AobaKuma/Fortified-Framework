@@ -108,7 +108,7 @@ namespace Fortified
 			for (int i = 0; i < hediffs.Count; i++)
 			{
 				//Hediff_MissingPart 不是 Hediff_Injury，所以缺失部位天然被排除在外。
-				if (hediffs[i] is Hediff_Injury injury && !injury.IsPermanent())
+				if (hediffs[i] is Hediff_Injury injury)// && !injury.IsPermanent()) need to heal permanent wounds(maybe shouldn't have them in the first place)
 				{
 					candidates ??= new List<Hediff_Injury>();
 					candidates.Add(injury);
