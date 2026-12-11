@@ -1,6 +1,8 @@
 using RimWorld;
 using UnityEngine;
 using Verse;
+using System;
+using System.Collections.Generic;
 
 namespace Fortified
 {
@@ -9,11 +11,13 @@ namespace Fortified
 	/// HumanlikeMech 的人型初始化邏輯（story/style/skills/渲染/服裝），
 	/// 透過共用 helper（HumanlikeMechUtility）取得，不重複 code。
 	/// </summary>
-	public class ArtificialOrganismHumanlike : ArtificialOrganism, IHumanlikeMech
-	{
+	public class ArtificialOrganismHumanlike : ArtificialOrganism, IHumanlikeMech, IFloatOptionWhitelist
+    {
 		public override bool CanCaravan => true;//they're humanlike afterall
 
-		public HumanlikeMechExtension Extension => HumanlikeMechUtility.Extension(this);
+		public List<Type> Whitelist => ArtificialOrganismComp?.Props.whitelistedFloatMenuProviders;
+
+        public HumanlikeMechExtension Extension => HumanlikeMechUtility.Extension(this);
 
 		public Graphic HeadGraphic => HumanlikeMechUtility.GetHeadGraphic(this);
 

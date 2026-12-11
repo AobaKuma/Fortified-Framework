@@ -342,7 +342,7 @@ namespace Fortified
         }
         public static FloatMenuOption TryMakeFloatMenuForApparel(this Pawn pawn, ThingWithComps equipment)
         {
-            string key = equipment.def.apparel.LastLayer.IsUtilityLayer ? "ForceWear" : "ForceEquipApparel";
+            string key = equipment.def.apparel.LastLayer.IsUtilityLayer ? "ForceEquipApparel" : "ForceWear";
             return TryMakeFloatMenu(pawn, equipment, key);
         }
     }
