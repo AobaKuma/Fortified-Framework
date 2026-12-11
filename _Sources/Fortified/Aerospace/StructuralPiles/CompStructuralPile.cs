@@ -279,11 +279,6 @@ namespace Fortified
             bool transported = mode == DestroyMode.WillReplace || parent.BeingTransportedOnGravship;
             if (!transported)
             {
-                if (Prefs.DevMode)
-                {
-                    // 診斷：樁被非隨船方式移除時記下模式與呼叫來源（追查逆重船降落後樁被摧毀）
-                    Log.Warning($"[FFF Pile] {parent} at {parent.Position} despawned, mode={mode}, hp={parent.HitPoints}/{parent.MaxHitPoints}\n{System.Environment.StackTrace}");
-                }
                 bool killed = mode == DestroyMode.KillFinalize || mode == DestroyMode.KillFinalizeLeavingsOnly;
                 net?.CancelOrdersTargeting(parent);
                 orders.Clear();

@@ -23,16 +23,65 @@
     <selectable>true</selectable>
   </WorldObjectDef>
 
-  <!-- 掛彈：發射架上的機體，殖民者把指定彈種的飛彈搬來掛上（§5.7）。 -->
+  <!-- 整補（§5.7）：發射架上的機體與停在地上的飛機，殖民者照每個掛點的指定掛彈、裝砲莢、補彈藥、卸下。 -->
   <JobDef>
     <defName>FFF_ArmAerocraft</defName>
     <driverClass>Fortified.JobDriver_ArmAerocraft</driverClass>
     <reportString>arming TargetA.</reportString>
   </JobDef>
 
+  <JobDef>
+    <defName>FFF_UnarmAerocraft</defName>
+    <driverClass>Fortified.JobDriver_UnarmAerocraft</driverClass>
+    <reportString>unloading TargetA.</reportString>
+  </JobDef>
+
+  <!-- 修理發射架上的物品機體、大修（清掉磨損）。 -->
+  <JobDef>
+    <defName>FFF_RepairAerocraft</defName>
+    <driverClass>Fortified.JobDriver_RepairAerocraft</driverClass>
+    <reportString>repairing TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>FFF_OverhaulAerocraft</defName>
+    <driverClass>Fortified.JobDriver_RepairAerocraft</driverClass>
+    <reportString>overhauling TargetA.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>FFF_RepairAerocraft</defName>
+    <label>repair and overhaul aircraft</label>
+    <giverClass>Fortified.WorkGiver_RepairAerocraft</giverClass>
+    <workType>Construction</workType>
+    <verb>repair</verb>
+    <gerund>repairing</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <priorityInType>60</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>FFF_PrepareSortie</defName>
+    <label>move aircraft to their sortie launchers</label>
+    <giverClass>Fortified.WorkGiver_PrepareSortie</giverClass>
+    <workType>Hauling</workType>
+    <verb>move</verb>
+    <gerund>moving</gerund>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <priorityInType>86</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
   <WorkGiverDef>
     <defName>FFF_ArmAerocraft</defName>
-    <label>arm aircraft hardpoints</label>
+    <label>refit aircraft hardpoints</label>
     <giverClass>Fortified.WorkGiver_ArmAerocraft</giverClass>
     <workType>Hauling</workType>
     <verb>arm</verb>

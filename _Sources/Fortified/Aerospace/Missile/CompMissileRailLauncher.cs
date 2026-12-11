@@ -65,9 +65,11 @@ namespace Fortified
 
         /// <summary>
         /// 放實體導彈的容器：預設是 parent 自己（<see cref="Building_MissileRack"/>）。
+        /// 掛 <see cref="CompMissileRackStorage"/> 的建築（跑道頭）用 comp 的容器。
         /// 載具發射車（FortifiedVF）改成載具貨艙——原版 Pawn 的 <c>GetDirectlyHeldThings</c> 回 null。
         /// </summary>
-        protected virtual ThingOwner HeldContainer => (parent as IThingHolder)?.GetDirectlyHeldThings();
+        protected virtual ThingOwner HeldContainer =>
+            parent.GetComp<CompMissileRackStorage>()?.HeldContainer ?? (parent as IThingHolder)?.GetDirectlyHeldThings();
 
         /// <summary>容器裡的物品是否算本平台的對地彈。彈架的儲存篩選只放得進導彈；共用貨艙的子類要再篩一次。</summary>
         protected virtual bool IsStrikeRound(Thing thing) => MissileRoleExtension.CanStrike(thing);

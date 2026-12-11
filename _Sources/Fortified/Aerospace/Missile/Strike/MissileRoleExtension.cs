@@ -32,8 +32,11 @@ namespace Fortified
         /// <summary>此導彈可否用於世界打擊。</summary>
         public static bool CanStrike(Thing missile)
         {
-            return missile != null && RoleOf(missile.def) != MissileRole.Interceptor;
+            return missile != null && !IsAircraft(missile.def) && RoleOf(missile.def) != MissileRole.Interceptor;
         }
+
+        /// <summary>飛行器機體（同一個發射架容器可能放著 UAV）不是導彈：不能被當成對地彈或攔截彈射出。</summary>
+        private static bool IsAircraft(ThingDef def) => def != null && def.HasModExtension<AerocraftExtension>();
 
         /// <summary>
         /// 此導彈可否被 SAM 當攔截彈射出：只有攔截彈與兩用彈。發射箱可能同時放著對地彈（戰斧、白蟻），
@@ -41,7 +44,7 @@ namespace Fortified
         /// </summary>
         public static bool CanIntercept(Thing missile)
         {
-            return missile != null && RoleOf(missile.def) != MissileRole.Strike;
+            return missile != null && !IsAircraft(missile.def) && RoleOf(missile.def) != MissileRole.Strike;
         }
     }
 }

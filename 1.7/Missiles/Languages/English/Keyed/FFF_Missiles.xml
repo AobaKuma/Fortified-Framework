@@ -96,7 +96,7 @@
   <FFF.BVR.World.Locking>Fire-control lock</FFF.BVR.World.Locking>
   <FFF.BVR.World.InFlight>Interceptor inbound</FFF.BVR.World.InFlight>
   <FFF.BVR.World.TrackInspect>Destination: {0}\nETA: {1}\nStatus: {2}\nIntercept attempts: {3}</FFF.BVR.World.TrackInspect>
-  <FFF.BVR.World.RadarRange>World search radius: {0} tiles (before target modifiers)</FFF.BVR.World.RadarRange>
+  <FFF.BVR.World.RadarRange>World search radius: {0} tiles</FFF.BVR.World.RadarRange>
   <FFF.BVR.World.EffectiveRanges>Effective radius: {0} tiles</FFF.BVR.World.EffectiveRanges>
   <FFF.BVR.World.EffectiveRangeEntry>{0} {1}</FFF.BVR.World.EffectiveRangeEntry>
   <FFF.BVR.World.DetectedLetter>Incoming missile detected</FFF.BVR.World.DetectedLetter>
@@ -159,7 +159,7 @@
   <FFF.EW.Jammer.CommsBlockedReason>comms are being jammed</FFF.EW.Jammer.CommsBlockedReason>
   <FFF.EW.Jammer.CommsBlockedMessage>A jammer is transmitting: comms consoles on this map are disabled.</FFF.EW.Jammer.CommsBlockedMessage>
   <FFF.EW.Jammer.ShowRing>Show jamming ring</FFF.EW.Jammer.ShowRing>
-  <FFF.EW.Jammer.ShowRingDesc>Jamming radius {0} tiles (red ring on the world map). Jump to this colony on the world map.</FFF.EW.Jammer.ShowRingDesc>
+  <FFF.EW.Jammer.ShowRingDesc>Jamming radius {0} tiles. Jump to this colony on the world map.</FFF.EW.Jammer.ShowRingDesc>
   <FFF.EW.Jammer.GuidanceDenied>{0} lost its seeker to jamming and will fall on inertial guidance.</FFF.EW.Jammer.GuidanceDenied>
   <FFF.EW.Jammer.JammedOut>{0} lost guidance to {1}'s jamming and went down off-map.</FFF.EW.Jammer.JammedOut>
   <FFF.EW.Jammer.ArrivedInertial>Seeker jammed: the missile is falling on inertial guidance.</FFF.EW.Jammer.ArrivedInertial>
@@ -261,10 +261,10 @@
   <FFF.Card.RangeDesc>Maximum strike distance on the world map.\nRange = (fuel × specific impulse × conversion factor + flat bonus + warhead range) × payload factor\n\nFuel: {0}\nSpecific impulse: {1}\nConversion factor: {2}\nFlat bonus: {3}\nWarhead range: {4}\nPayload factor: {5}\n\nResult: {6}</FFF.Card.RangeDesc>
   <FFF.Card.SpeedDesc>Flight speed multiplier on the world map. Faster missiles give enemy air defense less time to engage.</FFF.Card.SpeedDesc>
   <FFF.Card.PayloadCapacity>Payload capacity N</FFF.Card.PayloadCapacity>
-  <FFF.Card.PayloadCapacityDesc>Set by the body. The area, count and strength of every warhead and payload effect scale with N (for example, an incendiary warhead ignites everything within N cells), so the same part is stronger on a bigger body.</FFF.Card.PayloadCapacityDesc>
+  <FFF.Card.PayloadCapacityDesc>Set by the body. The area, count and strength of every warhead and payload effect scale with N, so the same part is stronger on a bigger body.</FFF.Card.PayloadCapacityDesc>
   <FFF.Card.ThickRoofDesc>Missiles that penetrate thick roofs breach the rock before detonating, and their seekers also lock onto targets under thick roofs. Other missiles that hit a thick roof only explode on the rock surface.</FFF.Card.ThickRoofDesc>
   <FFF.Card.NoGuidance>No guidance</FFF.Card.NoGuidance>
-  <FFF.Card.TerminalUpdatesDesc>With terminal guidance, how many times the missile can correct its impact point to the target's new position in flight (body base count plus seeker bonus). When they run out, it flies to the last known position and misses if the target has left.</FFF.Card.TerminalUpdatesDesc>
+  <FFF.Card.TerminalUpdatesDesc>With terminal guidance, how many times the missile can correct its impact point to the target's new position in flight. When they run out, it flies to the last known position and misses if the target has left.</FFF.Card.TerminalUpdatesDesc>
   <FFF.Card.ChannelsDesc>Fire-control channels the missile occupies for the whole flight. Only radio command, fire-control radar and TV guidance need continuous ground support. Autonomous seekers and preset guidance use none. Ballistic missiles use 2 channels each, others use 1; TV guidance adds 1 more.</FFF.Card.ChannelsDesc>
   <FFF.Card.ChannelsPerMissile>1 per missile (2 ballistic, TV +1)</FFF.Card.ChannelsPerMissile>
   <FFF.Card.LoiterRetry>While loitering, the seeker searches again every {0}. Terminal defenses can still engage it during this time.</FFF.Card.LoiterRetry>
@@ -279,19 +279,19 @@
   <FFF.Card.TargetAuto>Automatic lock</FFF.Card.TargetAuto>
   <FFF.Card.SpreadNote>A salvo of missiles with the same seeker type spreads its locks over different targets instead of all hitting the same one.</FFF.Card.SpreadNote>
   <FFF.Card.Intercept>Intercept hit factor</FFF.Card.Intercept>
-  <FFF.Card.InterceptDesc>When fired as an interceptor, this multiplies the hit chance computed by the fire-control radar (on both the map and the world map).</FFF.Card.InterceptDesc>
+  <FFF.Card.InterceptDesc>When fired as an interceptor, this multiplies the hit chance computed by the fire-control radar.</FFF.Card.InterceptDesc>
   <FFF.Card.InterceptBonus>Warhead bonus: hit chance +{0}</FFF.Card.InterceptBonus>
-  <FFF.Card.InterceptRolls>Extra intercept rolls: {0} (can hit other targets in the same wave)</FFF.Card.InterceptRolls>
-  <FFF.Card.SignatureDesc>Multiplies the detection range level of the world-map track. Above 1, the missile is detected earlier and draws air defenses that use threat assessment (a decoy). Below 1, it is detected later (penetration).</FFF.Card.SignatureDesc>
+  <FFF.Card.InterceptRolls>Extra intercept rolls: {0}</FFF.Card.InterceptRolls>
+  <FFF.Card.SignatureDesc>Multiplies the detection range level of the world-map track. Above 1, the missile is detected earlier and draws air defenses that use threat assessment. Below 1, it is detected later.</FFF.Card.SignatureDesc>
   <FFF.Card.ChaffDesc>Chaff charges and jamming strength. On the world map, a charge is used whenever enemy fire control locks on, with a {0} chance to break the lock and delay the next one. Charges are not replenished in flight. When intercepted on a map, the enemy hit chance is reduced by {1}.</FFF.Card.ChaffDesc>
   <FFF.Card.WarheadEffect>Warhead effect</FFF.Card.WarheadEffect>
   <FFF.Card.PayloadEffect>Payload effect</FFF.Card.PayloadEffect>
   <FFF.Card.ScaledByN>Values above are for payload capacity N = {0}.</FFF.Card.ScaledByN>
   <FFF.Card.ScaledByNGroups>The effect scales with the body's payload capacity N:</FFF.Card.ScaledByNGroups>
   <FFF.Card.NGroup>N = {0} ({1})</FFF.Card.NGroup>
-  <FFF.Card.Warhead.ContinuousRod>When used as an interceptor, hit chance +{0} (N × 5%). No extra effect against ground targets.</FFF.Card.Warhead.ContinuousRod>
-  <FFF.Card.Warhead.ExtendedFuel>Range +{0} tiles (N × 2). No extra effect at the impact point.</FFF.Card.Warhead.ExtendedFuel>
-  <FFF.Card.Warhead.Airburst>Against ground targets: an extra blast with radius {0} and {1} damage at the impact point. As an interceptor: {2} extra independent intercept rolls (N ÷ 5, rounded down) that can hit other targets in the same wave.</FFF.Card.Warhead.Airburst>
+  <FFF.Card.Warhead.ContinuousRod>When used as an interceptor, hit chance +{0}. No extra effect against ground targets.</FFF.Card.Warhead.ContinuousRod>
+  <FFF.Card.Warhead.ExtendedFuel>Range +{0} tiles. No extra effect at the impact point.</FFF.Card.Warhead.ExtendedFuel>
+  <FFF.Card.Warhead.Airburst>Against ground targets: an extra blast with radius {0} and {1} damage at the impact point. As an interceptor: {2} extra independent intercept rolls that can hit other targets in the same wave.</FFF.Card.Warhead.Airburst>
   <FFF.Card.Warhead.TungstenPenetrator>Penetrates thick roofs and locks onto targets under them. After the main blast, an extra blast with radius 2 and {0} damage hits the impact point.</FFF.Card.Warhead.TungstenPenetrator>
   <FFF.Card.Warhead.Incendiary>Ignores line of sight and sets fires within {0} cells of the impact point.</FFF.Card.Warhead.Incendiary>
   <FFF.Card.Warhead.EMP>Ignores line of sight. An EMP blast with radius {0} and {1} damage disables electronics and mechanoids.</FFF.Card.Warhead.EMP>
@@ -318,22 +318,22 @@
   <FFF.Card.Payload.Extra>An extra blast with radius {0} and {1} damage ({2}).</FFF.Card.Payload.Extra>
   <FFF.Card.Payload.Spawn>Drops {0} × {1} ({2} chance).</FFF.Card.Payload.Spawn>
   <FFF.Card.Guidance.Inertial>Does not search for targets: impacts scatter randomly around the center of the target map and never lock onto buildings or creatures.</FFF.Card.Guidance.Inertial>
-  <FFF.Card.Guidance.AntiRadiation>Locks onto the active enemy radar with the highest power level (ties go to the one drawing more power). Purely passive warning equipment is ignored.</FFF.Card.Guidance.AntiRadiation>
+  <FFF.Card.Guidance.AntiRadiation>Locks onto the active enemy radar with the highest power level. Purely passive warning equipment is ignored.</FFF.Card.Guidance.AntiRadiation>
   <FFF.Card.Guidance.AntiRadiationFallback>With no active radar, it targets the powered enemy building drawing the most electricity, then falls back to inertial guidance.</FFF.Card.Guidance.AntiRadiationFallback>
   <FFF.Card.Guidance.AntiRadiationNoFallback>With no active radar, it does not pick another target. With loitering flight control it can wait overhead until a radar switches on.</FFF.Card.Guidance.AntiRadiationNoFallback>
-  <FFF.Card.Guidance.HeatSource>Locks onto the hottest indoor room at least {0} warmer than outdoors. Otherwise it targets the largest creature (wild animals included, the attacker and its allies excluded). If there is neither, it falls back to inertial guidance.</FFF.Card.Guidance.HeatSource>
+  <FFF.Card.Guidance.HeatSource>Locks onto the hottest indoor room at least {0} warmer than outdoors. Otherwise it targets the largest creature. If there is neither, it falls back to inertial guidance.</FFF.Card.Guidance.HeatSource>
   <FFF.Card.Guidance.ElectromagneticSignal>Locks onto the powered enemy building drawing the most electricity. Falls back to inertial guidance if nothing is powered.</FFF.Card.Guidance.ElectromagneticSignal>
   <FFF.Card.Guidance.TV>When you launch it, the game pauses on arrival and you choose the impact point freely. Enemy launches have no operator and use inertial guidance instead.</FFF.Card.Guidance.TV>
   <FFF.Card.Guidance.Laser>Locks onto the most recent laser designation your side placed on the target map. Falls back to inertial guidance if there is none.</FFF.Card.Guidance.Laser>
   <FFF.Card.Guidance.FireControl>Mainly for air-defense interception, guided by fire-control radar illumination. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight.</FFF.Card.Guidance.FireControl>
   <FFF.Card.Guidance.RadioCommand>The ground station sends continuous corrections. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight.</FFF.Card.Guidance.RadioCommand>
-  <FFF.Card.Guidance.Imaging>Locks only onto enemy creatures in the open (not under a roof), preferring higher combat power, then larger body size. Once locked, it tracks the target as it moves and leads it along its path, until the target dies or hides under a roof. Falls back to inertial guidance if none are found.</FFF.Card.Guidance.Imaging>
+  <FFF.Card.Guidance.Imaging>Locks only onto enemy creatures in the open, preferring higher combat power, then larger body size. Once locked, it tracks the target as it moves and leads it along its path, until the target dies or hides under a roof. Falls back to inertial guidance if none are found.</FFF.Card.Guidance.Imaging>
   <FFF.Card.Guidance.ActiveRadar>Fire-and-forget: locks onto the largest enemy building, then the largest enemy creature. Falls back to inertial guidance if there are neither.</FFF.Card.Guidance.ActiveRadar>
-  <FFF.Card.Guidance.AntiShip>Built for moving targets on the world map (ships, mobile bases): the flight path corrects more often, with {0} extra terminal updates. On arrival it hits the toughest enemy building first, then the largest enemy creature.</FFF.Card.Guidance.AntiShip>
+  <FFF.Card.Guidance.AntiShip>Built for moving targets on the world map: the flight path corrects more often, with {0} extra terminal updates. On arrival it hits the toughest enemy building first, then the largest enemy creature.</FFF.Card.Guidance.AntiShip>
   <FFF.Card.PartSlot>Part slot</FFF.Card.PartSlot>
   <FFF.Card.PartSlotDesc>The slot this part goes into. Each slot holds one part, and installing this replaces the current one.</FFF.Card.PartSlotDesc>
   <FFF.Card.CompatibleBodies>Compatible bodies</FFF.Card.CompatibleBodies>
-  <FFF.Card.CompatibleBodiesDesc>Missile bodies that can take this part (they must have the matching slot). Click the links below to view them.</FFF.Card.CompatibleBodiesDesc>
+  <FFF.Card.CompatibleBodiesDesc>Missile bodies that can take this part. Click the links below to view them.</FFF.Card.CompatibleBodiesDesc>
   <FFF.Card.RequiresLoitering>Loitering munitions only.</FFF.Card.RequiresLoitering>
   <FFF.Card.Research>Research required</FFF.Card.Research>
   <FFF.Card.ResearchDesc>Can be selected once these research projects are finished.</FFF.Card.ResearchDesc>
@@ -379,7 +379,7 @@
   <FFF.Strike.WaveDone>This wave has nothing left to launch</FFF.Strike.WaveDone>
   <FFF.Strike.NotEnoughChannels>Not enough guidance channels: {0} free, {1} needed</FFF.Strike.NotEnoughChannels>
   <FFF.Strike.NotEnoughChannelsRelease>Not enough guidance channels: {0} free, {1} needed; the next one frees in {2}</FFF.Strike.NotEnoughChannelsRelease>
-  <FFF.Strike.PlatformsNotReady>{0} launcher(s) not ready (unpowered, switched off, unmanned or reloading)</FFF.Strike.PlatformsNotReady>
+  <FFF.Strike.PlatformsNotReady>{0} launcher(s) not ready</FFF.Strike.PlatformsNotReady>
   <FFF.Strike.Skip.RoundGone>the missile is no longer in its launcher</FFF.Strike.Skip.RoundGone>
   <FFF.Strike.Skip.Refitted>the missile was refitted</FFF.Strike.Skip.Refitted>
   <FFF.Strike.State.Computing>computing firing solutions ({0} left)</FFF.Strike.State.Computing>
@@ -465,13 +465,13 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
   <FFF.Strike.Report.Mirv>Wave {0} MIRV: {1} warheads – {2} hit, {3} intercepted, {4} killed near the target, {5} missed.</FFF.Strike.Report.Mirv>
   <FFF.Strike.Report.MirvDecoys>Decoys: {0} released, {1} drew interceptors and were shot down, {2} were identified by enemy radar.</FFF.Strike.Report.MirvDecoys>
   <FFF.Strike.Plan.AutoFire>Timed</FFF.Strike.Plan.AutoFire>
-  <FFF.Strike.Plan.AutoFireTip>Timed launch: fire this wave automatically when its turn comes, but only once it would arrive after the earlier waves (plus a short gap).</FFF.Strike.Plan.AutoFireTip>
+  <FFF.Strike.Plan.AutoFireTip>Timed launch: fire this wave automatically when its turn comes, but only once it would arrive after the earlier waves.</FFF.Strike.Plan.AutoFireTip>
   <FFF.Strike.Msg.AutoFire>{0}: timed launch of wave {1}.</FFF.Strike.Msg.AutoFire>
   <FFF.Strike.Msg.TargetMoved>{0}: the target moved {1} tiles; {2} unlaunched missiles need new firing solutions.</FFF.Strike.Msg.TargetMoved>
   <FFF.Missile.Stat.Signature>Radar signature: ×{0}</FFF.Missile.Stat.Signature>
   <FFF.Missile.Stat.Chaff>Chaff: {0} charges (jam strength {1})</FFF.Missile.Stat.Chaff>
   <FFF.Strike.MissionDefault>Strike mission #{0}</FFF.Strike.MissionDefault>
-  <FFF.Strike.RenameTip>Rename this strike mission (you can roll a random name).</FFF.Strike.RenameTip>
+  <FFF.Strike.RenameTip>Rename this strike mission.</FFF.Strike.RenameTip>
   <FFF.Strike.ChannelCost>Guidance channels per missile: {0}</FFF.Strike.ChannelCost>
   <FFF.Missile.Stat.Release>Mid-flight release: {0}</FFF.Missile.Stat.Release>
   <FFF.Strike.Plan.Release>Mid-flight release: {0} ({1} tracks for enemy air defense)</FFF.Strike.Plan.Release>
@@ -485,13 +485,13 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
   <FFF.UI.NoMissiles>No missile candidates. Load compatible missiles into launchers to begin.</FFF.UI.NoMissiles>
   <FFF.UI.AllAssigned>All available missiles are assigned. Select a wave to review its contents, or remove missiles to reassign them.</FFF.UI.AllAssigned>
   <FFF.UI.NoAvailableMissiles>No missiles can be assigned. Review unavailable missiles below; some may be reserved by another mission.</FFF.UI.NoAvailableMissiles>
-  <FFF.UI.AllowPartialFire>Allow partial launch: fire only missiles that are ready (also Shift-click)</FFF.UI.AllowPartialFire>
+  <FFF.UI.AllowPartialFire>Allow partial launch: fire only missiles that are ready</FFF.UI.AllowPartialFire>
   <FFF.UI.ShowStats>▸ Full performance after assembly</FFF.UI.ShowStats>
   <FFF.UI.HideStats>▾ Hide full performance</FFF.UI.HideStats>
   <FFF.UI.RangeChange>Range</FFF.UI.RangeChange>
   <FFF.UI.Comparison>Currently active → after assembly</FFF.UI.Comparison>
   <FFF.MissileBase.NextFireIn>Next missile strike in: {0}</FFF.MissileBase.NextFireIn>
-  <FFF.MissileBase.LocalMonitoring>Position detected (local map under observation)</FFF.MissileBase.LocalMonitoring>
+  <FFF.MissileBase.LocalMonitoring>Position detected</FFF.MissileBase.LocalMonitoring>
   <FFF.MissileBase.RelocationIn>Position relocating in: {0}</FFF.MissileBase.RelocationIn>
   <FFF.MissileBase.Relocated>Missile position relocated</FFF.MissileBase.Relocated>
   <FFF.MissileBase.RelocatedDesc>An enemy missile launch position has completed its strike mission and relocated to avoid counteraction.</FFF.MissileBase.RelocatedDesc>
@@ -516,7 +516,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Alert.Pods>{0} incoming threats, interception window: {1} left</FFF.Alert.Pods>
   <FFF.Alert.Pods.Loitering>{0} missiles loitering overhead, {1} before they dive</FFF.Alert.Pods.Loitering>
   <FFF.Alert.Pods.Window.Midcourse>Midcourse intercept window: {0}</FFF.Alert.Pods.Window.Midcourse>
-  <FFF.Alert.Pods.Window.Terminal>Terminal (CIWS) window: {0}</FFF.Alert.Pods.Window.Terminal>
+  <FFF.Alert.Pods.Window.Terminal>Terminal window: {0}</FFF.Alert.Pods.Window.Terminal>
   <FFF.Alert.Pods.Window.Loitering>Loiter time left: {0}</FFF.Alert.Pods.Window.Loitering>
   <FFF.Alert.Pods.Target>  · {0}  [{1}]</FFF.Alert.Pods.Target>
   <FFF.Alert.Pods.Status.InFlight>interceptor in flight</FFF.Alert.Pods.Status.InFlight>
@@ -555,7 +555,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Missile.None>None</FFF.Missile.None>
   <FFF.Missile.Locked>locked</FFF.Missile.Locked>
   <FFF.Missile.GodModeInstant>God mode: changes are assembled at once, free and without research.</FFF.Missile.GodModeInstant>
-  <FFF.Missile.Stats>Pending stats (after assembly)</FFF.Missile.Stats>
+  <FFF.Missile.Stats>Pending stats</FFF.Missile.Stats>
   <FFF.Missile.Stat.Radius>Blast radius: {0}</FFF.Missile.Stat.Radius>
   <FFF.Missile.Stat.Damage>Warhead: {0} ({1})</FFF.Missile.Stat.Damage>
   <FFF.Missile.Stat.Scatter>Impact dispersion: {0}</FFF.Missile.Stat.Scatter>
@@ -635,7 +635,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Artillery.StopDesc>Halt sustained fire. Current status: {0}</FFF.Artillery.StopDesc>
   <FFF.Artillery.ModeRanging>Fire mode: Ranging</FFF.Artillery.ModeRanging>
   <FFF.Artillery.ModeEffect>Fire mode: Fire for effect</FFF.Artillery.ModeEffect>
-  <FFF.Artillery.ModeDesc>Switch fire mode. Ranging: scatter around the centre of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter (per gun, minimum 1 cell) and radar guidance is not used.</FFF.Artillery.ModeDesc>
+  <FFF.Artillery.ModeDesc>Switch fire mode. Ranging: scatter around the centre of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter and radar guidance is not used.</FFF.Artillery.ModeDesc>
   <FFF.Artillery.EffectPoint>Impact point ({0}, {1}), next shot scatters {2} cells</FFF.Artillery.EffectPoint>
   <FFF.Artillery.NoAmmo>No shell loaded: sustained fire halted.</FFF.Artillery.NoAmmo>
   <FFF.Artillery.CrossLayer>Artillery shells are unguided and cannot strike across orbital layers.</FFF.Artillery.CrossLayer>
@@ -653,7 +653,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Artillery.HoldFirePaused>Hold fire: the world fire mission is paused and resumes when hold fire is lifted.</FFF.Artillery.HoldFirePaused>
   <FFF.Artillery.NoRegistration>No ranging impact has been logged on this map: fire a ranging shot first.</FFF.Artillery.NoRegistration>
   <FFF.Artillery.GroupPartial>{0} of {1} selected guns can fire at this target. Others: {2}</FFF.Artillery.GroupPartial>
-  <FFF.BVR.DeviceInactive>Device is inactive (no power, broken down, or switched off).</FFF.BVR.DeviceInactive>
+  <FFF.BVR.DeviceInactive>Device is inactive.</FFF.BVR.DeviceInactive>
   <FFF.Artillery.StateCooldown>reloading, {0} remaining</FFF.Artillery.StateCooldown>
   <FFF.Artillery.StateAiming>aiming ({0}%)</FFF.Artillery.StateAiming>
   <FFF.Artillery.StateReady>ready to fire</FFF.Artillery.StateReady>
@@ -684,7 +684,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.SeaPlatform.OnlySeaPlatformMap>Can only be built on a sea platform map.</FFF.SeaPlatform.OnlySeaPlatformMap>
   <FFF.SeaPlatform.PillarNeedsOpenAir>Must be built over open air or sea platform.</FFF.SeaPlatform.PillarNeedsOpenAir>
   <FFF.SeaPlatform.PillarNeedsAccess>Needs a spot next to it that a builder can stand on.</FFF.SeaPlatform.PillarNeedsAccess>
-  <FFF.SeaPlatform.Unsupported>{0} cells of sea platform have lost their support (out of pillar range, or cut off from the platform on a pillar) and will collapse in {1} seconds unless they are joined back or a platform pillar is built in range.</FFF.SeaPlatform.Unsupported>
+  <FFF.SeaPlatform.Unsupported>{0} cells of sea platform have lost their support and will collapse in {1} seconds unless they are joined back or a platform pillar is built in range.</FFF.SeaPlatform.Unsupported>
   <FFF.SeaPlatform.PillarDestroyed>A platform pillar was destroyed. {0} cells of sea platform are no longer supported and will collapse in {1} seconds unless they are joined to another pillar or a new platform pillar is built in range.</FFF.SeaPlatform.PillarDestroyed>
   <FFF.SeaPlatform.Collapsed>{0} cells of sea platform collapsed into the sea.</FFF.SeaPlatform.Collapsed>
   <FFF.SeaPlatform.PawnFell>{0} fell with the collapsing platform and climbed back up, injured.</FFF.SeaPlatform.PawnFell>
@@ -695,7 +695,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Strike.Settings.WaveReadyAlert>Strike wave ready alert</FFF.Strike.Settings.WaveReadyAlert>
   <FFF.Strike.Settings.WaveReadyAlertDesc>Show an alert when a strike mission can fire its next wave.</FFF.Strike.Settings.WaveReadyAlertDesc>
   <FFF.BVR.Settings.TerminalImpactMarkers>Terminal impact markers</FFF.BVR.Settings.TerminalImpactMarkers>
-  <FFF.BVR.Settings.TerminalImpactMarkersDesc>Marks the predicted impact point of incoming and outgoing missiles on the map once they enter the terminal (close-in defense) window, while the missile itself cannot be seen.</FFF.BVR.Settings.TerminalImpactMarkersDesc>
+  <FFF.BVR.Settings.TerminalImpactMarkersDesc>Marks the predicted impact point of incoming and outgoing missiles on the map once they enter the terminal window, while the missile itself cannot be seen.</FFF.BVR.Settings.TerminalImpactMarkersDesc>
   <FFF.Missile.Settings.GodModeInstantAssembly>God mode: instant missile assembly</FFF.Missile.Settings.GodModeInstantAssembly>
   <FFF.Missile.Settings.GodModeInstantAssemblyDesc>While god mode is on, missile and ballistic silo refits finish immediately: no confirmation, hauling or assembly work, and no resources are used. Parts are available without research. Removed parts are not refunded.</FFF.Missile.Settings.GodModeInstantAssemblyDesc>
   <FFF.BVR.Settings.InterceptDebrisDamage>Intercept debris causes damage</FFF.BVR.Settings.InterceptDebrisDamage>
@@ -703,9 +703,9 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.BVR.Settings.InterceptFxDensity>Intercept effect density</FFF.BVR.Settings.InterceptFxDensity>
   <FFF.BVR.Settings.InterceptFxDensityDesc>How many fragments, smoke puffs and trail puffs an interception makes. Lower it if large salvos slow the game down. Large debris still lands at every setting.</FFF.BVR.Settings.InterceptFxDensityDesc>
   <FFF.BVR.Settings.CiwsInterceptMultiplier>CIWS intercept rate: {0}</FFF.BVR.Settings.CiwsInterceptMultiplier>
-  <FFF.BVR.Settings.CiwsInterceptMultiplierDesc>Scales the hit chance of every close-in defense turret (CIWS). 100% keeps each turret's own rate; 0% means they never shoot anything down. Ballistic missiles stay very hard to hit whatever this is set to.</FFF.BVR.Settings.CiwsInterceptMultiplierDesc>
+  <FFF.BVR.Settings.CiwsInterceptMultiplierDesc>Scales the hit chance of every close-in defense turret. 100% keeps each turret's own rate; 0% means they never shoot anything down. Ballistic missiles stay very hard to hit whatever this is set to.</FFF.BVR.Settings.CiwsInterceptMultiplierDesc>
   <FFF.BVR.Settings.NpcMirv>NPC MIRV and decoy warheads</FFF.BVR.Settings.NpcMirv>
-  <FFF.BVR.Settings.NpcMirvDesc>Let NPC sites fire strategic missiles with MIRV or decoy payloads at strong air defenses: ballistic launch sites of any faction, and missile bases of factions whose doctrine allows it (by default only ultra-tech factions). Each one splits into several tracks in flight.</FFF.BVR.Settings.NpcMirvDesc>
+  <FFF.BVR.Settings.NpcMirvDesc>Let NPC sites fire strategic missiles with MIRV or decoy payloads at strong air defenses: ballistic launch sites of any faction, and missile bases of factions whose doctrine allows it. Each one splits into several tracks in flight.</FFF.BVR.Settings.NpcMirvDesc>
   <FFF.Aerospace.Settings.Category>Fortified - missiles and air defense</FFF.Aerospace.Settings.Category>
   <FFF.BVR.EngagementVetoed>Engagement blocked by another mod's rule.</FFF.BVR.EngagementVetoed>
   <FFF.Aerospace.Settings.MultiplayerWarning>Multiplayer is active. Missiles, air defense and the transfer ship are not synchronized for multiplayer: using them in a multiplayer game will desync. Combat settings on this page must be the same for every player.</FFF.Aerospace.Settings.MultiplayerWarning>

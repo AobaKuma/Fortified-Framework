@@ -10,7 +10,7 @@ namespace Fortified
     /// 跑道頭（docs §5.1.2、§5.6.2）：飛機停在上面、機頭朝跑道頭方向就能起飛；返航時從淨空區遠端進來、反向下滑，停在跑道頭正前方。
     /// 淨空區是 <see cref="CompAirGate"/>（<see cref="AirGateKind.Both"/>，從跑道頭前緣往前延伸）。跑道頭本身是非 edifice 的地面建築，飛機可以停在上面。
     /// </summary>
-    public class Building_AerocraftRunwayHead : Building, IAerocraftLaunchMount
+    public class Building_AerocraftRunwayHead : Building, IAerocraftLaunchMount, IMissileRackLoadGate
     {
         private CompAirGate gateInt;
         /// <summary>淨空區加進原版「禁止屋頂」區。</summary>
@@ -20,6 +20,26 @@ namespace Fortified
         private static readonly List<IntVec3> tmpBlockers = new List<IntVec3>();
 
         public CompAirGate Gate => gateInt ??= GetComp<CompAirGate>();
+
+        /// <summary>跑道起飛的巡飛彈（def 掛 <see cref="CompMissileRackStorage"/>＋<see cref="CompMissileLauncher_Runway"/> 時）。</summary>
+        public CompMissileRackStorage Munitions => GetComp<CompMissileRackStorage>();
+
+        public bool HoldsMunition => Munitions is CompMissileRackStorage m && m.StoredCount > 0;
+
+        /// <summary>停著飛機時不裝巡飛彈。</summary>
+        public bool LoadBlocked => Spawned && ParkedAircraft != null;
+
+        /// <summary>巡飛彈現在不能從這裡起飛的原因；可以時為 null。<paramref name="checkPawns"/>：淨空區有人也算。</summary>
+        public string MunitionLaunchBlockedReason(bool checkPawns)
+        {
+            if (!Spawned || Gate == null) { return "FFF.Aerocraft.Gate.NoMap".Translate(); }
+            if (ParkedAircraft != null) { return "FFF.Aerocraft.Runway.AircraftOnHead".Translate(); }
+            if (AerocraftTakeoffRun.RunwayBusy(Map, Position)) { return "FFF.Aerocraft.Runway.TakeoffInProgress".Translate(); }
+            AcceptanceReport clear = Gate.CheckClearCached(out _);
+            if (!clear.Accepted) { return clear.Reason; }
+            if (checkPawns && PawnsInCorridor() is List<Pawn> pawns && pawns.Count > 0) { return "FFF.Aerocraft.Runway.PawnsInWay".Translate(pawns[0].LabelShort); }
+            return null;
+        }
 
         public Thing Parent => this;
         public ThingOwner HeldContainer => null;
@@ -58,6 +78,8 @@ namespace Fortified
             if (!Spawned || Gate == null) { reason = "FFF.Aerocraft.Gate.NoMap".Translate(); return false; }
             Building_Aerocraft parked = ParkedAircraft;
             if (parked == null) { reason = "FFF.Aerocraft.Runway.NoAircraft".Translate(); return false; }
+            if (HoldsMunition) { reason = "FFF.Aerocraft.Runway.MunitionOnHead".Translate(); return false; }
+            if (AerocraftTakeoffRun.RunwayBusy(Map, Position)) { reason = "FFF.Aerocraft.Runway.TakeoffInProgress".Translate(); return false; }
             if (parked.Rotation != Rotation) { reason = "FFF.Aerocraft.Runway.WrongFacing".Translate(); return false; }
             if (PawnsInCorridor().Count > 0) { reason = "FFF.Aerocraft.Runway.PawnsInWay".Translate(tmpPawns[0].LabelShort); return false; }
             return true;
@@ -193,15 +215,13 @@ namespace Fortified
 
     /// <summary>
     /// 自行起降型飛機（建築）：停在跑道頭或停機坪上；停在跑道頭上、機頭朝跑道方向時可以起飛。
-    /// 有原版 <see cref="CompRefuelable"/> 時當加油口：殖民者照原版加油，油再轉進機體油箱。耐久用原版維修。
+    /// 油箱是機體上的原版 <see cref="CompRefuelable"/>（見 <see cref="CompAerocraft.Tank"/>），殖民者照原版加油。耐久用原版維修。
     /// </summary>
     public class Building_Aerocraft : Building
     {
         private CompAerocraft compInt;
-        private CompRefuelable refuelInt;
 
         public CompAerocraft Aerocraft => compInt ??= GetComp<CompAerocraft>();
-        private CompRefuelable Refuel => refuelInt ??= GetComp<CompRefuelable>();
 
         /// <summary>完全停在上面的跑道頭。</summary>
         public Building_AerocraftRunwayHead RunwayHead
@@ -240,26 +260,18 @@ namespace Fortified
             }
         }
 
-        protected override void TickInterval(int delta)
-        {
-            base.TickInterval(delta);
-            if (!this.IsHashIntervalTick(250, delta)) { return; }
-            CompRefuelable r = Refuel;
-            CompAerocraft a = Aerocraft;
-            if (r == null || a == null || r.Fuel <= 0f) { return; }
-            float room = a.State.tank.capacity - a.State.tank.fuel;
-            if (room <= 0.01f) { return; }
-            float moved = Mathf.Min(room, r.Fuel);
-            r.ConsumeFuel(moved);
-            a.State.tank.Refuel(moved);
-        }
-
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo g in base.GetGizmos()) { yield return g; }
             if (Faction != Faction.OfPlayer || !Spawned) { yield break; }
-            Building_AerocraftRunwayHead head = RunwayHead;
-            if (head != null)
+            bool vtol = AerocraftVtol.IsVtol(def);
+            Building vtolSpot = vtol ? AerocraftVtol.SpotUnder(this) : null;
+            Building_AerocraftRunwayHead head = vtol ? null : RunwayHead;
+            if (vtolSpot != null)
+            {
+                yield return AerocraftSortie.LaunchCommand(new AerocraftVtolMount(vtolSpot, this), this);
+            }
+            else if (head != null)
             {
                 yield return AerocraftSortie.LaunchCommand(head, this);
             }
@@ -269,52 +281,13 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Aerocraft.Sortie.Label".Translate(),
                     defaultDesc = "FFF.Aerocraft.Sortie.Desc".Translate(),
-                    icon = CompLaunchable.LaunchCommandTex,
+                    icon = AerocraftTex.TakeOff,
                 };
-                cmd.Disable("FFF.Aerocraft.Runway.NotOnRunway".Translate());
+                cmd.Disable((vtol ? "FFF.Aerocraft.Vtol.NotOnPad" : "FFF.Aerocraft.Runway.NotOnRunway").Translate());
                 yield return cmd;
             }
             CompAerocraft comp = Aerocraft;
-            if (comp?.Ext != null && !comp.Ext.podOptions.NullOrEmpty())
-            {
-                yield return new Command_Action
-                {
-                    defaultLabel = "FFF.Aerocraft.Pod.Configure".Translate(),
-                    defaultDesc = "FFF.Aerocraft.Pod.ConfigureDesc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/ChangeAmmo", false) ?? BaseContent.BadTex,
-                    action = () => OpenPodMenu(comp),
-                };
-            }
-        }
-
-        /// <summary>
-        /// 砲莢設定（暫行：P7 的砲莢物品與掛裝工作之前，在地面直接裝上或拆下，不耗材料）。只有停在地圖上的飛機可以改。
-        /// </summary>
-        private void OpenPodMenu(CompAerocraft comp)
-        {
-            List<FloatMenuOption> options = new List<FloatMenuOption>();
-            int slots = AerocraftHardpoints.SlotCount(comp.Ext);
-            for (int slot = 0; slot < slots; slot++)
-            {
-                AerocraftHardpointSpec spec = AerocraftHardpoints.SpecFor(comp.Ext, slot);
-                if (spec == null || !spec.acceptsPods) { continue; }
-                int s = slot;
-                AerocraftHardpoint current = AerocraftHardpoints.PodAt(comp, s);
-                if (current != null)
-                {
-                    options.Add(new FloatMenuOption("FFF.Aerocraft.Pod.Remove".Translate(s + 1, current.pod.LabelCap), () => AerocraftHardpoints.UnmountPod(comp, s)));
-                    continue;
-                }
-                foreach (AerocraftWeaponPodDef pod in comp.Ext.podOptions)
-                {
-                    AerocraftWeaponPodDef p = pod;
-                    FloatMenuOption opt = new FloatMenuOption("FFF.Aerocraft.Pod.Mount".Translate(s + 1, p.LabelCap), () => AerocraftHardpoints.MountPod(comp, p, s, out _));
-                    if (!AerocraftHardpoints.CanMountPod(comp, p, s, out string why)) { opt.Disabled = true; opt.Label += " (" + why + ")"; }
-                    options.Add(opt);
-                }
-            }
-            if (options.Count == 0) { options.Add(new FloatMenuOption("FFF.Aerocraft.Pod.NoSlots".Translate(), null)); }
-            Find.WindowStack.Add(new FloatMenu(options));
+            if (AerocraftRefit.OverhaulCommand(this, comp) is Gizmo overhaul) { yield return overhaul; }
         }
 
         public override string GetInspectString()
@@ -322,29 +295,33 @@ namespace Fortified
             string s = base.GetInspectString();
             CompAerocraft a = Aerocraft;
             List<string> lines = new List<string>();
-            if (a != null) { lines.Add("FFF.Aerocraft.Runway.FuelLine".Translate(a.State.tank.fuel.ToString("0.#"), a.State.tank.capacity.ToString("0"))); }
             if (a != null)
             {
-                foreach (AerocraftHardpoint h in AerocraftHardpoints.Pods(a)) { lines.Add("FFF.Aerocraft.Pod.InspectLine".Translate(h.slot + 1, h.pod.LabelCap, h.podPasses, h.pod.passes)); }
+                foreach (AerocraftHardpoint h in AerocraftHardpoints.Pods(a)) { lines.Add("FFF.Aerocraft.Pod.InspectLine".Translate(h.slot + 1, h.pod.LabelCap, AerocraftHardpoints.PodStatus(h))); }
+                if (a.State.overhaulRequested) { lines.Add("FFF.Aerocraft.Refit.OverhaulPending".Translate()); }
             }
-            if (RunwayHead is Building_AerocraftRunwayHead head && head.Rotation != Rotation) { lines.Add("FFF.Aerocraft.Runway.TurnToTakeOff".Translate()); }
+            if (!AerocraftVtol.IsVtol(def) && RunwayHead is Building_AerocraftRunwayHead head && head.Rotation != Rotation) { lines.Add("FFF.Aerocraft.Runway.TurnToTakeOff".Translate()); }
             if (BlockedRunway != null) { lines.Add("FFF.Aerocraft.Runway.BlockingRunway".Translate()); }
             foreach (string l in lines) { s = s.NullOrEmpty() ? l : s + "\n" + l; }
             return s;
         }
     }
 
-    /// <summary>飛機只能停在跑道頭或停機坪上（整架落在同一座上）。建造與推移都套用。</summary>
+    /// <summary>飛機只能停在跑道頭或停機坪上（垂直起降型也能停起降坪；整架落在同一座上）。建造與推移都套用。</summary>
     public class PlaceWorker_AerocraftParking : PlaceWorker
     {
         public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
         {
             CellRect rect = GenAdj.OccupiedRect(loc, rot, checkingDef.Size);
+            bool vtol = checkingDef is ThingDef td && AerocraftVtol.IsVtol(td);
             foreach (Thing t in loc.GetThingList(map))
             {
-                if (!(t is Building_AerocraftRunwayHead) && !(t is Building_AerocraftHangarPad)) { continue; }
+                // 起降坪只給垂直起降型；跑道頭與機庫停機坪兩型都能停。
+                if (!(t is Building_AerocraftRunwayHead) && !(t is Building_AerocraftHangarPad) && !(vtol && t is Building_AerocraftVtolPad)) { continue; }
                 CellRect pad = t.OccupiedRect();
-                if (pad.Contains(rect.Min) && pad.Contains(rect.Max)) { return true; }
+                if (!pad.Contains(rect.Min) || !pad.Contains(rect.Max)) { continue; }
+                if (t is Building_AerocraftRunwayHead head && head.HoldsMunition) { return "FFF.Aerocraft.Runway.MunitionOnHead".Translate(); }
+                return true;
             }
             return "FFF.Aerocraft.Runway.MustPark".Translate();
         }

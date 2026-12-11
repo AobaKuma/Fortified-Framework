@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <FFF_ArmAerocraft.label>為飛行器掛彈</FFF_ArmAerocraft.label>
+  <FFF_PrepareSortie.label>出擊編組：搬上發射架</FFF_PrepareSortie.label>
+  <FFF_PrepareSortie.verb>搬</FFF_PrepareSortie.verb>
+  <FFF_PrepareSortie.gerund>搬運</FFF_PrepareSortie.gerund>
+  <FFF_ArmAerocraft.label>整補飛行器掛點</FFF_ArmAerocraft.label>
   <FFF_ArmAerocraft.verb>掛彈</FFF_ArmAerocraft.verb>
   <FFF_ArmAerocraft.gerund>掛彈</FFF_ArmAerocraft.gerund>
+  <FFF_RepairAerocraft.label>修理飛行器</FFF_RepairAerocraft.label>
+  <FFF_RepairAerocraft.verb>修理</FFF_RepairAerocraft.verb>
+  <FFF_RepairAerocraft.gerund>修理</FFF_RepairAerocraft.gerund>
 </LanguageData>

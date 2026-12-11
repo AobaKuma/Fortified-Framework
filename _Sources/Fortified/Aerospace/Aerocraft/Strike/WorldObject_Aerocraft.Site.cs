@@ -320,7 +320,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Aerocraft.Site.Attack".Translate(),
                     defaultDesc = "FFF.Aerocraft.Site.AttackDesc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/Attack", false) ?? CompLaunchable.LaunchCommandTex,
+                    icon = AerocraftTex.Bombard,
                     action = () => Find.WorldTargeter.BeginTargeting(t =>
                     {
                         if (!AttackSite(t.Tile, out string reason))
@@ -352,7 +352,7 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Aerocraft.Site.Fire".Translate(),
                     defaultDesc = "FFF.Aerocraft.Site.FireDesc".Translate(),
-                    icon = CompLaunchable.LaunchCommandTex,
+                    icon = AerocraftTex.Bombard,
                     action = OpenSiteFireMenu,
                 };
                 string reason = null;
@@ -364,14 +364,14 @@ namespace Fortified
                 if (reason != null) { fire.Disable(reason); }
                 yield return fire;
             }
-            if (AerocraftHardpoints.Pods(Comp).Any())
+            if (AerocraftHardpoints.WeaponPods(Comp).Any())
             {
-                int passes = AerocraftHardpoints.Pods(Comp).Sum(h => h.podPasses);
+                int passes = AerocraftHardpoints.WeaponPods(Comp).Sum(h => h.podPasses);
                 Command_Action strafe = new Command_Action
                 {
                     defaultLabel = "FFF.Aerocraft.Pod.Strafe".Translate(passes),
                     defaultDesc = "FFF.Aerocraft.Pod.StrafeDesc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/Attack", false) ?? CompLaunchable.LaunchCommandTex,
+                    icon = AerocraftTex.Strafe,
                     action = () => BeginMapTargeting(t =>
                     {
                         if (Strafe(t, out string why) == null && !why.NullOrEmpty()) { Messages.Message(why, MessageTypeDefOf.RejectInput, false); }
@@ -398,7 +398,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.Site.Leave".Translate(),
                 defaultDesc = "FFF.Aerocraft.Site.LeaveDesc".Translate(),
-                icon = TexCommand.ReleaseAnimals,
+                icon = AerocraftTex.HeadBack,
                 action = LeaveSite,
             };
             if (noLink != null) { leave.Disable(noLink); }

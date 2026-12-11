@@ -177,7 +177,7 @@ namespace Fortified
         /// <summary>沿相鄰格貪婪逼近：每次最多移動零點幾格，幾步就收斂。</summary>
         private static readonly List<PlanetTile> neighbors = new List<PlanetTile>();
 
-        private static PlanetTile ClosestTile(Vector3 pos, PlanetTile from)
+        internal static PlanetTile ClosestTile(Vector3 pos, PlanetTile from)
         {
             if (!from.Valid) { return from; }
             PlanetTile best = from;
@@ -231,16 +231,38 @@ namespace Fortified
 
         public AirTrackSignature Signature => TargetProps.Signature;
 
-        public override Vector3 DrawPos => AirTrackDisplay.Raised(PositionAt(0), AirTrackDisplay.CurrentLift(this));
+        public override Vector3 DrawPos => AirTrackDisplay.Raised(InTransit ? PositionAt(0) : LoiterPoint(0f), AirTrackDisplay.CurrentLift(this));
 
         public override float ExpandingIconRotation
         {
             get
             {
                 if (InTransit) { return Find.WorldGrid.GetHeadingFromTo(DrawPos, End); }
-                // 盤旋：圖示慢慢轉圈。
-                return (Find.TickManager.TicksGame * 0.6f + ID * 37f) % 360f;
+                // 盤旋：機頭沿圓周切線（往稍前方的圓周點）。
+                return Find.WorldGrid.GetHeadingFromTo(LoiterPoint(0f), LoiterPoint(LoiterHeadingLeadDeg));
             }
+        }
+
+        /// <summary>盤旋圓半徑（格）與角速度（度／tick）；只影響畫面，航跡位置仍是盤旋點本身。</summary>
+        private const float LoiterRadiusTiles = 0.6f;
+        private const float LoiterDegPerTick = 0.3f;
+        private const float LoiterHeadingLeadDeg = 5f;
+
+        /// <summary>盤旋時畫在以 <see cref="End"/> 為圓心的圓上（逆時針），<paramref name="leadDeg"/> 是往前多少度。</summary>
+        private Vector3 LoiterPoint(float leadDeg)
+        {
+            Vector3 center = End;
+            float r = center.magnitude;
+            if (r < 1e-4f) { return center; }
+            Vector3 up = center / r;
+            Vector3 east = Vector3.Cross(Vector3.up, up);
+            if (east.sqrMagnitude < 1e-6f) { east = Vector3.Cross(Vector3.forward, up); }
+            east.Normalize();
+            Vector3 north = Vector3.Cross(up, east);
+            float deg = Find.TickManager.TicksGame * LoiterDegPerTick + ID * 37f + leadDeg;
+            float rad = deg * Mathf.Deg2Rad;
+            Vector3 p = center + (east * Mathf.Cos(rad) + north * Mathf.Sin(rad)) * (Find.WorldGrid.AverageTileSize * LoiterRadiusTiles);
+            return p.normalized * r;
         }
 
         // ── IAirDefenseTrack ────────────────────────────────────────────────
@@ -322,6 +344,8 @@ namespace Fortified
             }
             // 自行起降型：跑道降落或迫降（§5.6.2）。
             if (ext?.kind == AerocraftKind.Runway) { return TryLandRunway(map, heading); }
+            // 垂直起降型：起降坪、跑道頭、屋頂開著的機庫停機坪，或野外降落（§5.11）。
+            if (ext?.kind == AerocraftKind.Vtol) { return TryLandVtol(map, heading); }
             // 回收網（§5.6.1）：有可用的網就沿網的走廊撞網，否則傘降。
             Building_AerocraftRecovery net = ext?.kind == AerocraftKind.Launched ? Building_AerocraftRecovery.FindFor(map, Airframe, Faction, heading) : null;
             ThingDef def = net != null ? ext.landingProjectile ?? ext.parachuteProjectile : ext?.parachuteProjectile ?? ext?.landingProjectile;
@@ -404,8 +428,8 @@ namespace Fortified
             {
                 burn = ext.fuelPerDayLoiter * delta / GenDate.TicksPerDay;
             }
-            comp.State.tank.Consume(burn);
-            if (comp.State.tank.fuel <= 0f && Rand.Chance(AerocraftTuningDef.Current.crashChanceNoFuel))
+            comp.Tank.Consume(burn);
+            if (comp.Tank.Fuel <= 0f && Rand.Chance(AerocraftTuningDef.Current.crashChanceNoFuel))
             {
                 if (Faction == Faction.OfPlayer)
                 {
@@ -442,7 +466,7 @@ namespace Fortified
         {
             if (!AerocraftLink.Applies(Faction)) { linkLostAt = -1; return; }
             int now = Find.TickManager.TicksGame;
-            if (AerocraftLink.InRange(Faction, PositionAt(0), ext, out _, out _))
+            if (AerocraftLink.InRange(Faction, PositionAt(0), ext, this, out _, out _, out _))
             {
                 if (LinkLost)
                 {
@@ -481,8 +505,8 @@ namespace Fortified
             if (mode == AerocraftWorldMode.Returning || Home == null || Home.Destroyed) { return; }
             // 失聯且設為原地盤旋：盤旋到油盡，不自動返航。
             if (LinkLost && linkLossActed && comp.State.linkLoss == AerocraftLinkLossBehavior.Loiter) { return; }
-            float reserve = comp.State.tank.capacity * ext.fuelReserveFactor;
-            if (comp.State.tank.fuel > FuelToReturn() + reserve) { bingoWarned = false; return; }
+            float reserve = comp.Tank.Capacity * ext.fuelReserveFactor;
+            if (comp.Tank.Fuel > FuelToReturn() + reserve) { bingoWarned = false; return; }
             if (AerocraftTuningDef.Current.autoRtbOnBingo)
             {
                 ReturnHome();
@@ -527,7 +551,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.World.MoveTo".Translate(),
                 defaultDesc = "FFF.Aerocraft.World.MoveToDesc".Translate(),
-                icon = CompLaunchable.LaunchCommandTex,
+                icon = AerocraftTex.FlyTo,
                 action = () => Find.WorldTargeter.BeginTargeting(t =>
                 {
                     if (!Retarget(t.Tile, out string reason))
@@ -545,7 +569,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.World.Loiter".Translate(),
                 defaultDesc = "FFF.Aerocraft.World.LoiterDesc".Translate(),
-                icon = TexCommand.HoldOpen,
+                icon = AerocraftTex.CircleFlight,
                 action = LoiterHere,
             };
             if (noLink != null) { loiter.Disable(noLink); }
@@ -554,7 +578,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.World.Return".Translate(),
                 defaultDesc = "FFF.Aerocraft.World.ReturnDesc".Translate(),
-                icon = TexCommand.ReleaseAnimals,
+                icon = !InTransit && Home?.Tile == Tile ? AerocraftTex.Landing : AerocraftTex.HeadBack,
                 action = ReturnHome,
             };
             if (Home == null || Home.Destroyed) { rtb.Disable("FFF.Aerocraft.World.NoHomeShort".Translate()); }
@@ -567,7 +591,7 @@ namespace Fortified
             if (DebugSettings.godMode)
             {
                 yield return new Command_Action { defaultLabel = "DEV: Arrive now", action = () => { if (InTransit) { Arrive(); } } };
-                yield return new Command_Action { defaultLabel = "DEV: Refuel", action = () => Comp?.State.tank.Refuel(float.MaxValue) };
+                yield return new Command_Action { defaultLabel = "DEV: Refuel", action = () => Comp?.Tank.Refuel(float.MaxValue) };
                 yield return new Command_Action { defaultLabel = "DEV: Land home now", action = () => TryLandHome() };
                 yield return new Command_Action { defaultLabel = "DEV: Lose link now", action = () => { linkLostAt = Find.TickManager.TicksGame - AerocraftTuningDef.Current.linkLostGraceTicks; linkLossActed = false; } };
             }
@@ -588,9 +612,9 @@ namespace Fortified
             Vector3 there = MissileWorldUtility.TileCenter(target);
             float tiles = MissileWorldUtility.SurfaceTilesBetween(here, there);
             float home = Home != null ? MissileWorldUtility.SurfaceTilesBetween(there, MissileWorldUtility.TileCenter(Home.Tile)) : 0f;
-            float need = (tiles + home) * ext.fuelPerTile + comp.State.tank.capacity * ext.fuelReserveFactor;
+            float need = (tiles + home) * ext.fuelPerTile + comp.Tank.Capacity * ext.fuelReserveFactor;
             string label = "FFF.Aerocraft.Sortie.TargetLabel".Translate(tiles.ToString("0.#"), ((tiles + home) * ext.fuelPerTile).ToString("0.#"));
-            if (need > comp.State.tank.fuel) { label += "\n" + "FFF.Aerocraft.World.NoFuelToReturn".Translate(); }
+            if (need > comp.Tank.Fuel) { label += "\n" + "FFF.Aerocraft.World.NoFuelToReturn".Translate(); }
             return label;
         }
 
@@ -606,7 +630,7 @@ namespace Fortified
                 AerocraftExtension ext = Ext;
                 if (ext != null && ext.fuelPerDayLoiter > 0f && Home != null)
                 {
-                    float spare = comp.State.tank.fuel - FuelToReturn() - comp.State.tank.capacity * ext.fuelReserveFactor;
+                    float spare = comp.Tank.Fuel - FuelToReturn() - comp.Tank.Capacity * ext.fuelReserveFactor;
                     if (spare > 0f)
                     {
                         sb.AppendLine().Append("FFF.Aerocraft.World.Endurance".Translate(((int)(spare / ext.fuelPerDayLoiter * GenDate.TicksPerDay)).ToStringTicksToPeriod()));
@@ -625,9 +649,11 @@ namespace Fortified
                         ? "FFF.Aerocraft.Link.LostInspect".Translate(left.ToStringTicksToPeriod(), ("FFF.Aerocraft.Link.Behavior." + (Comp?.State.linkLoss ?? AerocraftLinkLossBehavior.ReturnHome)).Translate())
                         : "FFF.Aerocraft.Link.LostActed".Translate());
                 }
-                else if (AerocraftLink.InRange(Faction, PositionAt(0), Ext, out float d, out float r))
+                else if (AerocraftLink.InRange(Faction, PositionAt(0), Ext, this, out float d, out float r, out WorldObject_Aerocraft relay))
                 {
-                    sb.AppendLine().Append("FFF.Aerocraft.Link.Ok".Translate(d.ToString("0.#"), r.ToString("0.#")));
+                    sb.AppendLine().Append(relay != null
+                        ? "FFF.Aerocraft.Link.OkRelay".Translate(relay.Label, d.ToString("0.#"), r.ToString("0.#"))
+                        : "FFF.Aerocraft.Link.Ok".Translate(d.ToString("0.#"), r.ToString("0.#")));
                 }
             }
             return sb.ToString();

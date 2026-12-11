@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <FFF_ArmAerocraft.reportString>正在為TargetA掛彈。</FFF_ArmAerocraft.reportString>
+  <FFF_UnarmAerocraft.reportString>正在卸下TargetA的掛載。</FFF_UnarmAerocraft.reportString>
+  <FFF_RepairAerocraft.reportString>正在修理TargetA。</FFF_RepairAerocraft.reportString>
+  <FFF_OverhaulAerocraft.reportString>正在大修TargetA。</FFF_OverhaulAerocraft.reportString>
 </LanguageData>

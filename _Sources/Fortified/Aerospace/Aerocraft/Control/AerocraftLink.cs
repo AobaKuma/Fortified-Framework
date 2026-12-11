@@ -167,6 +167,37 @@ namespace Fortified
         /// 機體所在位置的干擾也會縮短距離。
         /// </summary>
         public static bool InRange(Faction faction, Vector3 pos, AerocraftExtension ext, out float distance, out float range)
+            => InRange(faction, pos, ext, null, out distance, out range, out _);
+
+        /// <summary>
+        /// 同 <see cref="InRange(Faction, Vector3, AerocraftExtension, out float, out float)"/>，再加上中繼：不在任何控制站範圍內時，
+        /// 找一架在空中、直接連上控制站、掛著中繼莢艙的同陣營機體（不是 <paramref name="self"/>），在它的中繼距離內也算在線（只算一跳）。
+        /// 經中繼時 <paramref name="relay"/> 是那架機體，<paramref name="distance"/>／<paramref name="range"/> 是到它的距離與中繼距離。
+        /// </summary>
+        public static bool InRange(Faction faction, Vector3 pos, AerocraftExtension ext, WorldObject_Aerocraft self, out float distance, out float range, out WorldObject_Aerocraft relay)
+        {
+            relay = null;
+            if (StationInRange(faction, pos, ext, out distance, out range)) { return true; }
+            WorldComponent_Aerocraft world = WorldComponent_Aerocraft.Current;
+            if (world == null) { return false; }
+            float jam = EWEnvironment.DetectionFactor(EWEnvironment.JamAt(pos, faction));
+            foreach (WorldObject_Aerocraft r in world.Airborne)
+            {
+                if (r == self || r.Faction != faction || r.LinkLost) { continue; }
+                float relayRange = AerocraftHardpoints.RelayRange(r.Comp) * jam;
+                if (relayRange <= 0f) { continue; }
+                Vector3 at = r.PositionAt(0);
+                if (!StationInRange(faction, at, r.Ext, out _, out _)) { continue; }
+                float d = MissileWorldUtility.SurfaceTilesBetween(at, pos);
+                if (d > relayRange || (relay != null && d >= distance)) { continue; }
+                relay = r;
+                distance = d;
+                range = relayRange;
+            }
+            return relay != null;
+        }
+
+        private static bool StationInRange(Faction faction, Vector3 pos, AerocraftExtension ext, out float distance, out float range)
         {
             distance = float.MaxValue;
             range = 0f;
@@ -189,7 +220,12 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.Link.Behavior".Translate(("FFF.Aerocraft.Link.Behavior." + state.linkLoss).Translate()),
                 defaultDesc = "FFF.Aerocraft.Link.BehaviorDesc".Translate(),
-                icon = TexCommand.Attack,
+                icon = state.linkLoss switch
+                {
+                    AerocraftLinkLossBehavior.ReturnHome => AerocraftTex.BlockedHeadBack,
+                    AerocraftLinkLossBehavior.SelfDestruct => AerocraftTex.BlockedSelfCrush,
+                    _ => AerocraftTex.BlockedCircle,
+                },
                 action = () =>
                 {
                     int n = System.Enum.GetValues(typeof(AerocraftLinkLossBehavior)).Length;
@@ -206,6 +242,13 @@ namespace Fortified
             {
                 int r = Mathf.FloorToInt(s.EffectiveRange(factor));
                 if (r > 0 && s.Tile.Valid) { GenDraw.DrawWorldRadiusRing(s.Tile, r); }
+            }
+            WorldComponent_Aerocraft world = WorldComponent_Aerocraft.Current;
+            if (world == null) { return; }
+            foreach (WorldObject_Aerocraft a in world.Airborne)
+            {
+                int r = Mathf.FloorToInt(AerocraftHardpoints.RelayRange(a.Comp));
+                if (r > 0 && a.Faction == faction && !a.LinkLost && a.Tile.Valid) { GenDraw.DrawWorldRadiusRing(a.Tile, r); }
             }
         }
     }

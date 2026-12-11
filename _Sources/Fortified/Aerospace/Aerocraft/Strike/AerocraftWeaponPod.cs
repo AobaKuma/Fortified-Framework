@@ -10,14 +10,24 @@ namespace Fortified
     /// </summary>
     public class AerocraftWeaponPodDef : Def
     {
+        /// <summary>掃射的彈；null = 不是武器（例如中繼莢艙）。</summary>
         public ThingDef projectileDef;
+        /// <summary>中繼莢艙：在空中、直接連上控制站的機體，把資料鏈延伸到身邊這個距離（世界格）內的其他機體。0 = 不是中繼。</summary>
+        public float relayRangeTiles;
+
+        public bool IsWeapon => projectileDef != null;
+        public bool IsRelay => relayRangeTiles > 0f;
         /// <summary>飛越物（<see cref="FlyByThing"/>）；null = 用機體的 <see cref="AerocraftExtension.passFlyBy"/>。</summary>
         public ThingDef flyByThingDef;
         /// <summary>裝滿時可以掃射幾趟。</summary>
         public int passes = 3;
-        /// <summary>整補用的彈藥物品與每趟用量（P7 整補才扣）。</summary>
+        /// <summary>砲莢本身的物品：有指定時要有這個物品才裝得上，拆下時還原；null = 不需要物品。</summary>
+        public ThingDef itemDef;
+        /// <summary>彈藥物品與每趟用量：有指定時裝上後是空的，由殖民者補彈；null = 出擊時自動補滿。</summary>
         public ThingDef ammoDef;
-        public int ammoPerPass;
+        public int ammoPerPass = 1;
+
+        public bool NeedsAmmo => ammoDef != null && ammoPerPass > 0;
 
         public float spreadRadius = 5f;
         public float intendedTargetChance = 0.25f;
@@ -47,9 +57,10 @@ namespace Fortified
         public override IEnumerable<string> ConfigErrors()
         {
             foreach (string e in base.ConfigErrors()) { yield return e; }
-            if (projectileDef == null) { yield return "projectileDef is null"; }
-            if (passes <= 0) { yield return "passes must be positive"; }
+            if (projectileDef == null && !IsRelay) { yield return "projectileDef is null (and the pod is not a relay)"; }
+            if (IsWeapon && passes <= 0) { yield return "passes must be positive"; }
             if (projOffsets.NullOrEmpty()) { yield return "projOffsets needs at least one entry"; }
+            if (itemDef != null && itemDef.category != ThingCategory.Item) { yield return "itemDef must be an item"; }
         }
     }
 

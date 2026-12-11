@@ -71,18 +71,24 @@ namespace Fortified
         {
             if (!Active) { return "FFF.BVR.DeviceInactive".Translate(); }
             MapComponent_StrikePlanner planner = Planner;
-            if (planner == null || !planner.launchers.Any(l => l.parent.Faction == Side && l.StrikeRounds.Any()))
+            List<IStrikeLaunchSource> sources = StrikeLaunchSources.OnMap(parent.Map, Side).ToList();
+            bool sorties = CanPlanSorties;
+            if (planner == null || (!sources.Any(s => s.StrikeRounds.Any()) && !sorties))
             {
                 return "FFF.Strike.NoStrikeRounds".Translate();
             }
-            if (StrikeCapacity <= 0 && !planner.launchers.Where(l => l.parent.Faction == Side)
-                .SelectMany(l => l.StrikeRounds.Select(r => l.BuildFiringConfig(r)))
-                .Any(config => config != null && config.StrikeChannelCost == 0))
+            if (StrikeCapacity <= 0 && !sorties && !sources
+                .SelectMany(s => s.StrikeRounds.Select(r => s.MapChannelCost(s.BuildFiringConfig(r))))
+                .Any(cost => cost == 0))
             {
                 return "FFF.Strike.NoFireControl".Translate();
             }
             return null;
         }
+
+        /// <summary>本圖有在線的 UAV 控制站，也有停放、可以編組出擊的 UAV（§5.12.3）。</summary>
+        public bool CanPlanSorties => AerocraftLink.Applies(Side) && AerocraftLink.OnlineStations(Side).Any(s => s.parent.Map == parent.Map)
+            && SortiePlanning.ParkedAirframes(parent.Map).Count > 0;
 
         private static MapParent TargetParentAt(GlobalTargetInfo t)
         {
@@ -112,7 +118,7 @@ namespace Fortified
             {
                 if (!CanTargetTile(t)) { return false; }
                 CountReach(t.Tile, out int reachable, out _);
-                if (reachable == 0)
+                if (reachable == 0 && !CanPlanSorties)
                 {
                     Messages.Message("FFF.Strike.NoRoundReaches".Translate(), MessageTypeDefOf.RejectInput, false);
                     return false;
@@ -161,6 +167,11 @@ namespace Fortified
         /// <summary>草稿能否確認；可以時回傳 null。</summary>
         public string ValidateDraft(StrikeMission draft)
         {
+            foreach (StrikeSortie s in draft.sorties)
+            {
+                string bad = StrikeSorties.Validate(s, parent.Map);
+                if (bad != null) { return "FFF.Aerocraft.Plan.SortieInvalid".Translate(s.Label, bad); }
+            }
             int cap = StrikeCapacity;
             int rounds = draft.RoundCount;
             if (rounds == 0) { return "FFF.Strike.NoRoundsAssigned".Translate(); }
@@ -193,13 +204,35 @@ namespace Fortified
 
             draft.waves.RemoveAll(w => w.slots.Count == 0);
             draft.id = planner.NewMissionId();
-            PlanetTile from = parent.Map.Tile;
+            // 編組的預定彈要經編組才算在機體上：檢查期間把這份草稿當成目前的草稿
+            StrikeMission previousDraft = StrikeSorties.draft;
+            StrikeSorties.draft = draft;
+            try
+            {
+                if (!CommitSlots(draft, planner, out reason)) { return false; }
+                if (!StrikeSorties.Commit(draft, planner, out reason))
+                {
+                    planner.ReleaseAll(draft.id);
+                    return false;
+                }
+            }
+            finally
+            {
+                StrikeSorties.draft = previousDraft == draft ? null : previousDraft;
+            }
+            CommitMission(draft);
+            return true;
+        }
+
+        private bool CommitSlots(StrikeMission draft, MapComponent_StrikePlanner planner, out string reason)
+        {
+            reason = null;
             foreach (StrikeSlot slot in draft.AllSlots)
             {
-                CompMissileLauncher_WorldTargeting launcher = slot.LauncherComp;
+                IStrikeLaunchSource launcher = slot.Source;
                 MissileConfig config = launcher?.BuildFiringConfig(slot.round);
                 if (launcher == null || !launcher.OwnsRound(slot.round)
-                    || !MissileWorldUtility.CanEngage(config, from, draft.CurrentTargetTile, 0f, out _))
+                    || !launcher.CanEngage(config, draft.CurrentTargetTile, out _))
                 {
                     reason = "FFF.Strike.RoundUnavailable".Translate();
                 }
@@ -214,9 +247,14 @@ namespace Fortified
                 }
                 slot.configHash = StrikeRoundUtility.ConfigHash(config);
                 slot.state = StrikeSlotState.Pending;
-                slot.solved = false;
+                // 機載解算：飛行器自己算，不排進指揮台的彈道計算
+                slot.solved = launcher.OnboardSolution;
             }
+            return true;
+        }
 
+        private void CommitMission(StrikeMission draft)
+        {
             int now = Find.TickManager.TicksGame;
             mission = draft;
             mission.state = StrikeMissionState.AwaitingComputation;
@@ -240,7 +278,8 @@ namespace Fortified
                     parent, MessageTypeDefOf.TaskCompletion, false);
                 if (Props.autoComputeTicks <= 0) { FinishComputation(); }
             }
-            return true;
+            // 全部機載解算（只有飛行器的彈）：不必等指揮台計算
+            if (mission.state == StrikeMissionState.AwaitingComputation && !mission.UnsolvedOpen.Any()) { FinishComputation(); }
         }
 
         /// <summary>自動版到時、或開發者模式：全部彈道解完成。</summary>
@@ -329,6 +368,7 @@ namespace Fortified
                 return;
             }
             CheckTargetMoved(now);
+            if (mission.sorties.Count > 0) { StrikeSorties.Tick(this, mission, Planner); }
             // 自動版：確認或調整波次後有未解的導彈就倒數（斷電時暫停）
             if (!Props.requiresComputation && mission.IsActive && mission.UnsolvedOpen.Any())
             {
@@ -353,7 +393,8 @@ namespace Fortified
             if (threshold <= 0f || !current.Valid || current == mission.solutionTile) { return; }
             float moved = MissileWorldUtility.RangeDistance(mission.solutionTile, current);
             if (moved < threshold) { return; }
-            List<StrikeSlot> stale = mission.AllSlots.Where(s => s.state == StrikeSlotState.Pending && s.solved).ToList();
+            List<StrikeSlot> stale = mission.AllSlots.Where(s => s.state == StrikeSlotState.Pending && s.solved
+                && s.Source?.OnboardSolution != true).ToList();
             mission.solutionTile = current;
             if (stale.Count == 0) { return; }
             foreach (StrikeSlot slot in stale) { slot.solved = false; }
@@ -392,7 +433,6 @@ namespace Fortified
         public List<StrikePlanWave> PlanTimeline(StrikeMission m, List<StrikeWave> waves)
         {
             int now = Find.TickManager.TicksGame;
-            PlanetTile from = parent.Map.Tile;
             PlanetTile to = m.CurrentTargetTile;
             var input = new List<List<StrikePlanSlot>>();
             foreach (StrikeWave wave in waves)
@@ -401,7 +441,7 @@ namespace Fortified
                 foreach (StrikeSlot slot in wave.slots)
                 {
                     if (slot.state == StrikeSlotState.Skipped) { continue; }
-                    CompMissileLauncher_WorldTargeting launcher = slot.LauncherComp;
+                    IStrikeLaunchSource launcher = slot.Source;
                     if (slot.state == StrikeSlotState.Launched)
                     {
                         // 離場 skyfaller 還在地圖上時航跡尚未開始移動：抵達要從它離開地圖的時刻起算
@@ -413,7 +453,7 @@ namespace Fortified
                     // 升空後離場 skyfaller 飛出地圖才出現世界航跡，所以飛行時間要加上離場時間
                     MissileConfig slotConfig = launcher?.BuildFiringConfig(slot.round);
                     int flight = launcher != null
-                        ? launcher.AimTicks + launcher.DepartureTicksFor(slotConfig, to) + StrikeRoundUtility.FlightTicks(slotConfig, from, to) : 0;
+                        ? launcher.AimTicks + launcher.DepartureTicksFor(slotConfig, to) + StrikeRoundUtility.FlightTicks(slotConfig, launcher.OriginTile, to) : 0;
                     if (slot.state == StrikeSlotState.Queued)
                     {
                         list.Add(new StrikePlanSlot { launched = true, arrivalTick = now + 1 + flight });
@@ -423,7 +463,7 @@ namespace Fortified
                     {
                         launcher = slot.launcher,
                         flightTicks = flight,
-                        channelCost = slotConfig?.StrikeChannelCost ?? 1,
+                        channelCost = launcher?.MapChannelCost(slotConfig) ?? 1,
                         salvoInterval = launcher?.SalvoIntervalTicks ?? 0,
                         launchCooldown = launcher?.CooldownTicksAfterLaunch ?? 0,
                         readyTick = now + (launcher?.CooldownTicksRemaining(now) ?? 0),
@@ -488,7 +528,6 @@ namespace Fortified
             if (reason != null) { return false; }
 
             int now = Find.TickManager.TicksGame;
-            PlanetTile from = parent.Map.Tile;
             var previous = new Dictionary<Thing, StrikeSlot>();
             foreach (StrikeSlot slot in mission.AllSlots.Where(s => s.state == StrikeSlotState.Pending && s.round != null)) { previous[slot.round] = slot; }
             var kept = new HashSet<Thing>();
@@ -506,10 +545,10 @@ namespace Fortified
                     kept.Add(slot.round);
                     continue;
                 }
-                CompMissileLauncher_WorldTargeting launcher = slot.LauncherComp;
+                IStrikeLaunchSource launcher = slot.Source;
                 MissileConfig config = launcher?.BuildFiringConfig(slot.round);
                 if (launcher == null || !launcher.OwnsRound(slot.round)
-                    || !MissileWorldUtility.CanEngage(config, from, mission.CurrentTargetTile, 0f, out _))
+                    || !launcher.CanEngage(config, mission.CurrentTargetTile, out _))
                 {
                     reason = "FFF.Strike.RoundUnavailable".Translate();
                 }
@@ -523,7 +562,7 @@ namespace Fortified
                     return false;
                 }
                 slot.configHash = StrikeRoundUtility.ConfigHash(config);
-                slot.solved = false;
+                slot.solved = launcher.OnboardSolution;
                 added.Add(slot.round);
             }
             foreach (KeyValuePair<Thing, StrikeSlot> kv in previous)
@@ -550,7 +589,7 @@ namespace Fortified
         // ==================================================================
 
         /// <summary>發射前的永久性問題（彈藥不在、改裝過、超出射程）：這枚會被略過。沒有時回傳 null。</summary>
-        private string PermanentProblem(StrikeSlot slot, CompMissileLauncher_WorldTargeting launcher)
+        private string PermanentProblem(StrikeSlot slot, IStrikeLaunchSource launcher)
         {
             if (launcher == null || slot.round == null || !launcher.OwnsRound(slot.round))
             {
@@ -558,8 +597,7 @@ namespace Fortified
             }
             MissileConfig config = launcher.BuildFiringConfig(slot.round);
             if (StrikeRoundUtility.ConfigHash(config) != slot.configHash) { return "FFF.Strike.Skip.Refitted".Translate(); }
-            return MissileWorldUtility.CanEngage(config, parent.Map.Tile, mission.CurrentTargetTile, 0f, out string reason)
-                ? null : reason;
+            return launcher.CanEngage(config, mission.CurrentTargetTile, out string reason) ? null : reason;
         }
 
         private struct WaveCheck
@@ -579,7 +617,7 @@ namespace Fortified
             foreach (IGrouping<ThingWithComps, StrikeSlot> group in wave.slots.Where(s => s.state == StrikeSlotState.Pending)
                 .GroupBy(s => s.launcher))
             {
-                CompMissileLauncher_WorldTargeting launcher = group.Key?.GetComp<CompMissileLauncher_WorldTargeting>();
+                IStrikeLaunchSource launcher = StrikeLaunchSources.For(group.Key);
                 bool platformReady = launcher != null && launcher.Active && !launcher.OnCooldown(now);
                 bool counted = false;
                 foreach (StrikeSlot slot in group)
@@ -647,7 +685,7 @@ namespace Fortified
             foreach (IGrouping<ThingWithComps, StrikeSlot> group in wave.slots.Where(s => s.state == StrikeSlotState.Pending)
                 .GroupBy(s => s.launcher).ToList())
             {
-                CompMissileLauncher_WorldTargeting launcher = group.Key?.GetComp<CompMissileLauncher_WorldTargeting>();
+                IStrikeLaunchSource launcher = StrikeLaunchSources.For(group.Key);
                 int salvo = 0;
                 foreach (StrikeSlot slot in group)
                 {
@@ -716,9 +754,8 @@ namespace Fortified
             if (slot.state != StrikeSlotState.Queued) { return; }
 
             int now = Find.TickManager.TicksGame;
-            CompMissileLauncher_WorldTargeting launcher = slot.LauncherComp;
-            if (launcher != null && launcher.OwnsRound(slot.round)
-                && (!launcher.Active || (!launch.salvoContinuation && launcher.OnCooldown(now))))
+            IStrikeLaunchSource launcher = slot.Source;
+            if (launcher != null && launcher.OwnsRound(slot.round) && launcher.QueuedLaunchBlocked(now, launch.salvoContinuation))
             {
                 // 暫時性問題（排隊期間斷電、被單發搶先進入冷卻）：留在本波等待補射
                 slot.state = StrikeSlotState.Pending;
@@ -728,7 +765,7 @@ namespace Fortified
             }
             string reason = null;
             WorldObject_OutgoingMissile track = launcher != null
-                ? launcher.TryLaunchQueuedRound(mission.Target, slot.round, launch.salvoContinuation, out reason)
+                ? launcher.TryLaunch(mission.Target, slot.round, launch.salvoContinuation, out reason)
                 : null;
             if (track != null)
             {
@@ -738,9 +775,10 @@ namespace Fortified
                 slot.launchTick = now;
                 track.strikeMissionId = mission.id;
                 track.strikeWave = launch.wave;
-                planner.AddGuidanceHold(Side, now + AirDefenseTuningDef.Current.strikeGuidanceTicks, launch.channelCost);
-                WorldComponent_StrikeReports.Current?.RecordLaunch(mission.id, launch.wave, mission.TargetLabel,
-                    parent.Map?.Parent?.LabelCap ?? parent.LabelShort, mission.Label);
+                if (launch.channelCost > 0) { planner.AddGuidanceHold(Side, now + AirDefenseTuningDef.Current.strikeGuidanceTicks, launch.channelCost); }
+                // 發射者：地面發射架記基地名稱，飛行器記機體名稱
+                string launchedBy = launcher is CompMissileLauncher_WorldTargeting ? parent.Map?.Parent?.LabelCap ?? parent.LabelShort : launcher.Label;
+                WorldComponent_StrikeReports.Current?.RecordLaunch(mission.id, launch.wave, mission.TargetLabel, launchedBy, mission.Label);
             }
             else
             {
@@ -758,6 +796,7 @@ namespace Fortified
             int launched = mission.AllSlots.Count(s => s.state == StrikeSlotState.Launched);
             int skipped = mission.AllSlots.Count(s => s.state == StrikeSlotState.Skipped);
             mission.state = StrikeMissionState.Completed;
+            StrikeSorties.EndAll(mission, Planner);
             Planner?.ReleaseAll(mission.id);
             WorldComponent_StrikeReports.Current?.Close(mission.id);
             Messages.Message("FFF.Strike.Msg.Completed".Translate(mission.Label, launched, skipped), parent,
@@ -771,6 +810,7 @@ namespace Fortified
             if (mission == null) { return; }
             MapComponent_StrikePlanner planner = Planner;
             planner?.DropQueued(mission.id);
+            StrikeSorties.EndAll(mission, planner);
             planner?.ReleaseAll(mission.id);
             WorldComponent_StrikeReports.Current?.Close(mission.id);
             mission.state = StrikeMissionState.Cancelled;
@@ -798,6 +838,7 @@ namespace Fortified
                 {
                     planner.TryReserve(slot.round, mission.id);
                 }
+                StrikeSorties.Rereserve(mission, planner);
             }
         }
 
@@ -809,6 +850,7 @@ namespace Fortified
             if (mission != null && mode != DestroyMode.WillReplace && !parent.BeingTransportedOnGravship)
             {
                 planner?.DropQueued(mission.id);
+                StrikeSorties.EndAll(mission, planner);
                 planner?.ReleaseAll(mission.id);
                 WorldComponent_StrikeReports.Current?.Close(mission.id);
                 Messages.Message("FFF.Strike.Msg.ConsoleLost".Translate(mission.Label), MessageTypeDefOf.NegativeEvent, false);
@@ -853,6 +895,7 @@ namespace Fortified
                 sb.AppendLine();
                 sb.Append("FFF.Strike.Inspect.Mission".Translate(mission.Label, mission.TargetLabel, StateLabel,
                     mission.AllSlots.Count(s => s.state == StrikeSlotState.Launched), mission.RoundCount));
+                foreach (StrikeSortie s in mission.sorties.Where(x => x.Live)) { sb.AppendLine().Append(StrikeSorties.StatusLine(s)); }
             }
             return sb.ToString();
         }
@@ -875,6 +918,21 @@ namespace Fortified
                 if (reason != null) { plan.Disable(reason); }
                 yield return plan;
                 yield break;
+            }
+
+            // 手動起飛的出擊編組：整備好了就能按
+            foreach (StrikeSortie s in mission.sorties.Where(x => x.Live && x.timing == SortieLaunchTiming.Manual && !x.launchOrdered && x.BeforeLaunch))
+            {
+                StrikeSortie sortie = s;
+                var go = new Command_Action
+                {
+                    defaultLabel = "FFF.Aerocraft.Plan.LaunchNow".Translate(sortie.Label),
+                    defaultDesc = "FFF.Aerocraft.Plan.LaunchNowDesc".Translate(),
+                    icon = AerocraftTex.TakeOff,
+                    action = () => sortie.launchOrdered = true,
+                };
+                if (sortie.stage != SortieStage.ReadyToLaunch) { go.Disable(StrikeSorties.StatusLine(sortie)); }
+                yield return go;
             }
 
             yield return new Command_Action

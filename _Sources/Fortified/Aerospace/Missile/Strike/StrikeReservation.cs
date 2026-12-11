@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Verse;
 
 namespace Fortified
@@ -31,6 +32,25 @@ namespace Fortified
         public static bool IsReserved(Thing round)
         {
             return PlannerFor(round)?.IsReserved(round) ?? false;
+        }
+
+        /// <summary>查指定地圖的保留（彈不在地圖上時用，例如飛行器掛點上的彈）。</summary>
+        public static bool IsReserved(Thing round, Map map)
+        {
+            return map?.GetComponent<MapComponent_StrikePlanner>()?.IsReserved(round) ?? false;
+        }
+
+        /// <summary>任何一張地圖的打擊任務保留了它（飛行器掛點上的彈：發射它的指揮台可能在任何一張地圖）。</summary>
+        public static bool IsReservedAnywhere(Thing round)
+        {
+            if (round == null) { return false; }
+            if (round.MapHeld != null) { return IsReserved(round); }
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                if (IsReserved(round, maps[i])) { return true; }
+            }
+            return false;
         }
 
         /// <summary>保留擁有者；未保留時回傳 -1。</summary>

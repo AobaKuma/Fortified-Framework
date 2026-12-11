@@ -24,6 +24,9 @@ namespace Fortified
             if (ext == null) { yield return "CompAerocraft needs an AerocraftExtension on the same def"; }
             else if (ext.kind == AerocraftKind.Launched && parentDef.category != ThingCategory.Item) { yield return "Launched aerocraft must be an item"; }
             else if (ext.kind != AerocraftKind.Launched && parentDef.category != ThingCategory.Building) { yield return "Runway/Vtol aerocraft must be a building"; }
+            else if (ext.kind == AerocraftKind.Vtol && ext.vtol == null) { yield return "Vtol aerocraft needs a vtol spec in its AerocraftExtension"; }
+            CompProperties_Refuelable refuel = parentDef.GetCompProperties<CompProperties_Refuelable>();
+            if (ext != null && refuel != null && !Mathf.Approximately(refuel.fuelCapacity, ext.fuelCapacity)) { yield return $"CompRefuelable fuelCapacity ({refuel.fuelCapacity}) is the aerocraft tank and must match AerocraftExtension.fuelCapacity ({ext.fuelCapacity})"; }
         }
     }
 
@@ -31,10 +34,13 @@ namespace Fortified
     /// 機體的資料（名稱、油量、掛點、出擊次數、磨損、母基地）。資料跟著機體走：地圖上、發射架裡、世界物件裡都是同一份。
     /// 掛載物保管在這個元件的容器裡（<see cref="IThingHolder"/>），掛點只記參照。
     /// </summary>
-    public class CompAerocraft : ThingComp, IThingHolder
+    public partial class CompAerocraft : ThingComp, IThingHolder
     {
         private AerocraftState state;
         private ThingOwner<Thing> stores;
+        private CompRefuelable fuelCompInt;
+        private bool fuelCompChecked;
+        private AerocraftRefuelableTank refuelTank;
 
         public CompProperties_Aerocraft Props => (CompProperties_Aerocraft)props;
         public AerocraftExtension Ext => AerocraftExtension.Of(parent.def);
@@ -49,6 +55,27 @@ namespace Fortified
         }
 
         public ThingOwner Stores => stores ??= new ThingOwner<Thing>(this);
+
+        /// <summary>機體上的原版燃料元件；有的話它就是油箱。</summary>
+        public CompRefuelable FuelComp
+        {
+            get
+            {
+                if (!fuelCompChecked) { fuelCompInt = parent.GetComp<CompRefuelable>(); fuelCompChecked = true; }
+                return fuelCompInt;
+            }
+        }
+
+        /// <summary>機體油箱：有 <see cref="FuelComp"/> 時直接用它（殖民者照原版加油），否則用 <see cref="AerocraftState.tank"/>。</summary>
+        public IAerocraftFuelTank Tank => FuelComp is CompRefuelable r ? (refuelTank ??= new AerocraftRefuelableTank(r)) : (IAerocraftFuelTank)State.tank;
+
+        /// <summary>把油量設成指定值（夾在 0 到容量之間）。</summary>
+        public void SetFuel(float amount)
+        {
+            IAerocraftFuelTank tank = Tank;
+            tank.Consume(tank.Fuel);
+            tank.Refuel(amount);
+        }
 
         public string AerocraftName => State.name.NullOrEmpty() ? parent.LabelCap.ToString() : State.name;
 
@@ -66,6 +93,7 @@ namespace Fortified
         {
             base.PostPostMake();
             state ??= NewState();
+            if (FuelComp != null && Props.startFueled) { Tank.Refuel(Tank.Capacity); }
         }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -93,9 +121,15 @@ namespace Fortified
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 state ??= NewState();
+                // 舊存檔：油存在機體資料裡，現在改由燃料元件保管，搬過去。
+                if (FuelComp != null && state.tank.fuel > 0f)
+                {
+                    Tank.Refuel(state.tank.fuel);
+                    state.tank.fuel = 0f;
+                }
                 // 機體 Def 改了油箱容量時跟著調整。
                 AerocraftExtension ext = Ext;
-                if (ext != null && !Mathf.Approximately(state.tank.capacity, ext.fuelCapacity))
+                if (FuelComp == null && ext != null && !Mathf.Approximately(state.tank.capacity, ext.fuelCapacity))
                 {
                     state.tank.capacity = ext.fuelCapacity;
                     state.tank.fuel = Mathf.Min(state.tank.fuel, ext.fuelCapacity);
@@ -107,66 +141,11 @@ namespace Fortified
         {
             AerocraftState s = State;
             StringBuilder sb = new StringBuilder();
-            sb.Append("FFF.Aerocraft.Fuel".Translate(s.tank.fuel.ToString("0.#"), s.tank.capacity.ToString("0.#")));
+            // 有燃料元件時油量由它自己顯示。
+            if (FuelComp == null) { sb.Append("FFF.Aerocraft.Fuel".Translate(Tank.Fuel.ToString("0.#"), Tank.Capacity.ToString("0.#"))); }
             int hardpoints = Ext?.HardpointCount ?? 0;
-            if (hardpoints > 0) { sb.AppendLine().Append("FFF.Aerocraft.Hardpoints".Translate(s.hardpoints.Count(h => h.store != null), hardpoints)); }
+            if (hardpoints > 0) { if (sb.Length > 0) { sb.AppendLine(); } sb.Append("FFF.Aerocraft.Hardpoints".Translate(s.hardpoints.Count(h => h.store != null), hardpoints)); }
             return sb.ToString();
-        }
-    }
-
-    /// <summary>機體資料（唯讀）。</summary>
-    public class ITab_Aerocraft : ITab
-    {
-        private static readonly Vector2 WinSize = new Vector2(420f, 360f);
-
-        public ITab_Aerocraft()
-        {
-            size = WinSize;
-            labelKey = "FFF.Aerocraft.Tab";
-        }
-
-        private CompAerocraft Comp => SelThing?.TryGetComp<CompAerocraft>();
-
-        public override bool IsVisible => Comp != null;
-
-        protected override void FillTab()
-        {
-            CompAerocraft comp = Comp;
-            if (comp == null) { return; }
-            AerocraftState s = comp.State;
-            AerocraftExtension ext = comp.Ext;
-            Rect rect = new Rect(0f, 0f, WinSize.x, WinSize.y).ContractedBy(12f);
-            Listing_Standard list = new Listing_Standard();
-            list.Begin(rect);
-            Text.Font = GameFont.Medium;
-            list.Label(comp.AerocraftName);
-            Text.Font = GameFont.Small;
-            list.GapLine();
-            if (ext != null)
-            {
-                list.Label("FFF.Aerocraft.Kind".Translate(("FFF.Aerocraft.Kind." + ext.kind).Translate()));
-                list.Label("FFF.Aerocraft.Speed".Translate(ext.worldTicksPerTile.ToString("0")));
-                list.Label("FFF.Aerocraft.Altitude".Translate(ext.altitude.ToString("0")));
-            }
-            list.Label("FFF.Aerocraft.Fuel".Translate(s.tank.fuel.ToString("0.#"), s.tank.capacity.ToString("0.#")));
-            if (ext != null && ext.fuelPerTile > 0f)
-            {
-                float usable = Mathf.Max(0f, s.tank.fuel - s.tank.capacity * ext.fuelReserveFactor);
-                list.Label("FFF.Aerocraft.Range".Translate((usable / ext.fuelPerTile).ToString("0.#")));
-            }
-            list.Label("FFF.Aerocraft.Hitpoints".Translate(comp.parent.HitPoints, comp.parent.MaxHitPoints));
-            list.Label("FFF.Aerocraft.Sorties".Translate(s.sorties));
-            list.Label("FFF.Aerocraft.Wear".Translate(s.wear.ToStringPercent()));
-            list.Label("FFF.Aerocraft.Home".Translate(s.home?.LabelCap ?? (TaggedString)"FFF.Aerocraft.None".Translate()));
-            list.GapLine();
-            int slots = ext?.HardpointCount ?? 0;
-            list.Label("FFF.Aerocraft.Hardpoints".Translate(s.hardpoints.Count(h => h.store != null), slots));
-            for (int i = 0; i < slots; i++)
-            {
-                AerocraftHardpoint h = s.hardpoints.Find(x => x.slot == i);
-                list.Label("  " + (i + 1) + ". " + (h?.store?.LabelCap ?? "FFF.Aerocraft.Empty".Translate()));
-            }
-            list.End();
         }
     }
 }

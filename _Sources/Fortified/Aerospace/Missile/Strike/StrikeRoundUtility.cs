@@ -24,6 +24,9 @@ namespace Fortified
     /// <summary>規劃視窗的一枚候選導彈（不存檔）。</summary>
     public class StrikeCandidate
     {
+        /// <summary>發射源（發射架或在空的飛行器）。</summary>
+        public IStrikeLaunchSource source;
+        /// <summary>地面發射架；飛行器候選時為 null。</summary>
         public CompMissileLauncher_WorldTargeting launcher;
         public Thing round;
         public MissileConfig config;
@@ -115,55 +118,56 @@ namespace Fortified
             var result = new List<StrikeCandidate>();
             MapComponent_StrikePlanner planner = map?.GetComponent<MapComponent_StrikePlanner>();
             if (planner == null) { return result; }
-            PlanetTile from = map.Tile;
             int now = Find.TickManager.TicksGame;
-            foreach (CompMissileLauncher_WorldTargeting launcher in planner.launchers
-                .Where(l => l.parent.Faction == Faction.OfPlayer).OrderBy(l => l.parent.thingIDNumber))
+            foreach (IStrikeLaunchSource source in StrikeLaunchSources.OnMap(map, Faction.OfPlayer))
             {
-                foreach (Thing round in launcher.StrikeRounds)
+                foreach (Thing round in source.StrikeRounds)
                 {
                     int holder = planner.OwnerOf(round);
-                    if (holder >= 0 && holder != owner)
+                    // 飛行器上的彈不在任何地圖上：別張地圖的指揮台也可能保留它
+                    if ((holder >= 0 && holder != owner) || (holder < 0 && round.MapHeld == null && StrikeReservation.IsReservedAnywhere(round)))
                     {
                         reservedElsewhere++;
                         continue;
                     }
-                    result.Add(Make(launcher, round, from, target, now));
+                    result.Add(Make(source, round, target, now));
                 }
             }
             return result;
         }
 
-        public static StrikeCandidate Make(CompMissileLauncher_WorldTargeting launcher, Thing round, PlanetTile from, PlanetTile target, int now)
+        public static StrikeCandidate Make(IStrikeLaunchSource source, Thing round, PlanetTile target, int now)
         {
-            MissileConfig config = launcher.BuildFiringConfig(round);
+            MissileConfig config = source.BuildFiringConfig(round);
+            PlanetTile from = source.OriginTile;
             var c = new StrikeCandidate
             {
-                launcher = launcher,
+                source = source,
+                launcher = source as CompMissileLauncher_WorldTargeting,
                 round = round,
                 config = config,
                 distance = MissileWorldUtility.RangeDistance(from, target),
                 // 人工瞄準的發射架：下令到升空之間多一段瞄準時間
-                flightTicks = launcher.AimTicks + launcher.DepartureTicksFor(config, target) + FlightTicks(config, from, target),
+                flightTicks = source.AimTicks + source.DepartureTicksFor(config, target) + FlightTicks(config, from, target),
                 groupKey = GroupKey(config, round),
                 groupLabel = GroupLabel(config, round),
                 value = RoundValue(round, config),
             };
-            if (!MissileWorldUtility.CanEngage(config, from, target, 0f, out string reason))
+            if (!source.CanEngage(config, target, out string reason))
             {
                 c.issue = !MissileWorldUtility.SameLayer(from, target) && (config == null || !config.HasTerminalGuidance)
                     ? StrikeRoundIssue.CrossLayerNoGuidance : StrikeRoundIssue.OutOfRange;
                 c.issueText = reason;
             }
-            else if (!launcher.Active)
+            else if (!source.Active)
             {
                 c.issue = StrikeRoundIssue.Inactive;
                 c.issueText = "FFF.BVR.DeviceInactive".Translate();
             }
-            else if (launcher.OnCooldown(now))
+            else if (source.OnCooldown(now))
             {
                 c.issue = StrikeRoundIssue.Cooldown;
-                c.issueText = "FFF.MissileLauncher.LaunchCooldown".Translate(launcher.CooldownTicksRemaining(now).ToStringTicksToPeriod());
+                c.issueText = "FFF.MissileLauncher.LaunchCooldown".Translate(source.CooldownTicksRemaining(now).ToStringTicksToPeriod());
             }
             return c;
         }
@@ -222,7 +226,11 @@ namespace Fortified
         }
 
         /// <summary>Channels required by the currently loaded firing configuration.</summary>
-        public static int ChannelCost(StrikeSlot slot) => slot.LauncherComp?.BuildFiringConfig(slot.round)?.StrikeChannelCost ?? 1;
+        public static int ChannelCost(StrikeSlot slot)
+        {
+            IStrikeLaunchSource source = slot.Source;
+            return source == null ? 1 : source.MapChannelCost(source.BuildFiringConfig(slot.round));
+        }
 
         public static int PendingChannels(StrikeWave wave) => wave.slots
             .Where(s => s.state == StrikeSlotState.Pending).Sum(ChannelCost);

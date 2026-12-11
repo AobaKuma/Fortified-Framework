@@ -39,6 +39,12 @@ namespace Fortified
         int SpaceRemainingFor(ThingDef def);
     }
 
+    /// <summary>平台暫時不能裝彈（例如跑道頭上停著飛機）：<see cref="CompMissileRackStorage.Full"/> 視為已滿。</summary>
+    public interface IMissileRackLoadGate
+    {
+        bool LoadBlocked { get; }
+    }
+
     /// <summary>從任意 Thing 取得飛彈平台（建築自帶容器，或掛了 <see cref="CompMissileRackStorage"/> 的建築）。</summary>
     public static class MissileRackUtility
     {

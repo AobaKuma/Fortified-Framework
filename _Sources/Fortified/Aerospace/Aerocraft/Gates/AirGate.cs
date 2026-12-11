@@ -15,7 +15,7 @@ namespace Fortified
 
     /// <summary>
     /// 閘門的淨空範圍。水平閘門（跑道、彈射架）是從原點沿出發方位延伸的長條：前段 <see cref="length"/> 是地面滑跑／彈射段，
-    /// 套用全部阻擋規則；後段 <see cref="climbLength"/> 是爬升段，只有屋頂與高的東西會擋。垂直閘門（起降墊）是半徑 <see cref="radius"/> 的圓柱。
+    /// 套用全部阻擋規則；後段 <see cref="climbLength"/> 是爬升段，只有屋頂與高的東西會擋。垂直閘門（起降墊）是半徑 <see cref="radius"/> 的圓柱，只有屋頂、樹與高的東西會擋。
     /// </summary>
     public class GateCorridorSpec
     {
@@ -176,7 +176,8 @@ namespace Fortified
             if (outside.Count > 0) { return "FFF.Aerocraft.Gate.OutOfBounds".Translate(); }
             for (int i = 0; i < ground.Count; i++)
             {
-                if (BlocksGround(map, ground[i], ignore)) { blockers.Add(ground[i]); }
+                // 垂直閘門是柱狀淨空：只有屋頂、樹與高的東西會擋（地面上停著的飛機、低矮設施不算）。
+                if (spec.vertical ? BlocksClimb(map, ground[i], spec, ignore) : BlocksGround(map, ground[i], ignore)) { blockers.Add(ground[i]); }
                 if (pawns != null) { CollectPawns(map, ground[i], pawns); }
             }
             for (int i = 0; i < climb.Count; i++)

@@ -32,6 +32,16 @@ namespace Fortified
             }
         }
 
+        /// <summary>導引通道全滿時，最早空出一條還要多久；有空通道時為 0。</summary>
+        public int TicksUntilGuidanceFree
+        {
+            get
+            {
+                if (GuidanceChannelsUsed < GuidanceChannelsTotal || guidanceHolds.Count == 0) { return 0; }
+                return Mathf.Max(0, guidanceHolds.Min() - Find.TickManager.TicksGame);
+            }
+        }
+
         /// <summary>掛點飛彈的射程（地表格，已乘空射倍率）。</summary>
         public static float AirLaunchRange(MissileConfig config) => (config?.Range ?? 0) * Mathf.Max(0f, AerocraftTuningDef.Current.airLaunchRangeFactor);
 
@@ -67,7 +77,18 @@ namespace Fortified
                 return false;
             }
             if (parent != null && parent.Faction == Faction && parent.HasMap) { reason = "FFF.Aerocraft.Strike.OwnSite".Translate(); return false; }
-            MissileConfig config = MissileItemExtension.ConfigFor(store);
+            return InAirLaunchRange(MissileItemExtension.ConfigFor(store), target, out reason);
+        }
+
+        /// <summary>從飛行器目前所在格打不打得到（射程乘空射倍率、跨圖層導引）。</summary>
+        public bool InAirLaunchRange(MissileConfig config, PlanetTile target, out string reason) => InAirLaunchRange(config, Tile, target, out reason);
+
+        /// <summary>從 <paramref name="from"/> 空射打不打得到 <paramref name="target"/>（出擊編組用計畫的發射點）。</summary>
+        public static bool InAirLaunchRange(MissileConfig config, PlanetTile from, PlanetTile target, out string reason)
+        {
+            reason = null;
+            PlanetTile Tile = from;
+            if (config == null) { reason = "FFF.Aerocraft.Strike.NoMissile".Translate(); return false; }
             float factor = AerocraftTuningDef.Current.airLaunchRangeFactor;
             if (factor <= 1f) { return MissileWorldUtility.CanEngage(config, Tile, target, config.Range * Mathf.Max(0f, factor), out reason); }
             // 空射加成：射程超過彈體本身時只能用直線規則（彈體自己的交戰規則以彈體射程為準）。
@@ -85,7 +106,8 @@ namespace Fortified
         }
 
         /// <summary>發射掛點飛彈。成功時飛彈已離開掛點、世界航跡已加入世界。</summary>
-        public WorldObject_OutgoingMissile FireStore(Thing store, GlobalTargetInfo target, out string reason)
+        /// <param name="ownReport">單發時自己開一份戰果帳；打擊任務發射時為 false，由指揮台記到任務上。</param>
+        public WorldObject_OutgoingMissile FireStore(Thing store, GlobalTargetInfo target, out string reason, bool ownReport = true)
         {
             if (!CanFireAt(store, target.Tile, out reason)) { return null; }
             CompAerocraft comp = Comp;
@@ -102,7 +124,7 @@ namespace Fortified
             wo.BeginFromAir(PositionAt(0), Tile);
 
             WorldComponent_StrikeReports reports = WorldComponent_StrikeReports.Current;
-            if (reports != null && Faction == Faction.OfPlayer)
+            if (ownReport && reports != null && Faction == Faction.OfPlayer)
             {
                 wo.strikeMissionId = reports.NewMissionId();
                 wo.strikeWave = 0;
@@ -128,7 +150,7 @@ namespace Fortified
         private void OpenFireMenu()
         {
             List<IGrouping<string, AerocraftHardpoint>> groups = AerocraftHardpoints.Loaded(Comp)
-                .Where(h => MissileRoleExtension.CanStrike(h.store))
+                .Where(h => MissileRoleExtension.CanStrike(h.store) && !StrikeReservation.IsReservedAnywhere(h.store))
                 .GroupBy(h => AerocraftHardpoints.GroupKey(h.store)).ToList();
             if (groups.Count == 1) { BeginFireTargeting(groups[0].First().store); return; }
             List<FloatMenuOption> options = groups.Select(g =>
@@ -179,7 +201,8 @@ namespace Fortified
             CompAerocraft comp = Comp;
             int slots = comp?.Ext?.HardpointCount ?? 0;
             if (slots == 0) { yield break; }
-            List<AerocraftHardpoint> strike = AerocraftHardpoints.Loaded(comp).Where(h => MissileRoleExtension.CanStrike(h.store)).ToList();
+            List<AerocraftHardpoint> strike = AerocraftHardpoints.Loaded(comp)
+                .Where(h => MissileRoleExtension.CanStrike(h.store) && !StrikeReservation.IsReservedAnywhere(h.store)).ToList();
             Command_Action fire = new Command_Action
             {
                 defaultLabel = "FFF.Aerocraft.Strike.Fire".Translate(),
@@ -187,7 +210,9 @@ namespace Fortified
                 icon = CompLaunchable.LaunchCommandTex,
                 action = OpenFireMenu,
             };
-            string reason = strike.Count == 0 ? "FFF.Aerocraft.Strike.NoMissile".Translate().ToString() : null;
+            string reason = strike.Count > 0 ? null
+                : AerocraftHardpoints.Loaded(comp).Any(h => MissileRoleExtension.CanStrike(h.store)) ? "FFF.Aerocraft.Strike.Reserved".Translate().ToString()
+                : "FFF.Aerocraft.Strike.NoMissile".Translate().ToString();
             foreach (AerocraftHardpoint h in strike)
             {
                 if (CanFireStore(h.store, out string why)) { reason = null; break; }

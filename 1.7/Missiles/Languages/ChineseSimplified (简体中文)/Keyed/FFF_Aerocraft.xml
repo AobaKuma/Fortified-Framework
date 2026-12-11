@@ -2,20 +2,26 @@
 <LanguageData>
   <!-- 飞行器 -->
   <FFF.Aerocraft.Tab>机体</FFF.Aerocraft.Tab>
-  <FFF.Aerocraft.Kind>起降方式：{0}</FFF.Aerocraft.Kind>
   <FFF.Aerocraft.Kind.Launched>发射架弹射</FFF.Aerocraft.Kind.Launched>
   <FFF.Aerocraft.Kind.Runway>跑道起降</FFF.Aerocraft.Kind.Runway>
   <FFF.Aerocraft.Kind.Vtol>垂直起降</FFF.Aerocraft.Kind.Vtol>
-  <FFF.Aerocraft.Speed>巡航速度：每格 {0} ticks</FFF.Aerocraft.Speed>
-  <FFF.Aerocraft.Altitude>巡航高度：{0} 米</FFF.Aerocraft.Altitude>
+  <FFF.Aerocraft.Speed>巡航速度</FFF.Aerocraft.Speed>
+  <FFF.Aerocraft.Altitude>巡航高度</FFF.Aerocraft.Altitude>
   <FFF.Aerocraft.Fuel>油量：{0} / {1}</FFF.Aerocraft.Fuel>
-  <FFF.Aerocraft.Range>可用航程（扣除返航保留）：{0} 格</FFF.Aerocraft.Range>
+  <FFF.Aerocraft.FuelLabel>油量</FFF.Aerocraft.FuelLabel>
+  <FFF.Aerocraft.FuelTip>黄线是自动返航保留的油量。</FFF.Aerocraft.FuelTip>
+  <FFF.Aerocraft.FlightData>飞行数据</FFF.Aerocraft.FlightData>
+  <FFF.Aerocraft.SpeedValue>{0} 格／天</FFF.Aerocraft.SpeedValue>
+  <FFF.Aerocraft.AltitudeValue>{0} 米</FFF.Aerocraft.AltitudeValue>
+  <FFF.Aerocraft.RangeValue>{0} 格</FFF.Aerocraft.RangeValue>
+  <FFF.Aerocraft.RangeTip>扣除返航保留量后还能飞行的总距离。</FFF.Aerocraft.RangeTip>
+  <FFF.Aerocraft.Range>可用航程</FFF.Aerocraft.Range>
   <FFF.Aerocraft.Hitpoints>机体耐久：{0} / {1}</FFF.Aerocraft.Hitpoints>
-  <FFF.Aerocraft.Sorties>出击次数：{0}</FFF.Aerocraft.Sorties>
-  <FFF.Aerocraft.Wear>磨损：{0}</FFF.Aerocraft.Wear>
-  <FFF.Aerocraft.Home>母基地：{0}</FFF.Aerocraft.Home>
+  <FFF.Aerocraft.Sorties>出击次数</FFF.Aerocraft.Sorties>
+  <FFF.Aerocraft.Wear>磨损</FFF.Aerocraft.Wear>
+  <FFF.Aerocraft.Home>母基地</FFF.Aerocraft.Home>
   <FFF.Aerocraft.None>无</FFF.Aerocraft.None>
-  <FFF.Aerocraft.Empty>（空）</FFF.Aerocraft.Empty>
+  <FFF.Aerocraft.Empty>空</FFF.Aerocraft.Empty>
   <FFF.Aerocraft.Hardpoints>挂点：{0} / {1}</FFF.Aerocraft.Hardpoints>
   <FFF.Aerocraft.World.Evaded>{0} 躲过了 {1} 的拦截。</FFF.Aerocraft.World.Evaded>
   <FFF.Aerocraft.World.Damaged>{0} 被 {1} 击中受损。</FFF.Aerocraft.World.Damaged>
@@ -32,15 +38,15 @@
   <FFF.Aerocraft.Gate.WrongKind>{0} 的起降方式与这座设施不符。</FFF.Aerocraft.Gate.WrongKind>
   <FFF.Aerocraft.Gate.TooShort>净空区太短：{0} 需要 {1} 格。</FFF.Aerocraft.Gate.TooShort>
   <FFF.Aerocraft.Gate.AlertLabel>起降区受阻</FFF.Aerocraft.Gate.AlertLabel>
-  <FFF.Aerocraft.Gate.AlertDesc>有排定起降的设施净空不足。屋顶、墙与建筑、树木或碎石挡在滑跑区或爬升区内，清除后才能起降。选中设施可看到受阻的格子（红色）。</FFF.Aerocraft.Gate.AlertDesc>
+  <FFF.Aerocraft.Gate.AlertDesc>滑跑区或爬升区内有障碍物，清除后才能起降。</FFF.Aerocraft.Gate.AlertDesc>
 
   <!-- 出击与世界飞行 -->
   <FFF.Aerocraft.Sortie.Label>出击</FFF.Aerocraft.Sortie.Label>
-  <FFF.Aerocraft.Sortie.Desc>让架上的机体升空，在世界地图上选第一个航点。到了航点会原地盘旋，油量降到只够返航时自动返航。</FFF.Aerocraft.Sortie.Desc>
+  <FFF.Aerocraft.Sortie.Desc>让架上的机体升空，飞往世界地图上的航点。</FFF.Aerocraft.Sortie.Desc>
   <FFF.Aerocraft.Sortie.NoAirframe>架上没有机体。</FFF.Aerocraft.Sortie.NoAirframe>
   <FFF.Aerocraft.Sortie.NoLaunchDef>这种机体没有设置升空方式。</FFF.Aerocraft.Sortie.NoLaunchDef>
   <FFF.Aerocraft.Sortie.LowFuel>油量不足返航保留量。</FFF.Aerocraft.Sortie.LowFuel>
-  <FFF.Aerocraft.Sortie.Damaged>机体损伤太重（耐久低于 30%）。</FFF.Aerocraft.Sortie.Damaged>
+  <FFF.Aerocraft.Sortie.Damaged>机体损伤太重。</FFF.Aerocraft.Sortie.Damaged>
   <FFF.Aerocraft.Sortie.NoTarget>没有选择航点。</FFF.Aerocraft.Sortie.NoTarget>
   <FFF.Aerocraft.Sortie.OtherLayer>不能飞到其他图层。</FFF.Aerocraft.Sortie.OtherLayer>
   <FFF.Aerocraft.Sortie.OutOfRange>超出航程：油量不够往返。</FFF.Aerocraft.Sortie.OutOfRange>
@@ -53,7 +59,7 @@
   <FFF.Aerocraft.World.Endurance>扣除返航后还可盘旋 {0}</FFF.Aerocraft.World.Endurance>
   <FFF.Aerocraft.World.MoveTo>移动至……</FFF.Aerocraft.World.MoveTo>
   <FFF.Aerocraft.World.MoveToDesc>选一个新航点，飞到后原地盘旋。</FFF.Aerocraft.World.MoveToDesc>
-  <FFF.Aerocraft.World.Loiter>盘旋（此处）</FFF.Aerocraft.World.Loiter>
+  <FFF.Aerocraft.World.Loiter>盘旋</FFF.Aerocraft.World.Loiter>
   <FFF.Aerocraft.World.LoiterDesc>停在当前位置上空盘旋。</FFF.Aerocraft.World.LoiterDesc>
   <FFF.Aerocraft.World.Return>返航</FFF.Aerocraft.World.Return>
   <FFF.Aerocraft.World.ReturnDesc>飞回母基地并降落。</FFF.Aerocraft.World.ReturnDesc>
@@ -75,7 +81,7 @@
   <FFF.Aerocraft.Link.Behavior.ReturnHome>返航</FFF.Aerocraft.Link.Behavior.ReturnHome>
   <FFF.Aerocraft.Link.Behavior.Loiter>原地盘旋到油尽</FFF.Aerocraft.Link.Behavior.Loiter>
   <FFF.Aerocraft.Link.Behavior.SelfDestruct>自毁</FFF.Aerocraft.Link.Behavior.SelfDestruct>
-  <FFF.Aerocraft.Link.BehaviorDesc>切换数据链中断后机体自己做的事。失联期间不能下令。</FFF.Aerocraft.Link.BehaviorDesc>
+  <FFF.Aerocraft.Link.BehaviorDesc>切换数据链中断后机体自己做的事。</FFF.Aerocraft.Link.BehaviorDesc>
   <FFF.Aerocraft.Link.Lost>{0} 与地面控制站失联。{1}内没有恢复就会{2}。</FFF.Aerocraft.Link.Lost>
   <FFF.Aerocraft.Link.Restored>{0} 的数据链已恢复。</FFF.Aerocraft.Link.Restored>
   <FFF.Aerocraft.Link.SelfDestructed>{0} 失联后自毁了。</FFF.Aerocraft.Link.SelfDestructed>
@@ -88,12 +94,12 @@
   <!-- 挂点与世界打击 -->
   <FFF.Missile.LaunchedBy>发射者：{0}</FFF.Missile.LaunchedBy>
   <FFF.Aerocraft.Arm.Label>挂弹：{0}</FFF.Aerocraft.Arm.Label>
-  <FFF.Aerocraft.Arm.Desc>选择架上无人机的挂点要挂哪一种弹。殖民者会从地上或储存弹架取来挂上，直到挂点挂满。只能挂弹体允许空射、尺寸符合挂点的对地导弹。</FFF.Aerocraft.Arm.Desc>
+  <FFF.Aerocraft.Arm.Desc>选择架上无人机要挂哪一种导弹。</FFF.Aerocraft.Arm.Desc>
   <FFF.Aerocraft.Arm.Inspect>挂弹：{0}</FFF.Aerocraft.Arm.Inspect>
   <FFF.Aerocraft.Arm.Off>不挂弹</FFF.Aerocraft.Arm.Off>
   <FFF.Aerocraft.Arm.Any>任何兼容的对地弹</FFF.Aerocraft.Arm.Any>
   <FFF.Aerocraft.Arm.Unload>卸下挂弹</FFF.Aerocraft.Arm.Unload>
-  <FFF.Aerocraft.Arm.UnloadDesc>把挂点上的导弹全部卸到发射架旁的地上，并停止挂弹。</FFF.Aerocraft.Arm.UnloadDesc>
+  <FFF.Aerocraft.Arm.UnloadDesc>卸下挂点上的所有导弹，并停止挂弹。</FFF.Aerocraft.Arm.UnloadDesc>
   <FFF.Aerocraft.Arm.NoSlot>没有这个挂点</FFF.Aerocraft.Arm.NoSlot>
   <FFF.Aerocraft.Arm.SlotTaken>挂点已有导弹</FFF.Aerocraft.Arm.SlotTaken>
   <FFF.Aerocraft.Arm.NotAirLaunchable>{0} 不能空射</FFF.Aerocraft.Arm.NotAirLaunchable>
@@ -102,21 +108,80 @@
   <FFF.Aerocraft.Arm.NeedsResearch>需要研究：{0}</FFF.Aerocraft.Arm.NeedsResearch>
   <FFF.Aerocraft.Arm.NoMissile>没有可挂的指定弹种</FFF.Aerocraft.Arm.NoMissile>
   <FFF.Aerocraft.Strike.Fire>发射导弹…</FFF.Aerocraft.Strike.Fire>
-  <FFF.Aerocraft.Strike.FireDesc>从无人机当前的位置发射挂点上的对地导弹，打击射程内的世界目标。导弹从无人机的方向飞入目标地图。
+  <FFF.Aerocraft.Strike.FireDesc>从无人机当前的位置发射对地导弹，打击射程内的世界目标。
 
-需要中途导引的导弹会占用无人机的导引通道：{0} / {1}。</FFF.Aerocraft.Strike.FireDesc>
+导引通道：{0} / {1}</FFF.Aerocraft.Strike.FireDesc>
   <FFF.Aerocraft.Strike.NotAirborne>无人机不在空中</FFF.Aerocraft.Strike.NotAirborne>
   <FFF.Aerocraft.Strike.NoMissile>挂点上没有对地导弹</FFF.Aerocraft.Strike.NoMissile>
   <FFF.Aerocraft.Strike.NotStrike>{0} 不能打地面目标</FFF.Aerocraft.Strike.NotStrike>
-  <FFF.Aerocraft.Strike.NoGuidanceChannel>导引通道已满（{0} 条）：等上一枚导引弹飞完</FFF.Aerocraft.Strike.NoGuidanceChannel>
+  <FFF.Aerocraft.Strike.NoGuidanceChannel>导引通道已满</FFF.Aerocraft.Strike.NoGuidanceChannel>
   <FFF.Aerocraft.Strike.OwnSite>不能打自己的基地</FFF.Aerocraft.Strike.OwnSite>
+  <FFF.Aerocraft.Plan.Button>编组出击…</FFF.Aerocraft.Plan.Button>
+  <FFF.Aerocraft.Plan.ButtonCount>编组出击…（{0} 架）</FFF.Aerocraft.Plan.ButtonCount>
+  <FFF.Aerocraft.Plan.NoAirframe>本图没有可以编组的发射架型 UAV</FFF.Aerocraft.Plan.NoAirframe>
+  <FFF.Aerocraft.Plan.Edit>编辑编组：{0}</FFF.Aerocraft.Plan.Edit>
+  <FFF.Aerocraft.Plan.Title>出击编组：{0}</FFF.Aerocraft.Plan.Title>
+  <FFF.Aerocraft.Plan.SectionTakeoff>起飞</FFF.Aerocraft.Plan.SectionTakeoff>
+  <FFF.Aerocraft.Plan.SectionLoadout>挂载</FFF.Aerocraft.Plan.SectionLoadout>
+  <FFF.Aerocraft.Plan.SectionMission>任务</FFF.Aerocraft.Plan.SectionMission>
+  <FFF.Aerocraft.Plan.PointAway>距母基地 {0} 格</FFF.Aerocraft.Plan.PointAway>
+  <FFF.Aerocraft.Plan.PointInfo>距目标 {0} 格，导弹射程 {1} 格</FFF.Aerocraft.Plan.PointInfo>
+  <FFF.Aerocraft.Plan.PointTooFar>目标超出导弹射程：距离 {0} 格，射程 {1} 格</FFF.Aerocraft.Plan.PointTooFar>
+  <FFF.Aerocraft.Plan.PointNoMissile>距目标 {0} 格，挂点上没有对地导弹</FFF.Aerocraft.Plan.PointNoMissile>
+  <FFF.Aerocraft.Plan.Gate>起飞位置</FFF.Aerocraft.Plan.Gate>
+  <FFF.Aerocraft.Plan.NoGate>没有可用的起飞位置</FFF.Aerocraft.Plan.NoGate>
+  <FFF.Aerocraft.Plan.GateBusy>起飞位置上有别的东西</FFF.Aerocraft.Plan.GateBusy>
+  <FFF.Aerocraft.Plan.Slot>挂点 {0}</FFF.Aerocraft.Plan.Slot>
+  <FFF.Aerocraft.Plan.Keep>保留现挂：{0}</FFF.Aerocraft.Plan.Keep>
+  <FFF.Aerocraft.Plan.KeepEmpty>保留空挂点</FFF.Aerocraft.Plan.KeepEmpty>
+  <FFF.Aerocraft.Plan.Empty>卸空</FFF.Aerocraft.Plan.Empty>
+  <FFF.Aerocraft.Plan.LaunchPoint>发射点</FFF.Aerocraft.Plan.LaunchPoint>
+  <FFF.Aerocraft.Plan.PointHome>母基地上空</FFF.Aerocraft.Plan.PointHome>
+  <FFF.Aerocraft.Plan.PointStandoff>目标在射程 {0} 处（距母基地 {1} 格）</FFF.Aerocraft.Plan.PointStandoff>
+  <FFF.Aerocraft.Plan.Timing>起飞时机</FFF.Aerocraft.Plan.Timing>
+  <FFF.Aerocraft.Plan.Timing.WhenReady>整备完成即起飞</FFF.Aerocraft.Plan.Timing.WhenReady>
+  <FFF.Aerocraft.Plan.Timing.AfterWave>第 {0} 波发射时</FFF.Aerocraft.Plan.Timing.AfterWave>
+  <FFF.Aerocraft.Plan.Timing.Manual>手动</FFF.Aerocraft.Plan.Timing.Manual>
+  <FFF.Aerocraft.Plan.After>打完后</FFF.Aerocraft.Plan.After>
+  <FFF.Aerocraft.Plan.After.ReturnHome>返航</FFF.Aerocraft.Plan.After.ReturnHome>
+  <FFF.Aerocraft.Plan.After.Loiter>原地盘旋</FFF.Aerocraft.Plan.After.Loiter>
+  <FFF.Aerocraft.Plan.After.Release>交还玩家</FFF.Aerocraft.Plan.After.Release>
+  <FFF.Aerocraft.Plan.Fuel>需要 {0} / {1}（当前 {2}）</FFF.Aerocraft.Plan.Fuel>
+  <FFF.Aerocraft.Plan.FuelOver>计划需要 {0} 油，油箱只有 {1}</FFF.Aerocraft.Plan.FuelOver>
+  <FFF.Aerocraft.Plan.Confirm>确定</FFF.Aerocraft.Plan.Confirm>
+  <FFF.Aerocraft.Plan.Remove>移除编组</FFF.Aerocraft.Plan.Remove>
+  <FFF.Aerocraft.Plan.AirframeGone>UAV 已不在本图</FFF.Aerocraft.Plan.AirframeGone>
+  <FFF.Aerocraft.Plan.CannotMove>这架不能搬移</FFF.Aerocraft.Plan.CannotMove>
+  <FFF.Aerocraft.Plan.SortieInvalid>编组“{0}”：{1}</FFF.Aerocraft.Plan.SortieInvalid>
+  <FFF.Aerocraft.Plan.HeldBy>保留给打击任务“{0}”</FFF.Aerocraft.Plan.HeldBy>
+  <FFF.Aerocraft.Plan.LaunchNow>起飞：{0}</FFF.Aerocraft.Plan.LaunchNow>
+  <FFF.Aerocraft.Plan.LaunchNowDesc>让这架 UAV 起飞，飞到发射点等候。</FFF.Aerocraft.Plan.LaunchNowDesc>
+  <FFF.Aerocraft.Plan.Status.Positioning>等殖民者搬到起飞位置</FFF.Aerocraft.Plan.Status.Positioning>
+  <FFF.Aerocraft.Plan.Status.Arming>挂弹 {0}/{1}</FFF.Aerocraft.Plan.Status.Arming>
+  <FFF.Aerocraft.Plan.Status.Fuel>加油 {0}/{1}</FFF.Aerocraft.Plan.Status.Fuel>
+  <FFF.Aerocraft.Plan.Status.WaitManual>等手动起飞</FFF.Aerocraft.Plan.Status.WaitManual>
+  <FFF.Aerocraft.Plan.Status.WaitWave>等第 {0} 波发射</FFF.Aerocraft.Plan.Status.WaitWave>
+  <FFF.Aerocraft.Plan.Stage.Preparing>整备中</FFF.Aerocraft.Plan.Stage.Preparing>
+  <FFF.Aerocraft.Plan.Stage.ReadyToLaunch>待起飞</FFF.Aerocraft.Plan.Stage.ReadyToLaunch>
+  <FFF.Aerocraft.Plan.Stage.Launched>飞往发射点</FFF.Aerocraft.Plan.Stage.Launched>
+  <FFF.Aerocraft.Plan.Stage.OnStation>已到位</FFF.Aerocraft.Plan.Stage.OnStation>
+  <FFF.Aerocraft.Plan.Stage.Released>已交还</FFF.Aerocraft.Plan.Stage.Released>
+  <FFF.Aerocraft.Plan.Stage.Aborted>已取消</FFF.Aerocraft.Plan.Stage.Aborted>
+  <FFF.Aerocraft.Plan.Msg.Ready>{0} 已整备完成（{1}）</FFF.Aerocraft.Plan.Msg.Ready>
+  <FFF.Aerocraft.Plan.Msg.Launched>{0} 起飞，飞往发射点（{1}）</FFF.Aerocraft.Plan.Msg.Launched>
+  <FFF.Aerocraft.Plan.Msg.OnStation>{0} 已到发射点（{1}）</FFF.Aerocraft.Plan.Msg.OnStation>
+  <FFF.Aerocraft.Plan.Msg.Lost>{0} 已损失，编组取消（{1}）</FFF.Aerocraft.Plan.Msg.Lost>
+  <FFF.Aerocraft.Plan.NeedResearch>挂点要先完成研究“{0}”</FFF.Aerocraft.Plan.NeedResearch>
+  <FFF.Aerocraft.Plan.RoundForbidden>{0} 被禁用</FFF.Aerocraft.Plan.RoundForbidden>
+  <FFF.Aerocraft.Plan.AirframeForbidden>UAV 被禁用</FFF.Aerocraft.Plan.AirframeForbidden>
+  <FFF.Aerocraft.Strike.Reserved>这枚飞弹保留给打击任务</FFF.Aerocraft.Strike.Reserved>
   <FFF.Aerocraft.Strike.MissionLabel>{0} 空射{1}</FFF.Aerocraft.Strike.MissionLabel>
   <FFF.Aerocraft.Strike.OnboardLock>机载锁定：目标在无人机传感器范围内</FFF.Aerocraft.Strike.OnboardLock>
   <!-- 空对空 -->
   <FFF.Aerocraft.AirToAir.Label>空对空攻击…</FFF.Aerocraft.AirToAir.Label>
-  <FFF.Aerocraft.AirToAir.Desc>用挂点上的拦截弹打我方已探明的敌方空中目标（导弹或飞机）。能不能打看会合点：会合点要在射程内，目标在会合时的高度要在弹的空射高度范围内；这个范围以无人机自己的高度为基准。
+  <FFF.Aerocraft.AirToAir.Desc>用挂点上的拦截弹打已探明的敌方空中目标。
 
-需要中途导引的弹会占用无人机的导引通道：{0} / {1}。</FFF.Aerocraft.AirToAir.Desc>
+导引通道：{0} / {1}</FFF.Aerocraft.AirToAir.Desc>
   <FFF.Aerocraft.AirToAir.PickTarget>选择已探明的空中目标</FFF.Aerocraft.AirToAir.PickTarget>
   <FFF.Aerocraft.AirToAir.Solution>会合：{0}后　命中率：{1}
 可打高度：{2}～{3}</FFF.Aerocraft.AirToAir.Solution>
@@ -126,7 +191,7 @@
   <FFF.Aerocraft.AirToAir.Decoy>已识破的诱饵</FFF.Aerocraft.AirToAir.Decoy>
   <FFF.Aerocraft.AirToAir.NoMissile>挂点上没有能空对空的拦截弹</FFF.Aerocraft.AirToAir.NoMissile>
   <FFF.Aerocraft.AirToAir.WrongDomain>这枚弹打不到这种目标</FFF.Aerocraft.AirToAir.WrongDomain>
-  <FFF.Aerocraft.AirToAir.NoSolution>无解：追不上目标，或来不及在它抵达前会合</FFF.Aerocraft.AirToAir.NoSolution>
+  <FFF.Aerocraft.AirToAir.NoSolution>追不上目标</FFF.Aerocraft.AirToAir.NoSolution>
   <FFF.Aerocraft.AirToAir.OutOfRange>超出射程：会合点 {0} 格，射程 {1} 格</FFF.Aerocraft.AirToAir.OutOfRange>
   <FFF.Aerocraft.AirToAir.TooHigh>目标太高：需 ≤ {0}</FFF.Aerocraft.AirToAir.TooHigh>
   <FFF.Aerocraft.AirToAir.TooLow>目标太低：需 ≥ {0}</FFF.Aerocraft.AirToAir.TooLow>
@@ -135,11 +200,9 @@
   <FFF.Aerocraft.World.Mode.Striking>飞往攻击站点</FFF.Aerocraft.World.Mode.Striking>
   <FFF.Aerocraft.World.Mode.OverSite>在站点上空</FFF.Aerocraft.World.Mode.OverSite>
   <FFF.Aerocraft.Site.Attack>进站攻击…</FFF.Aerocraft.Site.Attack>
-  <FFF.Aerocraft.Site.AttackDesc>飞到选定的站点上空，打开它的地图，然后从上空用挂点导弹或炮荚攻击地图上的目标。
-
-导弹与扫射都从无人机飞来的方向进入地图；想换边，先飞到站点旁边的格子再下令。待在站点上空时，站点的世界层防空会持续尝试击落无人机。</FFF.Aerocraft.Site.AttackDesc>
+  <FFF.Aerocraft.Site.AttackDesc>飞到选定的站点上空，从空中攻击地图上的目标。</FFF.Aerocraft.Site.AttackDesc>
   <FFF.Aerocraft.Site.NoSite>这里没有可以进站攻击的站点</FFF.Aerocraft.Site.NoSite>
-  <FFF.Aerocraft.Site.NoWeapons>没有能攻击地图的武器（对地挂点导弹或有弹药的炮荚）</FFF.Aerocraft.Site.NoWeapons>
+  <FFF.Aerocraft.Site.NoWeapons>没有能攻击地图的武器</FFF.Aerocraft.Site.NoWeapons>
   <FFF.Aerocraft.Site.Gone>{0} 抵达时站点已经不在了。</FFF.Aerocraft.Site.Gone>
   <FFF.Aerocraft.Site.Arrived>{0} 已在 {1} 上空，可以下令攻击。</FFF.Aerocraft.Site.Arrived>
   <FFF.Aerocraft.Site.Left>{0} 离开站点上空。</FFF.Aerocraft.Site.Left>
@@ -148,12 +211,12 @@
   <FFF.Aerocraft.Site.NotOver>不在站点上空</FFF.Aerocraft.Site.NotOver>
   <FFF.Aerocraft.Site.NoTarget>目标不在站点地图上</FFF.Aerocraft.Site.NoTarget>
   <FFF.Aerocraft.Site.Fire>发射到地图…</FFF.Aerocraft.Site.Fire>
-  <FFF.Aerocraft.Site.FireDesc>在站点地图上选一个位置，发射一枚挂点导弹。导弹从无人机进场方向的地图边缘飞入，导引头在选定位置附近自己找目标；电视导引的弹直接打选定的位置。站点的防空可以拦截它。</FFF.Aerocraft.Site.FireDesc>
+  <FFF.Aerocraft.Site.FireDesc>在站点地图上选一个位置，发射一枚挂点导弹。</FFF.Aerocraft.Site.FireDesc>
   <FFF.Aerocraft.Site.FreeAttack>自由攻击</FFF.Aerocraft.Site.FreeAttack>
-  <FFF.Aerocraft.Site.FreeAttackDesc>开启时，无人机定期用挂点导弹的导引头在地图中央一带找目标，找到就自己发射。电视导引的弹与炮荚不会自动使用。</FFF.Aerocraft.Site.FreeAttackDesc>
+  <FFF.Aerocraft.Site.FreeAttackDesc>无人机会自己找目标并发射挂点导弹。</FFF.Aerocraft.Site.FreeAttackDesc>
   <FFF.Aerocraft.Site.FreeAttackOn>自由攻击：开启</FFF.Aerocraft.Site.FreeAttackOn>
   <FFF.Aerocraft.Site.Leave>离场</FFF.Aerocraft.Site.Leave>
-  <FFF.Aerocraft.Site.LeaveDesc>离开站点上空：有母基地就返航，否则在原地盘旋。站点地图照常保留两天。</FFF.Aerocraft.Site.LeaveDesc>
+  <FFF.Aerocraft.Site.LeaveDesc>离开站点上空并返航。</FFF.Aerocraft.Site.LeaveDesc>
   <FFF.Aerocraft.Site.ShowMap>查看站点地图</FFF.Aerocraft.Site.ShowMap>
   <FFF.Aerocraft.Site.ShowMapDesc>切换到无人机正在攻击的站点地图。</FFF.Aerocraft.Site.ShowMapDesc>
   <FFF.Aerocraft.Site.InspectHeading>正飞往攻击：{0}</FFF.Aerocraft.Site.InspectHeading>
@@ -162,10 +225,8 @@
   <FFF.Aerocraft.Pod.Empty>炮荚没有弹药</FFF.Aerocraft.Pod.Empty>
   <FFF.Aerocraft.Pod.Cooldown>正在绕回来重新进场：{0}</FFF.Aerocraft.Pod.Cooldown>
   <FFF.Aerocraft.Pod.Strafe>扫射…（剩 {0} 趟）</FFF.Aerocraft.Pod.Strafe>
-  <FFF.Aerocraft.Pod.StrafeDesc>在站点地图上选一个目标，无人机低空飞过一趟并用炮荚射击。飞行路线从进场方向的地图边缘进入，直线穿过目标，从对边离开。
-
-每趟之后要绕回来才能再进场；扫射后一段时间内，站点防空更容易击中它。</FFF.Aerocraft.Pod.StrafeDesc>
-  <FFF.Aerocraft.Pod.ExposedInspect>刚低空扫射过，容易被击中：{0}</FFF.Aerocraft.Pod.ExposedInspect>
+  <FFF.Aerocraft.Pod.StrafeDesc>在站点地图上选一个目标，低空飞过一趟并用炮荚扫射。</FFF.Aerocraft.Pod.StrafeDesc>
+  <FFF.Aerocraft.Pod.ExposedInspect>容易被击中：{0}</FFF.Aerocraft.Pod.ExposedInspect>
   <!-- 回收网与坠毁 -->
   <FFF.Aerocraft.Recovery.Occupied>网上已有机体或正在回收</FFF.Aerocraft.Recovery.Occupied>
   <FFF.Aerocraft.Recovery.NotAllowed>存储设置不允许{0}</FFF.Aerocraft.Recovery.NotAllowed>
@@ -176,27 +237,45 @@
   <FFF.Aerocraft.World.CrashedCookOff>{0}坠毁在{1}，挂载的导弹跟着殉爆。</FFF.Aerocraft.World.CrashedCookOff>
   <!-- 跑道 -->
   <FFF.Aerocraft.Runway.NoAircraft>跑道头上没有飞机</FFF.Aerocraft.Runway.NoAircraft>
-  <FFF.Aerocraft.Runway.WrongFacing>飞机机头没有朝跑道方向：用“搬移”把它转过来</FFF.Aerocraft.Runway.WrongFacing>
+  <FFF.Aerocraft.Runway.WrongFacing>飞机机头没有朝跑道方向</FFF.Aerocraft.Runway.WrongFacing>
   <FFF.Aerocraft.Runway.PawnsInWay>跑道净空区有人：{0}</FFF.Aerocraft.Runway.PawnsInWay>
   <FFF.Aerocraft.Runway.NoRoof>净空区禁止屋顶</FFF.Aerocraft.Runway.NoRoof>
-  <FFF.Aerocraft.Runway.NoRoofDesc>把跑道净空区与爬升区加进禁止屋顶区，殖民者不会在上面盖屋顶。</FFF.Aerocraft.Runway.NoRoofDesc>
+  <FFF.Aerocraft.Runway.NoRoofDesc>把跑道净空区与爬升区加进禁止屋顶区。</FFF.Aerocraft.Runway.NoRoofDesc>
   <FFF.Aerocraft.Runway.Parked>停放中：{0}</FFF.Aerocraft.Runway.Parked>
-  <FFF.Aerocraft.Runway.ParkedWrongFacing>停放中：{0}（机头朝向不对，不能起飞）</FFF.Aerocraft.Runway.ParkedWrongFacing>
+  <FFF.Aerocraft.Runway.ParkedWrongFacing>停放中：{0}，机头朝向不对</FFF.Aerocraft.Runway.ParkedWrongFacing>
   <FFF.Aerocraft.Runway.NotOnRunway>要停在跑道头上、机头朝跑道方向才能起飞</FFF.Aerocraft.Runway.NotOnRunway>
-  <FFF.Aerocraft.Runway.FuelLine>机体油量：{0} / {1}</FFF.Aerocraft.Runway.FuelLine>
-  <FFF.Aerocraft.Runway.TurnToTakeOff>机头朝向与跑道头不同：转过来才能起飞</FFF.Aerocraft.Runway.TurnToTakeOff>
+  <FFF.Aerocraft.Runway.TurnToTakeOff>机头朝向与跑道头不同</FFF.Aerocraft.Runway.TurnToTakeOff>
   <FFF.Aerocraft.Runway.BlockingRunway>停在跑道净空区里，挡住了跑道</FFF.Aerocraft.Runway.BlockingRunway>
   <FFF.Aerocraft.Runway.MustPark>飞机只能停在跑道头或停机坪上</FFF.Aerocraft.Runway.MustPark>
+  <FFF.Aerocraft.Runway.MunitionOnHead>跑道头上放着待发的巡飞弹</FFF.Aerocraft.Runway.MunitionOnHead>
+  <FFF.Aerocraft.Runway.AircraftOnHead>跑道头上停着飞机</FFF.Aerocraft.Runway.AircraftOnHead>
+  <FFF.Aerocraft.Runway.TakeoffInProgress>跑道上还有正在起飞的机体</FFF.Aerocraft.Runway.TakeoffInProgress>
+  <FFF.Aerocraft.Runway.MunitionWaiting>巡飞弹暂不起飞：{0}</FFF.Aerocraft.Runway.MunitionWaiting>
   <FFF.Aerocraft.Runway.AlertLabel>跑道上停着飞机</FFF.Aerocraft.Runway.AlertLabel>
-  <FFF.Aerocraft.Runway.AlertDesc>有飞机停在跑道净空区里，那条跑道不能起降。用“搬移”把它推到停机坪，或转向后推回跑道头。</FFF.Aerocraft.Runway.AlertDesc>
+  <FFF.Aerocraft.Runway.AlertDesc>有飞机停在跑道净空区里，那条跑道不能起降。</FFF.Aerocraft.Runway.AlertDesc>
   <FFF.Aerocraft.Runway.GoAround>{1}的净空区有人，{0}复飞，稍后再试。</FFF.Aerocraft.Runway.GoAround>
   <FFF.Aerocraft.Runway.Emergency>没有可用的跑道，{0}迫降。</FFF.Aerocraft.Runway.Emergency>
   <FFF.Aerocraft.Runway.NoStrip>找不到能迫降的地方，{0}坠毁。</FFF.Aerocraft.Runway.NoStrip>
   <FFF.Aerocraft.Runway.Landing>{0}正在降落到{1}。</FFF.Aerocraft.Runway.Landing>
-  <FFF.Aerocraft.Pod.Configure>炮荚…</FFF.Aerocraft.Pod.Configure>
-  <FFF.Aerocraft.Pod.ConfigureDesc>在接受炮荚的挂点装上或拆下机炮荚、火箭荚。（暂行：不耗材料，炮荚物品与挂装工作之后才有。）</FFF.Aerocraft.Pod.ConfigureDesc>
-  <FFF.Aerocraft.Pod.Remove>挂点 {0}：拆下{1}</FFF.Aerocraft.Pod.Remove>
-  <FFF.Aerocraft.Pod.Mount>挂点 {0}：装上{1}</FFF.Aerocraft.Pod.Mount>
-  <FFF.Aerocraft.Pod.NoSlots>没有接受炮荚的挂点</FFF.Aerocraft.Pod.NoSlots>
-  <FFF.Aerocraft.Pod.InspectLine>挂点 {0}：{1}（剩 {2} / {3} 趟）</FFF.Aerocraft.Pod.InspectLine>
+  <FFF.Aerocraft.Pod.InspectLine>挂点 {0}：{1}（{2}）</FFF.Aerocraft.Pod.InspectLine>
+  <!-- 垂直起降 -->
+  <FFF.Aerocraft.Vtol.NotOnPad>要停在起降坪、跑道头或机库停机坪上才能垂直起飞</FFF.Aerocraft.Vtol.NotOnPad>
+  <FFF.Aerocraft.Vtol.PadRoofed>起降坪上方不能有屋顶</FFF.Aerocraft.Vtol.PadRoofed>
+  <FFF.Aerocraft.Vtol.FieldLanding>没有可用的起降位置，{0}在野外降落。</FFF.Aerocraft.Vtol.FieldLanding>
+  <FFF.Aerocraft.Refit.OrderKeep>不指定</FFF.Aerocraft.Refit.OrderKeep>
+  <FFF.Aerocraft.Refit.OrderHeader>整备指定</FFF.Aerocraft.Refit.OrderHeader>
+  <FFF.Aerocraft.Refit.Unloading>{0}（待卸下）</FFF.Aerocraft.Refit.Unloading>
+  <FFF.Aerocraft.Refit.OrderEmpty>卸下并保持空着</FFF.Aerocraft.Refit.OrderEmpty>
+  <FFF.Aerocraft.Refit.OrderTip>殖民者会按指定整补这个挂点。</FFF.Aerocraft.Refit.OrderTip>
+  <FFF.Aerocraft.Refit.PodPasses>{0} / {1} 趟</FFF.Aerocraft.Refit.PodPasses>
+  <FFF.Aerocraft.Refit.PodNeedsItem>需要{0}</FFF.Aerocraft.Refit.PodNeedsItem>
+  <FFF.Aerocraft.Refit.Fault>{0} 起飞前检查发现故障，需要大修。</FFF.Aerocraft.Refit.Fault>
+  <FFF.Aerocraft.Refit.FaultChance>起飞故障率 {0}</FFF.Aerocraft.Refit.FaultChance>
+  <FFF.Aerocraft.Refit.Overhaul>大修</FFF.Aerocraft.Refit.Overhaul>
+  <FFF.Aerocraft.Refit.OverhaulDesc>让殖民者大修这架飞机，清掉 {0} 的磨损。\n\n需要 {1} 个{2}。</FFF.Aerocraft.Refit.OverhaulDesc>
+  <FFF.Aerocraft.Refit.OverhaulPending>等待大修</FFF.Aerocraft.Refit.OverhaulPending>
+  <FFF.Aerocraft.Refit.OverhaulNeedsHangar>要停在机库停机坪上才能大修</FFF.Aerocraft.Refit.OverhaulNeedsHangar>
+  <FFF.Aerocraft.Refit.NoMaterial>没有{0}</FFF.Aerocraft.Refit.NoMaterial>
+  <FFF.Aerocraft.Link.RelayPod>中继 {0} 格</FFF.Aerocraft.Link.RelayPod>
+  <FFF.Aerocraft.Link.OkRelay>数据链经 {0} 中继：距离 {1} / {2} 格</FFF.Aerocraft.Link.OkRelay>
 </LanguageData>

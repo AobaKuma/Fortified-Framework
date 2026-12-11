@@ -46,7 +46,11 @@ namespace Fortified
         /// <summary>升空後的世界航跡（追蹤用；航跡結束後存檔時清空）。</summary>
         public WorldObject_OutgoingMissile track;
 
-        public CompMissileLauncher_WorldTargeting LauncherComp => launcher?.GetComp<CompMissileLauncher_WorldTargeting>();
+        /// <summary><see cref="Source"/> 的快取（不存檔）。</summary>
+        [Unsaved] internal IStrikeLaunchSource source;
+
+        /// <summary>發射源：平台上的世界選靶發射元件，或機體的 <see cref="CompAerocraft"/>。</summary>
+        public IStrikeLaunchSource Source => StrikeLaunchSources.For(this);
 
         /// <summary>尚未結束（保留中或已排入佇列）：彈藥應維持保留。</summary>
         public bool Open => state == StrikeSlotState.Pending || state == StrikeSlotState.Queued;
@@ -131,6 +135,9 @@ namespace Fortified
 
         public IEnumerable<StrikeSlot> AllSlots => waves.SelectMany(w => w.slots);
 
+        /// <summary>出擊編組：為這個任務出擊的停放 UAV（docs/固定翼UAV_出擊回收_實作計畫.md §5.12.3）。</summary>
+        public List<StrikeSortie> sorties = new List<StrikeSortie>();
+
         public int RoundCount => waves.Sum(w => w.slots.Count);
 
         /// <summary>發射時的目標：據點會移動（轉移船、陣地轉移），以其當下 tile 為準。</summary>
@@ -198,7 +205,12 @@ namespace Fortified
             Scribe_Values.Look(ref computeCredit, "computeCredit");
             Scribe_Values.Look(ref computePerRound, "computePerRound");
             Scribe_Values.Look(ref createdTick, "createdTick");
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && waves == null) { waves = new List<StrikeWave>(); }
+            Scribe_Collections.Look(ref sorties, "sorties", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                waves ??= new List<StrikeWave>();
+                sorties ??= new List<StrikeSortie>();
+            }
         }
     }
 }

@@ -79,7 +79,7 @@
 
   <Fortified.HoldFireClassDef>
     <defName>Aerocraft</defName>
-    <label>aircraft (UAVs)</label>
+    <label>aircraft</label>
     <order>30</order>
   </Fortified.HoldFireClassDef>
 

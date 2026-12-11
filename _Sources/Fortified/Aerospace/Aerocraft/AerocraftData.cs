@@ -70,6 +70,11 @@ namespace Fortified
         public float linkRangeTiles = 1f;
 
         public ThingDef launchProjectile;
+        /// <summary>
+        /// 跑道型從跑道頭起飛時的動畫（thingClass <see cref="AerocraftTakeoffRun"/>，參數 <see cref="AerocraftTakeoffExtension"/>）：
+        /// 推油門、滑行、離地爬升出圖，必要時通場；沒填時用 <see cref="launchProjectile"/>。
+        /// </summary>
+        public ThingDef takeoffRun;
         public ThingDef landingProjectile;
         public ThingDef parachuteProjectile;
         /// <summary>在地圖上墜毀時留下的殘骸；null = 鋼渣。</summary>
@@ -86,6 +91,15 @@ namespace Fortified
 
         public float wearPerSortie = 0.02f;
         public HoldFireClassDef holdFireClass;
+
+        /// <summary>維修材料與每點耐久的用量（發射架型機體是物品，由 <see cref="WorkGiver_RepairAerocraft"/> 修；建築型用原版維修）。用量再乘 1＋磨損。</summary>
+        public ThingDef repairMaterial;
+        public float repairCostPerHP = 0.1f;
+        /// <summary>大修（清掉磨損）的材料與數量；沒有材料 = 不能大修。</summary>
+        public ThingDef overhaulMaterial;
+        public int overhaulCount;
+
+        public ThingDef RepairMaterial => repairMaterial ?? ThingDefOf.Steel;
 
         public int HardpointCount
         {
@@ -143,7 +157,7 @@ namespace Fortified
         }
     }
 
-    /// <summary>機體的油箱。預設存在 <see cref="AerocraftState"/> 裡；建築型機體也可以改接原版 CompRefuelable。</summary>
+    /// <summary>機體的油箱（<see cref="CompAerocraft.Tank"/>）：機體有原版 CompRefuelable 時就是它，否則存在 <see cref="AerocraftState"/> 裡。</summary>
     public interface IAerocraftFuelTank
     {
         float Fuel { get; }
@@ -152,6 +166,32 @@ namespace Fortified
         float Consume(float amount);
         /// <summary>加油，回傳實際加進去的量。</summary>
         float Refuel(float amount);
+    }
+
+    /// <summary>把機體上的原版 <see cref="RimWorld.CompRefuelable"/> 當油箱：容量是它的 fuelCapacity，殖民者照原版加油。</summary>
+    public class AerocraftRefuelableTank : IAerocraftFuelTank
+    {
+        private readonly RimWorld.CompRefuelable comp;
+
+        public AerocraftRefuelableTank(RimWorld.CompRefuelable comp) { this.comp = comp; }
+
+        public float Fuel => comp.Fuel;
+        public float Capacity => comp.Props.fuelCapacity;
+
+        public float Consume(float amount)
+        {
+            float used = Mathf.Clamp(amount, 0f, comp.Fuel);
+            if (used > 0f) { comp.ConsumeFuel(used); }
+            return used;
+        }
+
+        public float Refuel(float amount)
+        {
+            float added = Mathf.Clamp(amount, 0f, Capacity - comp.Fuel);
+            // 原版 Refuel 會乘上難度倍率；這裡加的是油箱單位，先除回去。
+            if (added > 0f) { comp.Refuel(added / Mathf.Max(0.001f, comp.Props.FuelMultiplierCurrentDifficulty)); }
+            return added;
+        }
     }
 
     public class AerocraftFuelTank : IAerocraftFuelTank, IExposable
@@ -191,6 +231,8 @@ namespace Fortified
         /// <summary>掛點上的砲莢／炸彈架（與 <see cref="store"/> 互斥）；<see cref="podPasses"/> 是剩下幾趟的彈藥。</summary>
         public AerocraftWeaponPodDef pod;
         public int podPasses;
+        /// <summary>砲莢的物品（<see cref="AerocraftWeaponPodDef.itemDef"/>），保管在機體容器裡；拆下時還原。</summary>
+        public Thing podItem;
 
         public bool Empty => (store == null || store.Destroyed) && pod == null;
 
@@ -200,6 +242,49 @@ namespace Fortified
             Scribe_References.Look(ref store, "store");
             Scribe_Defs.Look(ref pod, "pod");
             Scribe_Values.Look(ref podPasses, "podPasses");
+            Scribe_References.Look(ref podItem, "podItem");
+        }
+    }
+
+    /// <summary>每個掛點的「指定」：整補工作照它掛彈、裝砲莢、卸下。</summary>
+    public enum AerocraftSlotOrderKind
+    {
+        /// <summary>不指定：掛點不動（發射架上的機體改用發射架的「掛彈」設定）。</summary>
+        Keep,
+        /// <summary>卸下掛點上的東西，保持空著。</summary>
+        Empty,
+        /// <summary>任何相容的對地彈。</summary>
+        AnyStrike,
+        /// <summary>某一種彈（<see cref="AerocraftSlotOrder.groupKey"/>）。</summary>
+        Missile,
+        /// <summary>某一種砲莢（<see cref="AerocraftSlotOrder.pod"/>），並補滿彈藥。</summary>
+        Pod,
+    }
+
+    public class AerocraftSlotOrder : IExposable
+    {
+        public int slot;
+        public AerocraftSlotOrderKind kind;
+        public string groupKey;
+        public string groupLabel;
+        public AerocraftWeaponPodDef pod;
+
+        public string Label => kind switch
+        {
+            AerocraftSlotOrderKind.Empty => "FFF.Aerocraft.Refit.OrderEmpty".Translate().ToString(),
+            AerocraftSlotOrderKind.AnyStrike => "FFF.Aerocraft.Arm.Any".Translate().ToString(),
+            AerocraftSlotOrderKind.Missile => groupLabel ?? groupKey,
+            AerocraftSlotOrderKind.Pod => pod?.LabelCap.ToString() ?? "?",
+            _ => "FFF.Aerocraft.Refit.OrderKeep".Translate().ToString(),
+        };
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref slot, "slot");
+            Scribe_Values.Look(ref kind, "kind");
+            Scribe_Values.Look(ref groupKey, "groupKey");
+            Scribe_Values.Look(ref groupLabel, "groupLabel");
+            Scribe_Defs.Look(ref pod, "pod");
         }
     }
 
@@ -217,8 +302,20 @@ namespace Fortified
         public MapParent home;
         /// <summary>失聯行為（玩家可在發射架或世界上切換）。</summary>
         public AerocraftLinkLossBehavior linkLoss = AerocraftLinkLossBehavior.ReturnHome;
+        /// <summary>每個掛點的指定（沒有記錄 = <see cref="AerocraftSlotOrderKind.Keep"/>）。</summary>
+        public List<AerocraftSlotOrder> orders = new List<AerocraftSlotOrder>();
+        /// <summary>玩家要求大修（清掉磨損）。</summary>
+        public bool overhaulRequested;
 
         public IAerocraftFuelTank Tank => tank;
+
+        public AerocraftSlotOrder OrderAt(int slot) => orders.Find(o => o.slot == slot);
+
+        public void SetOrder(int slot, AerocraftSlotOrderKind kind, string groupKey = null, string groupLabel = null, AerocraftWeaponPodDef pod = null)
+        {
+            orders.RemoveAll(o => o.slot == slot);
+            if (kind != AerocraftSlotOrderKind.Keep) { orders.Add(new AerocraftSlotOrder { slot = slot, kind = kind, groupKey = groupKey, groupLabel = groupLabel, pod = pod }); }
+        }
 
         public void ExposeData()
         {
@@ -230,11 +327,15 @@ namespace Fortified
             Scribe_References.Look(ref faction, "faction");
             Scribe_References.Look(ref home, "home");
             Scribe_Values.Look(ref linkLoss, "linkLoss", AerocraftLinkLossBehavior.ReturnHome);
+            Scribe_Collections.Look(ref orders, "orders", LookMode.Deep);
+            Scribe_Values.Look(ref overhaulRequested, "overhaulRequested");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 tank ??= new AerocraftFuelTank();
                 hardpoints ??= new List<AerocraftHardpoint>();
                 hardpoints.RemoveAll(h => h == null);
+                orders ??= new List<AerocraftSlotOrder>();
+                orders.RemoveAll(o => o == null || (o.kind == AerocraftSlotOrderKind.Pod && o.pod == null));
             }
         }
     }
@@ -279,6 +380,17 @@ namespace Fortified
         public int predictionHorizonCap = 2500;
         /// <summary>世界層攔截命中一次扣掉的機體耐久比例（以最大耐久計）。</summary>
         public float worldHitDamageFraction = 0.6f;
+        /// <summary>磨損超過這個值後起飛前可能故障（停飛，不受損）；故障率在磨損 100% 時到 <see cref="wearFaultChanceAtMax"/>。</summary>
+        public float wearFaultStart = 0.5f;
+        public float wearFaultChanceAtMax = 0.3f;
+        /// <summary>掛彈、裝砲莢、補彈藥、卸下的作業時間（ticks）。</summary>
+        public int refitTicks = 120;
+        /// <summary>維修每點耐久的作業時間（ticks）；大修固定 <see cref="overhaulTicks"/>。</summary>
+        public float repairTicksPerHP = 2f;
+        public int overhaulTicks = 1200;
+
+        /// <summary>這個磨損下起飛前故障的機率。</summary>
+        public float WearFaultChance(float wear) => wear <= wearFaultStart ? 0f : wearFaultChanceAtMax * Mathf.Clamp01((wear - wearFaultStart) / Mathf.Max(0.01f, 1f - wearFaultStart));
 
         public static AerocraftTuningDef Current => DefDatabase<AerocraftTuningDef>.GetNamedSilentFail("FFF_AerocraftTuning") ?? fallback;
         private static readonly AerocraftTuningDef fallback = new AerocraftTuningDef();

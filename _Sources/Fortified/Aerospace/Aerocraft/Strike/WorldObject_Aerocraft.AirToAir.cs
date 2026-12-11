@@ -60,6 +60,11 @@ namespace Fortified
                 reason = "FFF.Aerocraft.AirToAir.NoMissile".Translate();
                 return false;
             }
+            if (StrikeReservation.IsReservedAnywhere(store))
+            {
+                reason = "FFF.Aerocraft.Strike.Reserved".Translate();
+                return false;
+            }
             MissileConfig config = MissileItemExtension.ConfigFor(store);
             if (config.StrikeChannelCost > 0 && GuidanceChannelsUsed >= GuidanceChannelsTotal)
             {

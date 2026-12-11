@@ -149,6 +149,12 @@ namespace Fortified
         /// </summary>
         public ThingDef launchProjectile;
 
+        /// <summary>
+        /// 可以從跑道頭滑跑起飛（<see cref="CompMissileLauncher_Runway"/>）：起飛動畫的 ThingDef（thingClass 為
+        /// <see cref="AerocraftTakeoffRun"/>）。null＝不能放在跑道頭發射。
+        /// </summary>
+        public ThingDef runwayTakeoff;
+
         /// <summary>設計名稱用的短詞（見 <see cref="MissileDesignNamer"/>）；null 時退回 label。</summary>
         [MustTranslate]
         public string designWord;

@@ -87,7 +87,7 @@
   <FFF.Transfer.Console.Rename>Name ship</FFF.Transfer.Console.Rename>
   <FFF.Transfer.Console.RenameDesc>Give this ship a name. The name is saved on all of the ship's consoles and kept on every transfer flight.</FFF.Transfer.Console.RenameDesc>
   <FFF.Transfer.Console.ShipName>Ship name: {0}</FFF.Transfer.Console.ShipName>
-  <FFF.Transfer.Console.Unnamed>Unnamed (named automatically at launch)</FFF.Transfer.Console.Unnamed>
+  <FFF.Transfer.Console.Unnamed>Unnamed</FFF.Transfer.Console.Unnamed>
   <FFF.Transfer.Separating>Separating ship</FFF.Transfer.Separating>
   <FFF.Transfer.Abort.NoPlan>There is no transfer plan.</FFF.Transfer.Abort.NoPlan>
   <FFF.Transfer.Abort.NoFreeTile>No free tile to park on.</FFF.Transfer.Abort.NoFreeTile>
@@ -131,7 +131,7 @@
   <FFF.Transfer.UI.PendingOrders>Piles with beam orders</FFF.Transfer.UI.PendingOrders>
   <FFF.Transfer.UI.PropulsionHeader>Propulsion</FFF.Transfer.UI.PropulsionHeader>
   <FFF.Transfer.UI.NoEngines>No transfer engines on this ship.</FFF.Transfer.UI.NoEngines>
-  <FFF.Transfer.UI.ReactorSupport>Fusion reactor support (needed / available)</FFF.Transfer.UI.ReactorSupport>
+  <FFF.Transfer.UI.ReactorSupport>Fusion reactor support</FFF.Transfer.UI.ReactorSupport>
   <FFF.Transfer.UI.FuelHeader>Fuel</FFF.Transfer.UI.FuelHeader>
   <FFF.Transfer.UI.NoFuelSources>No fuel tanks on this ship.</FFF.Transfer.UI.NoFuelSources>
   <FFF.Transfer.UI.EstimateHeader>Transfer capability</FFF.Transfer.UI.EstimateHeader>
@@ -169,7 +169,7 @@
   <FFF.Transfer.Issue.TornApart>{0} buildings cross the hull edge and will be destroyed.</FFF.Transfer.Issue.TornApart>
   <FFF.Transfer.Issue.TornApartWithPawns>{0} of them have people inside.</FFF.Transfer.Issue.TornApartWithPawns>
   <FFF.Transfer.Issue.DockedGravships>{0} gravships are clamped and will transfer with the ship ({1} substructure cells, +{2} mass weight).</FFF.Transfer.Issue.DockedGravships>
-  <FFF.Transfer.Issue.IdleClamps>{0} docking clamps are engaged but not holding a gravship (no power, or no gravship substructure next to them).</FFF.Transfer.Issue.IdleClamps>
+  <FFF.Transfer.Issue.IdleClamps>{0} docking clamps are engaged but not holding a gravship.</FFF.Transfer.Issue.IdleClamps>
   <FFF.Transfer.Clamp.Toggle>Clamp gravship</FFF.Transfer.Clamp.Toggle>
   <FFF.Transfer.Clamp.ToggleDesc>While engaged and powered, the clamp holds the gravship whose substructure it stands on or touches. The whole gravship transfers with this ship and adds mass. Release it to let the gravship fly on its own.</FFF.Transfer.Clamp.ToggleDesc>
   <FFF.Transfer.Clamp.LockedDuringLaunch>Cannot change the clamp during the launch countdown.</FFF.Transfer.Clamp.LockedDuringLaunch>

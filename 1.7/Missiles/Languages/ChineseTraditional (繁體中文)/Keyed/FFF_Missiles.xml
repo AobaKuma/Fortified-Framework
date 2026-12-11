@@ -196,7 +196,7 @@
   <!-- EN: Destination: {0}\nETA: {1}\nStatus: {2}\nIntercept attempts: {3} -->
   <FFF.BVR.World.TrackInspect>目的地：{0}\n預計抵達：{1}\n狀態：{2}\n已嘗試攔截：{3} 次</FFF.BVR.World.TrackInspect>
   <!-- EN: World search radius: {0} tiles (before target modifiers) -->
-  <FFF.BVR.World.RadarRange>世界搜索半徑：{0} 格（目標修正前）</FFF.BVR.World.RadarRange>
+  <FFF.BVR.World.RadarRange>世界搜索半徑：{0} 格</FFF.BVR.World.RadarRange>
   <!-- EN: Effective radius: {0} tiles -->
   <FFF.BVR.World.EffectiveRanges>有效半徑：{0} 格</FFF.BVR.World.EffectiveRanges>
   <!-- EN: {0} {1} -->
@@ -322,7 +322,7 @@
   <!-- EN: Show jamming ring -->
   <FFF.EW.Jammer.ShowRing>顯示干擾圈</FFF.EW.Jammer.ShowRing>
   <!-- EN: Jamming radius {0} tiles (red ring on the world map). Jump to this colony on the world map. -->
-  <FFF.EW.Jammer.ShowRingDesc>干擾半徑 {0} 格（世界地圖紅圈）。跳到世界地圖上的這個殖民地。</FFF.EW.Jammer.ShowRingDesc>
+  <FFF.EW.Jammer.ShowRingDesc>干擾半徑 {0} 格。跳到世界地圖上的這個殖民地。</FFF.EW.Jammer.ShowRingDesc>
   <!-- EN: {0} lost its seeker to jamming and will fall on inertial guidance. -->
   <FFF.EW.Jammer.GuidanceDenied>{0} 的導引頭被干擾打掉，將只靠慣性落地。</FFF.EW.Jammer.GuidanceDenied>
   <!-- EN: {0} lost guidance to {1}'s jamming and went down off-map. -->
@@ -445,7 +445,7 @@
   <!-- EN: fire SAM -->
   <FFF.ManPortableSAM.Fire>發射防空導彈</FFF.ManPortableSAM.Fire>
   <!-- EN: Lock onto an incoming threat that your radar network is tracking on this map and fire a light surface-to-air missile at it. The wielder stands still while locking on; no fire-control channel is used.\n\nMissiles loaded: {0} -->
-  <FFF.ManPortableSAM.FireDesc>鎖定本地圖的來襲威脅（雷達網正在追蹤的目標，或已進入末端俯衝的導彈），並對它發射一枚輕型防空導彈。鎖定期間裝備者會站在原地；不占用火控通道。\n\n已裝填導彈：{0}</FFF.ManPortableSAM.FireDesc>
+  <FFF.ManPortableSAM.FireDesc>鎖定本地圖的來襲威脅，並對它發射一枚輕型防空導彈。鎖定期間裝備者會站在原地；不占用火控通道。\n\n已裝填導彈：{0}</FFF.ManPortableSAM.FireDesc>
   <!-- EN: No radar-tracked incoming threat in range. -->
   <FFF.ManPortableSAM.NoTargets>射程內沒有來襲威脅：沒有雷達追蹤中的目標，也沒有正在末端俯衝的導彈。</FFF.ManPortableSAM.NoTargets>
   <!-- EN: The wielder cannot fire right now. -->
@@ -490,7 +490,7 @@
   <!-- EN: Launch platforms -->
   <FFF.Card.Platforms>可用發射平台</FFF.Card.Platforms>
   <!-- EN: Launch platforms that can load this missile, based on each platform's fixed storage settings. Click the links below to view them. -->
-  <FFF.Card.PlatformsDesc>可裝填這種導彈的發射平台（依各平台的固定儲存設定）。點擊下方連結查看平台。</FFF.Card.PlatformsDesc>
+  <FFF.Card.PlatformsDesc>可裝填這種導彈的發射平台。點擊下方連結查看平台。</FFF.Card.PlatformsDesc>
   <!-- EN: Configured on -->
   <FFF.Card.Customize>裝配位置</FFF.Card.Customize>
   <!-- EN: Not configurable -->
@@ -532,13 +532,13 @@
   <!-- EN: Payload capacity N -->
   <FFF.Card.PayloadCapacity>載荷容量 N</FFF.Card.PayloadCapacity>
   <!-- EN: Set by the body. The area, count and strength of every warhead and payload effect scale with N (for example, an incendiary warhead ignites everything within N cells), so the same part is stronger on a bigger body. -->
-  <FFF.Card.PayloadCapacityDesc>由彈體決定。所有戰鬥部與酬載特效的範圍、數量與強度都以 N 換算（例如燒夷彈頭的引燃半徑 = N 格），所以同一個部件裝在大彈體上效果更強。</FFF.Card.PayloadCapacityDesc>
+  <FFF.Card.PayloadCapacityDesc>由彈體決定。所有戰鬥部與酬載特效的範圍、數量與強度都以 N 換算，所以同一個部件裝在大彈體上效果更強。</FFF.Card.PayloadCapacityDesc>
   <!-- EN: Missiles that penetrate thick roofs breach the rock before detonating, and their seekers also lock onto targets under thick roofs. Other missiles that hit a thick roof only explode on the rock surface. -->
   <FFF.Card.ThickRoofDesc>能穿透厚岩頂者會先在岩層開孔再引爆，導引頭也會鎖定厚岩頂下的目標；不能穿透者打在厚岩頂上只在岩層表面爆炸。</FFF.Card.ThickRoofDesc>
   <!-- EN: No guidance -->
   <FFF.Card.NoGuidance>無導引</FFF.Card.NoGuidance>
   <!-- EN: With terminal guidance, how many times the missile can correct its impact point to the target's new position in flight (body base count plus seeker bonus). When they run out, it flies to the last known position and misses if the target has left. -->
-  <FFF.Card.TerminalUpdatesDesc>具導引能力時，飛行中可依目標新位置修正落點的次數（彈體基礎次數加上導引頭加成）。次數用完後沿最後位置飛行，目標若已離開即落空。</FFF.Card.TerminalUpdatesDesc>
+  <FFF.Card.TerminalUpdatesDesc>具導引能力時，飛行中可依目標新位置修正落點的次數。次數用完後沿最後位置飛行，目標若已離開即落空。</FFF.Card.TerminalUpdatesDesc>
   <!-- EN: Fire-control channels the missile occupies for the whole flight. Only radio command, fire-control radar and TV guidance need continuous ground support. Autonomous seekers and preset guidance use none. Ballistic missiles use 2 channels each, others use 1; TV guidance adds 1 more. -->
   <FFF.Card.ChannelsDesc>導彈飛行期間持續占用的火控通道數。只有無線電指令、火控雷達與電視導引需要地面持續支援；自主尋標與預先裝定的導引不占通道。彈道導彈每枚占 2 條，其他占 1 條；電視導引再多占 1 條。</FFF.Card.ChannelsDesc>
   <!-- EN: 1 per missile (2 ballistic, TV +1) -->
@@ -568,13 +568,13 @@
   <!-- EN: Intercept hit factor -->
   <FFF.Card.Intercept>攔截命中係數</FFF.Card.Intercept>
   <!-- EN: When fired as an interceptor, this multiplies the hit chance computed by the fire-control radar (on both the map and the world map). -->
-  <FFF.Card.InterceptDesc>作為攔截彈發射時，乘在火控雷達算出的命中率上（地圖層與世界層皆同）。</FFF.Card.InterceptDesc>
+  <FFF.Card.InterceptDesc>作為攔截彈發射時，乘在火控雷達算出的命中率上。</FFF.Card.InterceptDesc>
   <!-- EN: Warhead bonus: hit chance +{0} -->
   <FFF.Card.InterceptBonus>戰鬥部加成：命中率 +{0}</FFF.Card.InterceptBonus>
   <!-- EN: Extra intercept rolls: {0} (can hit other targets in the same wave) -->
-  <FFF.Card.InterceptRolls>額外攔截判定：{0} 次（可波及同波次其他目標）</FFF.Card.InterceptRolls>
+  <FFF.Card.InterceptRolls>額外攔截判定：{0} 次</FFF.Card.InterceptRolls>
   <!-- EN: Multiplies the detection range level of the world-map track. Above 1, the missile is detected earlier and draws air defenses that use threat assessment (a decoy). Below 1, it is detected later (penetration). -->
-  <FFF.Card.SignatureDesc>乘在世界航跡的偵測距離等級上。大於 1 會更早被發現，可吸引具威脅評估的防空優先接戰（誘餌）；小於 1 會更晚被發現（突防）。</FFF.Card.SignatureDesc>
+  <FFF.Card.SignatureDesc>乘在世界航跡的偵測距離等級上。大於 1 會更早被發現，可吸引具威脅評估的防空優先接戰；小於 1 會更晚被發現。</FFF.Card.SignatureDesc>
   <!-- EN: Chaff charges and jamming strength. On the world map, a charge is used whenever enemy fire control locks on, with a {0} chance to break the lock and delay the next one. Charges are not replenished in flight. When intercepted on a map, the enemy hit chance is reduced by {1}. -->
   <FFF.Card.ChaffDesc>攜帶的箔條／干擾絲次數與干擾強度。世界地圖上被敵方火控鎖定時觸發，每次消耗一發，有 {0} 機率斷鎖並延後重新鎖定；飛行中不補充。在地圖上被攔截時，敵方命中率降低 {1}。</FFF.Card.ChaffDesc>
   <!-- EN: Warhead effect -->
@@ -588,11 +588,11 @@
   <!-- EN: N = {0} ({1}) -->
   <FFF.Card.NGroup>N = {0}（{1}）</FFF.Card.NGroup>
   <!-- EN: When used as an interceptor, hit chance +{0} (N × 5%). No extra effect against ground targets. -->
-  <FFF.Card.Warhead.ContinuousRod>作為攔截彈時命中率 +{0}（N × 5%）。對地沒有額外效果。</FFF.Card.Warhead.ContinuousRod>
+  <FFF.Card.Warhead.ContinuousRod>作為攔截彈時命中率 +{0}。對地沒有額外效果。</FFF.Card.Warhead.ContinuousRod>
   <!-- EN: Range +{0} tiles (N × 2). No extra effect at the impact point. -->
-  <FFF.Card.Warhead.ExtendedFuel>射程 +{0} 格（N × 2）。落點沒有額外效果。</FFF.Card.Warhead.ExtendedFuel>
+  <FFF.Card.Warhead.ExtendedFuel>射程 +{0} 格。落點沒有額外效果。</FFF.Card.Warhead.ExtendedFuel>
   <!-- EN: Against ground targets: an extra blast with radius {0} and {1} damage at the impact point. As an interceptor: {2} extra independent intercept rolls (N ÷ 5, rounded down) that can hit other targets in the same wave. -->
-  <FFF.Card.Warhead.Airburst>對地：在落點追加半徑 {0}、{1} 點的爆炸。作為攔截彈：額外 {2} 次獨立攔截判定（N ÷ 5 取整），可波及同波次其他目標。</FFF.Card.Warhead.Airburst>
+  <FFF.Card.Warhead.Airburst>對地：在落點追加半徑 {0}、{1} 點的爆炸。作為攔截彈：額外 {2} 次獨立攔截判定，可波及同波次其他目標。</FFF.Card.Warhead.Airburst>
   <!-- EN: Penetrates thick roofs and locks onto targets under them. After the main blast, an extra blast with radius 2 and {0} damage hits the impact point. -->
   <FFF.Card.Warhead.TungstenPenetrator>可穿透厚岩頂，並鎖定厚岩頂下的目標；主爆炸後在落點追加半徑 2、{0} 點的爆炸。</FFF.Card.Warhead.TungstenPenetrator>
   <!-- EN: Ignores line of sight and sets fires within {0} cells of the impact point. -->
@@ -646,13 +646,13 @@
   <!-- EN: Does not search for targets: impacts scatter randomly around the center of the target map and never lock onto buildings or creatures. -->
   <FFF.Card.Guidance.Inertial>不搜尋目標：落點以地圖中心為準，依散布隨機偏移，不鎖定建築或生物。</FFF.Card.Guidance.Inertial>
   <!-- EN: Locks onto the active enemy radar with the highest power level (ties go to the one drawing more power). Purely passive warning equipment is ignored. -->
-  <FFF.Card.Guidance.AntiRadiation>鎖定開機中功率等級最高的敵方雷達（同級時比耗電量）；純被動預警設備不受影響。</FFF.Card.Guidance.AntiRadiation>
+  <FFF.Card.Guidance.AntiRadiation>鎖定開機中功率等級最高的敵方雷達；純被動預警設備不受影響。</FFF.Card.Guidance.AntiRadiation>
   <!-- EN: With no active radar, it targets the powered enemy building drawing the most electricity, then falls back to inertial guidance. -->
   <FFF.Card.Guidance.AntiRadiationFallback>沒有開機雷達時改打耗電最大的運作中敵方建築，再找不到則退回慣性落點。</FFF.Card.Guidance.AntiRadiationFallback>
   <!-- EN: With no active radar, it does not pick another target. With loitering flight control it can wait overhead until a radar switches on. -->
   <FFF.Card.Guidance.AntiRadiationNoFallback>沒有開機雷達時不改打其他目標；搭配盤旋飛控可在上空等待雷達開機。</FFF.Card.Guidance.AntiRadiationNoFallback>
   <!-- EN: Locks onto the hottest indoor room at least {0} warmer than outdoors. Otherwise it targets the largest creature (wild animals included, the attacker and its allies excluded). If there is neither, it falls back to inertial guidance. -->
-  <FFF.Card.Guidance.HeatSource>鎖定比室外熱 {0} 以上的最熱室內房間；沒有時改打體型最大的生物（包含野生動物，但不含攻擊方與其盟友）。都沒有則退回慣性落點。</FFF.Card.Guidance.HeatSource>
+  <FFF.Card.Guidance.HeatSource>鎖定比室外熱 {0} 以上的最熱室內房間；沒有時改打體型最大的生物。都沒有則退回慣性落點。</FFF.Card.Guidance.HeatSource>
   <!-- EN: Locks onto the powered enemy building drawing the most electricity. Falls back to inertial guidance if nothing is powered. -->
   <FFF.Card.Guidance.ElectromagneticSignal>鎖定耗電最大的運作中敵方建築；沒有通電建築時退回慣性落點。</FFF.Card.Guidance.ElectromagneticSignal>
   <!-- EN: When you launch it, the game pauses on arrival and you choose the impact point freely. Enemy launches have no operator and use inertial guidance instead. -->
@@ -664,11 +664,11 @@
   <!-- EN: The ground station sends continuous corrections. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight. -->
   <FFF.Card.Guidance.RadioCommand>由地面持續發送修正指令。對地打擊時以慣性選點。飛行期間持續占用火控通道。</FFF.Card.Guidance.RadioCommand>
   <!-- EN: Locks only onto enemy creatures in the open (not under a roof), preferring higher combat power, then larger body size. Falls back to inertial guidance if none are found. -->
-  <FFF.Card.Guidance.Imaging>只鎖定露天（無屋頂）的敵方生物，先比戰力、再比體型；鎖定後會追蹤移動中的目標，並沿它的路徑預留提前量，直到目標死亡或躲進屋頂下；找不到時退回慣性落點。</FFF.Card.Guidance.Imaging>
+  <FFF.Card.Guidance.Imaging>只鎖定露天的敵方生物，先比戰力、再比體型；鎖定後會追蹤移動中的目標，並沿它的路徑預留提前量，直到目標死亡或躲進屋頂下；找不到時退回慣性落點。</FFF.Card.Guidance.Imaging>
   <!-- EN: Fire-and-forget: locks onto the largest enemy building, then the largest enemy creature. Falls back to inertial guidance if there are neither. -->
   <FFF.Card.Guidance.ActiveRadar>射後不理：鎖定占地最大的敵方建築，其次是體型最大的敵方生物；都沒有則退回慣性落點。</FFF.Card.Guidance.ActiveRadar>
   <!-- EN: Built for moving targets on the world map (ships, mobile bases): the flight path corrects more often, with {0} extra terminal updates. On arrival it hits the toughest enemy building first, then the largest enemy creature. -->
-  <FFF.Card.Guidance.AntiShip>針對世界地圖上的移動目標（艦船、移動基地）：航跡更頻繁地修正，終端更新 +{0}。抵達後先打最耐打的敵方建築，其次是體型最大的敵方生物。</FFF.Card.Guidance.AntiShip>
+  <FFF.Card.Guidance.AntiShip>針對世界地圖上的移動目標：航跡更頻繁地修正，終端更新 +{0}。抵達後先打最耐打的敵方建築，其次是體型最大的敵方生物。</FFF.Card.Guidance.AntiShip>
   <!-- EN: Part slot -->
   <FFF.Card.PartSlot>裝配槽位</FFF.Card.PartSlot>
   <!-- EN: The slot this part goes into. Each slot holds one part, and installing this replaces the current one. -->
@@ -676,7 +676,7 @@
   <!-- EN: Compatible bodies -->
   <FFF.Card.CompatibleBodies>適用彈體</FFF.Card.CompatibleBodies>
   <!-- EN: Missile bodies that can take this part (they must have the matching slot). Click the links below to view them. -->
-  <FFF.Card.CompatibleBodiesDesc>可以裝配此部件的彈體（必須具有對應槽位）。點擊下方連結查看彈體。</FFF.Card.CompatibleBodiesDesc>
+  <FFF.Card.CompatibleBodiesDesc>可以裝配此部件的彈體。點擊下方連結查看彈體。</FFF.Card.CompatibleBodiesDesc>
   <!-- EN: Loitering munitions only. -->
   <FFF.Card.RequiresLoitering>只能裝在巡飛彈上。</FFF.Card.RequiresLoitering>
   <!-- EN: Research required -->
@@ -768,7 +768,7 @@
   <!-- EN: Not enough guidance channels: {0} free, {1} needed; the next one frees in {2} -->
   <FFF.Strike.NotEnoughChannelsRelease>導引通道不足：空閒 {0}，需要 {1}；下一條在 {2} 後釋放</FFF.Strike.NotEnoughChannelsRelease>
   <!-- EN: {0} launcher(s) not ready (unpowered, switched off, unmanned or reloading) -->
-  <FFF.Strike.PlatformsNotReady>{0} 座發射架未就緒（斷電、關閉、無人操作或裝填中）</FFF.Strike.PlatformsNotReady>
+  <FFF.Strike.PlatformsNotReady>{0} 座發射架未就緒</FFF.Strike.PlatformsNotReady>
   <!-- EN: the missile is no longer in its launcher -->
   <FFF.Strike.Skip.RoundGone>導彈已不在發射架上</FFF.Strike.Skip.RoundGone>
   <!-- EN: the missile was refitted -->
@@ -810,7 +810,7 @@
   <!-- EN: Wave limit: {0} missiles -->
   <FFF.Strike.Plan.WaveRoundLimit>單波枚數上限：{0}</FFF.Strike.Plan.WaveRoundLimit>
   <!-- EN: This site has no map yet. The first missile to arrive generates it, and the site's own air defense, with fully loaded SAMs, then engages the missiles still in flight. -->
-  <FFF.Strike.Plan.SiteWarning>此據點尚未生成地圖。第一枚抵達的導彈會生成地圖，據點自己的防空（SAM 照常滿彈）隨即接手攔截還在飛的導彈。</FFF.Strike.Plan.SiteWarning>
+  <FFF.Strike.Plan.SiteWarning>此據點尚未生成地圖。第一枚抵達的導彈會生成地圖，據點自己的防空隨即接手攔截還在飛的導彈。</FFF.Strike.Plan.SiteWarning>
   <!-- EN: Available missiles: {0} -->
   <FFF.Strike.Plan.Available>可用導彈：{0}</FFF.Strike.Plan.Available>
   <!-- EN: Click a row to add one to the selected wave; shift-click to add as many as fit. Yellow rows are not ready right now and are checked again at launch. -->
@@ -935,7 +935,7 @@
   <!-- EN: Timed -->
   <FFF.Strike.Plan.AutoFire>定時</FFF.Strike.Plan.AutoFire>
   <!-- EN: Timed launch: fire this wave automatically when its turn comes, but only once it would arrive after the earlier waves (plus a short gap). -->
-  <FFF.Strike.Plan.AutoFireTip>定時發射：輪到本波時自動發射，但要等到它會在前面各波之後（再隔一小段）抵達。</FFF.Strike.Plan.AutoFireTip>
+  <FFF.Strike.Plan.AutoFireTip>定時發射：輪到本波時自動發射，但要等到它會在前面各波之後抵達。</FFF.Strike.Plan.AutoFireTip>
   <!-- EN: {0}: timed launch of wave {1}. -->
   <FFF.Strike.Msg.AutoFire>{0}：第 {1} 波定時發射。</FFF.Strike.Msg.AutoFire>
   <!-- EN: {0}: the target moved {1} tiles; {2} unlaunched missiles need new firing solutions. -->
@@ -947,7 +947,7 @@
   <!-- EN: Strike mission #{0} -->
   <FFF.Strike.MissionDefault>打擊任務 #{0}</FFF.Strike.MissionDefault>
   <!-- EN: Rename this strike mission (you can roll a random name). -->
-  <FFF.Strike.RenameTip>重新命名這個打擊任務（可擲隨機名稱）。</FFF.Strike.RenameTip>
+  <FFF.Strike.RenameTip>重新命名這個打擊任務。</FFF.Strike.RenameTip>
   <!-- EN: Guidance channels per missile: {0} -->
   <FFF.Strike.ChannelCost>每枚導彈需求：{0} 條導引通道</FFF.Strike.ChannelCost>
   <!-- EN: Mid-flight release: {0} -->
@@ -961,7 +961,7 @@
   <!-- EN: Currently active -->
   <FFF.UI.ActiveConfig>目前生效</FFF.UI.ActiveConfig>
   <!-- EN: Pending assembly: not yet active -->
-  <FFF.UI.PendingConfig>待裝配配置（尚未生效）</FFF.UI.PendingConfig>
+  <FFF.UI.PendingConfig>待裝配配置</FFF.UI.PendingConfig>
   <!-- EN: Damage -->
   <FFF.UI.DamageChange>傷害</FFF.UI.DamageChange>
   <!-- EN: Adding to wave {0} -->
@@ -973,7 +973,7 @@
   <!-- EN: No missiles can be assigned. Review unavailable missiles below; some may be reserved by another mission. -->
   <FFF.UI.NoAvailableMissiles>目前沒有可分配的導彈。請查看下方不可用原因；部分導彈可能被其他任務保留。</FFF.UI.NoAvailableMissiles>
   <!-- EN: Allow partial launch: fire only missiles that are ready (also Shift-click) -->
-  <FFF.UI.AllowPartialFire>允許部分發射：僅發射目前就緒的導彈（亦可 Shift 點擊）</FFF.UI.AllowPartialFire>
+  <FFF.UI.AllowPartialFire>允許部分發射：僅發射目前就緒的導彈</FFF.UI.AllowPartialFire>
   <!-- EN: ▸ Full performance after assembly -->
   <FFF.UI.ShowStats>▸ 展開裝配後完整性能</FFF.UI.ShowStats>
   <!-- EN: ▾ Hide full performance -->
@@ -985,7 +985,7 @@
   <!-- EN: Next missile strike in: {0} -->
   <FFF.MissileBase.NextFireIn>下次導彈打擊：{0}</FFF.MissileBase.NextFireIn>
   <!-- EN: Position detected (local map under observation) -->
-  <FFF.MissileBase.LocalMonitoring>陣地已被偵測（本地地圖觀察中）</FFF.MissileBase.LocalMonitoring>
+  <FFF.MissileBase.LocalMonitoring>陣地已被偵測</FFF.MissileBase.LocalMonitoring>
   <!-- EN: Position relocating in: {0} -->
   <FFF.MissileBase.RelocationIn>陣地轉移倒計時：{0}</FFF.MissileBase.RelocationIn>
   <!-- EN: Missile position relocated -->
@@ -1026,7 +1026,7 @@
   <!-- EN: Midcourse intercept window: {0} -->
   <FFF.Alert.Pods.Window.Midcourse>中過程攔截窗口：{0}</FFF.Alert.Pods.Window.Midcourse>
   <!-- EN: Terminal (CIWS) window: {0} -->
-  <FFF.Alert.Pods.Window.Terminal>末端攔截窗口（CIWS）：{0}</FFF.Alert.Pods.Window.Terminal>
+  <FFF.Alert.Pods.Window.Terminal>末端攔截窗口：{0}</FFF.Alert.Pods.Window.Terminal>
   <!-- EN: Loiter time left: {0} -->
   <FFF.Alert.Pods.Window.Loitering>盤旋剩餘：{0}</FFF.Alert.Pods.Window.Loitering>
   <!-- EN:   · {0}  [{1}] -->
@@ -1104,7 +1104,7 @@
   <!-- EN: God mode: changes are assembled at once, free and without research. -->
   <FFF.Missile.GodModeInstant>上帝模式：變更立即裝配完成，不耗資源、不需研究。</FFF.Missile.GodModeInstant>
   <!-- EN: Pending stats (after assembly) -->
-  <FFF.Missile.Stats>待裝配數值（裝配後生效）</FFF.Missile.Stats>
+  <FFF.Missile.Stats>待裝配數值</FFF.Missile.Stats>
   <!-- EN: Blast radius: {0} -->
   <FFF.Missile.Stat.Radius>爆炸半徑：{0}</FFF.Missile.Stat.Radius>
   <!-- EN: Warhead: {0} ({1}) -->
@@ -1116,7 +1116,7 @@
   <!-- EN: Fuel: {0} -->
   <FFF.Missile.Stat.Fuel>燃料量：{0}</FFF.Missile.Stat.Fuel>
   <!-- EN: Specific impulse: {0} -->
-  <FFF.Missile.Stat.Impulse>比衝（推進效率）：{0}</FFF.Missile.Stat.Impulse>
+  <FFF.Missile.Stat.Impulse>比衝：{0}</FFF.Missile.Stat.Impulse>
   <!-- EN: Range: {0} tiles -->
   <FFF.Missile.Stat.Range>射程：{0} 格</FFF.Missile.Stat.Range>
   <!-- EN: Guided: can update its target position {0} time(s) in flight and strike across orbital layers -->
@@ -1268,7 +1268,7 @@
   <!-- EN: Fire mode: Fire for effect -->
   <FFF.Artillery.ModeEffect>射擊模式：效力射</FFF.Artillery.ModeEffect>
   <!-- EN: Switch fire mode. Ranging: scatter around the centre of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter (per gun, minimum 1 cell) and radar guidance is not used. -->
-  <FFF.Artillery.ModeDesc>切換射擊模式。校射：以目標地圖中心為散佈中心，每個落點都會登錄成該地圖的效力射落點。效力射：以該地圖最後一次校射的落點為散佈中心，同陣營對同一地圖的砲共用這個落點；每發再收束基礎散佈的 25%（每門砲各自累計，最低 1 格），且不佔用雷達通道。</FFF.Artillery.ModeDesc>
+  <FFF.Artillery.ModeDesc>切換射擊模式。校射：以目標地圖中心為散佈中心，每個落點都會登錄成該地圖的效力射落點。效力射：以該地圖最後一次校射的落點為散佈中心，同陣營對同一地圖的砲共用這個落點；每發再收束基礎散佈的 25%，且不佔用雷達通道。</FFF.Artillery.ModeDesc>
   <!-- EN: Impact point ({0}, {1}), next shot scatters {2} cells -->
   <FFF.Artillery.EffectPoint>落點 ({0}, {1})，下一發散佈 {2} 格</FFF.Artillery.EffectPoint>
   <!-- EN: No shell loaded: sustained fire halted. -->
@@ -1299,7 +1299,7 @@
   <FFF.Artillery.NoRegistration>這張地圖還沒有校射落點，無法效力射；請先以校射模式打一發。</FFF.Artillery.NoRegistration>
   <FFF.Artillery.GroupPartial>選取的 {1} 門砲中，{0} 門可以射擊此目標；其餘：{2}</FFF.Artillery.GroupPartial>
   <!-- EN: Device is inactive (no power, broken down, or switched off). -->
-  <FFF.BVR.DeviceInactive>裝置不可用（無電力、損壞或已關閉）。</FFF.BVR.DeviceInactive>
+  <FFF.BVR.DeviceInactive>裝置不可用。</FFF.BVR.DeviceInactive>
   <!-- EN: reloading, {0} remaining -->
   <FFF.Artillery.StateCooldown>裝填冷卻中，剩餘 {0}</FFF.Artillery.StateCooldown>
   <!-- EN: aiming ({0}%) -->
@@ -1339,7 +1339,7 @@
   <FFF.SeaPlatform.OnlySeaPlatformMap>只能蓋在海上平台地圖上。</FFF.SeaPlatform.OnlySeaPlatformMap>
   <FFF.SeaPlatform.PillarNeedsOpenAir>必須蓋在高空或海上平台上。</FFF.SeaPlatform.PillarNeedsOpenAir>
   <FFF.SeaPlatform.PillarNeedsAccess>旁邊至少要有一格站得住的地方，才有人能蓋。</FFF.SeaPlatform.PillarNeedsAccess>
-  <FFF.SeaPlatform.Unsupported>{0} 格海上平台失去支撐（超出支柱範圍，或和支柱底下的平台斷開），{1} 秒後會崩塌，除非重新接上，或在範圍內蓋好平台支柱。</FFF.SeaPlatform.Unsupported>
+  <FFF.SeaPlatform.Unsupported>{0} 格海上平台失去支撐，{1} 秒後會崩塌，除非重新接上，或在範圍內蓋好平台支柱。</FFF.SeaPlatform.Unsupported>
   <FFF.SeaPlatform.PillarDestroyed>平台支柱被摧毀了。{0} 格海上平台失去支撐，{1} 秒後會崩塌，除非接上別的支柱，或在範圍內蓋好新的平台支柱。</FFF.SeaPlatform.PillarDestroyed>
   <FFF.SeaPlatform.Collapsed>{0} 格海上平台塌進海裡了。</FFF.SeaPlatform.Collapsed>
   <FFF.SeaPlatform.PawnFell>{0} 隨著崩塌的平台掉下去，受傷爬了回來。</FFF.SeaPlatform.PawnFell>
@@ -1352,7 +1352,7 @@
   <!-- EN: Show an alert when a strike mission can fire its next wave. -->
   <FFF.Strike.Settings.WaveReadyAlertDesc>打擊任務的下一波可以發射時顯示警報。</FFF.Strike.Settings.WaveReadyAlertDesc>
   <FFF.BVR.Settings.TerminalImpactMarkers>末端落點標記</FFF.BVR.Settings.TerminalImpactMarkers>
-  <FFF.BVR.Settings.TerminalImpactMarkersDesc>在 BVR 末端（近迫防禦）窗口內，導彈本體看不見時，於敵我雙方導彈的預測落點畫標記。</FFF.BVR.Settings.TerminalImpactMarkersDesc>
+  <FFF.BVR.Settings.TerminalImpactMarkersDesc>在 BVR 末端窗口內，導彈本體看不見時，於敵我雙方導彈的預測落點畫標記。</FFF.BVR.Settings.TerminalImpactMarkersDesc>
   <!-- EN: God mode: instant missile assembly -->
   <FFF.Missile.Settings.GodModeInstantAssembly>上帝模式：導彈即時裝配</FFF.Missile.Settings.GodModeInstantAssembly>
   <!-- EN: While god mode is on, missile and ballistic silo refits finish immediately: no confirmation, hauling or assembly work, and no resources are used. Parts are available without research. Removed parts are not refunded. -->
@@ -1368,11 +1368,11 @@
   <!-- EN: CIWS intercept rate: {0} -->
   <FFF.BVR.Settings.CiwsInterceptMultiplier>迫近防禦砲塔攔截率：{0}</FFF.BVR.Settings.CiwsInterceptMultiplier>
   <!-- EN: Scales the hit chance of every close-in defense turret (CIWS). 100% keeps each turret's own rate; 0% means they never shoot anything down. Ballistic missiles stay very hard to hit whatever this is set to. -->
-  <FFF.BVR.Settings.CiwsInterceptMultiplierDesc>調整所有迫近防禦砲塔（CIWS）的命中率。100% 為各砲塔原本的數值；0% 則永遠無法擊落目標。不論設定為何，彈道導彈都極難被迫近防禦攔截。</FFF.BVR.Settings.CiwsInterceptMultiplierDesc>
+  <FFF.BVR.Settings.CiwsInterceptMultiplierDesc>調整所有迫近防禦砲塔的命中率。100% 為各砲塔原本的數值；0% 則永遠無法擊落目標。不論設定為何，彈道導彈都極難被迫近防禦攔截。</FFF.BVR.Settings.CiwsInterceptMultiplierDesc>
   <!-- EN: NPC MIRV and decoy warheads -->
   <FFF.BVR.Settings.NpcMirv>NPC 分導彈頭與誘餌</FFF.BVR.Settings.NpcMirv>
   <!-- EN: Let NPC sites fire strategic missiles with MIRV or decoy payloads at strong air defenses: ballistic launch sites of any faction, and missile bases of factions whose doctrine allows it (by default only ultra-tech factions). Each one splits into several tracks in flight. -->
-  <FFF.BVR.Settings.NpcMirvDesc>讓 NPC 站點面對強大防空時發射帶分導或誘餌載荷的戰略導彈：任何陣營的彈道發射場，以及準則允許的陣營（預設只有超凡科技陣營）的導彈陣地。每枚會在飛行途中分成數條航跡。</FFF.BVR.Settings.NpcMirvDesc>
+  <FFF.BVR.Settings.NpcMirvDesc>讓 NPC 站點面對強大防空時發射帶分導或誘餌載荷的戰略導彈：任何陣營的彈道發射場，以及準則允許的陣營的導彈陣地。每枚會在飛行途中分成數條航跡。</FFF.BVR.Settings.NpcMirvDesc>
   <!-- EN: Fortified - missiles and air defense -->
   <FFF.Aerospace.Settings.Category>Fortified - 飛彈與防空</FFF.Aerospace.Settings.Category>
   <FFF.BVR.EngagementVetoed>這次接戰被其他模組的規則擋下。</FFF.BVR.EngagementVetoed>

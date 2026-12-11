@@ -14,6 +14,14 @@ namespace Fortified
         bool BlocksRelocation(out string reason);
     }
 
+    public enum RelocationCarryStyle
+    {
+        /// <summary>建築在推的人前方，保持原本方向。</summary>
+        Push,
+        /// <summary>推的人在前面拉拖桿，建築跟在後面、正面朝向拉的人，隨路線轉向（飛機、拖車）。</summary>
+        Tow,
+    }
+
     public class CompProperties_Relocatable : CompProperties
     {
         /// <summary>拆固定（開始推）的工作時間。</summary>
@@ -27,6 +35,10 @@ namespace Fortified
         public int minConstructionSkill;
         /// <summary>要完成這項研究才能推移；null = 不需要。</summary>
         public ResearchProjectDef researchPrerequisite;
+        /// <summary>搬運時的畫法：推在前面（方向不變），或拖在後面（像拖車，隨搬運方向平滑轉向）。</summary>
+        public RelocationCarryStyle carryStyle = RelocationCarryStyle.Push;
+        /// <summary>拖行時的朝向分成幾個方向（8 = 每 45°）。</summary>
+        public int towDirections = 8;
 
         public CompProperties_Relocatable()
         {
@@ -59,7 +71,7 @@ namespace Fortified
         public IntVec3 TargetCell => targetCell;
         public Rot4 TargetRot => targetRot;
 
-        private static readonly Texture2D RelocateIcon = ContentFinder<Texture2D>.Get("UI/Designators/Reinstall", false);
+        internal static readonly Texture2D RelocateIcon = ContentFinder<Texture2D>.Get("UI/Fortified/FFF_Relocate");
         private static readonly Texture2D CancelIcon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel", false);
 
         /// <summary>現在能不能下推移命令（陣營、研究、結構連結、作業中）。</summary>
@@ -195,7 +207,7 @@ namespace Fortified
             this.comp = comp;
             defaultLabel = "FFF.Relocate.Command".Translate();
             defaultDesc = "FFF.Relocate.CommandDesc".Translate();
-            icon = ContentFinder<Texture2D>.Get("UI/Designators/Reinstall", false);
+            icon = CompRelocatable.RelocateIcon;
             useMouseIcon = true;
         }
 

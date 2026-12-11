@@ -127,8 +127,33 @@ namespace Fortified
     ///
     /// 子類只需提供 def 來源、彈藥列舉、發射設定建構與彈藥消耗方式。
     /// </summary>
-    public abstract class CompMissileLauncher_WorldTargeting : CompMissileLauncher
+    public abstract class CompMissileLauncher_WorldTargeting : CompMissileLauncher, IStrikeLaunchSource
     {
+        // ---------------- 波次打擊發射源（只轉呼叫既有成員） ----------------
+
+        ThingWithComps IStrikeLaunchSource.Parent => parent;
+
+        string IStrikeLaunchSource.Label => parent.LabelShort;
+
+        PlanetTile IStrikeLaunchSource.OriginTile => parent.MapHeld?.Tile ?? PlanetTile.Invalid;
+
+        int IStrikeLaunchSource.MapChannelCost(MissileConfig config) => config?.StrikeChannelCost ?? 1;
+
+        bool IStrikeLaunchSource.OnboardSolution => false;
+
+        bool IStrikeLaunchSource.CanEngage(MissileConfig config, PlanetTile target, out string reason)
+        {
+            reason = null;
+            Map map = parent.MapHeld;
+            if (map == null) { reason = "FFF.BVR.DeviceInactive".Translate(); return false; }
+            return MissileWorldUtility.CanEngage(config, map.Tile, target, 0f, out reason);
+        }
+
+        bool IStrikeLaunchSource.QueuedLaunchBlocked(int now, bool salvoContinuation) => !Active || (!salvoContinuation && OnCooldown(now));
+
+        WorldObject_OutgoingMissile IStrikeLaunchSource.TryLaunch(GlobalTargetInfo target, Thing round, bool salvoContinuation, out string reason)
+            => TryLaunchQueuedRound(target, round, salvoContinuation, out reason);
+
         /// <summary>
         /// 平台預設的離場 def（thingClass 為 <see cref="Projectile_MissileLaunch"/>）：只在彈體沒有
         /// <see cref="MissileBodyDef.launchProjectile"/> 時使用（見 <see cref="LaunchDefFor"/>）。
@@ -163,7 +188,7 @@ namespace Fortified
         /// 以此設定朝 <paramref name="target"/> 發射時，升空到世界航跡出現的 tick 數：
         /// 升空後沿出發方位飛出地圖邊緣（§8.3），用與實際飛行相同的模擬計算。
         /// </summary>
-        public int DepartureTicksFor(MissileConfig config, PlanetTile target)
+        public virtual int DepartureTicksFor(MissileConfig config, PlanetTile target)
         {
             if (parent.Map == null) { return MissileProjectileMaker.DepartureTicksOf(LaunchDefFor(config)); }
             return MissileProjectileMaker.DepartureTicksOf(LaunchDefFor(config), LaunchCell, parent.Map.Size, MissileRackUtility.LaunchRotationOf(parent),
@@ -463,7 +488,7 @@ namespace Fortified
         /// 從本平台升空一枚離場彈，飛出地圖邊緣時把 <paramref name="worldObject"/> 加入世界；回傳升空彈實際生成 tick。
         /// 不檢查彈藥、冷卻或可運作性（NPC 導彈陣地從彈架取彈後經此發射，見 <see cref="MapComponent_MissileBase"/>）。
         /// </summary>
-        public int LaunchDeparture(WorldObject worldObject, ThingDef launchDef, PlanetTile targetTile, Thing round = null)
+        public virtual int LaunchDeparture(WorldObject worldObject, ThingDef launchDef, PlanetTile targetTile, Thing round = null)
         {
             // 升空外觀與尾焰隨彈體（launchProjectile）；彈體沒有設定時退回平台的離場 skyfaller。
             // 升空後沿世界航跡的出發方位飛出地圖邊緣（跨圖層沒有水平方位時照原本升空後消失）。

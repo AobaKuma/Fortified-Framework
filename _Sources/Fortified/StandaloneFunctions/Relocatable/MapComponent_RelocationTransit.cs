@@ -20,6 +20,8 @@ namespace Fortified
         public Rot4 targetRot;
         /// <summary>純繪製：平滑跟隨的位置。</summary>
         public Vector3 drawPos;
+        /// <summary>純繪製：拖行時正面的方位角（0 = 北、順時針）；NaN = 還沒開始。</summary>
+        public float drawAngle = float.NaN;
 
         public bool Interrupted => carrier == null;
 
@@ -191,6 +193,12 @@ namespace Fortified
                 if (b == null) { continue; }
                 Vector3 want;
                 Rot4 rot;
+                CompProperties_Relocatable props = b.TryGetComp<CompRelocatable>()?.Props;
+                if (props != null && props.carryStyle == RelocationCarryStyle.Tow && e.carrier != null && e.carrier.Spawned)
+                {
+                    DrawTowed(e, b, props);
+                    continue;
+                }
                 if (e.carrier != null && e.carrier.Spawned)
                 {
                     // 建築在推的人前方（朝移動方向），像原版推東西。
@@ -223,6 +231,43 @@ namespace Fortified
                 RelocationEntry e = entries[i];
                 if (e.building != null) { DrawTarget(e.building, e.targetCell, e.targetRot); }
             }
+        }
+
+        /// <summary>
+        /// 拖行：拉的人在前面，建築中心保持在拉的人後方固定距離（拖車約束：沿「建築中心 → 拉的人」的連線收回），
+        /// 正面朝向拉的人，朝向取 <see cref="CompProperties_Relocatable.towDirections"/> 個方向中最接近的一個（離開目前方向超過半格再加一點才換，避免在邊界來回跳）。
+        /// </summary>
+        private static void DrawTowed(RelocationEntry e, Thing b, CompProperties_Relocatable props)
+        {
+            Vector3 puller = e.carrier.DrawPos;
+            puller.y = 0f;
+            float reach = Mathf.Max(b.def.size.x, b.def.size.z) * 0.5f + 0.6f;
+            if (float.IsNaN(e.drawAngle)) { e.drawAngle = e.originRot.AsAngle; }
+            if (e.drawPos == Vector3.zero)
+            {
+                // 讀檔後：從拉的人正後方接著拖
+                e.drawPos = puller - MissileMapEntryUtility.HeadingVector(e.drawAngle) * reach;
+            }
+            Vector3 center = e.drawPos;
+            center.y = 0f;
+            Vector3 toPuller = puller - center;
+            if (toPuller.MagnitudeHorizontal() > reach)
+            {
+                center = puller - toPuller.normalized * reach;
+            }
+            if (toPuller.MagnitudeHorizontal() > 0.05f)
+            {
+                float step = 360f / Mathf.Max(1, props.towDirections);
+                float want = toPuller.AngleFlat();
+                if (Mathf.Abs(Mathf.DeltaAngle(e.drawAngle, want)) > step * 0.5f + 5f)
+                {
+                    e.drawAngle = Mathf.Repeat(Mathf.Round(want / step) * step, 360f);
+                }
+            }
+            e.drawPos = center;
+            Vector3 loc = center;
+            loc.y = b.def.Altitude;
+            b.Graphic?.Draw(loc, Rot4.North, b, e.drawAngle);
         }
 
         /// <summary>目標位置的半透明虛影。</summary>

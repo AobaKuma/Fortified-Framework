@@ -58,7 +58,36 @@ namespace Fortified
             doCloseX = true;
             closeOnClickedOutside = false;
             draggable = !composing;
+            // 規劃中的出擊編組還沒確認：讓發射源查得到這份草稿
+            if (mission.state == StrikeMissionState.Planning) { StrikeSorties.draft = mission; }
             if (composing) { RefreshCandidates(); }
+        }
+
+        public override void PostClose()
+        {
+            base.PostClose();
+            if (StrikeSorties.draft == mission) { StrikeSorties.draft = null; }
+        }
+
+        /// <summary>「編組出擊…」：選一架停放的 UAV（或已編組的）開編組視窗。</summary>
+        private void OpenSortieMenu()
+        {
+            Map map = console.parent.Map;
+            var opts = new List<FloatMenuOption>();
+            foreach (StrikeSortie s in mission.sorties.ToList())
+            {
+                StrikeSortie sortie = s;
+                opts.Add(new FloatMenuOption("FFF.Aerocraft.Plan.Edit".Translate(sortie.Label),
+                    () => Find.WindowStack.Add(new Dialog_StrikeSortie(mission, sortie, map, RefreshCandidates)), sortie.airframe.def));
+            }
+            foreach (Thing airframe in SortiePlanning.ParkedAirframes(map))
+            {
+                Thing a = airframe;
+                opts.Add(new FloatMenuOption(a.TryGetComp<CompAerocraft>().AerocraftName,
+                    () => Find.WindowStack.Add(new Dialog_StrikeSortie(mission, SortiePlanning.NewSortie(a, map, mission), map, RefreshCandidates)), a.def));
+            }
+            if (opts.Count == 0) { opts.Add(new FloatMenuOption("FFF.Aerocraft.Plan.NoAirframe".Translate(), null)); }
+            Find.WindowStack.Add(new FloatMenu(opts));
         }
 
         private void RefreshCandidates()
@@ -171,6 +200,13 @@ namespace Fortified
 
             float y = Line(inner, inner.y, "FFF.Strike.Plan.Available".Translate(available.Count));
             y = Line(inner, y, "FFF.UI.AddToWave".Translate(selectedWave + 1));
+            if (Planning)
+            {
+                Rect sortieButton = new Rect(inner.x, y + 2f, inner.width, AerospaceUI.RowHeight);
+                string text = mission.sorties.Count > 0 ? "FFF.Aerocraft.Plan.ButtonCount".Translate(mission.sorties.Count) : "FFF.Aerocraft.Plan.Button".Translate();
+                if (AerospaceUI.IconButton(sortieButton, AerocraftTex.PlanRoute, text)) { OpenSortieMenu(); }
+                y = sortieButton.yMax + 6f;
+            }
             if (available.Count > 0)
             {
                 Text.Font = GameFont.Tiny;
@@ -218,7 +254,7 @@ namespace Fortified
                     Widgets.DrawHighlightIfMouseover(sub);
                     Text.Anchor = TextAnchor.MiddleLeft;
                     GUI.color = c.issue != StrikeRoundIssue.None ? WarnColor : Color.white;
-                    string label = c.launcher.parent.LabelShort + " · " + c.round.LabelShort
+                    string label = c.source.Label + " · " + c.round.LabelShort
                         + (c.issue != StrikeRoundIssue.None ? ": " + c.issueText : string.Empty);
                     Widgets.Label(sub, label.Truncate(sub.width));
                     GUI.color = Color.white;
@@ -331,7 +367,7 @@ namespace Fortified
                 if (added >= count || added >= room) { break; }
                 int cost = c.config?.StrikeChannelCost ?? 1;
                 if (cost > freeChannels) { continue; }
-                wave.slots.Add(new StrikeSlot { launcher = c.launcher.parent, round = c.round });
+                wave.slots.Add(new StrikeSlot { launcher = c.source.Parent, round = c.round });
                 freeChannels -= cost;
                 added++;
             }
@@ -519,7 +555,7 @@ namespace Fortified
             foreach (List<int> indices in plan)
             {
                 var wave = new StrikeWave();
-                foreach (int i in indices) { wave.slots.Add(new StrikeSlot { launcher = pool[i].launcher.parent, round = pool[i].round }); }
+                foreach (int i in indices) { wave.slots.Add(new StrikeSlot { launcher = pool[i].source.Parent, round = pool[i].round }); }
                 mission.waves.Add(wave);
             }
             if (mission.waves.Count == 0) { mission.waves.Add(new StrikeWave()); }

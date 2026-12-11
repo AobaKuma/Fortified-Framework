@@ -21,6 +21,9 @@ namespace Fortified
 
         /// <summary>現在能不能出擊（不看機體本身）。</summary>
         bool CanLaunch(out string reason);
+
+        /// <summary>出擊時要檢查的閘門；預設是 <see cref="Parent"/> 上的 <see cref="CompAirGate"/>，沒有閘門時回傳 null（淨空由 <see cref="CanLaunch"/> 自己檢查）。</summary>
+        IAirGate Gate => (Parent as ThingWithComps)?.GetComp<CompAirGate>();
     }
 
     /// <summary>
@@ -36,8 +39,8 @@ namespace Fortified
             AerocraftExtension ext = comp?.Ext;
             if (comp == null || ext == null) { reason = "FFF.Aerocraft.Gate.NotAerocraft".Translate(airframe?.LabelShort ?? "?"); return false; }
             if (ext.launchProjectile == null) { reason = "FFF.Aerocraft.Sortie.NoLaunchDef".Translate(); return false; }
-            AerocraftState s = comp.State;
-            if (s.tank.fuel <= s.tank.capacity * ext.fuelReserveFactor) { reason = "FFF.Aerocraft.Sortie.LowFuel".Translate(); return false; }
+            IAerocraftFuelTank tank = comp.Tank;
+            if (tank.Fuel <= tank.Capacity * ext.fuelReserveFactor) { reason = "FFF.Aerocraft.Sortie.LowFuel".Translate(); return false; }
             if (airframe.def.useHitPoints && airframe.HitPoints < airframe.MaxHitPoints * 0.3f) { reason = "FFF.Aerocraft.Sortie.Damaged".Translate(); return false; }
             return true;
         }
@@ -59,7 +62,7 @@ namespace Fortified
             if (ext == null) { reason = "?"; return false; }
             if (!target.Valid) { reason = "FFF.Aerocraft.Sortie.NoTarget".Translate(); return false; }
             if (!MissileWorldUtility.SameLayer(from, target)) { reason = "FFF.Aerocraft.Sortie.OtherLayer".Translate(); return false; }
-            float usable = comp.State.tank.fuel - comp.State.tank.capacity * ext.fuelReserveFactor;
+            float usable = comp.Tank.Fuel - comp.Tank.Capacity * ext.fuelReserveFactor;
             if (RoundTripFuel(ext, from, target) > usable) { reason = "FFF.Aerocraft.Sortie.OutOfRange".Translate(); return false; }
             return true;
         }
@@ -72,7 +75,7 @@ namespace Fortified
             if (ext == null || !from.Valid || !target.Valid) { return null; }
             float tiles = MissileWorldUtility.SurfaceTilesBetween(MissileWorldUtility.TileCenter(from), MissileWorldUtility.TileCenter(target));
             float trip = RoundTripFuel(ext, from, target);
-            float spare = comp.State.tank.fuel - comp.State.tank.capacity * ext.fuelReserveFactor - trip;
+            float spare = comp.Tank.Fuel - comp.Tank.Capacity * ext.fuelReserveFactor - trip;
             string label = "FFF.Aerocraft.Sortie.TargetLabel".Translate(tiles.ToString("0.#"), trip.ToString("0.#"));
             if (spare > 0f && ext.fuelPerDayLoiter > 0f)
             {
@@ -95,7 +98,7 @@ namespace Fortified
             if (!AirframeReady(airframe, out reason)) { return null; }
             if (!CanFlyTo(airframe, map.Tile, target, out reason)) { return null; }
             if (!AerocraftLink.CanControlNew(parent.Faction, map.Tile, AerocraftExtension.Of(airframe.def), out reason)) { return null; }
-            if (parent is ThingWithComps twc && twc.GetComp<CompAirGate>() is CompAirGate gate)
+            if (mount.Gate is IAirGate gate)
             {
                 if (!gate.Accepts(airframe, out reason)) { return null; }
                 AcceptanceReport clear = gate.CheckClear(out _);
@@ -103,6 +106,13 @@ namespace Fortified
             }
             AerocraftExtension ext = AerocraftExtension.Of(airframe.def);
             CompAerocraft comp = airframe.TryGetComp<CompAerocraft>();
+            // 磨損：起飛前可能故障，這次不出擊並要求大修（機體不受損）。
+            if (Rand.Chance(AerocraftTuningDef.Current.WearFaultChance(comp.State.wear)))
+            {
+                if (AerocraftRefit.CanOverhaul(comp)) { comp.State.overhaulRequested = true; }
+                reason = "FFF.Aerocraft.Refit.Fault".Translate(comp.AerocraftName);
+                return null;
+            }
             WorldObjectDef def = ext.worldObjectDef ?? DefDatabase<WorldObjectDef>.GetNamedSilentFail("FFF_Aerocraft");
             WorldObject_Aerocraft craft = (WorldObject_Aerocraft)WorldObjectMaker.MakeWorldObject(def);
             Faction faction = parent.Faction ?? Faction.OfPlayer;
@@ -114,8 +124,14 @@ namespace Fortified
             comp.State.sorties++;
             AerocraftHardpoints.RefillPods(comp); // 砲莢彈藥：出擊時補滿（材料消耗在 P7 的整補）
             comp.State.wear = Mathf.Min(1f, comp.State.wear + ext.wearPerSortie);
+            if (ext.kind == AerocraftKind.Vtol && ext.vtol != null) { comp.Tank.Consume(ext.vtol.verticalFuelCost); }
             craft.BeginLeg(target, AerocraftWorldMode.Transit);
             float? heading = MissileProjectileMaker.DepartureHeading(map.Tile, target);
+            if (ext.kind == AerocraftKind.Runway && ext.takeoffRun != null && mount is Building_AerocraftRunwayHead)
+            {
+                AerocraftTakeoffRun.Begin(ext.takeoffRun, map, airframe.def, mount.LaunchCell, mount.LaunchRotation, craft, heading);
+                return craft;
+            }
             MapComponent_MissileLaunchQueue.Launch(map, new PendingMissileLaunch
             {
                 def = ext.launchProjectile,
@@ -137,7 +153,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF.Aerocraft.Sortie.Label".Translate(),
                 defaultDesc = "FFF.Aerocraft.Sortie.Desc".Translate(),
-                icon = CompLaunchable.LaunchCommandTex,
+                icon = AerocraftTex.TakeOff,
                 action = () =>
                 {
                     Map map = parent.Map;
@@ -160,6 +176,7 @@ namespace Fortified
             };
             string reason2;
             if (airframe == null) { cmd.Disable("FFF.Aerocraft.Sortie.NoAirframe".Translate()); }
+            else if (StrikeSorties.For(airframe, out _, out StrikeMission held) != null && held != StrikeSorties.draft) { cmd.Disable("FFF.Aerocraft.Plan.HeldBy".Translate(held.Label)); }
             else if (!mount.CanLaunch(out reason2) || !AirframeReady(airframe, out reason2)) { cmd.Disable(reason2); }
             else if (mount.Parent.MapHeld is Map m && !AerocraftLink.CanControlNew(mount.Parent.Faction, m.Tile, AerocraftExtension.Of(airframe.def), out reason2)) { cmd.Disable(reason2); }
             return cmd;
@@ -173,9 +190,12 @@ namespace Fortified
     {
         private CompAirGate gateInt;
         private CompPowerTrader powerInt;
+        private CompRefuelable refuelInt;
 
         public CompAirGate Gate => gateInt ??= GetComp<CompAirGate>();
         private CompPowerTrader Power => powerInt ??= GetComp<CompPowerTrader>();
+        /// <summary>地面油槽（選用）：架上有機體時油轉進機體油箱。</summary>
+        private CompRefuelable Refuel => refuelInt ??= GetComp<CompRefuelable>();
 
         public Thing Airframe => innerContainer.InnerListForReading.FirstOrDefault(t => t.TryGetComp<CompAerocraft>() != null);
 
@@ -185,7 +205,7 @@ namespace Fortified
         public IntVec3 LaunchCell => Position;
         public string CustodyLabel => $"{LabelCap} {Position}";
 
-        // ── 掛彈（P4 暫行：發射架兼整補位，殖民者把指定的彈搬來掛上；每掛點的指定彈種留到 P7）──
+        // ── 掛彈：發射架的設定套用在架上機體沒有自己指定的飛彈掛點上（AerocraftRefit.OrderFor）──
         private bool armEnabled;
         /// <summary>要掛的彈種（<see cref="AerocraftHardpoints.GroupKey"/>）；空字串 = 任何相容的對地彈。</summary>
         private string armGroupKey = "";
@@ -193,17 +213,25 @@ namespace Fortified
 
         public CompAerocraft AirframeComp => Airframe?.TryGetComp<CompAerocraft>();
 
-        /// <summary>有架上的機體、掛點有空、而且有指定要掛的彈。</summary>
-        public bool WantsArming => Spawned && armEnabled && AirframeComp is CompAerocraft c && c.Ext.HardpointsUnlocked && AerocraftHardpoints.HasFreeSlot(c);
+        /// <summary>有架上的機體、有空著而且指定要掛飛彈的掛點。</summary>
+        public bool WantsArming => Spawned && AerocraftRefit.WantsMissiles(this, AirframeComp);
 
         /// <summary>這枚飛彈是不是現在要掛上的。</summary>
-        public bool WantsMissile(Thing missile)
+        public bool WantsMissile(Thing missile) => AerocraftRefit.SlotForMissile(this, AirframeComp, missile) >= 0;
+
+        /// <summary>發射架的「掛彈」設定換成掛點指定（只用於機體沒有自己指定的飛彈掛點）。</summary>
+        public AerocraftSlotOrder FallbackOrder(CompAerocraft comp, int slot)
         {
-            CompAerocraft comp = AirframeComp;
-            if (!armEnabled || comp == null || missile == null || !AerocraftHardpoints.IsUsableFromAir(missile)) { return false; }
-            // 「任何相容」只掛對地彈；攔截彈要指定彈種。
-            if (armGroupKey.NullOrEmpty() ? !MissileRoleExtension.CanStrike(missile) : AerocraftHardpoints.GroupKey(missile) != armGroupKey) { return false; }
-            return AerocraftHardpoints.FirstFreeSlotFor(comp, missile) >= 0;
+            if (!armEnabled || !AerocraftRefit.MissileSlot(comp, slot)) { return null; }
+            return armGroupKey.NullOrEmpty()
+                ? new AerocraftSlotOrder { slot = slot, kind = AerocraftSlotOrderKind.AnyStrike }
+                : new AerocraftSlotOrder { slot = slot, kind = AerocraftSlotOrderKind.Missile, groupKey = armGroupKey, groupLabel = armGroupLabel };
+        }
+
+        protected override void TickInterval(int delta)
+        {
+            base.TickInterval(delta);
+            if (this.IsHashIntervalTick(250, delta)) { AerocraftRefit.TransferFuel(Refuel, AirframeComp); }
         }
 
         public void SetArming(bool enabled, string groupKey = "", string groupLabel = null)
@@ -273,12 +301,13 @@ namespace Fortified
                 {
                     defaultLabel = "FFF.Aerocraft.Arm.Label".Translate(ArmingLabel),
                     defaultDesc = "FFF.Aerocraft.Arm.Desc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/LoadTransporter", false) ?? BaseContent.BadTex,
+                    icon = AerocraftTex.SupplyAmmo,
                     action = OpenArmingMenu,
                 };
                 if (ac?.Ext != null && !ac.Ext.HardpointsUnlocked) { arm.Disable("FFF.Aerocraft.Arm.NeedsResearch".Translate(ac.Ext.hardpointResearch.LabelCap)); }
                 yield return arm;
             }
+            if (AerocraftRefit.OverhaulCommand(this, ac) is Gizmo overhaul) { yield return overhaul; }
             if (ac != null && AerocraftHardpoints.LoadedCount(ac) > 0)
             {
                 yield return new Command_Action
