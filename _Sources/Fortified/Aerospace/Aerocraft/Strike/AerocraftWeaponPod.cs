@@ -23,6 +23,8 @@ namespace Fortified
         public int passes = 3;
         /// <summary>砲莢本身的物品：有指定時要有這個物品才裝得上，拆下時還原；null = 不需要物品。</summary>
         public ThingDef itemDef;
+        /// <summary>裝在機體上時的貼圖（朝北）；null = 用砲莢物品的貼圖。</summary>
+        public GraphicData mountedGraphicData;
         /// <summary>彈藥物品與每趟用量：有指定時裝上後是空的，由殖民者補彈；null = 出擊時自動補滿。</summary>
         public ThingDef ammoDef;
         public int ammoPerPass = 1;

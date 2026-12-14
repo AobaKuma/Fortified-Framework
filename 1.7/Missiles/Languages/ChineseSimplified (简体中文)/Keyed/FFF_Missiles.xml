@@ -473,6 +473,8 @@
   <FFF.Card.Item>导弹物品</FFF.Card.Item>
   <!-- EN: Size class -->
   <FFF.Card.SizeClass>量级</FFF.Card.SizeClass>
+  <FFF.Card.AirLaunchable>可空射</FFF.Card.AirLaunchable>
+  <FFF.Card.AirLaunchableDesc>这枚导弹能否挂在飞行器挂点上、从空中发射。挂点本身也要接受这种导弹。</FFF.Card.AirLaunchableDesc>
   <!-- EN: Loitering munition: the earliest beyond-visual-range weapon. Tilt-launched and allowed on gravships. It is slow, but its small radar signature means it is detected later. -->
   <!-- EN: Light missile: short- to medium-range air defense or ground attack, loaded into multi-round launchers. -->
   <!-- EN: Medium missile: cruise or anti-ballistic missions. Parts can be customized on the item or on a storage rack. -->

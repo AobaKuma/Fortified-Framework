@@ -140,6 +140,7 @@ namespace Fortified
             GUI.color = Color.white;
 
             bool editable = Target != null && Target.Spawned && Target.Faction == Faction.OfPlayer;
+            if (editable) { DrawLoadoutRow(comp, new Rect(0f, y, width, LoadoutButtonHeight), ref y); }
             for (int i = 0; i < slots; i++)
             {
                 DrawSlot(comp, i, new Rect(0f, y, width, SlotRowHeight), editable);
@@ -155,6 +156,140 @@ namespace Fortified
                 GUI.color = Color.white;
                 y += h;
             }
+        }
+
+        // ---------------- 掛載組合（預設組合＋Config/FFF_AerocraftLoadouts） ----------------
+
+        private const float LoadoutButtonHeight = 24f;
+        private const float LoadoutButtonWidth = 110f;
+
+        private void DrawLoadoutRow(CompAerocraft comp, Rect row, ref float y)
+        {
+            Rect load = new Rect(row.xMax - LoadoutButtonWidth, row.y, LoadoutButtonWidth, LoadoutButtonHeight);
+            Rect save = new Rect(load.x - AerospaceUI.Gap / 2f - LoadoutButtonWidth, row.y, LoadoutButtonWidth, LoadoutButtonHeight);
+            if (Widgets.ButtonText(save, "FFF.Aerocraft.Loadout.Save".Translate())) { SaveLoadout(comp); }
+            TooltipHandler.TipRegion(save, "FFF.Aerocraft.Loadout.SaveTip".Translate());
+            if (Widgets.ButtonText(load, "FFF.Aerocraft.Loadout.Load".Translate())) { OpenLoadoutMenu(comp); }
+            TooltipHandler.TipRegion(load, "FFF.Aerocraft.Loadout.LoadTip".Translate());
+            y += LoadoutButtonHeight + 4f;
+        }
+
+        private static void SaveLoadout(CompAerocraft comp)
+        {
+            Find.WindowStack.Add(new Dialog_NameMissileDesign(string.Empty, name =>
+            {
+                AerocraftLoadoutBlueprint bp = AerocraftLoadoutBlueprint.From(comp, name);
+                void DoSave()
+                {
+                    if (AerocraftLoadoutDatabase.Save(bp, out string error))
+                    {
+                        Messages.Message("FFF.Aerocraft.Loadout.Saved".Translate(bp.name), MessageTypeDefOf.TaskCompletion, historical: false);
+                    }
+                    else
+                    {
+                        Messages.Message("FFF.Aerocraft.Loadout.SaveFailed".Translate(error), MessageTypeDefOf.RejectInput, historical: false);
+                    }
+                }
+                if (AerocraftLoadoutDatabase.Find(comp.parent.def, name) != null)
+                {
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("FFF.Aerocraft.Loadout.Overwrite".Translate(name), DoSave, destructive: true));
+                }
+                else
+                {
+                    DoSave();
+                }
+            }));
+        }
+
+        private void OpenLoadoutMenu(CompAerocraft comp)
+        {
+            ThingDef airframe = comp.parent.def;
+            var options = new List<FloatMenuOption>();
+            foreach (AerocraftLoadout l in comp.Ext?.loadouts ?? new List<AerocraftLoadout>())
+            {
+                if (l == null) { continue; }
+                AerocraftLoadout pick = l;
+                options.Add(new FloatMenuOption("FFF.Aerocraft.Loadout.Default".Translate(l.label.CapitalizeFirst()), () => ChooseTargets(comp, pick.label.CapitalizeFirst(), pick.slots)));
+            }
+            List<AerocraftLoadoutBlueprint> saved = AerocraftLoadoutDatabase.For(airframe).ToList();
+            foreach (AerocraftLoadoutBlueprint bp in saved)
+            {
+                AerocraftLoadoutBlueprint pick = bp;
+                options.Add(new FloatMenuOption(bp.name, () => ChooseTargets(comp, pick.name, pick.ToSlots())));
+            }
+            if (options.Count == 0)
+            {
+                options.Add(new FloatMenuOption("FFF.Aerocraft.Loadout.None".Translate(), null));
+            }
+            if (saved.Count > 0)
+            {
+                options.Add(new FloatMenuOption("FFF.Aerocraft.Loadout.Delete".Translate(), () => OpenDeleteMenu(saved)));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private static void OpenDeleteMenu(List<AerocraftLoadoutBlueprint> saved)
+        {
+            var options = new List<FloatMenuOption>();
+            foreach (AerocraftLoadoutBlueprint bp in saved)
+            {
+                AerocraftLoadoutBlueprint pick = bp;
+                options.Add(new FloatMenuOption(bp.name, () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "FFF.Aerocraft.Loadout.DeleteConfirm".Translate(pick.name), () => AerocraftLoadoutDatabase.Delete(pick), destructive: true))));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        /// <summary>套用到這架，或本圖所有同型的玩家飛機。</summary>
+        private void ChooseTargets(CompAerocraft comp, string name, List<AerocraftLoadoutSlot> slots)
+        {
+            List<CompAerocraft> sameType = SameTypeOnMap(comp);
+            if (sameType.Count <= 1)
+            {
+                ApplyLoadout(new List<CompAerocraft> { comp }, name, slots);
+                return;
+            }
+            Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+            {
+                new FloatMenuOption("FFF.Aerocraft.Loadout.ApplyThis".Translate(), () => ApplyLoadout(new List<CompAerocraft> { comp }, name, slots)),
+                new FloatMenuOption("FFF.Aerocraft.Loadout.ApplyAll".Translate(sameType.Count), () => ApplyLoadout(sameType, name, slots)),
+            }));
+        }
+
+        private static void ApplyLoadout(List<CompAerocraft> comps, string name, List<AerocraftLoadoutSlot> slots)
+        {
+            int skipped = 0;
+            foreach (CompAerocraft c in comps)
+            {
+                AerocraftLoadouts.Apply(c, slots, out int s);
+                skipped = Math.Max(skipped, s);
+            }
+            string target = comps.Count == 1 ? comps[0].AerocraftName : "FFF.Aerocraft.Loadout.AllCount".Translate(comps.Count).ToString();
+            if (skipped > 0)
+            {
+                Messages.Message("FFF.Aerocraft.Loadout.AppliedPartial".Translate(name, target, skipped), MessageTypeDefOf.CautionInput, historical: false);
+            }
+            else
+            {
+                Messages.Message("FFF.Aerocraft.Loadout.Applied".Translate(name, target), MessageTypeDefOf.SilentInput, historical: false);
+            }
+        }
+
+        /// <summary>本圖玩家的同型飛機（停放的、地上的、發射架上的）。</summary>
+        private List<CompAerocraft> SameTypeOnMap(CompAerocraft comp)
+        {
+            var list = new List<CompAerocraft> { comp };
+            Map map = Target?.MapHeld;
+            if (map == null) { return list; }
+            foreach (Thing t in map.listerThings.AllThings)
+            {
+                if (t.Faction != Faction.OfPlayer && t.def.category == ThingCategory.Building) { continue; }
+                CompAerocraft c = t.TryGetComp<CompAerocraft>() ?? AerocraftRefit.CompOf(t);
+                if (c == null || c == comp || c.parent.def != comp.parent.def || list.Contains(c)) { continue; }
+                if (c.State.faction != null && c.State.faction != Faction.OfPlayer) { continue; }
+                list.Add(c);
+            }
+            return list;
         }
 
         private void DrawSlot(CompAerocraft comp, int slot, Rect row, bool editable)
@@ -242,7 +377,7 @@ namespace Fortified
                 new FloatMenuOption(new AerocraftSlotOrder().Label, () => comp.State.SetOrder(slot, AerocraftSlotOrderKind.Keep)),
                 new FloatMenuOption("FFF.Aerocraft.Refit.OrderEmpty".Translate(), () => comp.State.SetOrder(slot, AerocraftSlotOrderKind.Empty)),
             };
-            if (!spec.sizeClasses.NullOrEmpty())
+            if (spec.AcceptsMissiles)
             {
                 bool unlocked = comp.Ext.HardpointsUnlocked;
                 string locked = unlocked ? "" : " (" + "FFF.Aerocraft.Arm.NeedsResearch".Translate(comp.Ext.hardpointResearch.LabelCap) + ")";
@@ -252,7 +387,7 @@ namespace Fortified
                 {
                     Thing sample = g.First();
                     MissileBodyDef body = MissileItemExtension.BodyOf(sample);
-                    if (body?.sizeClass == null || !spec.sizeClasses.Contains(body.sizeClass)) { continue; }
+                    if (!spec.Accepts(body)) { continue; }
                     string key = g.Key;
                     string label = AerocraftHardpoints.GroupLabel(sample);
                     Action pick = () => comp.State.SetOrder(slot, AerocraftSlotOrderKind.Missile, key, label);

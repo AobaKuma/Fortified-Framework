@@ -311,6 +311,7 @@ namespace Fortified
             Material mat = Graphic.MatSingle;
             if (alpha < 0.999f) { mat = FadedMaterialPool.FadedVersionOf(mat, alpha); }
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(planePos, rot, new Vector3(size.x, 1f, size.y)), mat, 0);
+            AerocraftHardpointRenderer.Draw((worldObject as WorldObject_Aerocraft)?.Comp, planePos, angle, size.x, AerocraftDrawContext.Flight, alpha);
         }
 
         /// <summary>動畫結束：世界上的飛行器加入世界。</summary>

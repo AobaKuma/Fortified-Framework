@@ -35,6 +35,18 @@ namespace Fortified
 
         public override string Label => Airframe?.LabelShort ?? base.Label;
 
+        /// <summary>機體之外再畫掛點的飛彈與砲莢（<see cref="AerocraftHardpointSpec.graphicData"/>），跟著下滑的位置與機頭方向。</summary>
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            base.DrawAt(drawLoc, flip);
+            if (WorldComponent_GravshipController.GravshipRenderInProgess || def.graphicData == null) { return; }
+            Vector3 loc = drawLoc;
+            GetDrawPositionAndRotation(ref loc, out float extraRotation);
+            Graphic g = Graphic;
+            float nose = (flip ? Rotation.Opposite : Rotation).AsAngle + extraRotation + (g?.DrawRotatedExtraAngleOffset ?? 0f);
+            AerocraftHardpointRenderer.Draw(Airframe?.TryGetComp<CompAerocraft>(), loc, nose, def.graphicData.drawSize.x, AerocraftDrawContext.Flight, DrawColor.a);
+        }
+
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             bvrHandled = true; // 自己的飛機：不登記成來襲物。

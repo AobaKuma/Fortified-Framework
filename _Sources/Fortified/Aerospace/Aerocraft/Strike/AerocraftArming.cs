@@ -66,7 +66,7 @@ namespace Fortified
             return target is Building_AerocraftLauncher l ? l.FallbackOrder(comp, slot) : null;
         }
 
-        public static bool MissileSlot(CompAerocraft comp, int slot) => AerocraftHardpoints.SpecFor(comp?.Ext, slot) is AerocraftHardpointSpec spec && !spec.sizeClasses.NullOrEmpty();
+        public static bool MissileSlot(CompAerocraft comp, int slot) => AerocraftHardpoints.SpecFor(comp?.Ext, slot) is AerocraftHardpointSpec spec && spec.AcceptsMissiles;
 
         /// <summary>這個掛點要不要這枚飛彈（掛點空著、指定相符、掛得上）。</summary>
         public static bool SlotWantsMissile(Thing target, CompAerocraft comp, int slot, Thing missile)

@@ -260,7 +260,7 @@ namespace Fortified
                 string label = AerocraftHardpoints.GroupLabel(sample);
                 FloatMenuOption opt = new FloatMenuOption(label + " ×" + g.Count(), () => SetArming(true, key, label));
                 MissileBodyDef body = MissileItemExtension.BodyOf(sample);
-                if (comp?.Ext != null && !comp.Ext.hardpoints.Any(h => h != null && h.sizeClasses.Contains(body?.sizeClass)))
+                if (comp?.Ext != null && !AerocraftHardpoints.AnyHardpointAccepts(comp.Ext, body))
                 {
                     opt.Disabled = true;
                     opt.Label += " (" + "FFF.Aerocraft.Arm.WrongSize".Translate(body?.sizeClass?.label ?? "?") + ")";

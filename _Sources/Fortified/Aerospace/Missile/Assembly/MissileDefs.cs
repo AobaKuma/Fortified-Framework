@@ -175,6 +175,15 @@ namespace Fortified
         /// </summary>
         public bool releasedInFlight;
 
+        /// <summary>
+        /// 能不能掛在飛行器掛點上、從空中發射；不寫時沿用尺寸分級的 <see cref="MissileSizeClassDef.allowsAirLaunch"/>。
+        /// 用來在單一彈體上開放或關閉空射，不必動整個分級。判定一律用 <see cref="AirLaunchable"/>。
+        /// </summary>
+        public bool? airLaunchable;
+
+        /// <summary>實際的空射許可：彈體設定優先，否則看尺寸分級；飛行中釋放的子彈體一律不行。</summary>
+        public bool AirLaunchable => !releasedInFlight && (airLaunchable ?? sizeClass?.allowsAirLaunch ?? false);
+
         /// <summary>誘餌設定；null = 不是誘餌（docs/MIRV分導彈頭與誘餌載荷_實作計畫.md §7.1）。</summary>
         public DecoyProps decoy;
 
@@ -196,6 +205,10 @@ namespace Fortified
             if (decoy != null && !releasedInFlight)
             {
                 yield return $"{defName}: decoy bodies must be releasedInFlight";
+            }
+            if (airLaunchable == true && releasedInFlight)
+            {
+                yield return $"{defName}: releasedInFlight bodies cannot be airLaunchable";
             }
             if (behaviors == null) { yield break; }
             foreach (MissileBehaviorProps props in behaviors)

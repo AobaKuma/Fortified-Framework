@@ -115,10 +115,7 @@ namespace Fortified
         /// <summary>這枚飛彈的大小合不合這個掛點（不看掛點上有沒有東西）。</summary>
         public static bool Fits(CompAerocraft comp, Thing missile, int slot)
         {
-            AerocraftHardpointSpec spec = AerocraftHardpoints.SpecFor(comp?.Ext, slot);
-            MissileBodyDef body = MissileItemExtension.BodyOf(missile);
-            return spec != null && comp.Ext.HardpointsUnlocked && !spec.sizeClasses.NullOrEmpty() && body?.sizeClass != null && body.sizeClass.allowsAirLaunch
-                && spec.sizeClasses.Contains(body.sizeClass) && MissileRoleExtension.CanStrike(missile) && MissileItemExtension.ConfigFor(missile) != null;
+            return comp?.Ext != null && comp.Ext.HardpointsUnlocked && AerocraftHardpoints.SlotAccepts(comp.Ext, missile, slot) && MissileRoleExtension.CanStrike(missile);
         }
 
         /// <summary>本圖可以當預定彈的對地飛彈（沒被保留、沒排進其他編組）。</summary>

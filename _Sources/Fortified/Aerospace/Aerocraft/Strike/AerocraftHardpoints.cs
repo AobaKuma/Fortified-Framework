@@ -13,17 +13,27 @@ namespace Fortified
     public static class AerocraftHardpoints
     {
         /// <summary>第 <paramref name="slot"/> 個掛點的規格；超出範圍為 null。</summary>
-        public static AerocraftHardpointSpec SpecFor(AerocraftExtension ext, int slot)
+        public static AerocraftHardpointSpec SpecFor(AerocraftExtension ext, int slot) => SpecFor(ext, slot, out _);
+
+        /// <summary>第 <paramref name="slot"/> 個掛點的規格，<paramref name="local"/> 是它在該規格 count 裡的順序（0 起）。</summary>
+        public static AerocraftHardpointSpec SpecFor(AerocraftExtension ext, int slot, out int local)
         {
+            local = -1;
             if (ext == null || slot < 0) { return null; }
             int n = 0;
             foreach (AerocraftHardpointSpec h in ext.hardpoints)
             {
                 if (h == null) { continue; }
+                if (slot < n + h.count) { local = slot - n; return h; }
                 n += h.count;
-                if (slot < n) { return h; }
             }
             return null;
+        }
+
+        /// <summary>掛點內容變了：停放中的建築型機體重畫（掛載物印在地圖網格上）。</summary>
+        public static void NotifyChanged(CompAerocraft comp)
+        {
+            if (comp?.parent is Building b && b.Spawned) { b.DirtyMapMesh(b.Map); }
         }
 
         public static Thing StoreAt(CompAerocraft comp, int slot) => comp?.State.hardpoints.Find(h => h.slot == slot)?.store;
@@ -76,6 +86,7 @@ namespace Fortified
             if (!CanMountPod(comp, pod, slot, out reason)) { return false; }
             comp.State.hardpoints.RemoveAll(h => h.slot == slot);
             comp.State.hardpoints.Add(new AerocraftHardpoint { slot = slot, pod = pod, podPasses = pod.passes });
+            NotifyChanged(comp);
             return true;
         }
 
@@ -91,6 +102,7 @@ namespace Fortified
             if (item != null && (one = Stow(comp, item)) == null) { reason = "FFF.Aerocraft.Arm.Failed".Translate(); return false; }
             comp.State.hardpoints.RemoveAll(h => h.slot == slot);
             comp.State.hardpoints.Add(new AerocraftHardpoint { slot = slot, pod = pod, podItem = one, podPasses = pod.NeedsAmmo ? 0 : pod.passes });
+            NotifyChanged(comp);
             return true;
         }
 
@@ -103,6 +115,7 @@ namespace Fortified
             AerocraftHardpoint h = comp?.State.hardpoints.Find(x => x.slot == slot && x.pod != null);
             if (h == null) { return null; }
             comp.State.hardpoints.Remove(h);
+            NotifyChanged(comp);
             if (h.pod.NeedsAmmo && h.podPasses > 0)
             {
                 ammo = ThingMaker.MakeThing(h.pod.ammoDef);
@@ -171,8 +184,16 @@ namespace Fortified
         public static bool IsAirLaunchable(Thing missile)
         {
             MissileBodyDef body = MissileItemExtension.BodyOf(missile);
-            return body?.sizeClass != null && body.sizeClass.allowsAirLaunch && MissileItemExtension.ConfigFor(missile) != null;
+            return body != null && body.AirLaunchable && MissileItemExtension.ConfigFor(missile) != null;
         }
+
+        /// <summary>這架飛行器有沒有任何掛點收這個彈體（不看掛點是否有空）。</summary>
+        public static bool AnyHardpointAccepts(AerocraftExtension ext, MissileBodyDef body)
+            => ext?.hardpoints != null && ext.hardpoints.Any(h => h != null && h.Accepts(body));
+
+        /// <summary>這枚飛彈能不能掛在第 <paramref name="slot"/> 個掛點的規格上（不看掛點上有沒有東西、研究）。</summary>
+        public static bool SlotAccepts(AerocraftExtension ext, Thing missile, int slot)
+            => IsAirLaunchable(missile) && SpecFor(ext, slot) is AerocraftHardpointSpec spec && spec.Accepts(MissileItemExtension.BodyOf(missile));
 
         /// <summary>掛上去有用：對地彈，或能空對空的攔截彈。</summary>
         public static bool IsUsableFromAir(Thing missile)
@@ -185,13 +206,13 @@ namespace Fortified
             AerocraftHardpointSpec spec = SpecFor(comp?.Ext, slot);
             if (spec == null) { reason = "FFF.Aerocraft.Arm.NoSlot".Translate(); return false; }
             if (StoreAt(comp, slot) != null || PodAt(comp, slot) != null) { reason = "FFF.Aerocraft.Arm.SlotTaken".Translate(); return false; }
-            MissileBodyDef body = MissileItemExtension.BodyOf(missile);
-            if (body?.sizeClass == null || !body.sizeClass.allowsAirLaunch || MissileItemExtension.ConfigFor(missile) == null)
+            if (!IsAirLaunchable(missile))
             {
                 reason = "FFF.Aerocraft.Arm.NotAirLaunchable".Translate(missile?.LabelShort ?? "?");
                 return false;
             }
-            if (!spec.sizeClasses.Contains(body.sizeClass)) { reason = "FFF.Aerocraft.Arm.WrongSize".Translate(body.sizeClass.label); return false; }
+            MissileBodyDef body = MissileItemExtension.BodyOf(missile);
+            if (!spec.Accepts(body)) { reason = "FFF.Aerocraft.Arm.WrongSize".Translate(body.sizeClass?.label ?? body.label); return false; }
             return true;
         }
 
@@ -211,7 +232,7 @@ namespace Fortified
             int slots = comp?.Ext?.HardpointCount ?? 0;
             for (int i = 0; i < slots; i++)
             {
-                if (SpecFor(comp.Ext, i) is AerocraftHardpointSpec spec && !spec.sizeClasses.NullOrEmpty() && StoreAt(comp, i) == null && PodAt(comp, i) == null) { return true; }
+                if (SpecFor(comp.Ext, i) is AerocraftHardpointSpec spec && spec.AcceptsMissiles && StoreAt(comp, i) == null && PodAt(comp, i) == null) { return true; }
             }
             return false;
         }
@@ -234,6 +255,7 @@ namespace Fortified
             if (one == null) { reason = "FFF.Aerocraft.Arm.Failed".Translate(); return null; }
             comp.State.hardpoints.RemoveAll(h => h.slot == slot);
             comp.State.hardpoints.Add(new AerocraftHardpoint { slot = slot, store = one });
+            NotifyChanged(comp);
             return one;
         }
 
@@ -243,6 +265,7 @@ namespace Fortified
             AerocraftHardpoint h = comp?.State.hardpoints.Find(x => x.slot == slot && x.pod == null);
             if (h == null) { return null; }
             comp.State.hardpoints.Remove(h);
+            NotifyChanged(comp);
             Thing t = h.store;
             if (t != null && comp.Stores.Contains(t)) { comp.Stores.Remove(t); }
             return t;

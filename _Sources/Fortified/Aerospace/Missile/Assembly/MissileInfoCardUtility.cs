@@ -40,6 +40,8 @@ namespace Fortified
                 (body.sizeClass?.description ?? ""), 4990);
             yield return new StatDrawEntry(Profile, "FFF.Card.LaunchMode".Translate(), ("FFF.Card.LaunchMode." + body.launchMode).Translate(),
                 "FFF.Card.LaunchModeDesc".Translate(), 4980);
+            yield return new StatDrawEntry(Profile, "FFF.Card.AirLaunchable".Translate(), body.AirLaunchable.ToStringYesNo(),
+                "FFF.Card.AirLaunchableDesc".Translate(), 4975);
             if (item != null)
             {
                 List<ThingDef> platforms = PlatformsFor(item);

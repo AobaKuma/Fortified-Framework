@@ -223,6 +223,13 @@ namespace Fortified
 
         public CompAerocraft Aerocraft => compInt ??= GetComp<CompAerocraft>();
 
+        /// <summary>機體之外再印上掛點的飛彈與砲莢（<see cref="AerocraftHardpointSpec.graphicData"/>）。</summary>
+        public override void Print(SectionLayer layer)
+        {
+            base.Print(layer);
+            AerocraftHardpointRenderer.Print(layer, Aerocraft, DrawPos, Rotation.AsAngle, def.graphicData?.drawSize.x ?? 1f);
+        }
+
         /// <summary>完全停在上面的跑道頭。</summary>
         public Building_AerocraftRunwayHead RunwayHead
         {

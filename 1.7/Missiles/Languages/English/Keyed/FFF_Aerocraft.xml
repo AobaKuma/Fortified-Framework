@@ -266,6 +266,22 @@ Altitude band: {2} to {3}</FFF.Aerocraft.AirToAir.Solution>
   <FFF.Aerocraft.Vtol.FieldLanding>No landing spot is free; {0} sets down in the open.</FFF.Aerocraft.Vtol.FieldLanding>
   <FFF.Aerocraft.Refit.OrderKeep>No order</FFF.Aerocraft.Refit.OrderKeep>
   <FFF.Aerocraft.Refit.OrderHeader>Refit order</FFF.Aerocraft.Refit.OrderHeader>
+  <FFF.Aerocraft.Loadout.Save>Save loadout</FFF.Aerocraft.Loadout.Save>
+  <FFF.Aerocraft.Loadout.SaveTip>Save every hardpoint's refit order as a loadout. Hardpoints with no order save what they carry now. Loadouts are kept in the game's config folder and work in every save.</FFF.Aerocraft.Loadout.SaveTip>
+  <FFF.Aerocraft.Loadout.Load>Load loadout</FFF.Aerocraft.Loadout.Load>
+  <FFF.Aerocraft.Loadout.LoadTip>Set every hardpoint's refit order from a default or saved loadout. Colonists then unload and arm the aircraft to match. Hardpoints the loadout does not list are emptied.</FFF.Aerocraft.Loadout.LoadTip>
+  <FFF.Aerocraft.Loadout.Default>{0} (default)</FFF.Aerocraft.Loadout.Default>
+  <FFF.Aerocraft.Loadout.None>No loadouts for this aircraft</FFF.Aerocraft.Loadout.None>
+  <FFF.Aerocraft.Loadout.Delete>Delete a saved loadout...</FFF.Aerocraft.Loadout.Delete>
+  <FFF.Aerocraft.Loadout.DeleteConfirm>Delete the loadout {0}? This cannot be undone.</FFF.Aerocraft.Loadout.DeleteConfirm>
+  <FFF.Aerocraft.Loadout.Overwrite>A loadout named {0} already exists for this aircraft. Overwrite it?</FFF.Aerocraft.Loadout.Overwrite>
+  <FFF.Aerocraft.Loadout.Saved>Saved loadout {0}.</FFF.Aerocraft.Loadout.Saved>
+  <FFF.Aerocraft.Loadout.SaveFailed>Could not save the loadout: {0}</FFF.Aerocraft.Loadout.SaveFailed>
+  <FFF.Aerocraft.Loadout.ApplyThis>This aircraft</FFF.Aerocraft.Loadout.ApplyThis>
+  <FFF.Aerocraft.Loadout.ApplyAll>All {0} aircraft of this type on this map</FFF.Aerocraft.Loadout.ApplyAll>
+  <FFF.Aerocraft.Loadout.AllCount>{0} aircraft</FFF.Aerocraft.Loadout.AllCount>
+  <FFF.Aerocraft.Loadout.Applied>Applied loadout {0} to {1}.</FFF.Aerocraft.Loadout.Applied>
+  <FFF.Aerocraft.Loadout.AppliedPartial>Applied loadout {0} to {1}. {2} hardpoint entries did not fit and were skipped.</FFF.Aerocraft.Loadout.AppliedPartial>
   <FFF.Aerocraft.Refit.Unloading>{0} (to unload)</FFF.Aerocraft.Refit.Unloading>
   <FFF.Aerocraft.Refit.OrderEmpty>Unload and keep empty</FFF.Aerocraft.Refit.OrderEmpty>
   <FFF.Aerocraft.Refit.OrderTip>Colonists refit this hardpoint to its order.</FFF.Aerocraft.Refit.OrderTip>

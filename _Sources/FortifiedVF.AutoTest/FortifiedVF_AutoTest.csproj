@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    In-game test harness for the Vehicle Framework air defense compatibility (FortifiedVF). Not part of the mod:
+    it builds into a separate mod folder, <RimWorld>/Mods/_FFFVF_AutoTest, which run_autotest.ps1 enables only in
+    an isolated save-data folder. See README.md. Same layout as the DMST harness.
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FortifiedVF_AutoTest</RootNamespace>
+    <AssemblyName>FortifiedVF_AutoTest</AssemblyName>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <VehicleFrameworkAssemblies Condition="'$(VehicleFrameworkAssemblies)' == ''">$(RimWorldDir)..\..\workshop\content\294100\3014915404\1.7\Assemblies\</VehicleFrameworkAssemblies>
+    <TestModDir>$(RimWorldDir)Mods\_FFFVF_AutoTest\</TestModDir>
+    <OutputPath>$(TestModDir)1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Fortified">
+      <HintPath>..\..\1.7\Assemblies\Fortified.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="FortifiedVF">
+      <HintPath>..\..\1.7\VF\Assemblies\FortifiedVF.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Vehicles">
+      <HintPath>$(VehicleFrameworkAssemblies)Vehicles.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SmashTools">
+      <HintPath>$(VehicleFrameworkAssemblies)SmashTools.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="About.xml" />
+    <None Include="Defs\**\*.xml" />
+  </ItemGroup>
+
+  <Target Name="CopyModFiles" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)About.xml" DestinationFolder="$(TestModDir)About\" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <TestDefs Include="$(MSBuildThisFileDirectory)Defs\**\*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TestDefs)" DestinationFolder="$(TestModDir)1.7\Defs\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

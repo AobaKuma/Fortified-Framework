@@ -330,6 +330,15 @@ namespace Fortified
 
                 Matrix4x4 matrix = Matrix4x4.TRS(pos, quat, scale);
                 Graphics.DrawMesh(MeshPool.GridPlane(Vector2.one, flip), matrix, mat, 0);
+
+                // 發射軌上的飛行器：掛點的飛彈與砲莢跟著機體畫（rackGraphicData，沒有時 graphicData）。
+                // 機頭 = 機體貼圖的「北」實際指向：單張貼圖就是這次畫的旋轉；方向貼圖本身已朝 rot，再加上這次的旋轉。
+                if (missile is ThingWithComps twc && twc.GetComp<CompAerocraft>() is CompAerocraft aerocraft)
+                {
+                    bool directional = rot != Rot4.North && graphic.MatAt(rot, missile) != graphic.MatAt(Rot4.North, missile);
+                    float nose = quat.eulerAngles.y + (directional ? rot.AsAngle : 0f);
+                    AerocraftHardpointRenderer.Draw(aerocraft, pos, nose, scale.x, AerocraftDrawContext.Rack);
+                }
             }
         }
     }

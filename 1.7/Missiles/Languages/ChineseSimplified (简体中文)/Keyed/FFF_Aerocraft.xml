@@ -266,6 +266,22 @@
   <FFF.Aerocraft.Vtol.FieldLanding>没有可用的起降位置，{0}在野外降落。</FFF.Aerocraft.Vtol.FieldLanding>
   <FFF.Aerocraft.Refit.OrderKeep>不指定</FFF.Aerocraft.Refit.OrderKeep>
   <FFF.Aerocraft.Refit.OrderHeader>整备指定</FFF.Aerocraft.Refit.OrderHeader>
+  <FFF.Aerocraft.Loadout.Save>保存挂载</FFF.Aerocraft.Loadout.Save>
+  <FFF.Aerocraft.Loadout.SaveTip>把每个挂点的整备指定存为挂载方案；没有指定的挂点保存当前挂着的东西。方案保存在游戏的配置文件夹，每个存档都能用。</FFF.Aerocraft.Loadout.SaveTip>
+  <FFF.Aerocraft.Loadout.Load>载入挂载</FFF.Aerocraft.Loadout.Load>
+  <FFF.Aerocraft.Loadout.LoadTip>用默认或已保存的挂载方案设置每个挂点的整备指定，殖民者再照着卸下与挂弹。方案没列到的挂点会卸空。</FFF.Aerocraft.Loadout.LoadTip>
+  <FFF.Aerocraft.Loadout.Default>{0}（默认）</FFF.Aerocraft.Loadout.Default>
+  <FFF.Aerocraft.Loadout.None>这种机体没有挂载方案</FFF.Aerocraft.Loadout.None>
+  <FFF.Aerocraft.Loadout.Delete>删除已保存的方案……</FFF.Aerocraft.Loadout.Delete>
+  <FFF.Aerocraft.Loadout.DeleteConfirm>删除挂载方案 {0}？删除后无法恢复。</FFF.Aerocraft.Loadout.DeleteConfirm>
+  <FFF.Aerocraft.Loadout.Overwrite>这种机体已有名为 {0} 的挂载方案，要覆盖吗？</FFF.Aerocraft.Loadout.Overwrite>
+  <FFF.Aerocraft.Loadout.Saved>已保存挂载方案 {0}。</FFF.Aerocraft.Loadout.Saved>
+  <FFF.Aerocraft.Loadout.SaveFailed>无法保存挂载方案：{0}</FFF.Aerocraft.Loadout.SaveFailed>
+  <FFF.Aerocraft.Loadout.ApplyThis>这架</FFF.Aerocraft.Loadout.ApplyThis>
+  <FFF.Aerocraft.Loadout.ApplyAll>本地图所有同型机（{0} 架）</FFF.Aerocraft.Loadout.ApplyAll>
+  <FFF.Aerocraft.Loadout.AllCount>{0} 架飞机</FFF.Aerocraft.Loadout.AllCount>
+  <FFF.Aerocraft.Loadout.Applied>已将挂载方案 {0} 应用到{1}。</FFF.Aerocraft.Loadout.Applied>
+  <FFF.Aerocraft.Loadout.AppliedPartial>已将挂载方案 {0} 应用到{1}，其中 {2} 条挂点指定放不进去，已跳过。</FFF.Aerocraft.Loadout.AppliedPartial>
   <FFF.Aerocraft.Refit.Unloading>{0}（待卸下）</FFF.Aerocraft.Refit.Unloading>
   <FFF.Aerocraft.Refit.OrderEmpty>卸下并保持空着</FFF.Aerocraft.Refit.OrderEmpty>
   <FFF.Aerocraft.Refit.OrderTip>殖民者会按指定整补这个挂点。</FFF.Aerocraft.Refit.OrderTip>

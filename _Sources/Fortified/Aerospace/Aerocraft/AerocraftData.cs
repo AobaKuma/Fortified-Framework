@@ -28,13 +28,83 @@ namespace Fortified
 
     public class AerocraftHardpointSpec
     {
-        /// <summary>允許的彈體尺寸類別。</summary>
+        /// <summary>允許的彈體尺寸類別（只收其中可空射的彈體，見 <see cref="MissileBodyDef.AirLaunchable"/>）。</summary>
         public List<MissileSizeClassDef> sizeClasses = new List<MissileSizeClassDef>();
+        /// <summary>另外指名允許的彈體，不看尺寸類別（彈體仍須可空射）。</summary>
+        public List<MissileBodyDef> bodies;
         public int count = 1;
-        /// <summary>掛點貼圖位置（機體朝北時，相對中心）。</summary>
-        public Vector2 drawOffset;
+        /// <summary>
+        /// 掛載物畫在機體上的樣子（原版 <see cref="GraphicData"/>，用於停放與起降；null = 不畫）：
+        /// <c>drawOffset</c>（機頭朝北、機體中心為原點，y 是高度差，負值畫在機體下面）與 <c>drawOffsetNorth/East/South/West</c>（停放朝該方向時直接用）、
+        /// <c>drawSize</c>（掛載物畫多大）；<c>texPath</c> 留空時用掛載物自己的貼圖，有寫時改畫這張（例如連掛架的貼圖）。
+        /// 座標對應的機體貼圖寬度見 <see cref="AerocraftExtension.HardpointReferenceSize(ThingDef)"/>。count 大於 1 的掛點共用同一個位置，位置不同就分開列。
+        /// </summary>
+        public GraphicData graphicData;
+        /// <summary>
+        /// 放在發射軌上時（機體物品的貼圖，通常是摺疊狀態）另用的樣子，座標對應機體物品的貼圖寬度。
+        /// 不寫時用 <see cref="graphicData"/>，跟著機體在架上的朝向轉、隨架上機體貼圖的大小縮放。
+        /// </summary>
+        public GraphicData rackGraphicData;
+        /// <summary>停放時畫不畫 <see cref="graphicData"/>。</summary>
+        public bool drawParked = true;
+        /// <summary>起飛滑跑、降落時畫不畫 <see cref="graphicData"/>。</summary>
+        public bool drawInFlight = true;
         /// <summary>可掛非導引武器（砲莢、炸彈架）。</summary>
         public bool acceptsPods;
+
+        /// <summary>這種掛點能掛飛彈（列了尺寸類別或彈體）。</summary>
+        public bool AcceptsMissiles => !sizeClasses.NullOrEmpty() || !bodies.NullOrEmpty();
+
+        /// <summary>這個彈體能不能掛在這種掛點上：彈體可空射，且在指名彈體或尺寸類別內。</summary>
+        public bool Accepts(MissileBodyDef body)
+            => body != null && body.AirLaunchable
+               && ((bodies != null && bodies.Contains(body)) || (sizeClasses != null && body.sizeClass != null && sizeClasses.Contains(body.sizeClass)));
+
+        /// <summary>這種情況下用的貼圖資料；null = 不畫。</summary>
+        public GraphicData GraphicFor(AerocraftDrawContext context) => context switch
+        {
+            AerocraftDrawContext.Parked => drawParked ? graphicData : null,
+            AerocraftDrawContext.Flight => drawInFlight ? graphicData : null,
+            AerocraftDrawContext.Rack => rackGraphicData ?? graphicData,
+            _ => null,
+        };
+
+        /// <summary>這種情況下用的是 <see cref="rackGraphicData"/>（座標對應機體物品的貼圖寬度）。</summary>
+        public bool UsesRackGraphic(AerocraftDrawContext context) => context == AerocraftDrawContext.Rack && rackGraphicData != null;
+    }
+
+    /// <summary>機體在哪種情況下被畫出來（決定掛載物用哪份貼圖資料、要不要畫）。</summary>
+    public enum AerocraftDrawContext
+    {
+        /// <summary>停在地圖上的建築型機體（跑道型、垂直起降型）。</summary>
+        Parked,
+        /// <summary>起飛滑跑與降落動畫。</summary>
+        Flight,
+        /// <summary>放在發射軌上的機體物品（發射架型，通常是摺疊狀態）。</summary>
+        Rack,
+    }
+
+    /// <summary>預設掛載組合的一個掛點（機體 Def 裡的 <see cref="AerocraftExtension.loadouts"/>，以及存在 Config 的方案）。</summary>
+    public class AerocraftLoadoutSlot
+    {
+        public int slot;
+        public AerocraftSlotOrderKind kind = AerocraftSlotOrderKind.Missile;
+        /// <summary>XML 用：飛彈物品，以它的預設構型當彈種。</summary>
+        public ThingDef missile;
+        /// <summary>彈種鍵（<see cref="AerocraftHardpoints.GroupKey"/>）；有 <see cref="missile"/> 時由它算出。</summary>
+        public string groupKey;
+        public string groupLabel;
+        public AerocraftWeaponPodDef pod;
+
+        public string Key => groupKey ?? (missile != null ? AerocraftLoadouts.KeyFor(missile) : null);
+    }
+
+    /// <summary>機體 Def 自帶的掛載組合：玩家在「載入掛載」選單裡直接套用。沒列到的掛點設成卸空。</summary>
+    public class AerocraftLoadout
+    {
+        [MustTranslate]
+        public string label;
+        public List<AerocraftLoadoutSlot> slots = new List<AerocraftLoadoutSlot>();
     }
 
     /// <summary>機體數值（掛在機體 ThingDef 上，物品或建築都可）。docs/固定翼UAV_出擊回收_實作計畫.md §4.1。</summary>
@@ -56,6 +126,13 @@ namespace Fortified
         public List<AerocraftHardpointSpec> hardpoints = new List<AerocraftHardpointSpec>();
         /// <summary>可以裝在接受砲莢的掛點上的非導引武器。</summary>
         public List<AerocraftWeaponPodDef> podOptions = new List<AerocraftWeaponPodDef>();
+        /// <summary>預設掛載組合（玩家可一鍵套用，也可另存自己的方案）。</summary>
+        public List<AerocraftLoadout> loadouts;
+        /// <summary>
+        /// 掛點座標（<see cref="AerocraftHardpointSpec.graphicData"/> 的 drawOffset／drawSize）對應的機體貼圖寬度；0 = 建築型用機體貼圖寬度，
+        /// 發射架型用 <see cref="launchProjectile"/> 的貼圖寬度（展開後的樣子）。
+        /// </summary>
+        public float hardpointReferenceSize;
         public float maxTakeoffMass = -1f;
 
         /// <summary>巡航高度（公尺）。</summary>
@@ -111,6 +188,14 @@ namespace Fortified
             }
         }
 
+        /// <summary>掛點座標對應的機體貼圖寬度（見 <see cref="hardpointReferenceSize"/>）。</summary>
+        public float HardpointReferenceSize(ThingDef airframe)
+        {
+            if (hardpointReferenceSize > 0f) { return hardpointReferenceSize; }
+            GraphicData g = kind == AerocraftKind.Launched ? launchProjectile?.graphicData ?? airframe?.graphicData : airframe?.graphicData;
+            return g != null ? Mathf.Max(0.01f, g.drawSize.x) : 1f;
+        }
+
         public static AerocraftExtension Of(ThingDef def) => def?.GetModExtension<AerocraftExtension>();
 
         private AirTargetExtension resolvedProps;
@@ -146,13 +231,48 @@ namespace Fortified
             foreach (AerocraftHardpointSpec h in hardpoints)
             {
                 if (h == null || h.count <= 0) { yield return "hardpoint count must be positive"; }
-                else if (h.sizeClasses.NullOrEmpty() && !h.acceptsPods) { yield return "hardpoint accepts nothing"; }
-                else if (h.sizeClasses.Any(c => c != null && !c.allowsAirLaunch)) { yield return "hardpoint lists a size class without allowsAirLaunch"; }
+                else if (!h.AcceptsMissiles && !h.acceptsPods) { yield return "hardpoint accepts nothing"; }
+                else
+                {
+                    foreach (MissileSizeClassDef c in h.sizeClasses ?? Enumerable.Empty<MissileSizeClassDef>())
+                    {
+                        if (c != null && !DefDatabase<MissileBodyDef>.AllDefsListForReading.Any(b => b.sizeClass == c && b.AirLaunchable))
+                        {
+                            yield return $"hardpoint lists size class {c.defName}, but no air-launchable body has it";
+                        }
+                    }
+                    foreach (MissileBodyDef b in h.bodies ?? Enumerable.Empty<MissileBodyDef>())
+                    {
+                        if (b != null && !b.AirLaunchable) { yield return $"hardpoint lists body {b.defName}, which is not air-launchable"; }
+                    }
+                }
             }
-            if (hardpoints.Any(h => h != null && !h.sizeClasses.NullOrEmpty()))
+            if (hardpoints.Any(h => h != null && h.AcceptsMissiles))
             {
                 if (missileWorldObjectDef == null) { yield return "hardpoints need missileWorldObjectDef"; }
                 else if (!typeof(WorldObject_OutgoingMissile).IsAssignableFrom(missileWorldObjectDef.worldObjectClass)) { yield return "missileWorldObjectDef must use WorldObject_OutgoingMissile"; }
+            }
+            foreach (AerocraftHardpointSpec h in hardpoints)
+            {
+                foreach (GraphicData g in new[] { h?.graphicData, h?.rackGraphicData })
+                {
+                    if (g != null && (g.drawSize.x <= 0f || g.drawSize.y <= 0f)) { yield return "hardpoint graphicData drawSize must be positive"; }
+                }
+            }
+            if (loadouts != null)
+            {
+                int slots = HardpointCount;
+                foreach (AerocraftLoadout l in loadouts)
+                {
+                    if (l == null) { continue; }
+                    if (l.label.NullOrEmpty()) { yield return "loadout needs a label"; }
+                    foreach (AerocraftLoadoutSlot s in l.slots ?? new List<AerocraftLoadoutSlot>())
+                    {
+                        if (s == null) { continue; }
+                        if (s.slot < 0 || s.slot >= slots) { yield return $"loadout {l.label}: slot {s.slot} is out of range (0–{slots - 1})"; continue; }
+                        if (!AerocraftLoadouts.Fits(this, s, out string why)) { yield return $"loadout {l.label}: slot {s.slot}: {why}"; }
+                    }
+                }
             }
         }
     }

@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Test aircraft for the harness: one cell, a pilot seat, an engine and an airframe. VF ships no aircraft of its own.
+    The AirTargetExtension also switches on FFF's missiles and air defense feature (FFF_Feature_Missiles auto-enables
+    when a non-FFF def uses it), so FortifiedVF activates without any other content mod.
+  -->
+  <!-- Unpowered search radar for the map-layer checks: placed on the home map by the harness, removed afterwards. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>FFFVFTest_SearchRadar</defName>
+    <label>BVR test search radar</label>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Pawn/Animal/Muffalo/Muffalo</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+    <size>(1,1)</size>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_SearchRadar">
+        <searchDistance>100</searchDistance>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="VehicleSkyfallerCrashingBase">
+    <defName>FFFVFTest_AircraftCrashing</defName>
+    <label>BVR test aircraft (crashing)</label>
+  </ThingDef>
+
+  <ThingDef ParentName="VehicleSkyfallerBase">
+    <defName>FFFVFTest_AircraftIncoming</defName>
+    <label>BVR test aircraft (landing)</label>
+    <thingClass>Vehicles.VehicleSkyfaller_Arriving</thingClass>
+  </ThingDef>
+
+  <ThingDef ParentName="VehicleSkyfallerBase">
+    <defName>FFFVFTest_AircraftLeaving</defName>
+    <label>BVR test aircraft (taking off)</label>
+    <thingClass>Vehicles.VehicleSkyfaller_Leaving</thingClass>
+  </ThingDef>
+
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>FFFVFTest_Aircraft</defName>
+    <label>BVR test aircraft</label>
+    <description>Test aircraft for the Fortified x Vehicle Framework air defense harness.</description>
+    <graphicData>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <texPath>Things/Pawn/Animal/Muffalo/Muffalo</texPath>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Air</vehicleType>
+    <vehicleCategory>Transport</vehicleCategory>
+    <statBases>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>1000</Mass>
+      <MoveSpeed>1</MoveSpeed>
+      <CargoCapacity>200</CargoCapacity>
+      <RepairRate>1</RepairRate>
+      <FlightSpeed>12</FlightSpeed>
+    </vehicleStats>
+    <race>
+      <baseBodySize>1</baseBodySize>
+    </race>
+    <properties>
+      <roles>
+        <li>
+          <key>pilot</key>
+          <label>Pilot</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <!-- Hits never go into the crew (VF picks a crew member by this chance), so the damage checks are not left to chance. -->
+          <chanceToHit>0</chanceToHit>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+        </li>
+        <li>
+          <key>passenger</key>
+          <label>Passenger</label>
+          <slots>1</slots>
+          <chanceToHit>0</chanceToHit>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <li>
+        <key>Airframe</key>
+        <label>Airframe</label>
+        <health>400</health>
+        <depth>External</depth>
+        <hitbox>
+          <cells>
+            <li>(0, 0)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>Engine</key>
+        <label>Engine</label>
+        <health>100</health>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(0, 0)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>FlightSpeed</li>
+        </categories>
+      </li>
+    </components>
+    <comps>
+      <li Class="Vehicles.CompProperties_VehicleLauncher">
+        <launchProtocol Class="Vehicles.DefaultTakeoff">
+          <launchProperties Class="Vehicles.LaunchProtocolProperties" />
+          <landingProperties Class="Vehicles.LaunchProtocolProperties" />
+        </launchProtocol>
+        <skyfallerLeaving>FFFVFTest_AircraftLeaving</skyfallerLeaving>
+        <skyfallerIncoming>FFFVFTest_AircraftIncoming</skyfallerIncoming>
+        <skyfallerCrashing>FFFVFTest_AircraftCrashing</skyfallerCrashing>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.AirTargetExtension">
+        <distanceLevel>1</distanceLevel>
+        <stealthLevel>0</stealthLevel>
+        <speed>20</speed>
+        <altitude>3000</altitude>
+      </li>
+      <li Class="FortifiedVF.VFAirInterceptExtension">
+        <hitDamage>40</hitDamage>
+        <downChancePerHit>1</downChancePerHit>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleDef>
+
+  <!--
+    Test tank for the missile damage checks: 3x3, no armor, front and rear armor rows over an internal hull, so the harness
+    can see which side of the vehicle a warhead hit.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>FFFVFTest_Tank</defName>
+    <label>BVR test tank</label>
+    <description>Test tank for the Fortified x Vehicle Framework missile damage harness.</description>
+    <graphicData>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <texPath>Things/Pawn/Animal/Muffalo/Muffalo</texPath>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Land</vehicleType>
+    <vehicleCategory>Combat</vehicleCategory>
+    <statBases>
+      <ArmorRating_Blunt>0</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0</ArmorRating_Sharp>
+      <ArmorRating_Heat>0</ArmorRating_Heat>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>5000</Mass>
+      <MoveSpeed>1</MoveSpeed>
+      <CargoCapacity>200</CargoCapacity>
+      <RepairRate>1</RepairRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>1</baseBodySize>
+    </race>
+    <components>
+      <li>
+        <key>FrontArmor</key>
+        <label>Front armor</label>
+        <health>500</health>
+        <depth>External</depth>
+        <hitbox>
+          <cells>
+            <li>(-1, 1)</li>
+            <li>(0, 1)</li>
+            <li>(1, 1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>RearArmor</key>
+        <label>Rear armor</label>
+        <health>500</health>
+        <depth>External</depth>
+        <hitbox>
+          <cells>
+            <li>(-1, -1)</li>
+            <li>(0, -1)</li>
+            <li>(1, -1)</li>
+          </cells>
+        </hitbox>
+      </li>
+      <li>
+        <key>Hull</key>
+        <label>Hull</label>
+        <health>3000</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(-1, 1)</li>
+            <li>(0, 1)</li>
+            <li>(1, 1)</li>
+            <li>(-1, 0)</li>
+            <li>(0, 0)</li>
+            <li>(1, 0)</li>
+            <li>(-1, -1)</li>
+            <li>(0, -1)</li>
+            <li>(1, -1)</li>
+          </cells>
+        </hitbox>
+      </li>
+    </components>
+  </Vehicles.VehicleDef>
+
+
+  <!-- M5 turret facing: one plain VF turret shared by the test trucks (VF needs a fire mode and a projectile). -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>FFFVFTest_Turret</defName>
+    <label>test turret</label>
+    <graphicData>
+      <texPath>Things/Building/Security/TurretMini_Top</texPath>
+      <graphicClass>Vehicles.Graphic_Turret</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <projectile>Bullet_MiniTurret</projectile>
+    <magazineCapacity>10</magazineCapacity>
+    <fireModes>
+      <li>
+        <shotsPerBurst>1</shotsPerBurst>
+        <ticksBetweenShots>10</ticksBetweenShots>
+        <ticksBetweenBursts>60</ticksBetweenBursts>
+        <label>Single</label>
+        <texPath>UI/Gizmos/FireRate_Single</texPath>
+      </li>
+    </fireModes>
+  </Vehicles.VehicleTurretDef>
+
+  <!-- M5 platform test trucks: one cell, an internal hull, a deployment comp. -->
+  <Vehicles.VehicleDef Name="FFFVFTest_TruckBase" ParentName="BaseVehiclePawn" Abstract="True">
+    <graphicData>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <texPath>Things/Pawn/Animal/Muffalo/Muffalo</texPath>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Land</vehicleType>
+    <vehicleCategory>Combat</vehicleCategory>
+    <statBases>
+      <ArmorRating_Blunt>0</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0</ArmorRating_Sharp>
+      <MarketValue>1000</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>3000</Mass>
+      <MoveSpeed>1</MoveSpeed>
+      <CargoCapacity>200</CargoCapacity>
+      <RepairRate>1</RepairRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>1</baseBodySize>
+    </race>
+    <components>
+      <li>
+        <key>Hull</key>
+        <label>Hull</label>
+        <health>1000</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(0, 0)</li>
+          </cells>
+        </hitbox>
+      </li>
+    </components>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleDef ParentName="FFFVFTest_TruckBase">
+    <defName>FFFVFTest_RadarTruck</defName>
+    <label>BVR test radar truck</label>
+    <description>Test radar truck: deploys in 300 ticks and needs someone in the operator seat.</description>
+    <properties>
+      <roles>
+        <li>
+          <key>operator</key>
+          <label>Radar operator</label>
+          <slots>1</slots>
+          <chanceToHit>0</chanceToHit>
+        </li>
+      </roles>
+    </properties>
+    <comps>
+      <li Class="Vehicles.CompProperties_VehicleTurrets">
+        <turrets>
+          <li>
+            <turretDef>FFFVFTest_Turret</turretDef>
+            <key>head</key>
+            <renderProperties>
+              <north>(0, 0)</north>
+              <south>(0, 0)</south>
+              <east>(0, 0)</east>
+              <west>(0, 0)</west>
+            </renderProperties>
+          </li>
+        </turrets>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleTurretFacing">
+        <turretKey>head</turretKey>
+        <rotationSpeedDegPerTick>3</rotationSpeedDegPerTick>
+        <trackAirTargets>false</trackAirTargets>
+        <idleSpinDegPerTick>2</idleSpinDegPerTick>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleDeployment">
+        <deployTicks>300</deployTicks>
+        <operatorRole>operator</operatorRole>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleSearchRadar">
+        <searchDistance>100</searchDistance>
+        <worldDetectionRange>6</worldDetectionRange>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleDef ParentName="FFFVFTest_TruckBase">
+    <defName>FFFVFTest_SamTruck</defName>
+    <label>BVR test SAM truck</label>
+    <description>Test SAM truck: deploys in 60 ticks, never misses, one steel from cargo per shot.</description>
+    <comps>
+      <li Class="Vehicles.CompProperties_VehicleTurrets">
+        <turrets>
+          <li>
+            <turretDef>FFFVFTest_Turret</turretDef>
+            <key>head</key>
+            <renderProperties>
+              <north>(0, 0)</north>
+              <south>(0, 0)</south>
+              <east>(0, 0)</east>
+              <west>(0, 0)</west>
+            </renderProperties>
+          </li>
+        </turrets>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleTurretFacing">
+        <turretKey>head</turretKey>
+        <rotationSpeedDegPerTick>3</rotationSpeedDegPerTick>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleDeployment">
+        <deployTicks>60</deployTicks>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleAirDefense">
+        <hitChance>1</hitChance>
+        <cooldownTicks>120</cooldownTicks>
+        <ammoDef>Steel</ammoDef>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <!--
+    M5 TEL test truck. Its launch, flight and body defs come from DMSE's light missile launcher at runtime (the harness
+    copies them), so this file still loads without DMSE.
+  -->
+  <Vehicles.VehicleDef ParentName="FFFVFTest_TruckBase">
+    <defName>FFFVFTest_TelTruck</defName>
+    <label>BVR test missile launcher truck</label>
+    <description>Test TEL: deploys in 60 ticks, launches missiles carried in its cargo.</description>
+    <comps>
+      <li Class="Vehicles.CompProperties_VehicleTurrets">
+        <turrets>
+          <li>
+            <turretDef>FFFVFTest_Turret</turretDef>
+            <key>head</key>
+            <renderProperties>
+              <north>(0, 0)</north>
+              <south>(0, 0)</south>
+              <east>(0, 0)</east>
+              <west>(0, 0)</west>
+            </renderProperties>
+          </li>
+        </turrets>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleTurretFacing">
+        <turretKey>head</turretKey>
+        <rotationSpeedDegPerTick>3</rotationSpeedDegPerTick>
+        <trackAirTargets>false</trackAirTargets>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleDeployment">
+        <deployTicks>60</deployTicks>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleMissileLauncher">
+        <launchCooldownTicks>300</launchCooldownTicks>
+        <launchForwardCells>1</launchForwardCells>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <!-- M5 jammer test truck: deploys in 60 ticks; jam level 3, above the test radars' power level. -->
+  <Vehicles.VehicleDef ParentName="FFFVFTest_TruckBase">
+    <defName>FFFVFTest_JammerTruck</defName>
+    <label>BVR test jammer truck</label>
+    <description>Test electronic warfare truck.</description>
+    <comps>
+      <li Class="FortifiedVF.CompProperties_VehicleDeployment">
+        <deployTicks>60</deployTicks>
+      </li>
+      <li Class="FortifiedVF.CompProperties_VehicleJammer">
+        <jamPower>0.6</jamPower>
+        <jamLevel>3</jamLevel>
+        <worldRange>8</worldRange>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+</Defs>

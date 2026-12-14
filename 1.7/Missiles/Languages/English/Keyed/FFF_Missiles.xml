@@ -234,6 +234,8 @@
   <FFF.Card.Body>Missile body</FFF.Card.Body>
   <FFF.Card.Item>Missile item</FFF.Card.Item>
   <FFF.Card.SizeClass>Size class</FFF.Card.SizeClass>
+  <FFF.Card.AirLaunchable>Air-launchable</FFF.Card.AirLaunchable>
+  <FFF.Card.AirLaunchableDesc>Whether this missile can be mounted on an aircraft hardpoint and launched from the air. The hardpoint must also accept this missile.</FFF.Card.AirLaunchableDesc>
   <FFF.Card.LaunchMode>Launch mode</FFF.Card.LaunchMode>
   <FFF.Card.LaunchMode.Tilt>Tilt launch</FFF.Card.LaunchMode.Tilt>
   <FFF.Card.LaunchMode.Vertical>Vertical launch</FFF.Card.LaunchMode.Vertical>
