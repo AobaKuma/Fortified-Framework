@@ -29,4 +29,23 @@
   <FFF_PaintConfigCopied>Config copied</FFF_PaintConfigCopied>
   <FFF_PastePaintConfig>Paste Config</FFF_PastePaintConfig>
   <FFF_PastePaintConfigDesc>Paste the copied paint configuration</FFF_PastePaintConfigDesc>
+  <FFF_PaintEquipment>Paint Equipment</FFF_PaintEquipment>
+  <FFF_PaintEquipmentDesc>Choose a weapon or apparel this pawn is carrying and change its paint. Someone with crafting work will apply it using dye.</FFF_PaintEquipmentDesc>
+  <FFF_ResetPaint>Reset</FFF_ResetPaint>
+  <FFF_ResetPaintDesc>Set the preview back to the default paint. Confirm to apply it.</FFF_ResetPaintDesc>
+  <FFF_ResetPaintApparelDesc>Set the preview back to unpainted, showing the original color or dye. Confirm to apply it.</FFF_ResetPaintApparelDesc>
+  <FFF_PaintPresets>Presets</FFF_PaintPresets>
+  <FFF_PaintPresetsDesc>Save the current paint as a preset, or load a saved one. Presets are shared by all mechs, buildings, weapons and apparel, and are available in every save.</FFF_PaintPresetsDesc>
+  <FFF_SavePaintPreset>Save current paint as preset</FFF_SavePaintPreset>
+  <FFF_NoPaintPresets>No saved presets</FFF_NoPaintPresets>
+  <FFF_LoadPaintPreset>Load</FFF_LoadPaintPreset>
+  <FFF_RenamePaintPreset>Rename</FFF_RenamePaintPreset>
+  <FFF_OverwritePaintPreset>Overwrite with current paint</FFF_OverwritePaintPreset>
+  <FFF_DeletePaintPreset>Delete</FFF_DeletePaintPreset>
+  <FFF_PaintPresetDefaultName>Paint {0}</FFF_PaintPresetDefaultName>
+  <FFF_PaintPresetMissing>{0} (missing)</FFF_PaintPresetMissing>
+  <FFF_PaintPresetSaved>Preset saved: {0}</FFF_PaintPresetSaved>
+  <FFF_PaintPresetFileError>Preset file error: {0}</FFF_PaintPresetFileError>
+  <FFF_ConfirmOverwritePaintPreset>A preset named "{0}" already exists. Overwrite it with the current paint?</FFF_ConfirmOverwritePaintPreset>
+  <FFF_ConfirmDeletePaintPreset>Delete the preset "{0}"?</FFF_ConfirmDeletePaintPreset>
 </LanguageData>

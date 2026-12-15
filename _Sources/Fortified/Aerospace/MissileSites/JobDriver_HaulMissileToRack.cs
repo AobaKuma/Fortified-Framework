@@ -74,9 +74,10 @@ namespace Fortified
                 }
 
                 int space = MissileRackUtility.LoadCount(carried, rack);
-                int added = actor.carryTracker.innerContainer.TryTransferToContainer(
+                actor.carryTracker.innerContainer.TryTransferToContainer(
                     carried, rack.GetDirectlyHeldThings(), space);
-                if (added <= 0)
+                // 整疊多於空位時剩下的仍在手上：放回平台旁。
+                if (actor.carryTracker.CarriedThing != null)
                     actor.carryTracker.TryDropCarriedThing(rack.RackThing.InteractionCell, ThingPlaceMode.Near, out _);
             };
             deposit.defaultCompleteMode = ToilCompleteMode.Instant;

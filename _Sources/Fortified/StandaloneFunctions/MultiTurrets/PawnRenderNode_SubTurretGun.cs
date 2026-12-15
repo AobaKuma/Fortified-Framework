@@ -16,7 +16,8 @@ namespace Fortified
 		}
 		public override Graphic GraphicFor(Pawn pawn)
 		{
-			return GraphicDatabase.Get<Graphic_Single>(subturret.turret.def.graphicData.texPath, ShaderDatabase.Cutout); 
+			Graphic graphic = GraphicDatabase.Get<Graphic_Single>(subturret.turret.def.graphicData.texPath, ShaderDatabase.Cutout);
+			return EquipmentPaint.Resolve(graphic, EquipmentPaint.SchemeFor(subturret.turret));
 		}
 	}
 }

@@ -4,6 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse.AI;
 using System.Linq;
+using Multiplayer.API;
 
 namespace Fortified
 {
@@ -118,54 +119,65 @@ namespace Fortified
         // 叠加层
         public FFF_OverlayDef overlayDef;
 
-        // 属性列表缓存
-        private List<ShaderParameter> cachedShaderParams;
-        private Color cachedParamCol1;
-        private Color cachedParamCol3;
-        private FFF_CamoDef cachedParamCamo;
+        // 全白且沒有任何效果：機體沿用原本的圖形（與 PawnKindDef 的底色）
+        public bool IsBlank => color1 == Color.white && color2 == Color.white && color3 == Color.white
+            && brightness <= 0f && camoDef == null && overlayDef == null;
 
-        // 获取或构建缓存
-        public List<ShaderParameter> GetOrBuildShaderParams(Color col1, Color col3, FFF_CamoDef camo)
+        // 沒有另外上過色。以 Color32 比較，因為存檔只保留三位小數
+        public bool IsDefaultPaint => IsDefault(color1, camoDef, brightness);
+
+        internal bool IsDefault(Color color, FFF_CamoDef camo, float brightness) =>
+            camo == null && brightness <= 0f && SameColor(color, Props.defaultColor);
+
+        private static bool SameColor(Color32 a, Color32 b) => a.r == b.r && a.g == b.g && a.b == b.b;
+
+        internal bool IsItem => parent.def.category == ThingCategory.Item;
+
+        // 調色視窗的預覽副本，改走 PaintPreview
+        internal bool isPreview;
+
+        private PaintKey CurrentKey => new PaintKey(color1, color2, color3, brightness, camoDef, overlayDef);
+
+        private PaintScheme cachedScheme;
+
+        // 每次以實際欄位核對：外部程式會直接寫入欄位而不發出通知
+        public PaintScheme Scheme
         {
-            if (cachedShaderParams != null
-                && cachedParamCol1 == col1
-                && cachedParamCol3 == col3
-                && cachedParamCamo == camo)
-                return cachedShaderParams;
+            get
+            {
+                PaintKey key = CurrentKey;
+                if (cachedScheme == null || !cachedScheme.key.Equals(key)) cachedScheme = PaintScheme.Get(key);
+                return cachedScheme;
+            }
+        }
 
-            cachedParamCol1 = col1;
-            cachedParamCol3 = col3;
-            cachedParamCamo = camo;
-            cachedShaderParams = ShaderParamBuilder.Build(col1, col3, camo);
-            return cachedShaderParams;
+        // 機體與建築的塗裝圖形，四向材質各自帶有疊加層與迷彩旋轉
+        public Graphic PaintGraphic(Graphic baseGraphic)
+        {
+            if (isPreview) return PaintPreview.GraphicFor(baseGraphic, CurrentKey);
+
+            PaintScheme scheme = Scheme;
+            Shader paintShader = FFF_AssetLoader.PaintShader;
+            Color colorTwo = color2;
+            if (paintShader != null) colorTwo = scheme.key.colorTwo;
+
+            Graphic graphic = GraphicDatabase.Get(baseGraphic.GetType(), baseGraphic.path, paintShader ?? baseGraphic.Shader,
+                baseGraphic.drawSize, Color.white, colorTwo, baseGraphic.data, scheme.shaderParams, baseGraphic.maskPath);
+            Harmony_Painting.ApplyPerDirectionProps(graphic, camoDef, overlayDef);
+            return graphic;
         }
 
         private Graphic cachedPaintedGraphic;
 
         // 获取建筑涂装后的Graphic
-        public Graphic GetPaintedGraphic(Graphic baseGraphic)
-        {
-            if (cachedPaintedGraphic != null) return cachedPaintedGraphic;
-
-            Shader shader = FFF_AssetLoader.PaintShader ?? baseGraphic.Shader;
-            Color c2 = color2;
-            if (FFF_AssetLoader.PaintShader != null) c2.a = brightness;
-
-            var shaderParams = GetOrBuildShaderParams(color1, color3, camoDef);
-            var g = GraphicDatabase.Get(baseGraphic.GetType(), baseGraphic.path, shader,
-                baseGraphic.drawSize, Color.white, c2, baseGraphic.data, shaderParams);
-
-            Harmony_Painting.ApplyPerDirectionProps(g, camoDef, overlayDef);
-
-            cachedPaintedGraphic = g;
-            return g;
-        }
+        public Graphic GetPaintedGraphic(Graphic baseGraphic) => cachedPaintedGraphic ??= PaintGraphic(baseGraphic);
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Collections.Look(ref facePaints, "facePaints", LookMode.Value, LookMode.Def);
-            Scribe_Values.Look(ref color1, "color1", Color.white);
+            // 舊存檔的武器第一次得到這個元件時沒有 color1；武器貼圖是提亮過的，預設成白色會變得刺眼
+            Scribe_Values.Look(ref color1, "color1", IsItem ? Props.defaultColor : Color.white);
             Scribe_Values.Look(ref color2, "color2", Color.white);
             Scribe_Values.Look(ref color3, "color3", Color.white);
             Scribe_Defs.Look(ref camoDef, "camoDef");
@@ -182,14 +194,81 @@ namespace Fortified
             if (facePaints == null) facePaints = new();
         }
 
+        // 下達塗裝請求，等殖民者帶染料來施工
+        [SyncMethod]
+        public void RequestPaint(Color colorOne, Color colorTwo, Color colorThree, FFF_CamoDef camo, float brightness, FFF_OverlayDef overlay)
+        {
+            activePaintRequest = true;
+            requestColor = colorOne;
+            requestColor2 = colorTwo;
+            requestColor3 = colorThree;
+            requestCamo = camo;
+            requestBrightness = brightness;
+            requestOverlay = IsItem ? null : overlay;
+            Notify_ColorChanged();
+        }
+
+        public void RequestPaintFromClipboard()
+        {
+            RequestPaint(clipColor1, clipColor2, clipColor3, clipCamoDef, clipBrightness, clipOverlayDef);
+            Messages.Message("FFF_PaintRequestSent".Translate(), parent, MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        // 這個對象能用的疊加層；疊加層照特定機體的 UV 繪製，其他機體、建築與裝備都不適用
+        internal FFF_OverlayDef SupportedOverlay(FFF_OverlayDef overlay) =>
+            overlay != null && !IsItem && Props.availableOverlays != null && Props.availableOverlays.Contains(overlay) ? overlay : null;
+
+        [SyncMethod]
+        public void CancelPaintRequest()
+        {
+            activePaintRequest = false;
+            // 结束等待
+            PaintWork.EndWait(parent as Pawn);
+        }
+
+        // 施工完成
+        public void ApplyPaintRequest()
+        {
+            if (activePaintRequest)
+            {
+                color1 = requestColor;
+                color2 = requestColor2;
+                color3 = requestColor3;
+                camoDef = requestCamo;
+                brightness = requestBrightness;
+                overlayDef = requestOverlay;
+                activePaintRequest = false;
+            }
+            Notify_ColorChanged();
+        }
+
+        public void ClearPaint()
+        {
+            color1 = Props.defaultColor;
+            color2 = color3 = Color.white;
+            camoDef = null;
+            brightness = 0f;
+            overlayDef = null;
+            Notify_ColorChanged();
+        }
+
+        private bool notifyingParent;
+
         // 通知颜色变更
         public override void Notify_ColorChanged()
         {
-            cachedShaderParams = null;
             cachedPaintedGraphic = null;
             if (parent is Pawn pawn)
             {
                 pawn.Drawer.renderer.SetAllGraphicsDirty();
+            }
+            else if (IsItem)
+            {
+                // 物品的塗裝圖形存在 Thing 的快取內，要由 parent 清除；它會再通知一次元件，以旗標擋下
+                if (notifyingParent) return;
+                notifyingParent = true;
+                try { parent.Notify_ColorChanged(); }
+                finally { notifyingParent = false; }
             }
             else if (parent.Spawned && parent.Map != null)
             {
@@ -199,7 +278,8 @@ namespace Fortified
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
-            if (parent.Faction != Faction.OfPlayer) yield break;
+            // 物品沒有派系；穿戴中的裝備由 Patch_Pawn_GetGizmos_EquipmentPaint 提供按鈕
+            if (IsItem ? !parent.Spawned : parent.Faction != Faction.OfPlayer) yield break;
             if (parent is Building && !Props.allowGizmoForBuilding) yield break;
 
             yield return new Command_Action
@@ -217,13 +297,7 @@ namespace Fortified
                     defaultLabel = "FFF_CancelPaint".Translate(),
                     defaultDesc = "FFF_CancelPaintDesc".Translate(),
                     icon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel"),
-                    action = () =>
-                    {
-                        activePaintRequest = false;
-                        // 结束等待
-                        if (parent is Pawn mech && mech.jobs?.curDriver is JobDriver_WaitForPainting)
-                            mech.jobs.EndCurrentJob(JobCondition.Succeeded);
-                    }
+                    action = CancelPaintRequest
                 };
             }
 
@@ -234,18 +308,7 @@ namespace Fortified
                     defaultLabel = "FFF_PastePaintConfig".Translate(),
                     defaultDesc = "FFF_PastePaintConfigDesc".Translate(),
                     icon = ContentFinder<Texture2D>.Get("UI/Commands/PasteSettings"),
-                    action = () =>
-                    {
-                        activePaintRequest = true;
-                        requestColor = clipColor1;
-                        requestColor2 = clipColor2;
-                        requestColor3 = clipColor3;
-                        requestCamo = clipCamoDef;
-                        requestBrightness = clipBrightness;
-                        requestOverlay = clipOverlayDef;
-                        Notify_ColorChanged();
-                        Messages.Message("FFF_PaintRequestSent".Translate(), parent, MessageTypeDefOf.NeutralEvent, false);
-                    }
+                    action = RequestPaintFromClipboard
                 };
             }
         }

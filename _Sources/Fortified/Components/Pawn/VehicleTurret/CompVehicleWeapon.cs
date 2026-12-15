@@ -47,6 +47,7 @@ namespace Fortified
         {
             base.PostSpawnSetup(respawningAfterLoad);
             pawn = parent as Pawn;
+            _carrierPaint = Props.inheritCarrierPaint ? parent.GetComp<CompPaintable>() : null;
 
             if (pawn == null)
             {
@@ -101,6 +102,26 @@ namespace Fortified
             _turretAnglePerFrame = Rand.Range(-0.5f, 0.5f);
         }
 
+        private CompPaintable _carrierPaint;
+        private PaintedGraphicCache _turretGraphic;
+
+        /// <summary>
+        /// 砲塔武器要繪製的圖形。啟用 inheritCarrierPaint 時，沒有自己塗裝的武器會套用載體的塗裝。
+        /// </summary>
+        public Graphic TurretGraphicFor(Thing weapon)
+        {
+            Graphic source = weapon.Graphic;
+            if (_carrierPaint == null) return source;
+
+            PaintScheme scheme = null;
+            // 載體沒有上色時，武器維持自己的預設色
+            if (!_carrierPaint.IsBlank && !_carrierPaint.IsDefaultPaint && weapon.TryGetComp<CompPaintable>() is { IsDefaultPaint: true })
+            {
+                scheme = _carrierPaint.Scheme;
+            }
+            return _turretGraphic.Get(source, scheme);
+        }
+
         public Vector3 GetOffsetByRot()
         {
             if (Props.drawData != null)
@@ -123,6 +144,8 @@ namespace Fortified
         public float rotationSmoothTime = 0.12f;
         public ThingDef defaultWeapon;
         public float drawSize = 0f;
+        // 武器與載體都有 CompPaintable，且武器沒有另外上色時，砲塔套用載體的塗裝
+        public bool inheritCarrierPaint = false;
     }
 
     [HarmonyPatch(typeof(MechRepairUtility), nameof(MechRepairUtility.GenerateWeapon))]

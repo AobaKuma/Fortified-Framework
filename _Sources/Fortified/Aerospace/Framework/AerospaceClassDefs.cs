@@ -54,6 +54,9 @@ namespace Fortified
         /// <summary>戰情終端的分類禁射用哪一類；null = 不受分類禁射影響。</summary>
         public HoldFireClassDef holdFireClass;
 
+        /// <summary>這個分級的導彈搬運時放在掛彈車上拖行（<see cref="MissileTowUtility"/>）；null = 原版手持。物品可用 <see cref="MissileTowExtension"/> 覆寫。</summary>
+        public MissileTowProps tow;
+
         private static List<MissileSizeClassDef> ordered;
 
         public static List<MissileSizeClassDef> AllOrdered

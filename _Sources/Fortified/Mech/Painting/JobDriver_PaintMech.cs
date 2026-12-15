@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Verse;
 using Verse.AI;
 using RimWorld;
-using UnityEngine;
 
 namespace Fortified
 {
@@ -38,12 +37,7 @@ namespace Fortified
             // 下达等待任务
             yield return Toils_General.Do(delegate
             {
-                Pawn mech = TargetA.Thing as Pawn;
-                if (mech?.jobs != null)
-                {
-                    var waitJob = JobMaker.MakeJob(FFF_JobDefOf.FFF_WaitForPainting);
-                    mech.jobs.StartJob(waitJob, JobCondition.InterruptForced);
-                }
+                PaintWork.MakeWait(TargetA.Thing as Pawn, pawn);
             });
 
             // 执行着色工作
@@ -54,55 +48,15 @@ namespace Fortified
             // 完成着色任务
             yield return Toils_General.Do(delegate
             {
+                Thing target = TargetA.Thing;
                 // 按体型/格子计算染料消耗
-                Thing mechForCost = TargetA.Thing;
-                int dyeCost = 1;
-                if (mechForCost != null)
-                {
-                    if (mechForCost is Pawn p) dyeCost = Mathf.CeilToInt(p.BodySize * 4f);
-                    else dyeCost = Mathf.FloorToInt((mechForCost.def.size.x * mechForCost.def.size.z) * 1.5f);
-                }
-
-                Thing carried = pawn.carryTracker.CarriedThing;
-                if (carried != null && carried.def == job.GetTarget(TargetIndex.B).Thing?.def)
-                {
-                    int toConsume = Mathf.Min(dyeCost, carried.stackCount);
-                    carried.SplitOff(toConsume).Destroy();
-                }
-                else
-                {
-                    Thing targetDye = job.GetTarget(TargetIndex.B).Thing;
-                    if (targetDye != null)
-                    {
-                        int toConsume = Mathf.Min(dyeCost, targetDye.stackCount);
-                        targetDye.SplitOff(toConsume).Destroy();
-                    }
-                }
+                PaintWork.ConsumeDye(pawn, TargetB.Thing, PaintWork.DyeCost(target));
 
                 // 应用颜色
-                Thing target = job.GetTarget(TargetIndex.A).Thing;
-                if (target != null)
-                {
-                    var comp = target.TryGetComp<CompPaintable>();
-                    if (comp != null)
-                    {
-                        if (comp.activePaintRequest)
-                        {
-                            comp.color1 = comp.requestColor;
-                            comp.color2 = comp.requestColor2;
-                            comp.color3 = comp.requestColor3;
-                            comp.camoDef = comp.requestCamo;
-                            comp.brightness = comp.requestBrightness;
-                            comp.overlayDef = comp.requestOverlay;
-                            comp.activePaintRequest = false;
-                        }
-                        comp.Notify_ColorChanged();
-                    }
+                target.TryGetComp<CompPaintable>()?.ApplyPaintRequest();
 
-                    // 结束等待Job
-                    if (target is Pawn targetPawn && targetPawn.jobs?.curDriver is JobDriver_WaitForPainting)
-                        targetPawn.jobs.EndCurrentJob(JobCondition.Succeeded);
-                }
+                // 结束等待Job
+                PaintWork.EndWait(target as Pawn);
             });
         }
     }

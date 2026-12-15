@@ -58,4 +58,42 @@
   <FFF_PastePaintConfig>贴上配置</FFF_PastePaintConfig>
   <!-- EN: Paste the copied paint configuration -->
   <FFF_PastePaintConfigDesc>贴上已复制的着色配置</FFF_PastePaintConfigDesc>
+  <!-- EN: Paint Equipment -->
+  <FFF_PaintEquipment>装备涂装</FFF_PaintEquipment>
+  <!-- EN: Choose a weapon or apparel this pawn is carrying and change its paint. Someone with crafting work will apply it using dye. -->
+  <FFF_PaintEquipmentDesc>选择身上的武器或衣物并更改涂装，由负责制作工作的人员使用染料施工。</FFF_PaintEquipmentDesc>
+  <!-- EN: Reset -->
+  <FFF_ResetPaint>恢复默认</FFF_ResetPaint>
+  <!-- EN: Set the preview back to the default paint. Confirm to apply it. -->
+  <FFF_ResetPaintDesc>将预览恢复为默认涂装，点击确认后才会施工。</FFF_ResetPaintDesc>
+  <!-- EN: Set the preview back to unpainted, showing the original color or dye. Confirm to apply it. -->
+  <FFF_ResetPaintApparelDesc>将预览恢复为未涂装，显示原本的颜色或染色，点击确认后才会施工。</FFF_ResetPaintApparelDesc>
+  <!-- EN: Presets -->
+  <FFF_PaintPresets>涂装预设</FFF_PaintPresets>
+  <!-- EN: Save the current paint as a preset, or load a saved one. Presets are shared by all mechs, buildings, weapons and apparel, and are available in every save. -->
+  <FFF_PaintPresetsDesc>将当前的涂装存为预设，或载入已保存的预设。预设由所有机体、建筑、武器与衣物共用，在任何存档中都能使用。</FFF_PaintPresetsDesc>
+  <!-- EN: Save current paint as preset -->
+  <FFF_SavePaintPreset>将当前涂装存为预设</FFF_SavePaintPreset>
+  <!-- EN: No saved presets -->
+  <FFF_NoPaintPresets>尚未保存任何预设</FFF_NoPaintPresets>
+  <!-- EN: Load -->
+  <FFF_LoadPaintPreset>载入</FFF_LoadPaintPreset>
+  <!-- EN: Rename -->
+  <FFF_RenamePaintPreset>重命名</FFF_RenamePaintPreset>
+  <!-- EN: Overwrite with current paint -->
+  <FFF_OverwritePaintPreset>以当前涂装覆盖</FFF_OverwritePaintPreset>
+  <!-- EN: Delete -->
+  <FFF_DeletePaintPreset>删除</FFF_DeletePaintPreset>
+  <!-- EN: Paint {0} -->
+  <FFF_PaintPresetDefaultName>涂装 {0}</FFF_PaintPresetDefaultName>
+  <!-- EN: {0} (missing) -->
+  <FFF_PaintPresetMissing>{0}（缺失）</FFF_PaintPresetMissing>
+  <!-- EN: Preset saved: {0} -->
+  <FFF_PaintPresetSaved>已保存预设：{0}</FFF_PaintPresetSaved>
+  <!-- EN: Preset file error: {0} -->
+  <FFF_PaintPresetFileError>预设文件错误：{0}</FFF_PaintPresetFileError>
+  <!-- EN: A preset named "{0}" already exists. Overwrite it with the current paint? -->
+  <FFF_ConfirmOverwritePaintPreset>已有名为“{0}”的预设，要以当前的涂装覆盖吗？</FFF_ConfirmOverwritePaintPreset>
+  <!-- EN: Delete the preset "{0}"? -->
+  <FFF_ConfirmDeletePaintPreset>要删除预设“{0}”吗？</FFF_ConfirmDeletePaintPreset>
 </LanguageData>

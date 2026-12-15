@@ -155,7 +155,9 @@ namespace Fortified
                 if (carried != null && launcher != null)
                 {
                     // 手上的導彈仍在 carryTracker 容器內，必須以容器轉移放入（直接 TryAdd 會被拒絕而掉在地上）
-                    if (pawn.carryTracker.innerContainer.TryTransferToContainer(carried, launcher.GetDirectlyHeldThings(), carried.stackCount) <= 0)
+                    // 容器只收剩餘空位的枚數；整疊多出的部分（或最後一刻已滿）放在附近。
+                    pawn.carryTracker.innerContainer.TryTransferToContainer(carried, launcher.GetDirectlyHeldThings(), carried.stackCount);
+                    if (pawn.carryTracker.CarriedThing != null)
                     {
                         pawn.carryTracker.TryDropCarriedThing(launcher.RackThing.InteractionCell, ThingPlaceMode.Near, out _);
                     }

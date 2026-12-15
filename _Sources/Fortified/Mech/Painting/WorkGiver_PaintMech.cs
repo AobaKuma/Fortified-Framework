@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
-using UnityEngine;
 using System.Linq;
 
 namespace Fortified
@@ -10,7 +9,6 @@ namespace Fortified
     // 机械体涂装工作分配
     public class WorkGiver_PaintMech : WorkGiver_Scanner
     {
-        private static ThingDef cachedDyeDef;
         private static ThingDef[] cachedPaintablePawnDefs = null;
 
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
@@ -42,8 +40,8 @@ namespace Fortified
 
             if (!pawn.CanReserve(mech, 1, -1, null, forced)) return false;
 
-            int needed = Mathf.CeilToInt(mech.BodySize * 4f);
-            if (!FindDye(pawn, needed, out _))
+            int needed = PaintWork.DyeCost(t);
+            if (!PaintWork.TryFindDye(pawn, needed, out _))
             {
                 JobFailReason.Is("FFF_NoDye".Translate());
                 return false;
@@ -55,8 +53,8 @@ namespace Fortified
         public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
             if (t is not Pawn mech) return null;
-            int needed = Mathf.CeilToInt(mech.BodySize * 4f);
-            if (FindDye(pawn, needed, out var dye))
+            int needed = PaintWork.DyeCost(t);
+            if (PaintWork.TryFindDye(pawn, needed, out var dye))
             {
                 var job = JobMaker.MakeJob(FFF_JobDefOf.FFF_PaintMech, t, dye);
                 job.count = needed;
@@ -64,34 +62,11 @@ namespace Fortified
             }
             return null;
         }
-
-        private bool FindDye(Pawn pawn, int needed, out Thing dye)
-        {
-            if (cachedDyeDef == null)
-            {
-                cachedDyeDef = DefDatabase<ThingDef>.GetNamed("Dye", false);
-                if (cachedDyeDef == null) { dye = null; return false; }
-            }
-
-            var allDyes = pawn.Map.listerThings.ThingsOfDef(cachedDyeDef);
-            dye = GenClosest.ClosestThing_Global_Reachable(
-                pawn.Position,
-                pawn.Map,
-                allDyes,
-                PathEndMode.ClosestTouch,
-                TraverseParms.For(pawn),
-                9999f,
-                (t) => !t.IsForbidden(pawn) && pawn.CanReserve(t) && t.stackCount >= needed
-            );
-
-            return dye != null;
-        }
     }
 
     // 建筑涂装工作分配
     public class WorkGiver_PaintBuilding : WorkGiver_Scanner
     {
-        private static ThingDef cachedDyeDef;
         private static ThingDef[] cachedPaintableBuildingDefs;
 
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
@@ -122,8 +97,8 @@ namespace Fortified
 
             if (!pawn.CanReserve(building, 1, -1, null, forced)) return false;
 
-            int needed = Mathf.FloorToInt(t.def.size.x * t.def.size.z * 1.5f);
-            if (!FindDye(pawn, needed, out _))
+            int needed = PaintWork.DyeCost(t);
+            if (!PaintWork.TryFindDye(pawn, needed, out _))
             {
                 JobFailReason.Is("FFF_NoDye".Translate());
                 return false;
@@ -136,36 +111,14 @@ namespace Fortified
         {
             if (t is not Building building) return null;
 
-            int needed = Mathf.FloorToInt(t.def.size.x * t.def.size.z * 1.5f);
-            if (FindDye(pawn, needed, out var dye))
+            int needed = PaintWork.DyeCost(t);
+            if (PaintWork.TryFindDye(pawn, needed, out var dye))
             {
                 var job = JobMaker.MakeJob(FFF_JobDefOf.FFF_PaintMech, t, dye);
                 job.count = needed;
                 return job;
             }
             return null;
-        }
-
-        private bool FindDye(Pawn pawn, int needed, out Thing dye)
-        {
-            if (cachedDyeDef == null)
-            {
-                cachedDyeDef = DefDatabase<ThingDef>.GetNamed("Dye", false);
-                if (cachedDyeDef == null) { dye = null; return false; }
-            }
-
-            var allDyes = pawn.Map.listerThings.ThingsOfDef(cachedDyeDef);
-            dye = GenClosest.ClosestThing_Global_Reachable(
-                pawn.Position,
-                pawn.Map,
-                allDyes,
-                PathEndMode.ClosestTouch,
-                TraverseParms.For(pawn),
-                9999f,
-                (t) => !t.IsForbidden(pawn) && pawn.CanReserve(t) && t.stackCount >= needed
-            );
-
-            return dye != null;
         }
     }
 }

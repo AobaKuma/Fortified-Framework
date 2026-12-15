@@ -45,6 +45,8 @@ namespace Fortified
                 }
             }
         }
+        public override Graphic GraphicFor(Pawn pawn) => EquipmentPaint.ResolveWorn(base.GraphicFor(pawn), apparel, pawn);
+
         public override Color ColorFor(Pawn pawn)
         {
             return this.apparel.DrawColor;

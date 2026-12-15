@@ -8,7 +8,9 @@ namespace Fortified
     {
         public CompProperties_AimingEquipmentGraphic Props => props as CompProperties_AimingEquipmentGraphic;
 
-        public Graphic AimingGraphic => Props.graphicData?.Graphic;
+        private PaintedGraphicCache paintedGraphic;
+
+        public Graphic AimingGraphic => paintedGraphic.Get(Props.graphicData?.Graphic, EquipmentPaint.SchemeFor(parent));
     }
 
     public class CompProperties_AimingEquipmentGraphic : CompProperties

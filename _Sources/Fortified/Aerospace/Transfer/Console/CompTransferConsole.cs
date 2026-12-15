@@ -305,6 +305,7 @@ namespace Fortified
             }
             state = TransferConsoleState.Countdown;
             countdownEndTick = Find.TickManager.TicksGame + Props.countdownTicks;
+            RetractableBridgeUtility.RetractAll(parent.Map, net.Footprint);
             lockedPiles.Clear();
             for (int i = 0; i < net.piles.Count; i++)
             {

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 using RimWorld;
-using Multiplayer.API;
 
 namespace Fortified
 {
@@ -11,6 +10,8 @@ namespace Fortified
     {
         private CompPaintable comp;
         private Pawn pawn;
+        // 武器與服裝的底圖；機體用副本、建築用自身的圖形
+        private readonly Graphic itemGraphic;
         private Color baseColor;
         private Color baseColor2;
         private Color baseColor3;
@@ -79,6 +80,7 @@ namespace Fortified
         {
             this.comp = comp;
             this.pawn = comp.parent as Pawn;
+            if (comp.IsItem) itemGraphic = EquipmentPaint.PreviewBaseFor(comp.parent);
             this.baseColor = comp.color1;
             this.baseColor2 = comp.color2;
             this.baseColor3 = comp.color3;
@@ -109,6 +111,7 @@ namespace Fortified
                     previewComp = previewPawn.TryGetComp<CompPaintable>();
                     if (previewComp != null)
                     {
+                        previewComp.isPreview = true;
                         previewComp.color1 = baseColor;
                         previewComp.color2 = baseColor2;
                         previewComp.color3 = baseColor3;
@@ -135,25 +138,6 @@ namespace Fortified
             else if (pawn.ageTracker?.CurKindLifeStage?.bodyGraphicData != null) size = pawn.ageTracker.CurKindLifeStage.bodyGraphicData.drawSize;
             float maxDim = Mathf.Max(size.x, size.y);
             return maxDim > 0.1f ? 1.28f / maxDim : 1.28f;
-        }
-
-        // 把材质烘焙成常规Texture2D
-        private Texture2D BakeMaterialToTexture(Material mat)
-        {
-            if (mat == null || mat.mainTexture == null) return null;
-            int w = Mathf.Min(mat.mainTexture.width, 512);
-            int h = Mathf.Min(mat.mainTexture.height, 512);
-            RenderTexture rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32);
-            var prev = RenderTexture.active;
-            RenderTexture.active = rt;
-            GL.Clear(false, true, Color.clear);
-            Graphics.Blit(mat.mainTexture, rt, mat);
-            Texture2D tex = new Texture2D(w, h, TextureFormat.ARGB32, false);
-            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
-            tex.Apply();
-            RenderTexture.active = prev;
-            RenderTexture.ReleaseTemporary(rt);
-            return tex;
         }
 
         // 烘焙所有预览
@@ -210,21 +194,18 @@ namespace Fortified
                 previewComp.camoDef = camoDef;
                 previewComp.overlayDef = overlayDef;
             }
-            else if (comp.parent is Building building)
+            else if (pawn == null)
             {
-                var bg = building.Graphic;
-                var paintShader = FFF_AssetLoader.PaintShader ?? bg.Shader;
-                var c2 = baseColor2;
-                if (FFF_AssetLoader.PaintShader != null) c2.a = brightness;
+                var bg = itemGraphic ?? comp.parent.Graphic;
                 var rot = new Rot4(previewRot);
+                bool paintable = itemGraphic == null || EquipmentPaint.HasMask(itemGraphic);
 
                 Texture2D Bake(FFF_CamoDef camo, FFF_OverlayDef overlay)
                 {
-                    var sp = comp.GetOrBuildShaderParams(baseColor, baseColor3, camo);
-                    var g = GraphicDatabase.Get(bg.GetType(), bg.path, paintShader, bg.drawSize, Color.white, c2, bg.data, sp);
-                    Harmony_Painting.ApplyPerDirectionProps(g, camo, overlay);
-                    var mat = g.MatAt(rot, building);
-                    return BakeMaterialToTexture(mat);
+                    // 服裝沒上色時顯示原本的染色，與實際穿著一致
+                    bool unpainted = !paintable || (comp.parent is Apparel && comp.IsDefault(baseColor, camo, brightness));
+                    var g = unpainted ? bg : PaintPreview.GraphicFor(bg, new PaintKey(baseColor, baseColor2, baseColor3, brightness, camo, overlay), rotateCamo: itemGraphic == null);
+                    return PaintPreview.Bake(g.MatAt(rot, comp.parent));
                 }
 
                 if (buildingMainPreviewTex) UnityEngine.Object.Destroy(buildingMainPreviewTex);
@@ -277,6 +258,10 @@ namespace Fortified
             Text.Font = GameFont.Medium;
             Widgets.Label(new Rect(inRect.x, y, inRect.width, 30f), "FFF_PaintSystemTitle".Translate());
             Text.Font = GameFont.Small;
+            Rect presetRect = new Rect(inRect.x + 290f, y, 110f, 30f);
+            if (Widgets.ButtonText(presetRect, "FFF_PaintPresets".Translate()))
+                Find.WindowStack.Add(new Dialog_PaintPresets(LoadPreset, () => new PaintPreset(baseColor, baseColor2, baseColor3, camoDef, brightness, overlayDef)));
+            TooltipHandler.TipRegion(presetRect, "FFF_PaintPresetsDesc".Translate());
             y += 36f;
 
             // 左列：预览 + 滑条 + 按钮，宽 440px
@@ -289,7 +274,7 @@ namespace Fortified
             DrawMiscSliders(ref y, leftHalf);
 
             y += 10f;
-            float btnW = (leftW - 30f - 10f) / 2f;
+            float btnW = (leftW - 30f - 20f) / 3f;
             if (Widgets.ButtonText(new Rect(inRect.x, y, btnW, 36f), "FFF_ConfirmPaint".Translate()))
             {
                 ApplyPaint();
@@ -306,10 +291,37 @@ namespace Fortified
                 CompPaintable.clipOverlayDef = overlayDef;
                 Messages.Message("FFF_PaintConfigCopied".Translate(), MessageTypeDefOf.TaskCompletion, false);
             }
+            Rect resetRect = new Rect(inRect.x + (btnW + 10f) * 2f, y, btnW, 36f);
+            if (Widgets.ButtonText(resetRect, "FFF_ResetPaint".Translate())) ResetToDefault();
+            TooltipHandler.TipRegion(resetRect, (comp.parent is Apparel ? "FFF_ResetPaintApparelDesc" : "FFF_ResetPaintDesc").Translate());
 
             // 右列：迷彩面板
             Rect rightHalf = new Rect(inRect.x + leftW + 10f, 36f, inRect.width - leftW - 20f, inRect.height - 46f);
             DrawCamoSelection(rightHalf);
+        }
+
+        private void ResetToDefault()
+        {
+            baseColor = comp.Props.defaultColor;
+            baseColor2 = baseColor3 = Color.white;
+            camoDef = null;
+            brightness = 0f;
+            overlayDef = null;
+            textBuffers.Clear();
+            bakeImmediate = true;
+        }
+
+        // 只更新預覽，按下確認後才會施工
+        private void LoadPreset(PaintPreset preset)
+        {
+            baseColor = preset.color1;
+            baseColor2 = preset.color2;
+            baseColor3 = preset.color3;
+            camoDef = preset.Camo;
+            brightness = preset.brightness;
+            overlayDef = comp.SupportedOverlay(preset.Overlay);
+            textBuffers.Clear();
+            bakeImmediate = true;
         }
 
         // 同步副本预览数据（不碰真实 pawn）
@@ -338,7 +350,7 @@ namespace Fortified
                     previewPawn.Drawer.renderer.SetAllGraphicsDirty();
                 }
             }
-            else if (comp.parent is Building)
+            else if (pawn == null)
             {
                 colorChanged = cachedPreviewColor != baseColor || cachedPreviewColor2 != baseColor2
                     || cachedPreviewColor3 != baseColor3 || cachedPreviewBrightness != brightness;
@@ -603,12 +615,10 @@ namespace Fortified
                 if (img != null)
                     GUI.DrawTexture(previewArea, img);
             }
-            else if (comp.parent is Building building)
+            else if (pawn == null && buildingMainPreviewTex != null)
             {
-                if (buildingMainPreviewTex != null)
-                {
-                    DrawTextureToRectEx(previewArea, buildingMainPreviewTex, true);
-                }
+                // 沒有西向貼圖時，原版以東向貼圖鏡射
+                DrawTextureToRectEx(previewArea, buildingMainPreviewTex, true, itemGraphic != null && previewRot == 3 && itemGraphic.WestFlipped);
             }
 
             DrawPreviewControls(previewArea);
@@ -622,6 +632,7 @@ namespace Fortified
         // 绘制旋转按钮
         private void DrawPreviewControls(Rect area)
         {
+            if (itemGraphic != null && !(itemGraphic is Graphic_Multi)) return;
             if (Widgets.ButtonText(new Rect(area.x + 4, area.yMax - 28, 40, 24), "◀"))
             {
                 previewRot = (previewRot + 3) % 4;
@@ -638,7 +649,7 @@ namespace Fortified
         }
 
         // 使用 Texture 绘制到 UI 矩形，保持比例并受裁切
-        private void DrawTextureToRectEx(Rect rect, Texture2D tex, bool mainPreview = false)
+        private void DrawTextureToRectEx(Rect rect, Texture2D tex, bool mainPreview = false, bool flip = false)
         {
             if (tex == null || Event.current.type != EventType.Repaint) return;
 
@@ -651,7 +662,8 @@ namespace Fortified
             float h = tex.height * scale;
             Rect drawRect = new Rect(rect.x + (rect.width - w) / 2f, rect.y + (rect.height - h) / 2f, w, h);
 
-            GUI.DrawTexture(drawRect, tex);
+            if (flip) GUI.DrawTextureWithTexCoords(drawRect, tex, new Rect(1f, 0f, -1f, 1f));
+            else GUI.DrawTexture(drawRect, tex);
         }
 
         private void DrawColorSliders(ref float y, Rect inRect)
@@ -739,20 +751,7 @@ namespace Fortified
         {
             confirmed = true;
 
-            // 设置请求状态 Set request status
-            [SyncMethod] void SyncActivePaint (CompPaintable comp, Color baseColor, Color baseColor2, Color baseColor3, FFF_CamoDef camoDef, float brightness, FFF_OverlayDef overlayDef) { 
-                comp.activePaintRequest = true;
-            comp.requestColor = baseColor;
-            comp.requestColor2 = baseColor2;
-            comp.requestColor3 = baseColor3;
-            comp.requestCamo = camoDef;
-            comp.requestBrightness = brightness;
-            comp.requestOverlay = overlayDef;
-
-
-            // 通知刷新 Notification refresh
-            comp.Notify_ColorChanged(); }
-            SyncActivePaint(comp, baseColor, baseColor2, baseColor3, camoDef, brightness, overlayDef);
+            comp.RequestPaint(baseColor, baseColor2, baseColor3, camoDef, brightness, overlayDef);
 
             // 弹出提示 Pop up prompt
             Messages.Message("FFF_PaintRequestSent".Translate(), comp.parent, MessageTypeDefOf.NeutralEvent, false);
@@ -760,9 +759,10 @@ namespace Fortified
 
         private bool confirmed = false;
 
-        public override void Close(bool doCloseSound = true)
+        // 被同類型的新視窗取代時，原版不會呼叫 Close，只會呼叫 PostClose
+        public override void PostClose()
         {
-            base.Close(doCloseSound);
+            base.PostClose();
 
             if (!confirmed)
             {
@@ -792,6 +792,8 @@ namespace Fortified
             if (overlayNonePreviewTex != null && overlayNonePreviewTex != nonePreviewTex)
                 UnityEngine.Object.Destroy(overlayNonePreviewTex);
             overlayNonePreviewTex = null;
+            if (buildingMainPreviewTex != null) UnityEngine.Object.Destroy(buildingMainPreviewTex);
+            buildingMainPreviewTex = null;
         }
     }
 }

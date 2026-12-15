@@ -51,6 +51,7 @@ namespace Fortified
 
         public static void DrawTuret(Pawn pawn, CompVehicleWeapon compWeapon, Thing equipment, Vector3 animationOffset = default)
         {
+            Graphic graphic = compWeapon.TurretGraphicFor(equipment);
             float aimAngle = compWeapon.CurrentAngle;
             Vector3 drawLoc = pawn.DrawPos + compWeapon.GetOffsetByRot() + animationOffset;
             drawLoc.y += Altitudes.AltInc * compWeapon.Props.drawData.LayerForRot(pawn.Rotation, 1);
@@ -58,10 +59,11 @@ namespace Fortified
             Mesh mesh;
             mesh = MeshPool.plane10;
             num %= 360f;
-            Vector3 drawSize = compWeapon.Props.drawSize != 0 ? Vector3.one * compWeapon.Props.drawSize : (Vector3)equipment.Graphic.drawSize;
+            Vector3 drawSize = compWeapon.Props.drawSize != 0 ? Vector3.one * compWeapon.Props.drawSize : (Vector3)graphic.drawSize;
             Matrix4x4 matrix = Matrix4x4.TRS(drawLoc, Quaternion.AngleAxis(num, Vector3.up), new Vector3(drawSize.x, 1f, drawSize.y));
-            var mat = (!(equipment.Graphic is Graphic_StackCount graphic_StackCount)) ?
-                equipment.Graphic.MatSingle :
+            // MatSingleFor：Graphic_Random 的 MatSingle 每次都重新抽一張，會閃爍並消耗 Rand
+            var mat = (!(graphic is Graphic_StackCount graphic_StackCount)) ?
+                graphic.MatSingleFor(equipment) :
                 graphic_StackCount.SubGraphicForStackCount(1, equipment.def).MatSingle;
 
             Graphics.DrawMesh(mesh, matrix, mat, 0);

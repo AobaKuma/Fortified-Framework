@@ -15,4 +15,11 @@
   <!-- EN: paint -->
   <FFF_PaintMechWorkGiver.verb>paint</FFF_PaintMechWorkGiver.verb>
   
+  <!-- EN: paint equipment -->
+  <FFF_PaintItemWorkGiver.label>paint equipment</FFF_PaintItemWorkGiver.label>
+  <!-- EN: painting -->
+  <FFF_PaintItemWorkGiver.gerund>painting</FFF_PaintItemWorkGiver.gerund>
+  <!-- EN: paint -->
+  <FFF_PaintItemWorkGiver.verb>paint</FFF_PaintItemWorkGiver.verb>
+  
 </LanguageData>

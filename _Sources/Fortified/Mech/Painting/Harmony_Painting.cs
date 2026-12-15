@@ -14,6 +14,10 @@ namespace Fortified
         public static readonly int UseOverlayID = Shader.PropertyToID("_UseOverlay");
         public static readonly int OverlayMultiplyID = Shader.PropertyToID("_OverlayMultiply");
         public static readonly int CamoRotationID = Shader.PropertyToID("_CamoRotation");
+        private static readonly int ColorOneID = Shader.PropertyToID("_ColorOne");
+        private static readonly int ColorThreeID = Shader.PropertyToID("_ColorThree");
+        private static readonly int UseCamoID = Shader.PropertyToID("_UseCamo");
+        private static readonly int CamoTexID = Shader.PropertyToID("_CamoTex");
 
         // 动物部件补丁
         [HarmonyPostfix]
@@ -51,29 +55,17 @@ namespace Fortified
             {
                 if (result == null || pawn.TryGetComp<CompPaintable>() is not CompPaintable comp) return;
 
-                GetActiveParams(comp, out Color c1, out Color c2, out Color c3,
-                    out float br, out FFF_CamoDef camo, out FFF_OverlayDef overlay);
-                if (c1 == Color.white && c2 == Color.white && c3 == Color.white
-                    && br <= 0f && camo == null && overlay == null) return;
-
-                Shader shader = FFF_AssetLoader.PaintShader ?? result.Shader;
-                if (FFF_AssetLoader.PaintShader != null) c2.a = br;
-
-                // 缓存参数列表避免频繁GC
-                var shaderParams = comp.GetOrBuildShaderParams(c1, c3, camo);
-                // 使用白色作为主通道
-                result = GraphicDatabase.Get(result.GetType(), result.path, shader,
-                    result.drawSize, Color.white, c2, result.data, shaderParams);
-
-                // 应用朝向属性
-                ApplyPerDirectionProps(result, camo, overlay);
+                if (comp.IsBlank) return;
+                result = comp.PaintGraphic(result);
             }
             catch (System.Exception e) { Log.ErrorOnce($"[Fortified] 涂装补丁异常: {e}", pawn.thingIDNumber ^ 0xABCD); }
         }
 
         private static readonly System.Reflection.FieldInfo subGraphicsField = AccessTools.Field(typeof(Graphic_Collection), "subGraphics");
 
-        public static void ApplyPerDirectionProps(Graphic graphic, FFF_CamoDef camo, FFF_OverlayDef overlay)
+        // 共用材質的每個使用者都必須寫入相同的值，所以 camo 與 overlay 都包含在 PaintKey 內。
+        // previewColors 只給 PaintPreview：連顏色一起改寫
+        public static void ApplyPerDirectionProps(Graphic graphic, FFF_CamoDef camo, FFF_OverlayDef overlay, PaintKey? previewColors = null, bool rotateCamo = true)
         {
             if (graphic == null) return;
 
@@ -85,14 +77,14 @@ namespace Fortified
                 {
                     foreach (var sub in subGraphics)
                     {
-                        ApplyPerDirectionProps(sub, camo, overlay);
+                        ApplyPerDirectionProps(sub, camo, overlay, previewColors, rotateCamo);
                     }
                 }
                 return;
             }
             else if (graphic is Graphic_RandomRotated rotated)
             {
-                ApplyPerDirectionProps(rotated.SubGraphic, camo, overlay);
+                ApplyPerDirectionProps(rotated.SubGraphic, camo, overlay, previewColors, rotateCamo);
                 return;
             }
 
@@ -101,6 +93,7 @@ namespace Fortified
                 var rot = new Rot4(i);
                 var mat = graphic.MatAt(rot);
                 if (mat == null) continue;
+                if (previewColors.HasValue) ApplyPreviewColors(mat, previewColors.Value);
 
                 // 设置叠加层
                 if (overlay != null)
@@ -126,7 +119,8 @@ namespace Fortified
                 if (camo?.Texture != null)
                 {
                     float angle = 0f;
-                    if (rot == Rot4.East) angle = -Mathf.PI / 2f;
+                    if (!rotateCamo) { }
+                    else if (rot == Rot4.East) angle = -Mathf.PI / 2f;
                     else if (rot == Rot4.North) angle = Mathf.PI;
                     else if (rot == Rot4.West) angle = Mathf.PI / 2f;
                     mat.SetFloat(CamoRotationID, angle);
@@ -134,11 +128,21 @@ namespace Fortified
             }
         }
 
-        static void GetActiveParams(CompPaintable comp, out Color c1, out Color c2, out Color c3,
-            out float br, out FFF_CamoDef camo, out FFF_OverlayDef overlay)
+        // 結果必須與 ShaderParamBuilder 加 MaterialPool 建立的材質相同
+        private static void ApplyPreviewColors(Material mat, PaintKey key)
         {
-            c1 = comp.color1; c2 = comp.color2; c3 = comp.color3;
-            camo = comp.camoDef; br = comp.brightness; overlay = comp.overlayDef;
+            mat.SetVector(ColorOneID, (Color)key.colorOne);
+            mat.SetVector(ColorThreeID, (Color)key.colorThree);
+
+            Texture2D camoTex = key.camo?.Texture;
+            mat.SetFloat(UseCamoID, camoTex != null ? 1f : 0f);
+            if (camoTex != null) mat.SetTexture(CamoTexID, camoTex);
+
+            // MaterialPool 只在有遮罩時寫入第二色（亮度也存在這裡）
+            if (MaterialPool.TryGetRequestForMat(mat, out MaterialRequest request) && request.maskTex != null)
+            {
+                mat.SetColor(ShaderPropertyIDs.ColorTwo, key.colorTwo);
+            }
         }
     }
 }

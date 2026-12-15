@@ -478,14 +478,15 @@ namespace Fortified
             return t.def.category == ThingCategory.Building || t is Blueprint || t is Frame;
         }
 
-        /// <summary>設計稿 §3-4：有地基，或地形不是此圖層的虛空（預設 Space，見 <see cref="TransferEnvironment.VoidTerrain(Map)"/>）。</summary>
+        /// <summary>設計稿 §3-4：有地基（臨時橋面除外），或地形不是此圖層的虛空（預設 Space，見 <see cref="TransferEnvironment.VoidTerrain(Map)"/>）。</summary>
         public static bool IsSolidCell(Map map, IntVec3 c)
         {
-            if (map.terrainGrid.FoundationAt(c) != null)
+            TerrainDef foundation = map.terrainGrid.FoundationAt(c);
+            if (foundation != null && !TemporaryDeck.Is(foundation))
             {
                 return true;
             }
-            return map.terrainGrid.TerrainAt(c) != TransferEnvironment.VoidTerrain(map);
+            return TemporaryDeck.TerrainUnder(map, c) != TransferEnvironment.VoidTerrain(map);
         }
     }
 }

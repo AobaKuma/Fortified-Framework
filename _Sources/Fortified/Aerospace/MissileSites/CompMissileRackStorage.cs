@@ -30,7 +30,7 @@ namespace Fortified
     /// </summary>
     public class CompMissileRackStorage : ThingComp, IThingHolder, IStoreSettingsParent, IMissileRack
     {
-        protected ThingOwner<Thing> innerContainer;
+        protected MissileRackContainer innerContainer;
         protected StorageSettings settings;
         private static readonly StringBuilder sb = new StringBuilder();
 
@@ -144,7 +144,7 @@ namespace Fortified
         {
             if (innerContainer == null)
             {
-                innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false);
+                innerContainer = new MissileRackContainer(this);
             }
             if (settings == null)
             {
@@ -163,6 +163,8 @@ namespace Fortified
             EnsureInitialized();
             // 建築本身就是平台時由建築登記（MissileRackUtility.Of 也優先取建築）。
             if (!(parent is IMissileRack)) { MapComponent_MissileRacks.Register(this, parent.Map); }
+            // 舊存檔可能被堆疊模組塞超量：多出的枚數放回地上。
+            innerContainer.DropOverflow(parent.Position, parent.Map);
             // 敵方陣地自動填充：def 沒掛 MissileRackAutoFillExtension 就直接返回，玩家建築不受影響。
             MissileAutoFillUtility.TryAutoFill(this, respawningAfterLoad);
         }

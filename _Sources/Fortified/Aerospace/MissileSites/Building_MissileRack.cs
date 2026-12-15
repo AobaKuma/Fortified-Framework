@@ -70,7 +70,7 @@ namespace Fortified
     /// </summary>
     public class Building_MissileRack : Building, IThingHolder, IHaulDestination, IHaulSource, IStoreSettingsParent, IMissileRack
     {
-        protected ThingOwner<Thing> innerContainer;
+        protected MissileRackContainer innerContainer;
         protected StorageSettings settings;
 
         private CompMissileRackRenderer rendererCompInt;
@@ -78,7 +78,7 @@ namespace Fortified
 
         public Building_MissileRack()
         {
-            innerContainer = new ThingOwner<Thing>(this, oneStackOnly: false);
+            innerContainer = new MissileRackContainer(this);
         }
 
         public CompMissileRackRenderer Renderer =>
@@ -201,6 +201,8 @@ namespace Fortified
         {
             base.SpawnSetup(map, respawningAfterLoad);
             MapComponent_MissileRacks.Register(this, map);
+            // 舊存檔可能被堆疊模組塞超量：多出的枚數放回地上。
+            innerContainer.DropOverflow(Position, map);
             // 敵方陣地生成後自動填充：讀取 MissileRackAutoFillExtension 規則，依 Faction TechLevel 選彈。
             // 載入存檔（respawningAfterLoad=true）時跳過，容器內容已由 ExposeData 還原。
             MissileAutoFillUtility.TryAutoFill(this, respawningAfterLoad);

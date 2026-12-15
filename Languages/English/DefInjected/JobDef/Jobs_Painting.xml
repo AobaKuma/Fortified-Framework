@@ -7,4 +7,7 @@
   <!-- EN: 正在等待涂装。 -->
   <FFF_WaitForPainting.reportString>waiting for paint</FFF_WaitForPainting.reportString>
   
+  <!-- EN: painting TargetA. -->
+  <FFF_PaintItem.reportString>painting TargetA.</FFF_PaintItem.reportString>
+  
 </LanguageData>

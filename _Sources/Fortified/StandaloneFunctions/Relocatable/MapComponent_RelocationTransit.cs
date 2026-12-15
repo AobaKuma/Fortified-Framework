@@ -252,21 +252,7 @@ namespace Fortified
                 e.drawPos = puller - MissileMapEntryUtility.HeadingVector(e.drawAngle) * reach;
             }
             Vector3 center = e.drawPos;
-            center.y = 0f;
-            Vector3 toPuller = puller - center;
-            if (toPuller.MagnitudeHorizontal() > reach)
-            {
-                center = puller - toPuller.normalized * reach;
-            }
-            if (toPuller.MagnitudeHorizontal() > 0.05f)
-            {
-                float step = 360f / Mathf.Max(1, props.towDirections);
-                float want = toPuller.AngleFlat();
-                if (Mathf.Abs(Mathf.DeltaAngle(e.drawAngle, want)) > step * 0.5f + 5f)
-                {
-                    e.drawAngle = Mathf.Repeat(Mathf.Round(want / step) * step, 360f);
-                }
-            }
+            TowKinematics.Step(ref center, ref e.drawAngle, puller, reach, Mathf.Max(1, props.towDirections));
             e.drawPos = center;
             Vector3 loc = center;
             loc.y = MovingAltitude;

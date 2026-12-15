@@ -303,6 +303,7 @@ namespace Fortified
             // ── 步驟 1（續）：處理邊界——摧毀跨界建築、切斷跨界連結與施工單、取消跨界的安裝藍圖
             DestroyTornApart(net.TornApartThings.ToList(), report);
             CutBoundaryLinks(netComp, footprint, report);
+            RetractableBridgeUtility.CollapseTouching(origin, footprint);
             CancelCrossBoundaryInstalls(origin, footprint);
             if (fuel > 0f)
             {
@@ -1374,6 +1375,7 @@ namespace Fortified
         /// </summary>
         internal static Report MoveHull(Map from, Map to, HashSet<IntVec3> cells, IntVec3 offset)
         {
+            RetractableBridgeUtility.CollapseTouching(from, cells);
             Report report = new Report();
             PrepareLandingCells(to, cells, OuterAttachmentCells(from, cells), offset);
             Snapshot snap = new Snapshot();

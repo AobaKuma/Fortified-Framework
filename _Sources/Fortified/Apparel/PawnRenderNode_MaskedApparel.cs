@@ -27,6 +27,8 @@ namespace Fortified
     /// <para>遮罩紅色 = 主色（見 <see cref="PawnRenderNodeProperties_MaskedApparel.useApparelColor"/>），黑色 = 第二色。
     /// 著色器預設 CutoutComplex，可用 <c>shaderTypeDef</c> 換。雕像沿用原版做法：單色 Cutout。
     /// 通常搭配 <see cref="PawnRenderNodeWorker_BodyApparel"/>。</para>
+    ///
+    /// <para>衣物有 <see cref="CompPaintable"/> 且上過色時改用塗裝：遮罩紅色 = 塗裝區，黑色維持原圖（不再套用 <c>colorTwo</c>）。</para>
     /// </summary>
     public class PawnRenderNode_MaskedApparel : PawnRenderNode
     {
@@ -51,7 +53,8 @@ namespace Fortified
             }
             Shader shader = props.shaderTypeDef?.Shader ?? ShaderDatabase.CutoutComplex;
             Color colorTwo = MaskedProps?.colorTwo ?? Color.white;
-            return GraphicDatabase.Get<Graphic_Multi>(path, shader, Vector2.one, ColorFor(pawn), colorTwo);
+            Graphic graphic = GraphicDatabase.Get<Graphic_Multi>(path, shader, Vector2.one, ColorFor(pawn), colorTwo);
+            return EquipmentPaint.ResolveWorn(graphic, apparel, pawn);
         }
 
         public override Color ColorFor(Pawn pawn)

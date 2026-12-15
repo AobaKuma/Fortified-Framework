@@ -4,7 +4,7 @@ using Verse.AI;
 
 namespace Fortified
 {
-    // 等待涂装完成Job
+    // 等待涂装完成Job。TargetA = 塗裝者；舊存檔的工作沒有這個目標
     public class JobDriver_WaitForPainting : JobDriver
     {
         public override bool TryMakePreToilReservations(bool errorOnFailed)
@@ -22,9 +22,10 @@ namespace Fortified
             // 检查涂装请求是否仍有效
             toil.tickAction = () =>
             {
-                var comp = pawn.TryGetComp<CompPaintable>();
-                if (comp == null || !comp.activePaintRequest)
-                    EndJobWith(JobCondition.Succeeded);
+                bool waiting = TargetA.Thing is Pawn painter
+                    ? painter.CurJob != null && painter.CurJob.AnyTargetIs(pawn)
+                    : pawn.TryGetComp<CompPaintable>()?.activePaintRequest ?? false;
+                if (!waiting) EndJobWith(JobCondition.Succeeded);
             };
 
             toil.defaultCompleteMode = ToilCompleteMode.Never;

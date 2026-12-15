@@ -42,4 +42,25 @@
         </requiredCapacities>
         <prioritizeSustains>true</prioritizeSustains>
     </WorkGiverDef>
+
+    <JobDef>
+        <defName>FFF_PaintItem</defName>
+        <driverClass>Fortified.JobDriver_PaintItem</driverClass>
+        <reportString>painting TargetA.</reportString>
+        <casualInterruptible>true</casualInterruptible>
+    </JobDef>
+
+    <WorkGiverDef>
+        <defName>FFF_PaintItemWorkGiver</defName>
+        <label>paint equipment</label>
+        <giverClass>Fortified.WorkGiver_PaintItem</giverClass>
+        <workType>Crafting</workType>
+        <priorityInType>90</priorityInType>
+        <verb>paint</verb>
+        <gerund>painting</gerund>
+        <requiredCapacities>
+            <li>Manipulation</li>
+        </requiredCapacities>
+        <prioritizeSustains>true</prioritizeSustains>
+    </WorkGiverDef>
 </Defs>

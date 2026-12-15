@@ -52,15 +52,14 @@ namespace Fortified
             return false;
         }
 
-        /// <summary>船體格子：船體地圖上所有非虛空的格子（含帶上船的其他網路與爭議格）。</summary>
+        /// <summary>船體格子：船體地圖上所有非虛空的格子（含帶上船的其他網路與爭議格；不含展開中的臨時橋面）。</summary>
         public static List<IntVec3> HullCells(Map shipMap)
         {
             List<IntVec3> cells = new List<IntVec3>();
-            TerrainGrid tg = shipMap.terrainGrid;
             TerrainDef voidTerrain = TransferEnvironment.VoidTerrain(shipMap);
             foreach (IntVec3 c in shipMap.AllCells)
             {
-                if (tg.TerrainAt(c) != voidTerrain)
+                if (TemporaryDeck.TerrainUnder(shipMap, c) != voidTerrain)
                 {
                     cells.Add(c);
                 }
@@ -342,6 +341,7 @@ namespace Fortified
             Map shipMap = ship.Map;
             LongEventHandler.QueueLongEvent(delegate
             {
+                RetractableBridgeUtility.CollapseTouching(shipMap, new HashSet<IntVec3>(HullCells(shipMap)));
                 if (ShipRotationMath.Normalize(turns) != 0)
                 {
                     List<IntVec3> hull = HullCells(shipMap);
@@ -404,6 +404,7 @@ namespace Fortified
                 ship.landingTarget = PlanetTile.Invalid;
                 ship.Destroy();
                 Current.Game.CurrentMap = dest;
+                RetractableBridgeUtility.ExtendAfterLanding(dest, new HashSet<IntVec3>(cells.Select(c => c + offset)));
                 CameraJumper.TryJump(center, dest);
                 TaggedString text = TransferText.Key("FFF.Transfer.Land.LandedText", ship).Translate(shipLabel, siteLabel);
                 if (moved)
@@ -531,6 +532,11 @@ namespace Fortified
 
         private float selectedAt;
 
+        /// <summary>轉好、尚未平移的船體格；臨時橋的展開預覽用。</summary>
+        private HashSet<IntVec3> rotatedHull;
+
+        private readonly RetractableBridgeUtility.LandingPreview bridgePreview = new RetractableBridgeUtility.LandingPreview();
+
         public Designator_LandTransferShip(WorldObject_TransferShip ship, Map map)
         {
             this.ship = ship;
@@ -550,6 +556,7 @@ namespace Fortified
         {
             turns = ShipRotationMath.Normalize(t);
             cells = ShipRotationMath.RotateCells(baseCells, pivot, turns);
+            rotatedHull = new HashSet<IntVec3>(ShipRotationMath.RotateCells(hullCells, pivot, turns));
             center = cells.Count > 0 ? CellRect.FromCellList(cells).CenterCell : IntVec3.Zero;
             rotationBlock = null;
             if (turns == 0 || !ship.HasMap)
@@ -642,11 +649,17 @@ namespace Fortified
             GenDraw.DrawFieldEdges(tmpInvalid, ColorLibrary.Red);
             GenDraw.DrawDiagonalStripes(tmpValid, ValidStripes);
             GenDraw.DrawDiagonalStripes(tmpInvalid, InvalidStripes);
+            RetractableBridgeUtility.BuildLandingPreview(ship.Map, map, rotatedHull, pivot, turns, OffsetFor(UI.MouseCell()), bridgePreview);
+            bridgePreview.Draw();
         }
 
         public override void DrawMouseAttachments()
         {
             string rotate = TransferText.Key("FFF.Transfer.Land.RotateHint", map).Translate(KeyBindingDefOf.Designator_RotateLeft.MainKeyLabel, KeyBindingDefOf.Designator_RotateRight.MainKeyLabel);
+            if (bridgePreview.shipBridges > 0)
+            {
+                rotate = "FFF.Bridge.LandingHint".Translate(bridgePreview.connected, bridgePreview.shipBridges) + "\n" + rotate;
+            }
             if (rotationBlock != null)
             {
                 GenUI.DrawMouseAttachment(null, rotationBlock + "\n" + rotate, 0f, default(Vector2), null, ColorLibrary.RedReadable, drawTextBackground: true, new Color(0f, 0f, 0f, 0.5f));

@@ -178,6 +178,26 @@
   <FFF.Transfer.Clamp.Status.Unpowered>No power: not holding.</FFF.Transfer.Clamp.Status.Unpowered>
   <FFF.Transfer.Clamp.Status.NoGravship>No gravship substructure on or next to the clamp.</FFF.Transfer.Clamp.Status.NoGravship>
   <FFF.Transfer.Clamp.Status.NotOnShip>Not on a transfer ship hull: must stand fully inside the structural pile hull.</FFF.Transfer.Clamp.Status.NotOnShip>
+  <!-- 可收放臨時橋（Building_RetractableBridge） -->
+  <FFF.Bridge.Extend>Extend bridge</FFF.Bridge.Extend>
+  <FFF.Bridge.ExtendDesc>Lay a temporary walkway across a gap of up to {0} cells to the deck or ground straight ahead.</FFF.Bridge.ExtendDesc>
+  <FFF.Bridge.Retract>Retract bridge</FFF.Bridge.Retract>
+  <FFF.Bridge.RetractDesc>Fold the walkway back. It waits for anyone still on it; items on it are moved back to the base.</FFF.Bridge.RetractDesc>
+  <FFF.Bridge.AutoExtend>Extend after landing</FFF.Bridge.AutoExtend>
+  <FFF.Bridge.AutoExtendDesc>When the transfer ship or gravship carrying this bridge lands, extend it if it can reach the other side.</FFF.Bridge.AutoExtendDesc>
+  <FFF.Bridge.AlreadyExtended>The bridge is already out.</FFF.Bridge.AlreadyExtended>
+  <FFF.Bridge.LockedDuringLaunch>Cannot extend the bridge during the launch countdown.</FFF.Bridge.LockedDuringLaunch>
+  <FFF.Bridge.NoLanding>Nothing to connect to across a gap of up to {0} cells straight ahead.</FFF.Bridge.NoLanding>
+  <FFF.Bridge.Interrupted>{0} could not reach the other side and is folding back.</FFF.Bridge.Interrupted>
+  <FFF.Bridge.Connected>{0} is connected.</FFF.Bridge.Connected>
+  <FFF.Bridge.Collapsed>{0} lost its connection and folded back.</FFF.Bridge.Collapsed>
+  <FFF.Bridge.MustFaceGap>Must face open space or water.</FFF.Bridge.MustFaceGap>
+  <FFF.Bridge.State.Retracted>Retracted</FFF.Bridge.State.Retracted>
+  <FFF.Bridge.State.Extending>Extending: {0}/{1}</FFF.Bridge.State.Extending>
+  <FFF.Bridge.State.Extended>Extended: {1} cells</FFF.Bridge.State.Extended>
+  <FFF.Bridge.State.Retracting>Retracting: {0}/{1}</FFF.Bridge.State.Retracting>
+  <FFF.Bridge.WaitingFor>Waiting for {0} to step off.</FFF.Bridge.WaitingFor>
+  <FFF.Bridge.LandingHint>Bridges that can connect here: {0}/{1}</FFF.Bridge.LandingHint>
   <FFF.Transfer.Issue.Contested>Takes {0} cells from other ships ({1} buildings, {2} piles).</FFF.Transfer.Issue.Contested>
   <FFF.Transfer.Issue.PendingBeamOrders>{0} piles have unfinished beams.</FFF.Transfer.Issue.PendingBeamOrders>
   <FFF.Transfer.Engine.Stats>Transfer thrust {0}, fuel consumption {1}</FFF.Transfer.Engine.Stats>

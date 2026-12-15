@@ -345,6 +345,26 @@
   <FFF.Transfer.Clamp.Status.Unpowered>没有电力，未夹持。</FFF.Transfer.Clamp.Status.Unpowered>
   <FFF.Transfer.Clamp.Status.NoGravship>夹具所在与相邻格没有逆重船底板。</FFF.Transfer.Clamp.Status.NoGravship>
   <FFF.Transfer.Clamp.Status.NotOnShip>不在转移船船体上：必须整个位于结构桩船体范围内。</FFF.Transfer.Clamp.Status.NotOnShip>
+  <!-- 可收放臨時橋（Building_RetractableBridge） -->
+  <FFF.Bridge.Extend>展开临时桥</FFF.Bridge.Extend>
+  <FFF.Bridge.ExtendDesc>往正前方铺出临时步道，最多跨过 {0} 格空隙，接到对面的甲板或地面。</FFF.Bridge.ExtendDesc>
+  <FFF.Bridge.Retract>收起临时桥</FFF.Bridge.Retract>
+  <FFF.Bridge.RetractDesc>把步道收回来。还有人在桥上时会等其离开；桥上的物品会移回桥座旁。</FFF.Bridge.RetractDesc>
+  <FFF.Bridge.AutoExtend>降落后自动展开</FFF.Bridge.AutoExtend>
+  <FFF.Bridge.AutoExtendDesc>搭载这座桥的转移船或逆重船降落后，只要接得到对岸就自动展开。</FFF.Bridge.AutoExtendDesc>
+  <FFF.Bridge.AlreadyExtended>临时桥已经展开。</FFF.Bridge.AlreadyExtended>
+  <FFF.Bridge.LockedDuringLaunch>起飞倒数中不能展开临时桥。</FFF.Bridge.LockedDuringLaunch>
+  <FFF.Bridge.NoLanding>正前方 {0} 格空隙内没有可以接上的对岸。</FFF.Bridge.NoLanding>
+  <FFF.Bridge.Interrupted>{0}接不到对岸，正在收回。</FFF.Bridge.Interrupted>
+  <FFF.Bridge.Connected>{0}已接上对岸。</FFF.Bridge.Connected>
+  <FFF.Bridge.Collapsed>{0}与对岸的连接中断，已收回。</FFF.Bridge.Collapsed>
+  <FFF.Bridge.MustFaceGap>正前方必须是虚空或水面。</FFF.Bridge.MustFaceGap>
+  <FFF.Bridge.State.Retracted>已收起</FFF.Bridge.State.Retracted>
+  <FFF.Bridge.State.Extending>展开中：{0}/{1}</FFF.Bridge.State.Extending>
+  <FFF.Bridge.State.Extended>已展开：{1} 格</FFF.Bridge.State.Extended>
+  <FFF.Bridge.State.Retracting>收起中：{0}/{1}</FFF.Bridge.State.Retracting>
+  <FFF.Bridge.WaitingFor>等{0}离开桥面。</FFF.Bridge.WaitingFor>
+  <FFF.Bridge.LandingHint>在此可接上的临时桥：{0}/{1}</FFF.Bridge.LandingHint>
   <!-- EN: Takes {0} cells from other ships ({1} buildings, {2} piles). -->
   <FFF.Transfer.Issue.Contested>将从其他船带走 {0} 格（{1} 座建筑、{2} 根桩）。</FFF.Transfer.Issue.Contested>
   <!-- EN: {0} piles have unfinished beams. -->

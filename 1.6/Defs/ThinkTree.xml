@@ -102,6 +102,12 @@
     <defName>FFF_DroneConstant</defName>
     <thinkRoot Class="ThinkNode_Priority">
       <subNodes>
+        <!-- Despawned（下面的登船節點會讀 pawn.Map，必須先擋掉不在地圖上的情況） -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+        <!-- 登上／離開逆重船（同原版 MechConstant）。起飛儀式會等所有殖民地機械體上船，缺了這個節點就會永遠等下去。 -->
+        <li Class="JobGiver_BoardOrLeaveGravship" />
         <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
           <subNodes>
             <!-- 有武器时的战斗逻辑 -->

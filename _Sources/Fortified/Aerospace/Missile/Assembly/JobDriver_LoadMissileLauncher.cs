@@ -122,11 +122,12 @@ namespace Fortified
                 if (carried == null || launcher == null) { return; }
 
                 // 手上的導彈仍在 carryTracker 容器內，必須以容器轉移放入（直接 TryAdd 會被拒絕而掉在地上）
-                int added = pawn.carryTracker.innerContainer.TryTransferToContainer(
+                // 容器（MissileRackContainer）只收剩餘空位的枚數，整疊多出的部分留在手上。
+                pawn.carryTracker.innerContainer.TryTransferToContainer(
                     carried, launcher.GetDirectlyHeldThings(), carried.stackCount);
-                if (added <= 0)
+                if (pawn.carryTracker.CarriedThing != null)
                 {
-                    // 若發射平台在最後一刻滿了，把導彈放在附近而非讓它消失
+                    // 發射平台在最後一刻滿了，或整疊超過空位：剩下的放在附近而非讓它消失
                     pawn.carryTracker.TryDropCarriedThing(launcher.RackThing.InteractionCell, ThingPlaceMode.Near, out _);
                 }
             };
