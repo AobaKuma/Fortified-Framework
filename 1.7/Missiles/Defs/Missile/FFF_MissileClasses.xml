@@ -43,7 +43,10 @@
     <order>10</order>
     <!-- 搬運時放在掛彈車上拖行（車長隨彈長）；個別物品可用 Fortified.MissileTowExtension 覆寫或關閉。 -->
     <tow>
-      <cartDrawSize>(0.85,1.6)</cartDrawSize>
+      <cartTexPath>Things/MissileTow/vehicleSmall</cartTexPath>
+      <cartTexLengthFraction>0.71</cartTexLengthFraction>
+      <cartLengthFactor>0.78</cartLengthFactor>
+      <cartLength>1.6</cartLength>
       <handleLength>0.65</handleLength>
       <moveSpeedFactor>0.7</moveSpeedFactor>
     </tow>
@@ -55,7 +58,7 @@
     <description>Medium missile: cruise or anti-ballistic missions. Parts can be customized on the item or on a storage rack.</description>
     <order>20</order>
     <tow>
-      <cartDrawSize>(1.25,2.4)</cartDrawSize>
+      <cartLength>2.4</cartLength>
       <handleLength>0.9</handleLength>
       <moveSpeedFactor>0.5</moveSpeedFactor>
     </tow>

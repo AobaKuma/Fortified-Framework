@@ -7,25 +7,32 @@ using Verse.AI;
 namespace Fortified
 {
     /// <summary>
-    /// 掛彈車拖行的外觀與速度。貼圖皆以「北 = 前方（掛鉤／彈頭）」繪製。
+    /// 掛彈車拖行的外觀與速度。車身是方向貼圖（_north／_east／_south，西向鏡像東向；可附 CutoutComplex 遮罩），
+    /// 拖桿與握把是單張貼圖，以「北 = 拉的人」繪製。
     /// 掛在 <see cref="MissileSizeClassDef.tow"/>（分級預設）或 <see cref="MissileTowExtension.tow"/>（個別物品）。
     /// </summary>
     public class MissileTowProps
     {
-        /// <summary>掛彈車貼圖（俯視，北端是掛鉤）。</summary>
-        public string cartTexPath = "Things/MissileTow/Cart";
-        /// <summary>掛彈車繪製尺寸（寬, 長），單位格。<see cref="cartLengthFactor"/> &gt; 0 時長度改由彈長決定。</summary>
-        public Vector2 cartDrawSize = new Vector2(1.1f, 2f);
-        /// <summary>車長 = 彈長（物品 drawSize.y × <see cref="missileScale"/>）× 此值；≤ 0 用 <see cref="cartDrawSize"/>.y。</summary>
+        /// <summary>掛彈車方向貼圖（Graphic_Multi，正方形畫布）。</summary>
+        public string cartTexPath = "Things/MissileTow/vehicle";
+        /// <summary>車身長度佔畫布邊長的比例（vehicle 491 / 512 px、vehicleSmall 363 / 512 px）；換貼圖時一併調整。</summary>
+        public float cartTexLengthFraction = 0.96f;
+        /// <summary>車身相對彈體的 z 位移（畫面上下，負值往下），以畫布邊長的比例計；不隨朝向旋轉，讓彈體看起來架在車上。</summary>
+        public float cartOffsetZ = -0.05f;
+        /// <summary>車架、拖桿與握把的塗色（車身只染遮罩的紅色區域，輪胎不染）。</summary>
+        public Color color = new Color32(232, 120, 28, 255);
+        /// <summary>固定車長（格），<see cref="cartLengthFactor"/> ≤ 0 時使用。車寬依貼圖比例。</summary>
+        public float cartLength = 2f;
+        /// <summary>車長 = 彈長（物品 drawSize.y × <see cref="missileScale"/>）× 此值；≤ 0 用 <see cref="cartLength"/>。</summary>
         public float cartLengthFactor = 0.6f;
         /// <summary>拖桿貼圖（直條，沿長度拉伸）。</summary>
-        public string handleTexPath = "Things/MissileTow/Handle";
-        public float handleWidth = 0.14f;
+        public string handleTexPath = "Things/MissileTow/vehicle_Handle";
+        public float handleWidth = 0.37f;
         /// <summary>掛鉤到手的拖桿長度（格）。</summary>
         public float handleLength = 0.75f;
         /// <summary>握把貼圖（畫在手的位置）；空字串 = 不畫。</summary>
-        public string gripTexPath = "Things/MissileTow/Grip";
-        public float gripSize = 0.4f;
+        public string gripTexPath = "Things/MissileTow/vehicle_Grip";
+        public float gripSize = 0.45f;
         /// <summary>導彈貼圖相對原物品 drawSize 的縮放。</summary>
         public float missileScale = 1f;
         /// <summary>導彈沿車身的位移（格，正值往掛鉤方向）。</summary>
@@ -35,17 +42,18 @@ namespace Fortified
         /// <summary>拖車時的移動速度倍率。</summary>
         public float moveSpeedFactor = 0.6f;
 
-        private Material cartMat, handleMat, gripMat;
+        private Graphic cartGraphic;
+        private Material handleMat, gripMat;
         private bool matsResolved;
 
         /// <summary>彈頭在貼圖中離中心的比例（貼圖上下留白後，彈頭約在半高的 0.94）。</summary>
         public float missileNoseFraction = 0.47f;
 
-        public float MissileLengthFor(Thing thing) => (thing?.Graphic?.drawSize.y ?? cartDrawSize.y) * missileScale;
+        public float MissileLengthFor(Thing thing) => (thing?.Graphic?.drawSize.y ?? cartLength) * missileScale;
 
         public float CartLengthFor(Thing thing)
         {
-            if (cartLengthFactor <= 0f) { return cartDrawSize.y; }
+            if (cartLengthFactor <= 0f) { return cartLength; }
             return Mathf.Max(0.5f, MissileLengthFor(thing) * cartLengthFactor);
         }
 
@@ -56,16 +64,19 @@ namespace Fortified
         /// <summary>拉距：最前端之外再留 <see cref="handleLength"/>，拖桿不會被彈頭蓋住、彈頭也不會戳進拉的人。</summary>
         public float ReachFor(Thing thing) => FrontFor(thing) + handleLength;
 
+        /// <summary>車身貼圖的繪製邊長（正方形畫布）。</summary>
+        internal float CartCanvasFor(Thing thing) => CartLengthFor(thing) / Mathf.Max(0.1f, cartTexLengthFraction);
+
         internal void ResolveMats()
         {
             if (matsResolved) { return; }
             matsResolved = true;
-            cartMat = cartTexPath.NullOrEmpty() ? null : MaterialPool.MatFrom(cartTexPath, ShaderDatabase.Cutout);
-            handleMat = handleTexPath.NullOrEmpty() ? null : MaterialPool.MatFrom(handleTexPath, ShaderDatabase.Cutout);
-            gripMat = gripTexPath.NullOrEmpty() ? null : MaterialPool.MatFrom(gripTexPath, ShaderDatabase.Cutout);
+            cartGraphic = cartTexPath.NullOrEmpty() ? null : GraphicDatabase.Get<Graphic_Multi>(cartTexPath, ShaderDatabase.CutoutComplex, Vector2.one, color);
+            handleMat = handleTexPath.NullOrEmpty() ? null : MaterialPool.MatFrom(handleTexPath, ShaderDatabase.Cutout, color);
+            gripMat = gripTexPath.NullOrEmpty() ? null : MaterialPool.MatFrom(gripTexPath, ShaderDatabase.Cutout, color);
         }
 
-        internal Material CartMat => cartMat;
+        internal Graphic CartGraphic => cartGraphic;
         internal Material HandleMat => handleMat;
         internal Material GripMat => gripMat;
     }
@@ -132,6 +143,14 @@ namespace Fortified
         // 排序：車 < 拖桿 < 彈 < 握把（拖桿從彈頭下方伸出），全在站立的人之下。
         private static float BaseAltitude => AltitudeLayer.LayingPawn.AltitudeFor();
 
+        /// <summary>車身朝向用哪張方向貼圖：東西向 ±22.5° 內用側面貼圖，其餘（含斜向）用俯視的南北貼圖再轉過去。</summary>
+        private static Rot4 CartRotFor(float angle)
+        {
+            if (Mathf.Abs(Mathf.DeltaAngle(angle, 90f)) <= 22.5f) { return Rot4.East; }
+            if (Mathf.Abs(Mathf.DeltaAngle(angle, 270f)) <= 22.5f) { return Rot4.West; }
+            return Mathf.Abs(Mathf.DeltaAngle(angle, 0f)) <= 90f ? Rot4.North : Rot4.South;
+        }
+
         /// <summary>畫拖車；回傳 false 表示這不是世界中的繪製（例如肖像），交回原版。</summary>
         public static bool TryDraw(Pawn pawn, Vector3 drawLoc, Thing thing, MissileTowProps props)
         {
@@ -161,12 +180,19 @@ namespace Fortified
             Quaternion rot = Quaternion.AngleAxis(s.angle, Vector3.up);
             float y = BaseAltitude;
 
-            // 掛彈車
-            if (props.CartMat != null)
+            // 掛彈車：中心比彈體略低（畫面下方），掛鉤跟著車身
+            float canvas = props.CartCanvasFor(thing);
+            Vector3 cartCenter = s.center + new Vector3(0f, 0f, props.cartOffsetZ * canvas);
+            Graphic cart = props.CartGraphic;
+            if (cart != null)
             {
-                Vector3 loc = s.center;
+                Vector3 loc = cartCenter;
                 loc.y = y;
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(loc, rot, new Vector3(props.cartDrawSize.x, 1f, cartLength)), props.CartMat, 0);
+                Rot4 cartRot = CartRotFor(s.angle);
+                // 方向貼圖本身已朝向該方位，只補上與實際角度的差。
+                Quaternion cartQuat = Quaternion.AngleAxis(Mathf.DeltaAngle(cartRot.AsAngle, s.angle), Vector3.up);
+                Mesh cartMesh = cartRot == Rot4.West && cart.WestFlipped ? MeshPool.plane10Flip : MeshPool.plane10;
+                Graphics.DrawMesh(cartMesh, Matrix4x4.TRS(loc, cartQuat, new Vector3(canvas, 1f, canvas)), cart.MatAt(cartRot), 0);
             }
 
             // 彈體
@@ -180,8 +206,8 @@ namespace Fortified
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(loc, rot, new Vector3(size.x, 1f, size.y)), missileMat, 0);
             }
 
-            // 拖桿：掛鉤 → 手
-            Vector3 hitch = s.center + fwd * (cartLength * 0.5f);
+            // 拖桿：掛鉤（前橫樑，比輪胎前緣略縮）→ 手
+            Vector3 hitch = cartCenter + fwd * (cartLength * 0.46f);
             hitch.y = 0f;
             Vector3 p0 = new Vector3(puller.x, 0f, puller.z);
             Vector3 toHand = p0 - hitch;
