@@ -35,7 +35,8 @@ namespace Fortified
         {
             IntVec3 position = parent.pawn.Position;
             float num = Mathf.Atan2(-(target.Cell.z - position.z), target.Cell.x - position.x) * 57.29578f;
-            GenExplosion.DoExplosion(affectedAngle: new FloatRange(num - 10f, num + 10f), center: position, map: parent.pawn.MapHeld, radius: Props.range, damType: Props.explosionDamage, instigator: Pawn, damAmount: Props.damageAmount, armorPenetration: -1f, explosionSound: null, weapon: null, projectile: null, intendedTarget: null, postExplosionSpawnThingDef: null, postExplosionSpawnChance: 0f, postExplosionSpawnThingCount: 0, postExplosionGasType: null, applyDamageToExplosionCellsNeighbors: true, preExplosionSpawnThingDef: null, preExplosionSpawnChance: 0f, preExplosionSpawnThingCount: 0, chanceToStartFire: 0f, damageFalloff: false, direction: null, ignoredThings: null, doVisualEffects: false, propagationSpeed: -1f, excludeRadius: 0f, doSoundEffects: false);
+            FloatRange coneAngle = new FloatRange(num - 10f, num + 10f);
+            GenExplosion.DoExplosion(affectedAngle: coneAngle, center: position, map: parent.pawn.MapHeld, radius: Props.range, damType: Props.explosionDamage, instigator: Pawn, damAmount: Props.damageAmount, armorPenetration: -1f, explosionSound: null, weapon: null, projectile: null, intendedTarget: null, postExplosionSpawnThingDef: null, postExplosionSpawnChance: 0f, postExplosionSpawnThingCount: 0, postExplosionGasType: null, applyDamageToExplosionCellsNeighbors: true, preExplosionSpawnThingDef: null, preExplosionSpawnChance: 0f, preExplosionSpawnThingCount: 0, chanceToStartFire: 0f, damageFalloff: false, direction: null, ignoredThings: null, doVisualEffects: false, propagationSpeed: -1f, excludeRadius: 0f, doSoundEffects: false, overrideCells: ConeExplosionUtility.WrappedConeCells(position, parent.pawn.MapHeld, Props.range, Props.explosionDamage, coneAngle));
             base.Apply(target, dest);
         }
 

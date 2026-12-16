@@ -53,6 +53,7 @@ namespace Fortified
                 {
                     int dmg = ext.damageAmount != -1 ? ext.damageAmount : DamageAmount;
                     float armorPen = ext.armorPen != -1 ? ext.armorPen : ArmorPenetration;
+                    FloatRange coneAngle = new FloatRange(Angle.ToAngleFlat() - ext.swayAngle, Angle.ToAngleFlat() + ext.swayAngle);
                     var things = Map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile);
                     GenExplosion.DoExplosion(
                         center: offsetPos,
@@ -65,10 +66,11 @@ namespace Fortified
                         EquipmentDef,
                         projectile: this.def,
                         intendedTarget: intendedTarget.Thing,
-                        affectedAngle: new FloatRange(Angle.ToAngleFlat() - ext.swayAngle, Angle.ToAngleFlat() + ext.swayAngle),
+                        affectedAngle: coneAngle,
                         doVisualEffects: ext.doVisualEffects,
                         doSoundEffects: ext.sound != null,
-                        ignoredThings: things);
+                        ignoredThings: things,
+                        overrideCells: ConeExplosionUtility.WrappedConeCells(offsetPos, Map, ext.range, ext.damage, coneAngle));
                 }
                 ext.effecterDef?.Spawn(offsetPos, DestinationCell, Map, 1);
             }

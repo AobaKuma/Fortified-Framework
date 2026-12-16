@@ -86,7 +86,8 @@ namespace Fortified
                 {
                     pos += Rot4.FromAngleFlat(direction).Opposite.FacingCell; //面對非Pawn目標的範圍會更大。
                 }
-                GenExplosion.DoExplosion(pos, CasterPawn.Map, Radius, DamageDef, CasterPawn, (int)Damage, armorPenetration: ArmorPenetration, screenShakeFactor: 0, doVisualEffects: false, ignoredThings: AvoidThings, explosionSound: SoundDefOf.Pawn_Melee_Punch_Miss, affectedAngle: new FloatRange(direction - (Angle / 2f) - 10, direction + (Angle / 2f) + 10), direction: direction, propagationSpeed: 0.6f);
+                FloatRange coneAngle = new FloatRange(direction - (Angle / 2f) - 10, direction + (Angle / 2f) + 10);
+                GenExplosion.DoExplosion(pos, CasterPawn.Map, Radius, DamageDef, CasterPawn, (int)Damage, armorPenetration: ArmorPenetration, screenShakeFactor: 0, doVisualEffects: false, ignoredThings: AvoidThings, explosionSound: SoundDefOf.Pawn_Melee_Punch_Miss, affectedAngle: coneAngle, direction: direction, propagationSpeed: 0.6f, overrideCells: ConeExplosionUtility.WrappedConeCells(pos, CasterPawn.Map, Radius, DamageDef, coneAngle, direction));
             }
         }
     }
