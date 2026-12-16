@@ -2,24 +2,24 @@
 <LanguageData>
     <!-- EN: Mounted weapon -->
   <FFF.MountedWeapon>掛載型武器</FFF.MountedWeapon>
-    <!-- EN: This weapon can only be equipped with listed automatroid or mech frame -->
+    <!-- EN: This mounted weapon can only be used by the mechanoids listed below, or by pawns with the listed apparel or bionics -->
   <FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>此掛載型武器只能由下列機械體或裝備衣物與仿生後所使用</FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>
-    <!-- EN: This weapon can be equipped with listed specific apparel or bionics -->
+    <!-- EN: This weapon can also be used by the mechanoids listed below, or by pawns with the listed apparel or bionics -->
   <FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>此武器也可以由下列機械體或裝備衣物與仿生後所使用</FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>
 
-    <!-- EN: Must be in listed tech level: -->
+    <!-- EN: Must be equipment of the following tech levels: -->
   <FFF.Req_TechLevel>必須是下列科技等級的裝備</FFF.Req_TechLevel>
 
-    <!-- EN: Can equip heavy weapon with bodysize requirement below:{0} -->
+    <!-- EN: Can directly equip heavy weapons with a supported body size requirement of at most: {0} -->
   <FFF.Req_BodySize>可直接裝備支援體型要求不高於: {0} 的重型武器</FFF.Req_BodySize>
 
-    <!-- EN: Limited to use listed weapon below -->
+    <!-- EN: Can only use the weapons listed below -->
   <FFF.Req_WeaponFilter>僅能夠使用下列的武器</FFF.Req_WeaponFilter>
 
     <!-- EN: No other weapon restrictions -->
   <FFF.Req_NoWeaponFilter>沒有其他裝備限制</FFF.Req_NoWeaponFilter>
 
-    <!-- EN: bodysize not supported (need:{0}) -->
+    <!-- EN: body size not supported (needs: {0}) -->
   <FFF.BodysizeNotSupported>體型尺寸不支持(需要:{0})</FFF.BodysizeNotSupported>
 
     <!-- EN: mounted weapon, needs a supporting frame, apparel or bionics -->

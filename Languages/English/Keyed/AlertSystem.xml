@@ -39,9 +39,9 @@
   <FFF_Lockdown_GraceLeft>Anyone trapped below will be lost in {0}</FFF_Lockdown_GraceLeft>
   <FFF_Lockdown_TrappedLabel>Trapped below</FFF_Lockdown_TrappedLabel>
   <FFF_Lockdown_TrappedText>Our people are sealed inside the facility, and nobody can get them out: no one below can hack the lockdown controller, and no one on the surface can override or re-hack the entrance.\n\nIf nothing changes within {0}, they will be given up as lost.</FFF_Lockdown_TrappedText>
-  <FFF_Lockdown_GraceCancelled>Someone can deal with the lockdown again. The people trapped below still have a chance.</FFF_Lockdown_GraceCancelled>
+  <FFF_Lockdown_GraceCancelled>Someone can deal with the lockdown again.</FFF_Lockdown_GraceCancelled>
   <FFF_Lockdown_LostLabel>Lost in the facility</FFF_Lockdown_LostLabel>
-  <FFF_Lockdown_LostText>Nobody came. The facility stays sealed, and everyone trapped inside is now counted as missing:\n\n{0}</FFF_Lockdown_LostText>
+  <FFF_Lockdown_LostText>The facility remains sealed, and everyone trapped inside has been declared missing:\n\n{0}</FFF_Lockdown_LostText>
 
   <!-- AlertEffect_AirspaceBlockade : shuttles and pods are grounded for the duration -->
   <FFF_Alert_AirspaceBlockade_Start>Airspace blockade in effect. Shuttles and transport pods cannot take off from this map.</FFF_Alert_AirspaceBlockade_Start>

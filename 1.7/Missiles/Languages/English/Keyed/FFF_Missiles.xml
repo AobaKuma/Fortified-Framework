@@ -219,7 +219,7 @@
   <FFF.EW.Roe.ChannelCapDesc>Limits how many fire-control channels air defense may hold, leaving the rest for artillery and strike guidance. At 0, no interceptors are launched.</FFF.EW.Roe.ChannelCapDesc>
   <FFF.EW.Roe.Intercept>Intercept</FFF.EW.Roe.Intercept>
   <FFF.ManPortableSAM.Fire>fire SAM</FFF.ManPortableSAM.Fire>
-  <FFF.ManPortableSAM.FireDesc>Lock onto an incoming threat on this map, either one your radar network is tracking or a missile already in its final dive, and fire a light surface-to-air missile at it. The wielder stands still while locking on; no fire-control channel is used.\n\nMissiles loaded: {0}</FFF.ManPortableSAM.FireDesc>
+  <FFF.ManPortableSAM.FireDesc>Lock onto an incoming threat on this map and fire a light surface-to-air missile at it. The wielder stands still while locking on; no fire-control channel is used.\n\nMissiles loaded: {0}</FFF.ManPortableSAM.FireDesc>
   <FFF.ManPortableSAM.NoTargets>No incoming threat in range: nothing tracked by radar and no missile in its final dive.</FFF.ManPortableSAM.NoTargets>
   <FFF.ManPortableSAM.NotReady>The wielder cannot fire right now.</FFF.ManPortableSAM.NotReady>
   <FFF.ManPortableSAM.TargetLost>The target is gone or already engaged by another interceptor.</FFF.ManPortableSAM.TargetLost>
@@ -242,7 +242,7 @@
   <FFF.Card.LaunchMode.Both>Tilt or vertical</FFF.Card.LaunchMode.Both>
   <FFF.Card.LaunchModeDesc>Determines which launch platforms can load this missile. Tilt launchers can rotate and can be built on gravships. Vertical launchers have one facing and cannot be built on gravships. Launch mode does not change flight stats.</FFF.Card.LaunchModeDesc>
   <FFF.Card.Platforms>Launch platforms</FFF.Card.Platforms>
-  <FFF.Card.PlatformsDesc>Launch platforms that can load this missile, based on each platform's fixed storage settings. Click the links below to view them.</FFF.Card.PlatformsDesc>
+  <FFF.Card.PlatformsDesc>Launch platforms that can load this missile. Click the links below to view them.</FFF.Card.PlatformsDesc>
   <FFF.Card.Customize>Configured on</FFF.Card.Customize>
   <FFF.Card.Customize.None>Not configurable</FFF.Card.Customize.None>
   <FFF.Card.Customize.Item>Missile item</FFF.Card.Customize.Item>
@@ -402,7 +402,7 @@
   <FFF.Strike.Plan.Target>Target: {0} ({1} tiles)</FFF.Strike.Plan.Target>
   <FFF.Strike.Plan.Channels>Guidance channels: {0} (free {1}) · guidance period {2}</FFF.Strike.Plan.Channels>
   <FFF.Strike.Plan.WaveRoundLimit>Wave limit: {0} missiles</FFF.Strike.Plan.WaveRoundLimit>
-  <FFF.Strike.Plan.SiteWarning>This site has no map yet. The first missile to arrive generates it, and the site's own air defense, with fully loaded SAMs, then engages the missiles still in flight.</FFF.Strike.Plan.SiteWarning>
+  <FFF.Strike.Plan.SiteWarning>This site has no map yet. The first missile to arrive generates it, and the site's own air defense then engages the missiles still in flight.</FFF.Strike.Plan.SiteWarning>
   <FFF.Strike.Plan.Available>Available missiles: {0}</FFF.Strike.Plan.Available>
   <FFF.Strike.Plan.AddHint>Click a row to add one to the selected wave; shift-click to add as many as fit. Yellow rows are not ready right now and are checked again at launch.</FFF.Strike.Plan.AddHint>
   <FFF.Strike.Plan.Unavailable>Unavailable {0}: {1}</FFF.Strike.Plan.Unavailable>
@@ -481,7 +481,7 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
   <FFF.BVR.Marker.Friendly>{0} friendly · {1}</FFF.BVR.Marker.Friendly>
   <FFF.BVR.Marker.Loitering>{0} loitering · {1}</FFF.BVR.Marker.Loitering>
   <FFF.UI.ActiveConfig>Currently active</FFF.UI.ActiveConfig>
-  <FFF.UI.PendingConfig>Pending assembly: not yet active</FFF.UI.PendingConfig>
+  <FFF.UI.PendingConfig>Configuration pending assembly</FFF.UI.PendingConfig>
   <FFF.UI.DamageChange>Damage</FFF.UI.DamageChange>
   <FFF.UI.AddToWave>Adding to wave {0}</FFF.UI.AddToWave>
   <FFF.UI.NoMissiles>No missile candidates. Load compatible missiles into launchers to begin.</FFF.UI.NoMissiles>
@@ -514,7 +514,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.MissileBase.TurretAmmoDrop>Enemy ammo airdrop: {1} ×{0}</FFF.MissileBase.TurretAmmoDrop>
   <FFF.FieldLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy field launch position. A search radar sits at its centre, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.FieldLaunchSite.ArrivedLetter>
   <FFF.FieldLaunchSite.SpawnedLetter>{0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it; knocking out all its radars also cuts off its supplies.</FFF.FieldLaunchSite.SpawnedLetter>
-  <FFF.EarlyLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy missile position. Acoustic mirrors listen for aircraft while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar stops firing if its crew or its wood-fired generators are lost. If you retreat with a fire-control radar still standing, the enemy will rebuild its defenses and you cannot return for a while.</FFF.EarlyLaunchSite.ArrivedLetter>
+  <FFF.EarlyLaunchSite.ArrivedLetter>Your pawns have arrived at a legacy enemy missile position. Acoustic mirrors listen for targets while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar also stops if its crew or its wood-fired generators are lost. If you retreat while a radar still stands, the enemy regroups and you cannot return for a while.</FFF.EarlyLaunchSite.ArrivedLetter>
   <FFF.Alert.Pods>{0} incoming threats, interception window: {1} left</FFF.Alert.Pods>
   <FFF.Alert.Pods.Loitering>{0} missiles loitering overhead, {1} before they dive</FFF.Alert.Pods.Loitering>
   <FFF.Alert.Pods.Window.Midcourse>Midcourse intercept window: {0}</FFF.Alert.Pods.Window.Midcourse>
@@ -567,7 +567,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Missile.Stat.Range>Range: {0} tiles</FFF.Missile.Stat.Range>
   <FFF.Missile.Stat.TerminalGuidance>Guided: can update its target position {0} time(s) in flight and strike across orbital layers</FFF.Missile.Stat.TerminalGuidance>
   <FFF.Missile.Stat.NoTerminalGuidance>Unguided: cannot track moving targets or strike across orbital layers</FFF.Missile.Stat.NoTerminalGuidance>
-  <FFF.Missile.Stat.Loiter>Loiter flight control: waits up to {0} before falling back</FFF.Missile.Stat.Loiter>
+  <FFF.Missile.Stat.Loiter>Loiter flight control: waits up to {0} for a target before falling back to the inertial impact point</FFF.Missile.Stat.Loiter>
   <FFF.MissileLauncher.OutOfRange>Target is beyond missile range ({0} tiles).</FFF.MissileLauncher.OutOfRange>
   <FFF.MissileLauncher.RangeLabel>{0} / {1} tiles</FFF.MissileLauncher.RangeLabel>
   <FFF.MissileLauncher.NoTargetHere>No target at this location: the missile will be wasted</FFF.MissileLauncher.NoTargetHere>

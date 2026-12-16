@@ -27,9 +27,9 @@
 
   <StatDef>
     <defName>FFF_UsableWeapons</defName>
-    <label>supported weapons</label>
+    <label>weapon systems</label>
     <workerClass>Fortified.StatWorker_MechWeapon</workerClass>
-    <description>Usable weapons that are supported by the OS of this model.</description>
+    <description>Weapons this mechanoid can use without any additional modification or upgrade.</description>
     <category>BasicsPawn</category>
     <defaultBaseValue>1.0</defaultBaseValue>
     <minValue>0</minValue>
@@ -59,7 +59,7 @@
   <StatDef>
     <defName>FFF_FearResistance</defName>
     <label>fear resistance</label>
-    <description>Determines the effect of fear on this pawn when facing large mechanoids. Raise to 100% to fully resist.</description>
+    <description>Determines the effect of fear on this pawn when facing large mechanoids. Raise it to 100% or higher to fully resist.</description>
     <category>PawnResistances</category>
     <defaultBaseValue>0</defaultBaseValue>
     <minValue>-1</minValue>

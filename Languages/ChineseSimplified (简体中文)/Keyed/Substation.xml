@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   <!-- Inspect strings -->
-  <!-- EN: Status: Online — generating 3000 W -->
+  <!-- EN: Status: Online -->
   <FFF_Substation_Online>状态：运作中</FFF_Substation_Online>
   <!-- EN: Status: Offline (manually shut down) -->
   <FFF_Substation_Offline>状态：离线（手动关闭）</FFF_Substation_Offline>

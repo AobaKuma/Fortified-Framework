@@ -68,7 +68,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_Deployable</defName>
     <label>deployable</label>
-    <description>This item can be carried by a pawn and deployed in the field as a building. A drafted pawn carrying it can place it directly on an open spot; deploying takes time and the area must be clear.</description>
+    <description>This item can be carried by a pawn and deployed on the spot as a building. A drafted pawn carrying it can be ordered to place it directly on nearby open ground.</description>
     <displayPriority>940</displayPriority>
     <autoAttachTo>
       <li>Fortified.MinifiedThingDeployable</li>

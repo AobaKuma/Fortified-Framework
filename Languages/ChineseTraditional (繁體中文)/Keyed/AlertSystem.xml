@@ -71,12 +71,12 @@
   <!-- EN: Trapped below -->
   <FFF_Lockdown_TrappedLabel>受困地下</FFF_Lockdown_TrappedLabel>
   <!-- EN: Our people are sealed inside the facility, and nobody can get them out: no one below can hack the lockdown controller, and no one on the surface can override or re-hack the entrance.\n\nIf nothing changes within {0}, they will be given up as lost. -->
-  <FFF_Lockdown_TrappedText>地下沒有人能駭入封鎖中控，而地表也沒有人能進行重新駭入。\n\n如果在{0}內情況沒有改變，這些受困地下的殖民者將被會失蹤。</FFF_Lockdown_TrappedText>
-  <!-- EN: Someone can deal with the lockdown again. The people trapped below still have a chance. -->
+  <FFF_Lockdown_TrappedText>地下沒有人能駭入封鎖中控，而地表也沒有人能進行重新駭入。\n\n如果在{0}內情況沒有改變，這些受困地下的殖民者將會失蹤。</FFF_Lockdown_TrappedText>
+  <!-- EN: Someone can deal with the lockdown again. -->
   <FFF_Lockdown_GraceCancelled>已經有人能處理封鎖了。</FFF_Lockdown_GraceCancelled>
   <!-- EN: Lost in the facility -->
   <FFF_Lockdown_LostLabel>失蹤於設施中</FFF_Lockdown_LostLabel>
-  <!-- EN: Nobody came. The facility stays sealed, and everyone trapped inside is now counted as missing:\n\n{0} -->
+  <!-- EN: The facility remains sealed, and everyone trapped inside has been declared missing:\n\n{0} -->
   <FFF_Lockdown_LostText>由於設施維持封死，所有受困其中的人都被判定為失蹤：\n\n{0}</FFF_Lockdown_LostText>
 
   <!-- AlertEffect_AirspaceBlockade : shuttles and pods are grounded for the duration -->

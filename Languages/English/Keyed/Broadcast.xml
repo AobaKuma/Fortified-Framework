@@ -4,8 +4,8 @@
   <FFF.StopWarmup>Stop broadcast</FFF.StopWarmup>
   <!-- EN: Start broadcast -->
   <FFF.StartWarmup>Start broadcast</FFF.StartWarmup>
-  <!-- EN: Unable to start: not cooled yet -->
-  <FFF.NotCooldown>Unable to start: not cooled yet</FFF.NotCooldown>
+  <!-- EN: Unable to start: still cooling down -->
+  <FFF.NotCooldown>Unable to start: still cooling down</FFF.NotCooldown>
   <!-- EN: will complete broadcast at: -->
   <FFF.WillReadyAt>will complete broadcast at:</FFF.WillReadyAt>
   <!-- EN: will complete cooling at: -->

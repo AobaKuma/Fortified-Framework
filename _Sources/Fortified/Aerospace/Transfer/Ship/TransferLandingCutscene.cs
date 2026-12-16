@@ -8,7 +8,7 @@ using Verse.Sound;
 namespace Fortified
 {
     /// <summary>
-    /// 轉移艦的降落過場（2026-11-30）：離場過場 <see cref="TransferTakeoffCutscene"/> 倒著播。
+    /// 轉移船的降落過場（2026-11-30）：離場過場 <see cref="TransferTakeoffCutscene"/> 倒著播。
     /// 擷取的是船體地圖上已經轉好朝向的船體（<see cref="ShipRotationUtility"/>），影像從推進方向遠處減速飛回降落位置、
     /// 開頭淡入、鏡頭從遠拉近，引擎全推力反推，最後一段收掉火焰並輕震一下；結束那一刻才真的搬進目的地（<c>onComplete</c>），影像同幀消失。
     /// 遊戲暫停（同離場）。外部模組可以繼承（<see cref="TransferPresentation.landingCutsceneClass"/>），建構子參數相同。

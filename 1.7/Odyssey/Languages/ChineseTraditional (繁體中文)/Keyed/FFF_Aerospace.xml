@@ -31,7 +31,7 @@
   <FFF.Flight.Select.Desc>由於艦船上存在有效裝置，因此請選擇此次巡航的模式:</FFF.Flight.Select.Desc>
   <!-- EN: Your colonists know this is a real option, but not a wise one. -->
   <FFF.Flight.Impact.Header>你的殖民者知道這是一個切實存在但不明智的選擇。</FFF.Flight.Impact.Header>
-  <!-- EN: Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn both the ship and its momentum into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed? -->
+  <!-- EN: Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn the entire ship and the body it carries into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed? -->
   <FFF.Flight.Impact.Confirm>即使航路主機顯示著鮮紅的警告，但它仍然顯示了一條可行的加速方案。\n\n透過啟動終結巡航協議，聚變核心將在超載功率下輸出完整的動力，使得核熱引擎能夠以最大功率推動向著這顆星球加速並撞擊地表。\n\n這將使得整艘船以及推動的天體成為有效且威力十足的質量武器，並對星球造成無法復原的破壞。\n\n\n\n你確定要這麼做嗎?</FFF.Flight.Impact.Confirm>
   <!-- EN: The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact. -->
   <FFF.Impact.Ending.Intro>逆重船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中煙飛灰滅。</FFF.Impact.Ending.Intro>
@@ -39,9 +39,9 @@
   <FFF.Impact.Ending.Outro>所幸這並不是核熱引擎所能發揮得最大功率，在災害平息後地表上的大部分人類都得以倖存。無論其背後的目的如何，這顆星球的歷史都將永遠記住這一場撞擊。</FFF.Impact.Ending.Outro>
   <!-- EN: We may never know whether the crew aboard the gravship escaped at the last moment, or vanished entirely in the impact. -->
   <FFF.Impact.Ending.Aboard>我們無法得知逆重船上的船員們是否在最後一刻逃出生天，又或者徹底地隨著撞擊煙飛灰滅。</FFF.Impact.Ending.Aboard>
-  <!-- EN: The gravship cut across the sky, every thermonuclear engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface. -->
+  <!-- EN: The gravship cut across the sky, every nuclear-thermal engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface. -->
   <FFF.Impact.Planetkiller.Ending.Intro>逆重船拖著長長的軌跡劃過天際，每一具熱核引擎都在噴湧著蓬勃的推力，攜帶著巨大的質量沒入大地，在地平線上升起了一面由地殼升起的牆，隨之而來的是劇烈的高溫衝擊波化作火海席捲了整顆星球的地表。</FFF.Impact.Planetkiller.Ending.Intro>
-  <!-- EN: This was heavenly fire, a supreme judgment said in sacred texts to belong only to gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years. -->
+  <!-- EN: This was heavenly fire, a cataclysm visited upon this planet by a power far beyond the gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years. -->
   <FFF.Impact.Planetkiller.Ending.Outro>這是天火，這是遠超神明的力量在這顆星球上降下的天災。\n\n無論其背後的目的如何，這顆星球或許在百年內都無法重現生機。</FFF.Impact.Planetkiller.Ending.Outro>
   <!-- EN: No one could survive a cataclysm of this scale. -->
   <FFF.Impact.Planetkiller.Ending.Aboard>沒有人能夠在這樣的天災下保全性命。</FFF.Impact.Planetkiller.Ending.Aboard>
@@ -59,17 +59,17 @@
   <FFF.Platform.Settings.SpaceTraversalDesc>啟用補丁讓原版太空能夠行走。預設關閉，變更後需重新啟動遊戲。其他模組也可能修改太空通行性。</FFF.Platform.Settings.SpaceTraversalDesc>
   <!-- EN: Build beam -->
   <FFF.Pile.BuildBeam>架設鋼樑</FFF.Pile.BuildBeam>
-  <!-- EN: Order a steel beam to another structural pile in range. Only piles joined by finished beams move together as one ship.\n\nShift-click to keep building from the target pile. -->
+  <!-- EN: Connect to another structural pile in range. Structural piles act as a single whole only once they are connected.\n\nShift-click to keep building from the target pile. -->
   <FFF.Pile.BuildBeamDesc>與範圍內的另一座結構樁連接。結構樁只有在相連後才會作為同一個整體。\n\n按住 Shift 點擊可從目標樁繼續架設。</FFF.Pile.BuildBeamDesc>
   <!-- EN: Dismantle beam -->
   <FFF.Pile.DismantleBeam>拆除鋼樑</FFF.Pile.DismantleBeam>
-  <!-- EN: Dismantle a finished beam. Part of the materials is refunded. -->
+  <!-- EN: Dismantle a structural pile's beams. Part of the materials is refunded. -->
   <FFF.Pile.DismantleBeamDesc>拆除結構樁的連接樑，返還部分材料。</FFF.Pile.DismantleBeamDesc>
   <!-- EN: Dismantle all -->
   <FFF.Pile.DismantleAll>拆除全部</FFF.Pile.DismantleAll>
   <!-- EN: Cancel beam order -->
   <FFF.Pile.CancelBeam>取消連結</FFF.Pile.CancelBeam>
-  <!-- EN: Cancel a beam order. Delivered materials are dropped next to the pile. -->
+  <!-- EN: Cancel construction of a beam. All materials are returned. -->
   <FFF.Pile.CancelBeamDesc>取消連接樑的建造，返還所有材料。</FFF.Pile.CancelBeamDesc>
   <!-- EN: Cancel all -->
   <FFF.Pile.CancelAll>取消全部</FFF.Pile.CancelAll>
@@ -93,8 +93,8 @@
   <FFF.Pile.Link.OutOfRange>超出範圍：{0} 格（上限 {1}）。</FFF.Pile.Link.OutOfRange>
   <!-- EN: Already linked or ordered. -->
   <FFF.Pile.Link.AlreadyLinked>已經相連或連接中。</FFF.Pile.Link.AlreadyLinked>
-  <!-- EN: {0} has reached its beam limit ({1}, including orders). -->
-  <FFF.Pile.Link.MaxLinks>{0} 已達鋼樑上限（{1}。</FFF.Pile.Link.MaxLinks>
+  <!-- EN: {0} has reached its beam limit ({1}). -->
+  <FFF.Pile.Link.MaxLinks>{0} 已達鋼樑上限（{1})</FFF.Pile.Link.MaxLinks>
   <!-- EN: Beam: {0} cells · {1} · work {2} -->
   <FFF.Pile.Link.CostLabel>鋼樑：長 {0} 格・{1}・工作量 {2}</FFF.Pile.Link.CostLabel>
   <!-- EN: Beams cannot be changed during the countdown. -->
@@ -109,9 +109,9 @@
   <FFF.Pile.OrderKind.Dismantle>拆除</FFF.Pile.OrderKind.Dismantle>
   <!-- EN: Structural network: {0} piles, {1} beams, hull {2} cells -->
   <FFF.Pile.Inspect.Network>結構網路：{0} 根樁、{1} 條連接樑，船體範圍 {2} 格</FFF.Pile.Inspect.Network>
-  <!-- EN: Beams: {0} finished, {1} / {2} including orders -->
+  <!-- EN: Beams: {0} -->
   <FFF.Pile.Inspect.Links>連接樑：{0}</FFF.Pile.Inspect.Links>
-  <!-- EN: Beams: {0} finished -->
+  <!-- EN: Beams: {0} -->
   <FFF.Pile.Inspect.LinksUnlimited>連接樑： {0}</FFF.Pile.Inspect.LinksUnlimited>
   <!-- EN: Beam construction: → ({0}, {1}) {2} cells | materials {3} | progress {4} -->
   <FFF.Pile.Inspect.Building>連接樑施工：→ ({0}, {1}) 長 {2} 格｜材料 {3}｜進度 {4}</FFF.Pile.Inspect.Building>
@@ -119,7 +119,7 @@
   <FFF.Pile.Inspect.Dismantling>連接樑拆除：→ ({0}, {1}) 長 {2} 格｜進度 {3}</FFF.Pile.Inspect.Dismantling>
   <!-- EN: {0} more beam orders queued -->
   <FFF.Pile.Inspect.Queued>另有 {0} 張連接樑建造中</FFF.Pile.Inspect.Queued>
-  <!-- EN: A structural network has split into separate ships. -->
+  <!-- EN: A structural network has been disconnected. -->
   <FFF.Pile.NetworkSplit>結構網路已斷開連接。</FFF.Pile.NetworkSplit>
   <!-- EN: Must be placed on solid ground. -->
   <FFF.Pile.Place.OverVoid>必須建在實地上。</FFF.Pile.Place.OverVoid>
@@ -169,11 +169,11 @@
   <FFF.Transfer.Console.StateCountdown>{0}後分離。</FFF.Transfer.Console.StateCountdown>
   <!-- EN: Name ship -->
   <FFF.Transfer.Console.Rename>命名飛船</FFF.Transfer.Console.Rename>
-  <!-- EN: Give this ship a name. The name is saved on all of the ship's consoles and kept on every transfer flight. -->
+  <!-- EN: Give this ship a name. The name is saved on all of the ship's consoles. -->
   <FFF.Transfer.Console.RenameDesc>為這艘船命名。名稱會保存在船上的所有控制台。</FFF.Transfer.Console.RenameDesc>
   <!-- EN: Ship name: {0} -->
   <FFF.Transfer.Console.ShipName>船名：{0}</FFF.Transfer.Console.ShipName>
-  <!-- EN: Unnamed (named automatically at launch) -->
+  <!-- EN: Unnamed -->
   <FFF.Transfer.Console.Unnamed>未命名</FFF.Transfer.Console.Unnamed>
   <!-- EN: Separating ship -->
   <FFF.Transfer.Separating>船體分離中</FFF.Transfer.Separating>
@@ -195,14 +195,14 @@
   <FFF.Transfer.Letter.Destroyed>在船體邊緣被摧毀：</FFF.Transfer.Letter.Destroyed>
   <!-- EN: Left behind: -->
   <FFF.Transfer.Letter.LeftBehind>被留下的：</FFF.Transfer.Letter.LeftBehind>
-  <!-- EN: Beams broken: {0}. Beam orders cancelled: {1}. -->
+  <!-- EN: Beams broken: {0}. -->
   <FFF.Transfer.Letter.BrokenLinks>斷裂的連接樑：{0}。</FFF.Transfer.Letter.BrokenLinks>
   <!-- EN: Lost: {0} things that could not be carried. -->
   <FFF.Transfer.Letter.LostThings>遺失：{0} 件無法搬運的物件。</FFF.Transfer.Letter.LostThings>
   <!-- EN: The old site was abandoned. -->
   <FFF.Transfer.Letter.OriginAbandoned>原據點已棄置。</FFF.Transfer.Letter.OriginAbandoned>
   <!-- EN: Transfer ship {0} -->
-  <FFF.Transfer.Ship.DefaultName>轉移艦 {0}</FFF.Transfer.Ship.DefaultName>
+  <FFF.Transfer.Ship.DefaultName>轉移船 {0}</FFF.Transfer.Ship.DefaultName>
   <!-- EN: Structural piles: {0}, networks: {1} -->
   <FFF.Transfer.Ship.Inspect>結構樁：{0}，結構網路：{1}</FFF.Transfer.Ship.Inspect>
   <!-- EN: Abandon ship -->
@@ -261,7 +261,7 @@
   <FFF.Transfer.UI.PropulsionHeader>推進</FFF.Transfer.UI.PropulsionHeader>
   <!-- EN: No transfer engines on this ship. -->
   <FFF.Transfer.UI.NoEngines>這艘船上沒有轉移引擎。</FFF.Transfer.UI.NoEngines>
-  <!-- EN: Fusion reactor support (needed / available) -->
+  <!-- EN: Fusion reactor support -->
   <FFF.Transfer.UI.ReactorSupport>聚變反應爐支援</FFF.Transfer.UI.ReactorSupport>
   <!-- EN: Fuel -->
   <FFF.Transfer.UI.FuelHeader>燃料</FFF.Transfer.UI.FuelHeader>
@@ -447,7 +447,7 @@
   <FFF.Transfer.ShuttleBlockedBurn>船的引擎正在點火，無法起飛。</FFF.Transfer.ShuttleBlockedBurn>
   <!-- EN: Plan impact flight -->
   <FFF.Transfer.Console.PlanImpact>規劃終結巡航</FFF.Transfer.Console.PlanImpact>
-  <!-- EN: Crash this ship into the planet's surface. Everyone aboard will be lost and the game ends.\n\nRequires {0} working nuclear thermal thrusters; {1} or more will destroy the planet. -->
+  <!-- EN: Crash this ship into the planet's surface. Everyone aboard will be lost, leaving a permanent impact crater on this planet.\n\nRequires {0} working nuclear thermal thrusters. -->
   <FFF.Transfer.Console.PlanImpactDesc>讓這艘船撞向行星地表。船上所有人都會犧牲並在這顆星球上留下永久性的撞擊坑遺跡。\n\n需要 {0} 具運作中的核熱推進器。</FFF.Transfer.Console.PlanImpactDesc>
   <!-- EN: Planned impact at tile {0} ({1} tiles) -->
   <FFF.Transfer.Console.PlanSummaryImpact>已規劃終結巡航：撞擊格子 {0}（{1} 格）</FFF.Transfer.Console.PlanSummaryImpact>
@@ -460,7 +460,7 @@
   <FFF.Transfer.Issue.ImpactResearch>需要先完成封存檔案「終結巡航」的研究。</FFF.Transfer.Issue.ImpactResearch>
   <!-- EN: Impact flight -->
   <FFF.Transfer.Dialog.ImpactTitle>終結巡航</FFF.Transfer.Dialog.ImpactTitle>
-  <!-- EN: The ship will not brake. Everyone aboard will be lost and the game ends. -->
+  <!-- EN: The ship will not brake. Everyone aboard will be lost, leaving a permanent impact crater on this planet. -->
   <FFF.Transfer.Dialog.ImpactWarning>船不會減速。船上所有人都會犧牲並在這顆星球上留下永久性的撞擊坑遺跡。</FFF.Transfer.Dialog.ImpactWarning>
   <!-- EN: {0} nuclear thermal thrusters: the impact will destroy the planet. -->
   <FFF.Transfer.Dialog.ImpactPlanetkiller>{0} 具核熱推進器：撞擊時的巨大動量將徹底毀滅行星。</FFF.Transfer.Dialog.ImpactPlanetkiller>

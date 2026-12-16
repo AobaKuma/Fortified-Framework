@@ -33,7 +33,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_DronePack</defName>
     <label>drone pack</label>
-    <description>A wearable drone platform. The wearer can release its drones. for NPC-controlled wearers, they will use it on their own when hostiles are present on the map.</description>
+    <description>A wearable launcher. The wearer can trigger it to release drones; NPC-controlled wearers use it on their own when hostiles are present on the map.</description>
     <displayPriority>890</displayPriority>
     <autoAttachTo>
       <li>Fortified.CompDronePack</li>
@@ -102,7 +102,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_MechMothball</defName>
     <label>hibernation</label>
-    <description>This Mechanoid can put into hibernation. It becomes a dormant structure that no longer uses bandwidth and can later be reactivated by any mechanitor with enough free bandwidth. It cannot be hibernated while downed.</description>
+    <description>Colony mechanoids of this model can be put into hibernation. The mech becomes a dormant structure that no longer uses bandwidth and can later be reactivated by a mechanitor with enough free bandwidth. It cannot hibernate while drafted or downed.</description>
     <displayPriority>865</displayPriority>
     <autoAttachTo>
       <li>Fortified.CompProperties_MechDeactivate</li>
@@ -124,7 +124,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_MechCapsule</defName>
     <label>hibernatable mechanoid</label>
-    <description>A mechanoid that can temporary shutdown for storage. Hibernating mechs use no control bandwidth and can be restarted by a mechanitor with enough bandwidth; if it belongs to someone else it can be hacked by a colonist. Mothballed mechs found in the wild may sometimes still be holding their weapon.</description>
+    <description>A mechanoid in temporary hibernation. Hibernating mechs use no control bandwidth and can be restarted by a mechanitor with enough bandwidth; if it belongs to someone else, it can be hacked by a colonist. Mothballed mechs found in the wild may sometimes still be holding their weapon.</description>
     <displayPriority>855</displayPriority>
     <autoAttachTo>
       <li>Fortified.Building_MechCapsule</li>
@@ -135,14 +135,14 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_OverseerMech</defName>
     <label>overseer unit</label>
-    <description>A mechanoid that commands other mechanoids on its own, with its own bandwidth and control groups, and needs no mechanitor. Mechanoids placed under its control obey it as they would a mechanitor and follow it in the field. It can restart mothballed mechanoids it comes across, and repair the mechs it oversees while they are nearby.</description>
+    <description>A mechanoid that commands other mechanoids on its own, with its own bandwidth and control groups, and needs no mechanitor. Mechanoids placed under its control obey it as they would a mechanitor and follow it in the field. It can restart mothballed mechanoids and repair the mechs it oversees.</description>
     <displayPriority>850</displayPriority>
   </Fortified.FFF_InfoDef>
 
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_OverseerBuilding</defName>
     <label>overseer core</label>
-    <description>A stationary command structure with its own bandwidth and control groups. Mechanoids assigned to it obey it as they would a mechanitor within its command range — some cores cover the whole map. It can restart mothballed mechanoids directly, and repair the mechs it oversees while they are nearby. Linked facilities extend its capabilities.</description>
+    <description>A stationary command structure with its own bandwidth and control groups. Mechanoids assigned to it obey it as they would a mechanitor within its command range. Linked facilities extend its capabilities.</description>
     <displayPriority>849</displayPriority>
   </Fortified.FFF_InfoDef>
 
@@ -183,7 +183,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_ProtectiveShield</defName>
     <label>ceramic plating</label>
-    <description>Disposable armor with its own hit points. Incoming damage is absorbed by the plating until its durability is exhausted, after which it breaks and must be replaced. Larger mechs can carry more plates.</description>
+    <description>Disposable armor with its own hit points. Incoming damage is absorbed by the armor plates until their durability is exhausted, after which they break and must be replaced. Larger mechs can carry more plates.</description>
     <displayPriority>830</displayPriority>
     <autoAttachTo>
       <li>Fortified.HediffCompProperties_ProtectiveShield</li>
@@ -216,7 +216,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_SubRelay</defName>
     <label>control relay</label>
-    <description>Extends mechanoid control range around it — for every mechanitor, not just one. As a building it works while powered, in working order and owned by your colony; as apparel it works while worn by one of your pawns. Some relays cover the whole map. The coverage ring is shown while a drafted mech is selected.</description>
+    <description>Extends mechanoid control range around it, and is not limited to a single mechanitor. As a building it must be powered, in working order and owned by your colony; as apparel it must be worn by one of your pawns. Some relays cover the whole map. The coverage area is shown while a drafted mech is selected.</description>
     <displayPriority>818</displayPriority>
     <autoAttachTo>
       <li>Fortified.CompProperties_SubRelay</li>

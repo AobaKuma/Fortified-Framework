@@ -10,7 +10,7 @@
   <FFF.WorldFlight.Incapable>{0} cannot fly right now.</FFF.WorldFlight.Incapable>
 
   <FFF.WorldFlight.LabelWithPawn>{0} ({1})</FFF.WorldFlight.LabelWithPawn>
-  <FFF.WorldFlight.ChoosePawnDesc>Choose a caravan member to fly to another location on the world map.</FFF.WorldFlight.ChoosePawnDesc>
+  <FFF.WorldFlight.ChoosePawnDesc>Choose a member to fly to another location on the world map.</FFF.WorldFlight.ChoosePawnDesc>
   <FFF.WorldFlight.NoneCanFly>No one in this caravan can fly right now.</FFF.WorldFlight.NoneCanFly>
   <FFF.WorldFlight.LastOwner>{0} is the only one who can lead this caravan; the rest would be left behind.</FFF.WorldFlight.LastOwner>
   <FFF.WorldFlight.Overweight>{0} is carrying too much to fly ({1} / {2}).</FFF.WorldFlight.Overweight>

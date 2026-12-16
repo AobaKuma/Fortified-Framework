@@ -8,7 +8,7 @@ namespace Fortified
 	/// </summary>
 	public interface IStateControllableMech
 	{
-		/// <summary>目前是否可直接受控制（不需機械師、不需範圍、不需頻寬檢查）。</summary>
+		/// <summary>目前是否可直接受控制（不需機械師、不需範圍、不需帶寬檢查）。</summary>
 		bool ControllableByState { get; }
 	}
 }

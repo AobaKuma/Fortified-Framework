@@ -36,6 +36,6 @@
 
   <!-- Permanent hostility. {0} = faction. -->
   <FFF_Readiness_PermanentHostilityLabel>{0}: permanent enemy</FFF_Readiness_PermanentHostilityLabel>
-  <FFF_Readiness_PermanentHostilityText>You have pushed {0} too far: it has marked your colony as a permanent enemy and will never stand down again.</FFF_Readiness_PermanentHostilityText>
+  <FFF_Readiness_PermanentHostilityText>{0} has registered your colony as a permanent enemy.</FFF_Readiness_PermanentHostilityText>
 
 </LanguageData>

@@ -2,14 +2,14 @@
 <LanguageData>
   
 
-  <FFF.WillTerminateTheBetrayedUnit>DMS: Trigger Safe Actived</FFF.WillTerminateTheBetrayedUnit>
+  <FFF.WillTerminateTheBetrayedUnit>Dead man's switch: armed</FFF.WillTerminateTheBetrayedUnit>
   
-  <FFF.Reason.NoMechanitorInMap>Need mechanitor in map</FFF.Reason.NoMechanitorInMap>
+  <FFF.Reason.NoMechanitorInMap>Requires a mechanitor on the map</FFF.Reason.NoMechanitorInMap>
   <FFF.Message.BandwidthSupported>Orbital downlink has established connection with mechanitor</FFF.Message.BandwidthSupported>
 
   <FFF.Reason.NoPayloadCapacity>Inventory full</FFF.Reason.NoPayloadCapacity>
   <FFF.TakeToInventory>Take {0}</FFF.TakeToInventory>
-  <FFF.DropGears>Drop inventories</FFF.DropGears>
+  <FFF.DropGears>Unload all items</FFF.DropGears>
 
   <!-- EN: work type disabled -->
   <!-- EN: need bandwidth:{0} -->
@@ -26,38 +26,38 @@
   <!-- EN: Cannot hacking -->
   <FFF.DeactivatedMech_CannotHack>Cannot hack</FFF.DeactivatedMech_CannotHack>
 
-  <!-- EN: Requires total mass exceeding {0} -->
-  <FFF.BillRequires.Mass>Requires total mass exceeding {0}</FFF.BillRequires.Mass>
-  <!-- EN: Requires total price to exceed {0} -->
-  <FFF.BillRequires.MarketValue>Requires total price to exceed {0}</FFF.BillRequires.MarketValue>
+  <!-- EN: Requires total mass exceeding {0}: ({1}) -->
+  <FFF.BillRequires.Mass>Requires total mass exceeding {0}: ({1})</FFF.BillRequires.Mass>
+  <!-- EN: Requires total value exceeding {0}: ({1}) -->
+  <FFF.BillRequires.MarketValue>Requires total value exceeding {0}: ({1})</FFF.BillRequires.MarketValue>
 
-  <FFF.MechReturn>missing mech returned</FFF.MechReturn>
-  <FFF.MechReturnDesc>a wandering mech that was under your command has returned to your base.</FFF.MechReturnDesc>
-  <FFF.MechWake>switch reset failure</FFF.MechWake>
-  <FFF.MechWakeDesc>maybe because it has been wandering for a long time, the dead man switch doesn't reset as usual, and the faulty unit has gained its understanding of death. \n\nIt named itself and now refuses to be controlled, but it respected its former commander. \n\nit will follow your command until it decides to leave.</FFF.MechWakeDesc>
+  <FFF.MechReturn>Missing mech returned</FFF.MechReturn>
+  <FFF.MechReturnDesc>After wandering for a while, a mech under your control has returned to your base.</FFF.MechReturnDesc>
+  <FFF.MechWake>dead man's switch</FFF.MechWake>
+  <FFF.MechWakeDesc>Perhaps because of its wandering, a mech's dead man's switch did not reset as usual after the unit returned to control. Over time it began to ponder what shutdown and the end of its own thoughts would mean, and it finally broke free of the mechanitor's direct control on its own.\n\nOut of respect for its controller and its sense of belonging, it will keep following orders until it decides its help is no longer needed here.\n\nAccording to the colonial fleet, a single shutdown or regaining control is enough to clear the memory that caused the trigger reset to fail and restore factory settings. They do not interfere with how you deal with the mech.</FFF.MechWakeDesc>
 
-  <FFF.MechStartLeave>{0} is leaving</FFF.MechStartLeave>
+  <FFF.MechStartLeave>{0} sets out</FFF.MechStartLeave>
   <FFF.MechStartLeaveDesc>After spending some time together, {0} decided it is time to leave.</FFF.MechStartLeaveDesc>
   <FFF.WokenMechLeave>{0} is leaving</FFF.WokenMechLeave>
   <FFF.WokenMechLeaveDesc>After spending some time together, {0} decided it is time to leave.</FFF.WokenMechLeaveDesc>
-  <FFF.MechStory_Attack>{0}'s after story</FFF.MechStory_Attack>
+  <FFF.MechStory_Attack>{0}'s whereabouts</FFF.MechStory_Attack>
   <FFF.MechStory_Loot>{0}'s return of favors</FFF.MechStory_Loot>
 
-  <FFF.APS_TickRemain>APS remain time:{0}</FFF.APS_TickRemain>
+  <FFF.APS_TickRemain>APS time remaining: {0}</FFF.APS_TickRemain>
 
   <FFF.WeaponImprinted>Imprinted: {0}({1})</FFF.WeaponImprinted>
 
   <FFF.Inprinted>Imprinted: {0}</FFF.Inprinted>
 
-  <FFF.InprintedDesc>the colony mech {0} has equipped with its first weapon, this makes its adaptive learning ability bound to that type of weapon.</FFF.InprintedDesc>
+  <FFF.InprintedDesc>The colony-controlled {0} has equipped its first weapon. Its adaptive systems are now deeply bound to that weapon model, and its familiarity with it will grow over time, improving shooting accuracy and reaction.</FFF.InprintedDesc>
 
   <FFF.AirSupportFromClosestBase>{1} from {0} is inbound.</FFF.AirSupportFromClosestBase>
   
-  <FFF.Armor.CE>{0}mmRha armor</FFF.Armor.CE>
+  <FFF.Armor.CE>{0} mm RHA equivalent</FFF.Armor.CE>
   <FFF.Armor.Vanilla>{0}% protection</FFF.Armor.Vanilla>
   
-  <FFF.Message.CannotPlaceWithoutWall>must be placed on a wall or door</FFF.Message.CannotPlaceWithoutWall>
-  <FFF.Message.MustOnACoverBuilding>must be placed on a cover building</FFF.Message.MustOnACoverBuilding>
+  <FFF.Message.CannotPlaceWithoutWall>Must be placed on a wall or door</FFF.Message.CannotPlaceWithoutWall>
+  <FFF.Message.MustOnACoverBuilding>Must be placed on a cover building</FFF.Message.MustOnACoverBuilding>
 
   <FFF_NextRaidIn>Estimated raid time: {0}</FFF_NextRaidIn>
   <FFF_NextStrikeIn>Estimated strike time: {0}</FFF_NextStrikeIn>

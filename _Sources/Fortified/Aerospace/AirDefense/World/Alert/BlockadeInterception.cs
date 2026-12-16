@@ -11,7 +11,7 @@ namespace Fortified
 {
     /// <summary>
     /// 防空封鎖（2026-10-31 起主動攔截；2026-11-27 併入一般接戰）：每 60 ticks 找出飛進封鎖圈、不被允許通行的載具
-    /// （運輸艙與穿梭機、重力船，以及註冊的 <see cref="IBlockadeTargetHandler"/>，例如飛行中的轉移艦），
+    /// （運輸艙與穿梭機、重力船，以及註冊的 <see cref="IBlockadeTargetHandler"/>，例如飛行中的轉移船），
     /// 把它們包成航跡（<see cref="BlockadeViolatorTrack"/>）交給 <see cref="WorldComponent_AirDefenseNetwork"/>。
     /// 之後的偵測、鎖定、火力通道、武器選擇（含點防禦式武器）、攔截彈與結算都走一般流程，事件也與飛彈相同；
     /// 只有封鎖據點會接戰它們（<see cref="AirDefenseNode"/> 依 <see cref="BlockadeViolatorTrack.IsZoneOf"/> 判斷）。
@@ -102,7 +102,7 @@ namespace Fortified
 
     /// <summary>
     /// 封鎖圈裡的違規載具，包成 <see cref="IAirTrack"/>。載具本身不公開未來位置（原版的航線欄位是私有的），
-    /// 所以每 60 ticks 取樣一次位置，沿大圓外推：運輸艙、重力船與轉移艦都是等速大圓航線，外推是準的。
+    /// 所以每 60 ticks 取樣一次位置，沿大圓外推：運輸艙、重力船與轉移船都是等速大圓航線，外推是準的。
     /// <see cref="TicksToArrival"/> 是預計飛出封鎖圈的時間（上限 <see cref="AirDefenseAlertTuningDef.blockadeEngageWindowTicks"/>）：
     /// 攔截解必須在它飛出去之前會合，命中率的導引時間也用它。
     /// </summary>
@@ -321,7 +321,7 @@ namespace Fortified
     }
 
     /// <summary>
-    /// 原版以外、會被封鎖攔截的世界物件（例：轉移艦，由 <see cref="TransferAirDefenseIntegration"/> 註冊）。
+    /// 原版以外、會被封鎖攔截的世界物件（例：轉移船，由 <see cref="TransferAirDefenseIntegration"/> 註冊）。
     /// 封鎖攔截本身不認識這些型別。
     /// </summary>
     public interface IBlockadeTargetHandler
@@ -350,7 +350,7 @@ namespace Fortified
             }
         }
 
-        /// <summary>會被封鎖攔截的飛行中載具：運輸艙／穿梭機、重力船，以及註冊的其他物件（轉移艦）。</summary>
+        /// <summary>會被封鎖攔截的飛行中載具：運輸艙／穿梭機、重力船，以及註冊的其他物件（轉移船）。</summary>
         public static bool InFlight(WorldObject o)
         {
             if (o == null || o.Destroyed) { return false; }

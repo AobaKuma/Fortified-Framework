@@ -59,7 +59,7 @@
   <!-- Permanent hostility. {0} = faction. -->
   <!-- EN: {0}: permanent enemy -->
   <FFF_Readiness_PermanentHostilityLabel>{0}：永久敵對</FFF_Readiness_PermanentHostilityLabel>
-  <!-- EN: You have pushed {0} too far: it has marked your colony as a permanent enemy and will never stand down again. -->
-  <FFF_Readiness_PermanentHostilityText>你把{0}逼得太緊了，它已將你的殖民地登記為永久敵對目標，從此不會再停火。</FFF_Readiness_PermanentHostilityText>
+  <!-- EN: {0} has registered your colony as a permanent enemy. -->
+  <FFF_Readiness_PermanentHostilityText>{0}已將你的殖民地登記為永久敵對目標。</FFF_Readiness_PermanentHostilityText>
 
 </LanguageData>

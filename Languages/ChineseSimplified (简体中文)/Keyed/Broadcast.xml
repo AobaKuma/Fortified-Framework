@@ -6,8 +6,8 @@
   <!-- EN: Start broadcast -->
   <!-- EN: Start broadcast -->
   <FFF.StartWarmup>开始广播</FFF.StartWarmup>
-  <!-- EN: Unable to start: not cooled yet -->
-  <!-- EN: Unable to start: not cooled yet -->
+  <!-- EN: Unable to start: still cooling down -->
+  <!-- EN: Unable to start: still cooling down -->
   <FFF.NotCooldown>无法启动:尚未冷却</FFF.NotCooldown>
   <!-- EN: will complete broadcast at: -->
   <!-- EN: will complete broadcast at: -->

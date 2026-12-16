@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
-  <!-- EN: minified turret -->
+  <!-- EN: minified building -->
   <FFF_MinifiedTurret.label>收起的建築</FFF_MinifiedTurret.label>
   <!-- EN: Pick up {0_label} -->
   <FFF_MinifiedTurret.comps.CompUsable.useLabel>撿起{0}</FFF_MinifiedTurret.comps.CompUsable.useLabel>

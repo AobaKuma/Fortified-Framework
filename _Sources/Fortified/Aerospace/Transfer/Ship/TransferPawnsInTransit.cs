@@ -7,7 +7,7 @@ namespace Fortified
 {
     /// <summary>
     /// 轉移船搬船體（分離、降落、旋轉）時，pawn 會先全部 DeSpawn、再逐一 Spawn 到新位置。
-    /// Pawn.SpawnSetup 會呼叫 Ideo.RecacheColonistBelieverCount，而計數只看地圖、商隊與運輸艙上的 pawn，
+    /// Pawn.SpawnSetup 會呼叫 Ideo.RecacheColonistBelieverCount，而計數只看地圖、旅隊與運輸艙上的 pawn，
     /// 還沒放回去的人不算在內：前幾個 pawn 生成時信徒數不足，職位（如傳教者）被停用，後面的人放回來又重新啟用。
     /// 原版逆重船的作法是讓 PawnsFinder.AllCaravansAndTravellingTransporters_AliveOrDead 把
     /// Find.CurrentGravship 上未生成的 pawn 也算進去；這裡比照，把搬運途中的 pawn 加進同一份清單。

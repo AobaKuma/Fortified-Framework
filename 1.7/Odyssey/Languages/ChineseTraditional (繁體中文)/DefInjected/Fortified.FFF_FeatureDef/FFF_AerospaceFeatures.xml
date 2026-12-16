@@ -6,6 +6,6 @@
   <FFF_Feature_StructuralPiles.description>結構樁，以及把它們連成網路的連接樑。</FFF_Feature_StructuralPiles.description>
   <!-- EN: transfer ships -->
   <FFF_Feature_Transfer.label>轉移船</FFF_Feature_Transfer.label>
-  <!-- EN: Transfer flights: a pile network carries a section of the map to another tile or planet layer, with takeoff, coast, landing and impact flights. -->
+  <!-- EN: Transfer flights: a pile network carries a section of the map to another tile or planet layer, including takeoff, coast and landing. -->
   <FFF_Feature_Transfer.description>轉移飛行：結構樁網路把地圖的一部分帶到另一個地塊或星球層，包括起飛、滑行與降落。</FFF_Feature_Transfer.description>
 </LanguageData>

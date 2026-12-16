@@ -5,13 +5,13 @@
   <FFF_AddStartingStructure.label>添加自定义初始结构</FFF_AddStartingStructure.label>
   
   <!-- EN: forced faction relations -->
-  <FFF_ForcedFactionGoodwill.label>强制阵营关系</FFF_ForcedFactionGoodwill.label>
+  <FFF_ForcedFactionGoodwill.label>强制派系关系</FFF_ForcedFactionGoodwill.label>
   
   <!-- EN: huntdown -->
   <FFF_Huntdown.label>追缉</FFF_Huntdown.label>
   
   <!-- EN: arrive on gravship -->
-  <FFF_PlayerPawnsArriveGravship.label>搭乘逆重船抵达</FFF_PlayerPawnsArriveGravship.label>
+  <FFF_PlayerPawnsArriveGravship.label>搭乘逆重飞船抵达</FFF_PlayerPawnsArriveGravship.label>
   
   <!-- EN: start with prefab -->
   <FFF_PrefabGen.label>初始结构</FFF_PrefabGen.label>

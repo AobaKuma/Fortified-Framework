@@ -41,11 +41,11 @@
   -->
 
   <!-- 功能開關（Fortified/Docs/FeatureSwitch_Usage.md）：其他模組的服裝或裝備用到 CompProperties_WorldFlight 時自動啟用，
-       啟用後才掛裝備／商隊飛行指令與飛行中 pawn 演出的 Harmony 補丁（Patch_WorldFlight*）。 -->
+       啟用後才掛裝備／旅隊飛行指令與飛行中 pawn 演出的 Harmony 補丁（Patch_WorldFlight*）。 -->
   <Fortified.FFF_FeatureDef>
     <defName>FFF_Feature_WorldFlight</defName>
     <label>world flight</label>
-    <description>Apparel or equipment that lets its wearer or wielder fly across the world map, with takeoff and landing animations. Flight conditions and costs (psychic entropy, fuel charges, ...) come from flight workers. Caravans with a flier get a fly command on the world map.</description>
+    <description>Apparel or equipment that lets its wearer or wielder fly long distances, including takeoff and landing. Flight conditions and range depend on the equipment and the user's psychic abilities. Caravans with a member who can fly show a fly command on the world map.</description>
     <harmonyCategory>FFF.WorldFlight</harmonyCategory>
     <autoEnableIfDefUses>
       <li>Fortified.CompProperties_WorldFlight</li>

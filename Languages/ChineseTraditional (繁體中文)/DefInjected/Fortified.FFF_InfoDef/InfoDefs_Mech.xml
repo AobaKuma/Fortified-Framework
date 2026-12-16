@@ -14,7 +14,7 @@
   <!-- EN: deactivated mechanoid -->
   <FFF_Info_DeactivatedMech.label>封存機械體</FFF_Info_DeactivatedMech.label>
   <!-- EN: A deactivated mechanoid in storage. A mechanitor with enough free bandwidth can take control of it directly; hostile or unowned units can instead be hacked by a colonist with research work enabled. A failed hack wakes the mech up hostile. It can also be scrapped. -->
-  <FFF_Info_DeactivatedMech.description>處於封存狀態的機械體。具備足夠空閒頻寬的機械師可直接接管它；敵對或無主的單位則可由開啟研究工作的殖民者嘗試駭入。駭入失敗會讓機甲以敵對狀態甦醒。也可以將其拆解。</FFF_Info_DeactivatedMech.description>
+  <FFF_Info_DeactivatedMech.description>處於封存狀態的機械體。具備足夠空閒帶寬的機械師可直接接管它；敵對或無主的單位則可由開啟研究工作的殖民者嘗試駭入。駭入失敗會讓機甲以敵對狀態甦醒。也可以將其拆解。</FFF_Info_DeactivatedMech.description>
   
   <!-- EN: dead man's switch -->
   <FFF_Info_DeadManSwitch.label>失能開關</FFF_Info_DeadManSwitch.label>
@@ -28,7 +28,7 @@
   
   <!-- EN: drone pack -->
   <FFF_Info_DronePack.label>無人機背包</FFF_Info_DronePack.label>
-  <!-- EN: A wearable drone platform. The wearer can release its drones. for NPC-controlled wearers, they will use it on their own when hostiles are present on the map. -->
+  <!-- EN: A wearable launcher. The wearer can trigger it to release drones; NPC-controlled wearers use it on their own when hostiles are present on the map. -->
   <FFF_Info_DronePack.description>可穿戴的發射器。穿戴者可主動觸發釋放無人機；由NPC控制的穿戴者在地圖上有敵人時會自行使用。</FFF_Info_DronePack.description>
   
   <!-- EN: drone platform -->
@@ -44,7 +44,7 @@
   <!-- EN: humanlike mechanoid -->
   <FFF_Info_HumanlikeMech.label>人形機械體</FFF_Info_HumanlikeMech.label>
   <!-- EN: A mechanoid built on an ergonomic humanlike frame. It can wear apparel and benefits from its effects, while still counting as a mechanoid for control, repair and bandwidth. -->
-  <FFF_Info_HumanlikeMech.description>以人體工學構造設計的機械體。它可穿戴服裝並使用服裝的效果，同時在控制、維修與頻寬方面仍視為機械體。</FFF_Info_HumanlikeMech.description>
+  <FFF_Info_HumanlikeMech.description>以人體工學構造設計的機械體。它可穿戴服裝並使用服裝的效果，同時在控制、維修與帶寬方面仍視為機械體。</FFF_Info_HumanlikeMech.description>
   
   <!-- EN: signal attenuation -->
   <FFF_Info_MechanitorRange.label>訊號衰減</FFF_Info_MechanitorRange.label>
@@ -58,8 +58,8 @@
   
   <!-- EN: hibernatable mechanoid -->
   <FFF_Info_MechCapsule.label>休眠機械體</FFF_Info_MechCapsule.label>
-  <!-- EN: A mechanoid that can temporary shutdown for storage. Hibernating mechs use no control bandwidth and can be restarted by a mechanitor with enough bandwidth; if it belongs to someone else it can be hacked by a colonist. Mothballed mechs found in the wild may sometimes still be holding their weapon. -->
-  <FFF_Info_MechCapsule.description>一架臨時休眠的機械體。休眠的機械體不佔用控制帶寬，並能夠由具備足夠頻寬的機械師重啟；若屬於他人，則可由殖民者駭入。野外發現的封存機械體可能有時仍持有武器。</FFF_Info_MechCapsule.description>
+  <!-- EN: A mechanoid in temporary hibernation. Hibernating mechs use no control bandwidth and can be restarted by a mechanitor with enough bandwidth; if it belongs to someone else, it can be hacked by a colonist. Mothballed mechs found in the wild may sometimes still be holding their weapon. -->
+  <FFF_Info_MechCapsule.description>一架臨時休眠的機械體。休眠的機械體不佔用控制帶寬，並能夠由具備足夠帶寬的機械師重啟；若屬於他人，則可由殖民者駭入。野外發現的封存機械體可能有時仍持有武器。</FFF_Info_MechCapsule.description>
   
   <!-- EN: self-repair -->
   <FFF_Info_MechHeal.label>自我修復</FFF_Info_MechHeal.label>
@@ -73,8 +73,8 @@
   
   <!-- EN: hibernation -->
   <FFF_Info_MechMothball.label>休眠</FFF_Info_MechMothball.label>
-  <!-- EN: This Mechanoid can put into hibernation. It becomes a dormant structure that no longer uses bandwidth and can later be reactivated by any mechanitor with enough free bandwidth. It cannot be hibernated while downed. -->
-  <FFF_Info_MechMothball.description>此型號的殖民地機械體可進入休眠。它會變成不再佔用頻寬的休眠結構，之後可由具備足夠空閒頻寬的機械師重新啟動。徵召中或倒地時無法休眠。</FFF_Info_MechMothball.description>
+  <!-- EN: Colony mechanoids of this model can be put into hibernation. The mech becomes a dormant structure that no longer uses bandwidth and can later be reactivated by a mechanitor with enough free bandwidth. It cannot hibernate while drafted or downed. -->
+  <FFF_Info_MechMothball.description>此型號的殖民地機械體可進入休眠。它會變成不再佔用帶寬的休眠結構，之後可由具備足夠空閒帶寬的機械師重新啟動。徵召中或倒地時無法休眠。</FFF_Info_MechMothball.description>
   
   <!-- EN: weapon systems -->
   <FFF_Info_MechWeaponUsable.label>武器系統</FFF_Info_MechWeaponUsable.label>
@@ -83,28 +83,28 @@
   
   <!-- EN: overseer core -->
   <FFF_Info_OverseerBuilding.label>機控核心</FFF_Info_OverseerBuilding.label>
-  <!-- EN: A stationary command structure with its own bandwidth and control groups. Mechanoids assigned to it obey it as they would a mechanitor within its command range — some cores cover the whole map. It can restart mothballed mechanoids directly, and repair the mechs it oversees while they are nearby. Linked facilities extend its capabilities. -->
-  <FFF_Info_OverseerBuilding.description>固定式的指揮結構，擁有自己的頻寬與控制組。指派給它的機械體在其指揮範圍內會如同服從機械師一般服從它。連結設施可擴充其能力。</FFF_Info_OverseerBuilding.description>
+  <!-- EN: A stationary command structure with its own bandwidth and control groups. Mechanoids assigned to it obey it as they would a mechanitor within its command range. Linked facilities extend its capabilities. -->
+  <FFF_Info_OverseerBuilding.description>固定式的指揮結構，擁有自己的帶寬與控制組。指派給它的機械體在其指揮範圍內會如同服從機械師一般服從它。連結設施可擴充其能力。</FFF_Info_OverseerBuilding.description>
   
   <!-- EN: overseer unit -->
   <FFF_Info_OverseerMech.label>機控單位</FFF_Info_OverseerMech.label>
-  <!-- EN: A mechanoid that commands other mechanoids on its own, with its own bandwidth and control groups, and needs no mechanitor. Mechanoids placed under its control obey it as they would a mechanitor and follow it in the field. It can restart mothballed mechanoids it comes across, and repair the mechs it oversees while they are nearby. -->
-  <FFF_Info_OverseerMech.description>能夠自行指揮其他機械體的機械體，擁有自己的頻寬與控制組，不需要機械師。置於其控制下的機械體會如同服從機械師一般服從它，並在戰場上跟隨它行動。它可以重啟封存機械體，並維修受監督的機械體。</FFF_Info_OverseerMech.description>
+  <!-- EN: A mechanoid that commands other mechanoids on its own, with its own bandwidth and control groups, and needs no mechanitor. Mechanoids placed under its control obey it as they would a mechanitor and follow it in the field. It can restart mothballed mechanoids and repair the mechs it oversees. -->
+  <FFF_Info_OverseerMech.description>能夠自行指揮其他機械體的機械體，擁有自己的帶寬與控制組，不需要機械師。置於其控制下的機械體會如同服從機械師一般服從它，並在戰場上跟隨它行動。它可以重啟封存機械體，並維修受監督的機械體。</FFF_Info_OverseerMech.description>
   
   <!-- EN: ceramic plating -->
   <FFF_Info_ProtectiveShield.label>陶瓷護板</FFF_Info_ProtectiveShield.label>
-  <!-- EN: Disposable armor with its own hit points. Incoming damage is absorbed by the plating until its durability is exhausted, after which it breaks and must be replaced. Larger mechs can carry more plates. -->
-  <FFF_Info_ProtectiveShield.description>具有獨立耐久的拋棄式裝甲。受到的傷害會先由護板吸收，直到耐久耗盡而損毀，屆時必須更換。體型較大的機甲可裝載更多護板。</FFF_Info_ProtectiveShield.description>
+  <!-- EN: Disposable armor with its own hit points. Incoming damage is absorbed by the armor plates until their durability is exhausted, after which they break and must be replaced. Larger mechs can carry more plates. -->
+  <FFF_Info_ProtectiveShield.description>具有獨立耐久的拋棄式裝甲。受到的傷害會先由裝甲板吸收直到其耐久耗盡而損毀，屆時必須更換。體型較大的機甲可裝載更多護板。</FFF_Info_ProtectiveShield.description>
   
   <!-- EN: field recycling -->
   <FFF_Info_Recycleable.label>原地拆解回收</FFF_Info_Recycleable.label>
   <!-- EN: Once this unit is downed or destroyed it can be dismantled where it lies. Mark it for recycling, or order a colonist directly, and they will take it apart on the spot, dropping any gear it carried and leaving behind part of the materials it was built from. Wrecks yield less than downed units. -->
-  <FFF_Info_Recycleable.description>此單位倒地或損毀後可就地拆解。將其標記為拆解回收、或直接對殖民者下令，殖民者便會在原地將其拆除：攜帶的裝備會掉落，並留下部分建造所用的材料。殘骸的產出低於倒地單位。</FFF_Info_Recycleable.description>
+  <FFF_Info_Recycleable.description>此單位倒地或損毀後可就地拆解。將其標記為拆解回收或直接對殖民者下令，殖民者便會在原地將其拆除：攜帶的裝備會掉落，並留下部分建造所用的材料。殘骸的產出低於倒地單位。</FFF_Info_Recycleable.description>
   
   <!-- EN: control relay -->
   <FFF_Info_SubRelay.label>控制中繼</FFF_Info_SubRelay.label>
-  <!-- EN: Extends mechanoid control range around it — for every mechanitor, not just one. As a building it works while powered, in working order and owned by your colony; as apparel it works while worn by one of your pawns. Some relays cover the whole map. The coverage ring is shown while a drafted mech is selected. -->
-  <FFF_Info_SubRelay.description>延伸其周圍的機械體控制範圍——對所有機械師都有效，不限於單一機械師。作為建築時需供電、運作正常且屬於殖民地；作為服裝時需由你的單位穿戴。部分中繼可覆蓋整張地圖。選取徵召中的機甲時會顯示覆蓋範圍。</FFF_Info_SubRelay.description>
+  <!-- EN: Extends mechanoid control range around it, and is not limited to a single mechanitor. As a building it must be powered, in working order and owned by your colony; as apparel it must be worn by one of your pawns. Some relays cover the whole map. The coverage area is shown while a drafted mech is selected. -->
+  <FFF_Info_SubRelay.description>延伸其周圍的機械體控制範圍，不限於單一機械師。作為建築時需供電、運作正常且屬於殖民地所有；作為服裝時需由你的單位穿戴。部分中繼可覆蓋整張地圖。選取徵召中的機甲時會顯示覆蓋範圍。</FFF_Info_SubRelay.description>
   
   <!-- EN: turret operation -->
   <FFF_Info_TurretMannable.label>砲塔操作</FFF_Info_TurretMannable.label>

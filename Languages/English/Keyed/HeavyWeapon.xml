@@ -2,21 +2,21 @@
 <LanguageData>
     <!-- EN: Mounted weapon -->
     <FFF.MountedWeapon>Mounted weapon</FFF.MountedWeapon>
-    <!-- EN: This weapon can only be equipped with listed automatroid or mechframe -->
-    <FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>This weapon can only be equipped with listed automatroid or mech frame</FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>
-    <!-- EN: This weapon can be equipped with listed specific apparel or bionics -->
-    <FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>This weapon can be equipped with listed specific apparel or bionics</FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>
+    <!-- EN: This mounted weapon can only be used by the mechanoids listed below, or by pawns with the listed apparel or bionics -->
+    <FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>This mounted weapon can only be used by the mechanoids listed below, or by pawns with the listed apparel or bionics</FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>
+    <!-- EN: This weapon can also be used by the mechanoids listed below, or by pawns with the listed apparel or bionics -->
+    <FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>This weapon can also be used by the mechanoids listed below, or by pawns with the listed apparel or bionics</FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>
 
-    <FFF.Req_TechLevel>Must be in listed tech level:</FFF.Req_TechLevel>
+    <FFF.Req_TechLevel>Must be equipment of the following tech levels:</FFF.Req_TechLevel>
 
-    <FFF.Req_BodySize>Can equip heavy weapon with bodysize requirement below:{0}</FFF.Req_BodySize>
+    <FFF.Req_BodySize>Can directly equip heavy weapons with a supported body size requirement of at most: {0}</FFF.Req_BodySize>
 
-    <FFF.Req_WeaponFilter>Limited to use listed weapon below</FFF.Req_WeaponFilter>
+    <FFF.Req_WeaponFilter>Can only use the weapons listed below</FFF.Req_WeaponFilter>
 
     <FFF.Req_NoWeaponFilter>No other weapon restrictions</FFF.Req_NoWeaponFilter>
 
-    <!-- EN: bodysize not supported (need:{0}) -->
-    <FFF.BodysizeNotSupported>bodysize not supported (need:{0})</FFF.BodysizeNotSupported>
+    <!-- EN: body size not supported (needs: {0}) -->
+    <FFF.BodysizeNotSupported>body size not supported (needs: {0})</FFF.BodysizeNotSupported>
 
     <!-- EN: mounted weapon, needs a supporting frame, apparel or bionics -->
     <FFF.MountedWeaponNotSupported>mounted weapon, needs a supporting frame, apparel or bionics</FFF.MountedWeaponNotSupported>

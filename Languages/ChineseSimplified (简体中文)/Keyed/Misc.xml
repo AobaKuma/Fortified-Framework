@@ -8,11 +8,11 @@
   <!-- EN: Time left till camouflage reset: {0}. -->
   <FFF_Camouflage_CooldownDesc>距离迷彩重置剩余时间: {0}。</FFF_Camouflage_CooldownDesc>
   <!-- EN: A perimeter scanner has detected an invisible creature. -->
-  <FFF_MessageLadarTriggered>周界扫描仪侦测到一个隐形生物。</FFF_MessageLadarTriggered>
+  <FFF_MessageLadarTriggered>周界扫描仪探测到一个隐形生物。</FFF_MessageLadarTriggered>
   <!-- EN: Invisible object nearby -->
   <FFF_LadarDetectedInvisible>附近有隐形物体</FFF_LadarDetectedInvisible>
 
-  <!-- EN: Repair {0} (self-repair order for an awakened mech) -->
+  <!-- EN: Repair {0} -->
   <!-- EN: Repair {0} -->
   <RepairMech>维修{0}</RepairMech>
 

@@ -14,7 +14,7 @@ namespace Fortified
     // ActiveTransporterInfo.sentTransporterDef（也就是這件物品的 ThingDef）的 dropPodFaller / dropPodActive
     // 決定降落用的 skyfaller，所以降落動畫只要在物品的 ThingDef 上填這兩個欄位。
     // 指令：服裝走 CompGetWornGizmosExtra；裝備沒有對應的入口，由 Patch_WorldFlightEquipmentGizmos 補上；
-    // 大地圖上由 Patch_WorldFlightCaravanGizmos 掛在商隊上。
+    // 大地圖上由 Patch_WorldFlightCaravanGizmos 掛在旅隊上。
     // 地圖上多選幾名帶著同一種物品的持有者再按指令，會一起起飛（Command_WorldFlight、WorldFlightGroup）。
     public class CompProperties_WorldFlight : CompProperties
     {
@@ -136,7 +136,7 @@ namespace Fortified
             return MakeCommand(pawn, labelWithPawn: false, groupLaunch: true);
         }
 
-        /// <summary>單人的飛行指令，給大地圖上的商隊（Patch_WorldFlightCaravanGizmos）用：按下去直接執行 action。</summary>
+        /// <summary>單人的飛行指令，給大地圖上的旅隊（Patch_WorldFlightCaravanGizmos）用：按下去直接執行 action。</summary>
         public Command_Action MakeCommand(Pawn pawn, bool labelWithPawn)
         {
             return MakeCommand(pawn, labelWithPawn, groupLaunch: false);
@@ -234,20 +234,20 @@ namespace Fortified
             {
                 return "FFF.WorldFlight.Roofed".Translate();
             }
-            // 商隊裡唯一能帶隊的人飛走，剩下的動物、囚犯會被丟在原地
+            // 旅隊裡唯一能帶隊的人飛走，剩下的動物、囚犯會被丟在原地
             if (caravan != null && CaravanUtility.IsOwner(pawn, Faction.OfPlayer)
                 && caravan.PawnsListForReading.Any(p => p != pawn)
                 && !caravan.PawnsListForReading.Any(p => p != pawn && CaravanUtility.IsOwner(p, Faction.OfPlayer)))
             {
                 return "FFF.WorldFlight.LastOwner".Translate(pawn.LabelShort);
             }
-            // 超重動不了的商隊，任何人都不能飛走（和原版 Farskip 相同）；否則獨自一人的持有者會連整支商隊的貨一起帶走
+            // 超重動不了的旅隊，任何人都不能飛走（和原版 Farskip 相同）；否則獨自一人的持有者會連整支旅隊的貨一起帶走
             if (caravan != null && caravan.ImmobilizedByMass)
             {
                 return "CaravanImmobilizedByMass".Translate();
             }
             // 從地圖起飛時身上的裝備與物品全部帶走，超過自己能背的重量就不能飛
-            // （否則超重的商隊進入地圖後，可以改從地圖上飛走）
+            // （否則超重的旅隊進入地圖後，可以改從地圖上飛走）
             if (pawn.Spawned)
             {
                 float carried = MassUtility.GearAndInventoryMass(pawn);
@@ -286,7 +286,7 @@ namespace Fortified
             return max;
         }
 
-        /// <summary>起飛地點：地圖所在的格子，或商隊所在的格子。</summary>
+        /// <summary>起飛地點：地圖所在的格子，或旅隊所在的格子。</summary>
         public static PlanetTile OriginTile(Pawn pawn)
         {
             if (pawn == null)
@@ -347,7 +347,7 @@ namespace Fortified
             GenSpawn.Spawn(leaving, cell, map);
         }
 
-        // 從商隊起飛（一次一人）：沒有地圖可以播起飛動畫，直接和原版 CaravanShuttleUtility.LaunchShuttle 一樣
+        // 從旅隊起飛（一次一人）：沒有地圖可以播起飛動畫，直接和原版 CaravanShuttleUtility.LaunchShuttle 一樣
         // 建立 TravellingTransporters；降落時一樣走 dropPodFaller 的演出。
         internal void LaunchFromCaravan(PlanetTile destinationTile, TransportersArrivalAction arrivalAction)
         {
@@ -399,7 +399,7 @@ namespace Fortified
 
     // 飛行指令。地圖上的版本（groupLaunch）：多選時同一種物品的指令合併成一個，按下去由
     // ProcessGroupInput 帶著整隊（WorldFlightGroup.ForSelection）一起選目的地；只選一人時就是一人的隊伍。
-    // 商隊上的版本照一般 Command_Action 執行 action（Patch_WorldFlightCaravanGizmos 也會把 action 放進選單）。
+    // 旅隊上的版本照一般 Command_Action 執行 action（Patch_WorldFlightCaravanGizmos 也會把 action 放進選單）。
     public class Command_WorldFlight : Command_Action
     {
         public readonly CompWorldFlight comp;
@@ -437,7 +437,7 @@ namespace Fortified
         }
     }
 
-    // 選目的地時，原版的選項（組成商隊、拜訪聚落、降落在地圖…）會檢查「運輸艙」裡有沒有可擁有商隊的殖民者。
+    // 選目的地時，原版的選項（組成旅隊、拜訪聚落、降落在地圖…）會檢查「運輸艙」裡有沒有可擁有旅隊的殖民者。
     // 飛行者此時還在地圖上，不能真的放進容器，所以用一個唯讀的假容器把他們列出來。
     internal class WorldFlightPreviewPods : IThingHolder
     {

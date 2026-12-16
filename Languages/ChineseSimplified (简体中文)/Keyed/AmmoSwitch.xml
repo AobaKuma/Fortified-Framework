@@ -8,13 +8,13 @@
   <!-- EN: {0} - {1} -->
   <FFF.AmmoSwitch.AmmoTooltip>{0} - {1}</FFF.AmmoSwitch.AmmoTooltip>
   <!-- EN: Default Ammo -->
-  <FFF.AmmoSwitch.DefaultAmmo>预设弹药</FFF.AmmoSwitch.DefaultAmmo>
+  <FFF.AmmoSwitch.DefaultAmmo>默认弹药</FFF.AmmoSwitch.DefaultAmmo>
   <!-- EN: Default Projectile -->
-  <FFF.AmmoSwitch.DefaultProjectile>预设弹丸</FFF.AmmoSwitch.DefaultProjectile>
+  <FFF.AmmoSwitch.DefaultProjectile>默认弹丸</FFF.AmmoSwitch.DefaultProjectile>
   <!-- EN: Accuracy Factor -->
   <FFF.AmmoSwitch.StatFactor>精度系数</FFF.AmmoSwitch.StatFactor>
   <!-- EN: Using default -->
-  <FFF.AmmoSwitch.UsingDefault>使用预设</FFF.AmmoSwitch.UsingDefault>
+  <FFF.AmmoSwitch.UsingDefault>使用默认</FFF.AmmoSwitch.UsingDefault>
   <!-- EN: Only player-controlled units can switch ammo. -->
   <FFF.AmmoSwitch.NotPlayerControlled>只有玩家控制的单位才能切换弹药。</FFF.AmmoSwitch.NotPlayerControlled>
   <!-- EN: Cannot switch ammo for {0} -->

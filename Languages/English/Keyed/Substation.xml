@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Inspect strings -->
-  <FFF_Substation_Online>Status: Online — generating 3000 W</FFF_Substation_Online>
+  <FFF_Substation_Online>Status: Online</FFF_Substation_Online>
   <FFF_Substation_Offline>Status: Offline (manually shut down)</FFF_Substation_Offline>
   <FFF_Substation_EMPDisabled>Status: Disabled by EMP</FFF_Substation_EMPDisabled>
 

@@ -31,7 +31,7 @@ namespace Fortified
         }
     }
 
-    // 大地圖上，商隊裡有成員穿著或持有 CompWorldFlight 物品時，在商隊上顯示飛行指令。
+    // 大地圖上，旅隊裡有成員穿著或持有 CompWorldFlight 物品時，在旅隊上顯示飛行指令。
     [HarmonyPatch(typeof(Caravan), nameof(Caravan.GetGizmos))]
     [HarmonyPatchCategory(WorldFlightFeature.HarmonyCategory)]
     public static class Patch_WorldFlightCaravanGizmos

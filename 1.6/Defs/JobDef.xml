@@ -2,7 +2,7 @@
 <Defs>
   <WorkGiverDef>
     <defName>FFF_DoAutonomousBill</defName>
-    <label>make things</label>
+    <label>use automated production machines</label>
     <giverClass>Fortified.WorkGiver_DoAutonomousBill</giverClass>
     <workType>Smithing</workType>
     <priorityInType>210</priorityInType>
@@ -99,7 +99,7 @@
   <JobDef>
     <defName>FFF_Replenish</defName>
     <driverClass>Fortified.JobDriver_Replenish</driverClass>
-    <reportString>Replenishing</reportString>
+    <reportString>replenishing</reportString>
   </JobDef>
 
   <JobDef>
@@ -111,7 +111,7 @@
   <JobDef>
     <defName>FFF_EquipTurret</defName>
     <driverClass>Fortified.JobDriver_EquipTurret</driverClass>
-    <reportString>Equiping turret</reportString>
+    <reportString>equipping turret</reportString>
   </JobDef>
 
   <JobDef>

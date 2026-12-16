@@ -16,12 +16,12 @@
   <FFF.Flight.ImpactHard>Hard impact flight</FFF.Flight.ImpactHard>
   <FFF.Flight.Select.Desc>A valid flight module is installed on this ship. Please choose a flight mode:</FFF.Flight.Select.Desc>
   <FFF.Flight.Impact.Header>Your colonists know this is a real option, but not a wise one.</FFF.Flight.Impact.Header>
-  <FFF.Flight.Impact.Confirm>Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn both the ship and its momentum into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed?</FFF.Flight.Impact.Confirm>
+  <FFF.Flight.Impact.Confirm>Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn the entire ship and the body it carries into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed?</FFF.Flight.Impact.Confirm>
   <FFF.Impact.Ending.Intro>The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact.</FFF.Impact.Ending.Intro>
   <FFF.Impact.Ending.Outro>Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world.</FFF.Impact.Ending.Outro>
   <FFF.Impact.Ending.Aboard>We may never know whether the crew aboard the gravship escaped at the last moment, or vanished entirely in the impact.</FFF.Impact.Ending.Aboard>
-  <FFF.Impact.Planetkiller.Ending.Intro>The gravship cut across the sky, every thermonuclear engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface.</FFF.Impact.Planetkiller.Ending.Intro>
-  <FFF.Impact.Planetkiller.Ending.Outro>This was heavenly fire, a supreme judgment said in sacred texts to belong only to gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years.</FFF.Impact.Planetkiller.Ending.Outro>
+  <FFF.Impact.Planetkiller.Ending.Intro>The gravship cut across the sky, every nuclear-thermal engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface.</FFF.Impact.Planetkiller.Ending.Intro>
+  <FFF.Impact.Planetkiller.Ending.Outro>This was heavenly fire, a cataclysm visited upon this planet by a power far beyond the gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years.</FFF.Impact.Planetkiller.Ending.Outro>
   <FFF.Impact.Planetkiller.Ending.Aboard>No one could survive a cataclysm of this scale.</FFF.Impact.Planetkiller.Ending.Aboard>
   <FFF.Platform.Remove>Remove platform</FFF.Platform.Remove>
   <FFF.Platform.RemoveDesc>Remove space platforms or vacstone ground, leaving open space and recovering some materials.</FFF.Platform.RemoveDesc>
@@ -30,12 +30,12 @@
   <FFF.Platform.Settings.SpaceTraversal>Allow walking on open space (restart required)</FFF.Platform.Settings.SpaceTraversal>
   <FFF.Platform.Settings.SpaceTraversalDesc>Enable the patch that makes vanilla open space passable. Disabled by default. Changes take effect after restarting the game. Other mods may also change space passability.</FFF.Platform.Settings.SpaceTraversalDesc>
   <FFF.Pile.BuildBeam>Build beam</FFF.Pile.BuildBeam>
-  <FFF.Pile.BuildBeamDesc>Order a steel beam to another structural pile in range. Only piles joined by finished beams move together as one ship.\n\nShift-click to keep building from the target pile.</FFF.Pile.BuildBeamDesc>
+  <FFF.Pile.BuildBeamDesc>Connect to another structural pile in range. Structural piles act as a single whole only once they are connected.\n\nShift-click to keep building from the target pile.</FFF.Pile.BuildBeamDesc>
   <FFF.Pile.DismantleBeam>Dismantle beam</FFF.Pile.DismantleBeam>
-  <FFF.Pile.DismantleBeamDesc>Dismantle a finished beam. Part of the materials is refunded.</FFF.Pile.DismantleBeamDesc>
+  <FFF.Pile.DismantleBeamDesc>Dismantle a structural pile's beams. Part of the materials is refunded.</FFF.Pile.DismantleBeamDesc>
   <FFF.Pile.DismantleAll>Dismantle all</FFF.Pile.DismantleAll>
   <FFF.Pile.CancelBeam>Cancel beam order</FFF.Pile.CancelBeam>
-  <FFF.Pile.CancelBeamDesc>Cancel a beam order. Delivered materials are dropped next to the pile.</FFF.Pile.CancelBeamDesc>
+  <FFF.Pile.CancelBeamDesc>Cancel construction of a beam. All materials are returned.</FFF.Pile.CancelBeamDesc>
   <FFF.Pile.CancelAll>Cancel all</FFF.Pile.CancelAll>
   <FFF.Pile.LinkSelected>Link selected piles</FFF.Pile.LinkSelected>
   <FFF.Pile.LinkSelectedDesc>Order a steel beam between the two selected structural piles.</FFF.Pile.LinkSelectedDesc>
@@ -47,7 +47,7 @@
   <FFF.Pile.Link.NotPile>Must target one of your structural piles.</FFF.Pile.Link.NotPile>
   <FFF.Pile.Link.OutOfRange>Out of range: {0} cells (max {1}).</FFF.Pile.Link.OutOfRange>
   <FFF.Pile.Link.AlreadyLinked>Already linked or ordered.</FFF.Pile.Link.AlreadyLinked>
-  <FFF.Pile.Link.MaxLinks>{0} has reached its beam limit ({1}, including orders).</FFF.Pile.Link.MaxLinks>
+  <FFF.Pile.Link.MaxLinks>{0} has reached its beam limit ({1}).</FFF.Pile.Link.MaxLinks>
   <FFF.Pile.Link.CostLabel>Beam: {0} cells · {1} · work {2}</FFF.Pile.Link.CostLabel>
   <FFF.Pile.Link.Locked>Beams cannot be changed during the countdown.</FFF.Pile.Link.Locked>
   <FFF.Pile.Link.NoRange>Small structural piles cannot be linked to each other.</FFF.Pile.Link.NoRange>
@@ -55,12 +55,12 @@
   <FFF.Pile.OrderKind.Build>Build</FFF.Pile.OrderKind.Build>
   <FFF.Pile.OrderKind.Dismantle>Dismantle</FFF.Pile.OrderKind.Dismantle>
   <FFF.Pile.Inspect.Network>Structural network: {0} piles, {1} beams, hull {2} cells</FFF.Pile.Inspect.Network>
-  <FFF.Pile.Inspect.Links>Beams: {0} finished, {1} / {2} including orders</FFF.Pile.Inspect.Links>
-  <FFF.Pile.Inspect.LinksUnlimited>Beams: {0} finished</FFF.Pile.Inspect.LinksUnlimited>
+  <FFF.Pile.Inspect.Links>Beams: {0}</FFF.Pile.Inspect.Links>
+  <FFF.Pile.Inspect.LinksUnlimited>Beams: {0}</FFF.Pile.Inspect.LinksUnlimited>
   <FFF.Pile.Inspect.Building>Beam construction: → ({0}, {1}) {2} cells | materials {3} | progress {4}</FFF.Pile.Inspect.Building>
   <FFF.Pile.Inspect.Dismantling>Beam dismantling: → ({0}, {1}) {2} cells | progress {3}</FFF.Pile.Inspect.Dismantling>
   <FFF.Pile.Inspect.Queued>{0} more beam orders queued</FFF.Pile.Inspect.Queued>
-  <FFF.Pile.NetworkSplit>A structural network has split into separate ships.</FFF.Pile.NetworkSplit>
+  <FFF.Pile.NetworkSplit>A structural network has been disconnected.</FFF.Pile.NetworkSplit>
   <FFF.Pile.Place.OverVoid>Must be placed on solid ground.</FFF.Pile.Place.OverVoid>
   <FFF.Pile.Place.NeedProviderRange>Must be placed within the link range of a large structural pile or a structural anchor pile.</FFF.Pile.Place.NeedProviderRange>
   <FFF.Pile.Place.WrongTerrain>Cannot be placed on {0}.</FFF.Pile.Place.WrongTerrain>
@@ -85,7 +85,7 @@
   <FFF.Transfer.Console.StateAwaitingOperator>Waiting for an operator.</FFF.Transfer.Console.StateAwaitingOperator>
   <FFF.Transfer.Console.StateCountdown>Departure in {0}.</FFF.Transfer.Console.StateCountdown>
   <FFF.Transfer.Console.Rename>Name ship</FFF.Transfer.Console.Rename>
-  <FFF.Transfer.Console.RenameDesc>Give this ship a name. The name is saved on all of the ship's consoles and kept on every transfer flight.</FFF.Transfer.Console.RenameDesc>
+  <FFF.Transfer.Console.RenameDesc>Give this ship a name. The name is saved on all of the ship's consoles.</FFF.Transfer.Console.RenameDesc>
   <FFF.Transfer.Console.ShipName>Ship name: {0}</FFF.Transfer.Console.ShipName>
   <FFF.Transfer.Console.Unnamed>Unnamed</FFF.Transfer.Console.Unnamed>
   <FFF.Transfer.Separating>Separating ship</FFF.Transfer.Separating>
@@ -98,7 +98,7 @@
   <FFF.Transfer.Letter.SeparatedText>{0} has separated and is now its own ship.</FFF.Transfer.Letter.SeparatedText>
   <FFF.Transfer.Letter.Destroyed>Destroyed at the hull edge:</FFF.Transfer.Letter.Destroyed>
   <FFF.Transfer.Letter.LeftBehind>Left behind:</FFF.Transfer.Letter.LeftBehind>
-  <FFF.Transfer.Letter.BrokenLinks>Beams broken: {0}. Beam orders cancelled: {1}.</FFF.Transfer.Letter.BrokenLinks>
+  <FFF.Transfer.Letter.BrokenLinks>Beams broken: {0}.</FFF.Transfer.Letter.BrokenLinks>
   <FFF.Transfer.Letter.LostThings>Lost: {0} things that could not be carried.</FFF.Transfer.Letter.LostThings>
   <FFF.Transfer.Letter.OriginAbandoned>The old site was abandoned.</FFF.Transfer.Letter.OriginAbandoned>
   <FFF.Transfer.Ship.DefaultName>Transfer ship {0}</FFF.Transfer.Ship.DefaultName>
@@ -239,14 +239,14 @@
   <FFF.Transfer.UI.ArrivalIn>Arrival in</FFF.Transfer.UI.ArrivalIn>
   <FFF.Transfer.ShuttleBlockedBurn>Cannot launch while the ship's engines are firing.</FFF.Transfer.ShuttleBlockedBurn>
   <FFF.Transfer.Console.PlanImpact>Plan impact flight</FFF.Transfer.Console.PlanImpact>
-  <FFF.Transfer.Console.PlanImpactDesc>Crash this ship into the planet's surface. Everyone aboard will be lost and the game ends.\n\nRequires {0} working nuclear thermal thrusters; {1} or more will destroy the planet.</FFF.Transfer.Console.PlanImpactDesc>
+  <FFF.Transfer.Console.PlanImpactDesc>Crash this ship into the planet's surface. Everyone aboard will be lost, leaving a permanent impact crater on this planet.\n\nRequires {0} working nuclear thermal thrusters.</FFF.Transfer.Console.PlanImpactDesc>
   <FFF.Transfer.Console.PlanSummaryImpact>Planned impact at tile {0} ({1} tiles)</FFF.Transfer.Console.PlanSummaryImpact>
   <FFF.Transfer.Dest.NotSurface>Must be on the planet's surface.</FFF.Transfer.Dest.NotSurface>
   <FFF.Transfer.Dest.ImpactHasMap>Cannot target a site with a map.</FFF.Transfer.Dest.ImpactHasMap>
   <FFF.Transfer.Issue.ImpactEngines>Needs {1} working nuclear thermal thrusters ({0}).</FFF.Transfer.Issue.ImpactEngines>
   <FFF.Transfer.Issue.ImpactResearch>Needs the sealed file "terminal cruise" to be researched.</FFF.Transfer.Issue.ImpactResearch>
   <FFF.Transfer.Dialog.ImpactTitle>Impact flight</FFF.Transfer.Dialog.ImpactTitle>
-  <FFF.Transfer.Dialog.ImpactWarning>The ship will not brake. Everyone aboard will be lost and the game ends.</FFF.Transfer.Dialog.ImpactWarning>
+  <FFF.Transfer.Dialog.ImpactWarning>The ship will not brake. Everyone aboard will be lost, leaving a permanent impact crater on this planet.</FFF.Transfer.Dialog.ImpactWarning>
   <FFF.Transfer.Dialog.ImpactPlanetkiller>{0} nuclear thermal thrusters: the impact will destroy the planet.</FFF.Transfer.Dialog.ImpactPlanetkiller>
   <FFF.Transfer.Dialog.ImpactRoute>Impact point: tile {0}, {1} tiles of flight</FFF.Transfer.Dialog.ImpactRoute>
   <FFF.Transfer.Dialog.ConfirmImpact>Confirm impact</FFF.Transfer.Dialog.ConfirmImpact>

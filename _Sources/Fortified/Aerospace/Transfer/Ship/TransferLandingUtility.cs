@@ -21,7 +21,7 @@ namespace Fortified
 
         private const int AutoSearchStride = 2;
 
-        /// <summary>可以降落的地點：同一太空層、有 MapParent、不是起點，也不是飛行中的轉移艦。</summary>
+        /// <summary>可以降落的地點：同一太空層、有 MapParent、不是起點，也不是飛行中的轉移船。</summary>
         public static bool IsLandableSite(PlanetTile tile, PlanetTile origin, out MapParent site)
         {
             site = tile.Valid ? Find.WorldObjects.MapParentAt(tile) : null;
@@ -38,7 +38,7 @@ namespace Fortified
             return true;
         }
 
-        /// <summary>有已抵達的轉移艦等著降落到這個地點（飛行中的不算）。</summary>
+        /// <summary>有已抵達的轉移船等著降落到這個地點（飛行中的不算）。</summary>
         public static bool IsPendingLandingSite(MapParent site)
         {
             List<WorldObject> objects = Find.WorldObjects.AllWorldObjects;
@@ -418,7 +418,7 @@ namespace Fortified
 
     /// <summary>
     /// 原版 SpaceMapParent（小行星等）的地圖上沒有 pawn / 建築時，下一次檢查就連同地點一起移除；
-    /// 為降落生成的空地圖會在選位前被刪掉。有轉移艦等著降落時跳過移除檢查，取消降落後恢復原版行為。
+    /// 為降落生成的空地圖會在選位前被刪掉。有轉移船等著降落時跳過移除檢查，取消降落後恢復原版行為。
     /// </summary>
     [HarmonyPatch(typeof(MapParent), nameof(MapParent.CheckRemoveMapNow))]
     [HarmonyPatchCategory(FFF_AerospaceFeatures.TransferPatches)]

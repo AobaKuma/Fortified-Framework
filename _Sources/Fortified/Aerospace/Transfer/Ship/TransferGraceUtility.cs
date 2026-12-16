@@ -5,7 +5,7 @@ using Verse;
 namespace Fortified
 {
     /// <summary>
-    /// 轉移後安全期：轉移艦抵達後，在降落的地圖上掛遊戲條件 <see cref="FFF_AerospaceDefOf.FFF_TransferGrace"/>
+    /// 轉移後安全期：轉移船抵達後，在降落的地圖上掛遊戲條件 <see cref="FFF_AerospaceDefOf.FFF_TransferGrace"/>
     /// （<c>preventIncidents</c>）。原版 <c>IncidentWorker.CanFireNow</c> 對有此條件的地圖一律不觸發說書人事件
     /// （襲擊、新的遊戲條件、訪客等）；任務或劇本強制觸發的事件（<c>parms.forced</c>）不受影響。
     ///
@@ -66,7 +66,7 @@ namespace Fortified
             map.gameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(FFF_AerospaceDefOf.FFF_TransferGrace, ticks));
         }
 
-        /// <summary>轉移艦抵達：依船體地圖上的船體格數開始安全期並通知玩家。</summary>
+        /// <summary>轉移船抵達：依船體地圖上的船體格數開始安全期並通知玩家。</summary>
         public static void BeginAfterArrival(WorldObject_TransferShip ship)
         {
             if (ship == null || !ship.HasMap)

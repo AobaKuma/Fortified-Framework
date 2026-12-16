@@ -3,7 +3,7 @@
 <Defs>
 	<ThingDef ParentName="MinifiedThing" Name="FFF_MinifiedTurret">
 		<defName>FFF_MinifiedTurret</defName>
-		<label>minified turret</label>
+		<label>minified building</label>
 		<thingClass>Fortified.MinifiedThingDeployable</thingClass>
 		<statBases>
 			<Mass>20</Mass>

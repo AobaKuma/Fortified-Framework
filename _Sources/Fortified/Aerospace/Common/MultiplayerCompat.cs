@@ -3,7 +3,7 @@ using Verse;
 namespace Fortified
 {
     /// <summary>
-    /// Multiplayer（rwmt.Multiplayer）相容狀態。航太功能（飛彈、防空、電子戰、轉移艦）沒有做同步：
+    /// Multiplayer（rwmt.Multiplayer）相容狀態。航太功能（飛彈、防空、電子戰、轉移船）沒有做同步：
     /// 玩家操作（Gizmo、分頁、打擊規劃、裝配台、戰情終端）沒有註冊成同步動作，聯機時會不同步。
     /// 已處理的部分是模擬本身的確定性：裝置註冊表依 thingIDNumber 排序（<see cref="OrderedCompSet{T}"/>），
     /// 特效亂數用獨立狀態，會落地的主殘骸數量不受顯示設定影響。

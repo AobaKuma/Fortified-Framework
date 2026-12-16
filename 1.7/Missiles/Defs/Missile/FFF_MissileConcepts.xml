@@ -6,7 +6,7 @@
     <label>Radar detection and air-defence radius</label>
     <priority>10</priority>
     <needsOpportunity>true</needsOpportunity>
-    <helpText>With a radar detection network in place, factions above industrial can detect long-range strikes, raise their alert level, and intercept missiles from defended locations. Detection, interception, alert, and blockade circles are now shown on the world map.</helpText>
+    <helpText>Once the radar detection network is complete, hostile factions can detect long-range strikes, raise their alert level, and intercept missiles from sites with air defenses. Detection, interception, alert, and blockade circles are now shown on the world map. This research does not change air-defense behavior on local maps.</helpText>
   </ConceptDef>
 
   <ConceptDef>

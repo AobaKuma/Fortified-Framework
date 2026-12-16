@@ -5,7 +5,7 @@
   <!-- EN: Research revealed -->
   <FFF_Research_DiscoveredLetterLabel>研究已探明</FFF_Research_DiscoveredLetterLabel>
   <!-- EN: Our latest findings have made sense of archived material that was previously unreadable. The following research projects are no longer unknown, and can now be started: -->
-  <FFF_Research_DiscoveredLetterText>最新的研究成果已探明先前无从解读的封存资料。以下研究专案已不再是未知，现在可以开始研究：</FFF_Research_DiscoveredLetterText>
+  <FFF_Research_DiscoveredLetterText>最新的研究成果已探明先前无从解读的封存资料。以下研究项目已不再是未知，现在可以开始研究：</FFF_Research_DiscoveredLetterText>
   <!-- EN: [an undiscovered technology] -->
   <FFF_Research_UndiscoveredProject>[一项未探明的科技]</FFF_Research_UndiscoveredProject>
   <!-- EN: [Undiscovered] -->
@@ -21,6 +21,6 @@
   <!-- EN: The decrypted data holds no technical material worth having, but {PAWN} still gained {XP} {SKILL} experience from it. -->
   <FFF_Research_UnsealNothingMessage>解密的数据中并没有什么有价值的技术资料，但{PAWN}仍从中获得了{XP}点{SKILL}经验。</FFF_Research_UnsealNothingMessage>
   <!-- EN: The decrypted data holds nothing worth having, and nobody could learn anything from it. -->
-  <FFF_Research_UnsealNothingNoGainMessage>破译的数据中没有甚么有价值的资料，也没有人能从中学到什么。</FFF_Research_UnsealNothingNoGainMessage>
+  <FFF_Research_UnsealNothingNoGainMessage>破译的数据中没有什么有价值的资料，也没有人能从中学到什么。</FFF_Research_UnsealNothingNoGainMessage>
 
 </LanguageData>

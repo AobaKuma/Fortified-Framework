@@ -17,6 +17,6 @@
 
   <!-- EN: Hostile site: reinforcements inbound -->
   <FFF_TimedSite_EntryCountdownLabel>敌对站点：增援即将抵达</FFF_TimedSite_EntryCountdownLabel>
-  <!-- EN: You have entered a hostile installation and your presence has been flagged.\n\nEnemy reinforcements will arrive in {0}. Finish your business and get out — or dig in. -->
+  <!-- EN: You have entered a hostile installation and your presence has been flagged.\n\nEnemy reinforcements will arrive in {0}. -->
   <FFF_TimedSite_EntryCountdownText>你已进入敌对设施，你的存在已被标记。\n\n敌方增援将于 {0} 后抵达。</FFF_TimedSite_EntryCountdownText>
 </LanguageData>

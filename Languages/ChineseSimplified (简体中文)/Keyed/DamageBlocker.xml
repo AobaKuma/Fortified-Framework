@@ -31,7 +31,7 @@
   <!-- EN: fully blocked -->
   <FFF.DamageBlocker.Stat.ActionBlock>完全阻挡</FFF.DamageBlocker.Stat.ActionBlock>
   <!-- EN: clamped to {0} -->
-  <FFF.DamageBlocker.Stat.ActionClamp>钳制到 {0}</FFF.DamageBlocker.Stat.ActionClamp>
+  <FFF.DamageBlocker.Stat.ActionClamp>限制到 {0}</FFF.DamageBlocker.Stat.ActionClamp>
   <!-- EN: passes through -->
   <FFF.DamageBlocker.Stat.ActionPass>放行</FFF.DamageBlocker.Stat.ActionPass>
   <!-- EN: consumes a charge -->
@@ -64,7 +64,7 @@
 
   <!-- EN: Trigger behavior -->
   <FFF.DamageBlocker.Stat.Era>触发行为</FFF.DamageBlocker.Stat.Era>
-  <!-- EN: {0} reaction(s) -->
+  <!-- EN: {0} self-damage effect(s) -->
   <FFF.DamageBlocker.Stat.EraValue>{0} 条自伤</FFF.DamageBlocker.Stat.EraValue>
   <!-- EN: Triggers on: {0} -->
   <FFF.DamageBlocker.Stat.EraTrigger>触发时机：{0}</FFF.DamageBlocker.Stat.EraTrigger>
@@ -72,7 +72,7 @@
   <FFF.DamageBlocker.Stat.EraEntry>对{2}造成 {0} 点{1}</FFF.DamageBlocker.Stat.EraEntry>
   <!-- EN: If {0} below {1}: {2} -->
   <FFF.DamageBlocker.Stat.EraEntryCond>当{0}低于 {1} 时：{2}</FFF.DamageBlocker.Stat.EraEntryCond>
-  <!-- EN: No counter damage -->
+  <!-- EN: No self-damage -->
   <FFF.DamageBlocker.Stat.EraEntryNone>无自伤</FFF.DamageBlocker.Stat.EraEntryNone>
   <!-- EN: a random part -->
   <FFF.DamageBlocker.Stat.EraPartRandom>随机部位</FFF.DamageBlocker.Stat.EraPartRandom>

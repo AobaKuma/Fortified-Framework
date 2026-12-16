@@ -6,26 +6,26 @@
   <!-- EN: Mech frame not supported -->
   <FFF.Reason.FrameNotSupported>Mech frame not supported</FFF.Reason.FrameNotSupported>
   
-  <!-- EN: model not supported -->
-  <FFF.Modification_RaceNotSupported>model not supported</FFF.Modification_RaceNotSupported>
-  <!-- EN: no body part to attach modification -->
-  <FFF.Modification_NoValidPart>no body part to attach modification</FFF.Modification_NoValidPart>
+  <!-- EN: mech model does not support this modification -->
+  <FFF.Modification_RaceNotSupported>mech model does not support this modification</FFF.Modification_RaceNotSupported>
+  <!-- EN: mech has no free body part for this modification -->
+  <FFF.Modification_NoValidPart>mech has no free body part for this modification</FFF.Modification_NoValidPart>
   
   <!-- EN: remove {0} -->
   <FFF.Modification_Remove>remove {0}</FFF.Modification_Remove>
   
-  <!-- EN: The modification durability on one of your mechs has exhausted -->
-  <FFF.Message.AddonBroken>A modification durability on one of your mechs has exhausted</FFF.Message.AddonBroken>
-  <!-- EN: Modification applied -->
-  <FFF.Message.Modification.Applied>Modification applied</FFF.Message.Modification.Applied>
-  <!-- EN: Modification removed -->
-  <FFF.Message.Modification.Removed>Modification removed</FFF.Message.Modification.Removed>
+  <!-- EN: A modification installed on a mech has been completely destroyed -->
+  <FFF.Message.AddonBroken>A modification installed on a mech has been completely destroyed</FFF.Message.AddonBroken>
+  <!-- EN: {0}: modification installed -->
+  <FFF.Message.Modification.Applied>{0}: modification installed</FFF.Message.Modification.Applied>
+  <!-- EN: {0}: modification removed -->
+  <FFF.Message.Modification.Removed>{0}: modification removed</FFF.Message.Modification.Removed>
   
-  <!-- EN: Disposable ceramic armor protects the mecha from damage as ablative armor until its durability is exhausted and needs replacement. -->
-  <FFF.PlatingTooltip>Disposable ceramic armor protects the mecha from damage as ablative armor until its durability is exhausted and needs replacement.</FFF.PlatingTooltip>
+  <!-- EN: Disposable protective plating that withstands most damage. Its maximum durability scales with the mech's body size and does not recover on its own. -->
+  <FFF.PlatingTooltip>Disposable protective plating that withstands most damage. Its maximum durability scales with the mech's body size and does not recover on its own.</FFF.PlatingTooltip>
 
   <!-- Weapon mod targeting rejection reasons -->
-  <FFF.Mod.CannotUseDueToNotSupport>This weapon mod cannot be applied here</FFF.Mod.CannotUseDueToNotSupport>
+  <FFF.Mod.CannotUseDueToNotSupport>This modification cannot be applied here</FFF.Mod.CannotUseDueToNotSupport>
   <FFF.Mod.NotAGun>Target is not a weapon</FFF.Mod.NotAGun>
   <FFF.Mod.NotModifiable>This weapon does not support modifications</FFF.Mod.NotModifiable>
   <FFF.Mod.NotValidForThisWeapon>This modification is not valid for this weapon</FFF.Mod.NotValidForThisWeapon>

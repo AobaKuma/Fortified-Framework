@@ -1,20 +1,20 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <FFF.Message.BillSuspended>{0} on {1} were suspended</FFF.Message.BillSuspended>
+  <FFF.Message.BillSuspended>{1} cannot perform {0} in the current environment</FFF.Message.BillSuspended>
 
-  <FFF.Cannot.TableNotInCleanRoom>require dust-free environment with a cleanliness level higher than {1}. Current: {0}</FFF.Cannot.TableNotInCleanRoom>
-  <FFF.Cannot.TableNotInTemperatureBetween>require temperature environment between {1} and {2}. Current: {0}</FFF.Cannot.TableNotInTemperatureBetween>
+  <FFF.Cannot.TableNotInCleanRoom>Requires a dust-free environment with cleanliness above {1}. Current: {0}</FFF.Cannot.TableNotInCleanRoom>
+  <FFF.Cannot.TableNotInTemperatureBetween>Requires a stable room temperature between {1} and {2}. Current: {0}</FFF.Cannot.TableNotInTemperatureBetween>
 
-  <FFF.Cannot.TableNotInLightnessBetween>require light environment between {1} and {2}. Current: {0}</FFF.Cannot.TableNotInLightnessBetween>
-  <FFF.Cannot.TableNotInLightness>require bright environment with light level higher than {1}. Current: {0}</FFF.Cannot.TableNotInLightness>
-  <FFF.Cannot.TableNotInDarkness>require dark environment with light level lower than {1}. Current: {0}</FFF.Cannot.TableNotInDarkness>
+  <FFF.Cannot.TableNotInLightnessBetween>Requires steady light between {1} and {2}. Current: {0}</FFF.Cannot.TableNotInLightnessBetween>
+  <FFF.Cannot.TableNotInLightness>Requires a bright environment with light above {1}. Current: {0}</FFF.Cannot.TableNotInLightness>
+  <FFF.Cannot.TableNotInDarkness>Requires a dark environment with light below {1}. Current: {0}</FFF.Cannot.TableNotInDarkness>
 
-  <FFF.Cannot.TableNotInPressureBetween>require pressurized environment with a vacuum between {1} and {2}. Current: {0}</FFF.Cannot.TableNotInPressureBetween>
-  <FFF.Cannot.TableNotInPressure>require pressurized environment with vacuum rate lower than {1}. Current: {0}</FFF.Cannot.TableNotInPressure>
-  <FFF.Cannot.TableNotInVacuum>require low-pressure environment with vacuum rate higher than {1}. Current: {0}</FFF.Cannot.TableNotInVacuum>
+  <FFF.Cannot.TableNotInPressureBetween>Requires a pressurized environment with vacuum between {1} and {2}. Current: {0}</FFF.Cannot.TableNotInPressureBetween>
+  <FFF.Cannot.TableNotInPressure>Requires a pressurized environment with vacuum below {1}. Current: {0}</FFF.Cannot.TableNotInPressure>
+  <FFF.Cannot.TableNotInVacuum>Requires a low-pressure environment with vacuum above {1}. Current: {0}</FFF.Cannot.TableNotInVacuum>
 
-  <FFF.Cannot.TableNotInMicroGravity>require in a microgravity environment.</FFF.Cannot.TableNotInMicroGravity>
+  <FFF.Cannot.TableNotInMicroGravity>Requires a microgravity environment</FFF.Cannot.TableNotInMicroGravity>
 
   <FFF.EnvironmentRestriction>required environment</FFF.EnvironmentRestriction>
 

@@ -27,7 +27,7 @@ namespace Fortified
     }
 
     /// <summary>
-    /// 統一的航行許可查詢（§6），供穿梭機、運輸艙、重力船、轉移艦、NPC 空投與介面共用。
+    /// 統一的航行許可查詢（§6），供穿梭機、運輸艙、重力船、轉移船、NPC 空投與介面共用。
     /// 第一版是提交前航行管制：進入受限圈的航線不可提交；已起飛的載具沿既有核准航線完成旅程。
     /// </summary>
     public static class AirspaceRestrictionUtility

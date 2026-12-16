@@ -1,6 +1,6 @@
 # BVR 系統 × Vehicle Framework 完整相容計畫
 
-> 狀態：M1、M2、M3（改為傘兵，見 §6.7）、M4（見 §6.8）、M5 的雷達車、防空車、導彈發射車、電子戰車、砲塔方向（見 §6.9–§6.11、§6.13）已實作並通過遊戲內自動測試（2026-12-10，`_Sources/FortifiedVF.AutoTest -WithDmse`，154 項通過、0 失敗；傘兵一步因 VF 投放失敗而略過）；M5 的商隊節點延後（見 §6.12）；M6 未開始
+> 狀態：M1、M2、M3（改為傘兵，見 §6.7）、M4（見 §6.8）、M5 的雷達車、防空車、導彈發射車、電子戰車、砲塔方向（見 §6.9–§6.11、§6.13）已實作並通過遊戲內自動測試（2026-12-10，`_Sources/FortifiedVF.AutoTest -WithDmse`，154 項通過、0 失敗；傘兵一步因 VF 投放失敗而略過）；M5 的旅隊節點延後（見 §6.12）；M6 未開始
 > 範圍：FFF Aerospace 的飛彈／BVR 防空／雷達／電子戰／封鎖空域／打擊規劃（`FFF_AerospaceFeatures.Missiles`）
 > 對象：Vehicle Framework（`SmashPhil.VehicleFramework`，本機原始碼 `Mods/Vehicle-Framework`，1.7.2537）
 
@@ -30,7 +30,7 @@
 | 擴充點 | 位置 | 用途 |
 |---|---|---|
 | `IAirTrack` + `AirTrackProvider` | `Framework/AirDefenseFramework.cs`、`World/WorldComponent_AirDefenseNetwork.cs` | 外部世界層航跡；網路會自動包成 `ExternalAirTrack` 管偵測／鎖定狀態 |
-| `IBlockadeTargetHandler` | `World/Alert/BlockadeInterception.cs` | 封鎖圈裡的飛行物：`InFlight` 判定與命中處理（轉移艦就是這樣接的） |
+| `IBlockadeTargetHandler` | `World/Alert/BlockadeInterception.cs` | 封鎖圈裡的飛行物：`InFlight` 判定與命中處理（轉移船就是這樣接的） |
 | `AirTargetExtension`（DefModExtension） | `AirDefense/AirTargetExtension.cs` | 隱身、速度、高度、距離等級、領域、末端攔截倍率、殘骸外觀 |
 | `IAirPayloadHolder` | `AirDefense/Patch_MakeDropPodAt.cs` | 來襲物列出艙內 pawn（判陣營、擊落時處理） |
 | `IInterceptResolver` | 同上 | 被攔截時自訂結果（不用預設殘骸艙） |
@@ -155,7 +155,7 @@ _Sources/FortifiedVF/FortifiedVF.csproj   只有 net10.0 → 1.7/VF/Assemblies�
 2. 註冊：`VehiclePawn.SpawnSetup` / `DeSpawn` 時 `MapComponent_AirEffectors.RegisterAll/DeregisterAll`。
 3. 運作條件（`Online`）：需要「部署」狀態——載具停止、引擎關閉、指定角色（雷達操作員）有人。未部署時雷達關閉、發射器不能開火（行進間不能射，貼近真實 TEL/SAM）。用 gizmo 切換「部署／收起」，部署需要時間。
 4. 砲塔頭方向：`CompTurretFacingRenderer` 的轉向需求改走一個 `ITurretFacing` 介面，VF 端以 `VehicleTurret` 角度實作（或由 comp 自己畫發射架）。
-5. **商隊層（世界）**：載具商隊裡有部署過的雷達／防空車時，商隊作為 `IAirDefense` 節點（`WorldObjectComp` 掛在 `VehicleCaravan`），可攔截飛向自己 tile 的目標。這一項放在 P3 最後，若 `VehicleCaravan` 不好掛 comp 就延後。
+5. **旅隊層（世界）**：載具旅隊裡有部署過的雷達／防空車時，旅隊作為 `IAirDefense` 節點（`WorldObjectComp` 掛在 `VehicleCaravan`），可攔截飛向自己 tile 的目標。這一項放在 P3 最後，若 `VehicleCaravan` 不好掛 comp 就延後。
 
 範例 Def：`_Sources/Examples` 加一台 VF 雷達車與一台 SAM 車（無貼圖也行，驗證用）。
 
@@ -166,7 +166,7 @@ _Sources/FortifiedVF/FortifiedVF.csproj   只有 net10.0 → 1.7/VF/Assemblies�
 3. CE + VF 同時啟用：`ICombatCompat.TryDoMissileExplosion` 優先；確認 VF 的 CE 相容（Vehicles 的 CE patch）不會吃掉兩次傷害。
 4. 打擊規劃：`Dialog_StrikePlan` / `StrikeRoundUtility` 的目標選擇要能選 `VehiclePawn`；導引類型（`GuidanceType`）對移動中的載具：主動尋標可追、座標導引打預定點。
 5. 攔截殘骸（`InterceptDebris`）落在載具上的傷害一併走 VF。
-6. 世界層打擊命中載具商隊：`WorldObject_Missile` 命中 tile 上是 `VehicleCaravan` 時對載具造成傷害（目前對一般商隊的處理要延伸）。
+6. 世界層打擊命中載具旅隊：`WorldObject_Missile` 命中 tile 上是 `VehicleCaravan` 時對載具造成傷害（目前對一般旅隊的處理要延伸）。
 
 ### P5 介面與規劃
 
@@ -322,7 +322,7 @@ AI 突襲與 lord（2026-12-10 查證）：VF 不會讓帶 lord 的載具降落�
 3. CE + VF：本機沒有 CE，未驗證；直擊路徑改走 `TryTakeDamage` 後，CE 的載具相容若 patch 的是 `PreApplyDamage` 就不會重複。留待有 CE 環境時跑 T9。
 4. 打擊規劃：所有瞄準都是選格（`canTargetLocations`），點在載具上就是打它所在的格，已可用。地圖上「追蹤移動中目標」對任何 pawn 都不存在，不是載具特有，不在本里程碑。
 5. 攔截殘骸：併入第 2 點。
-6. 世界層命中商隊：核心目前對任何商隊都沒有世界層傷害，不是載具特有，延後（另開功能）。
+6. 世界層命中旅隊：核心目前對任何旅隊都沒有世界層傷害，不是載具特有，延後（另開功能）。
 
 **實作：**
 - 核心新增 `MissileDirectDamage`（`Aerospace/Common/MissileDirectDamage.cs`）：`Apply(受害者, 傷害, 爆心)`，以及兩個相容層掛鉤 `Override`、`IsVehicle`。原版行為不變（沒有掛鉤時就是 `TakeDamage`）。
@@ -350,7 +350,7 @@ AI 突襲與 lord（2026-12-10 查證）：VF 不會讓帶 lord 的載具降落�
 
 **自動測試**（測試載具 `FFFVFTest_RadarTruck`：需要操作員、部署 300 ticks；`FFFVFTest_SamTruck`：部署 60 ticks、必中、每發一個鋼鐵）：收起時雷達關閉；沒操作員不能部署；部署中不能徵召、雷達仍關；部署完成後是地圖上的運作中感測器、有世界探測距離；收起立即關閉、可徵召；停著的 NPC 雷達車算部署；防空車收起時不能開火、已註冊；部署後打下一架被收起的敵方降落機（VF 墜機）、扣一個鋼鐵、進入冷卻；沒彈藥不能開火；部署中的雷達車存讀檔後仍部署、仍不能徵召。另外 M4 坦克步驟的空地條件放寬（某張地圖找不到 15×15 空地而 SKIP）。
 
-**M5 其餘：** 砲塔頭方向見 §6.13；載具商隊節點延後（見 §6.12）。TEL 見 §6.10，電子戰車見 §6.11。
+**M5 其餘：** 砲塔頭方向見 §6.13；載具旅隊節點延後（見 §6.12）。TEL 見 §6.10，電子戰車見 §6.11。
 
 ## 6.10 M5 實作紀錄（2026-12-10）：導彈發射車（TEL）
 
@@ -374,13 +374,13 @@ AI 突襲與 lord（2026-12-10 查證）：VF 不會讓帶 lord 的載具降落�
 
 **自動測試**（`FFFVFTest_JammerTruck`：部署 60 ticks、干擾等級 3，高於測試雷達）：註冊為地圖干擾機；收起時不干擾、不發射、反輻射看不到；部署後干擾、停用通訊、世界層干擾看得到它、成為反輻射彈的最佳目標；收起後立即停止。
 
-## 6.12 M5 決定（2026-12-10）：載具商隊防空節點延後
+## 6.12 M5 決定（2026-12-10）：載具旅隊防空節點延後
 
-P3-5（部署過雷達／防空車的載具商隊作為世界層 `IAirDefense` 節點）經使用者同意延後，原因：
-- 世界層防空節點整套綁在 `MapParent` 上：`AirDefenseNode.parent`、鎖定與發射紀錄（`lockNode`、`launchNode`，會存檔）、警戒階段（`StateOf(MapParent)`）、封鎖圈、世界圈繪製、公開事件 API 的 `Site`，約 40 處。商隊（`Caravan`／`VehicleCaravan`）不是 `MapParent`，要支援就得把節點改成 `WorldObject`，牽動存檔與其他 mod 讀的事件 API。
-- 目前沒有東西會飛向商隊：核心對商隊沒有世界層傷害（§6.8 第 6 點），NPC 打擊只選據點。商隊節點唯一的作用是攔截從附近經過的航跡（例如飛向殖民地的導彈），收益小於風險。
+P3-5（部署過雷達／防空車的載具旅隊作為世界層 `IAirDefense` 節點）經使用者同意延後，原因：
+- 世界層防空節點整套綁在 `MapParent` 上：`AirDefenseNode.parent`、鎖定與發射紀錄（`lockNode`、`launchNode`，會存檔）、警戒階段（`StateOf(MapParent)`）、封鎖圈、世界圈繪製、公開事件 API 的 `Site`，約 40 處。旅隊（`Caravan`／`VehicleCaravan`）不是 `MapParent`，要支援就得把節點改成 `WorldObject`，牽動存檔與其他 mod 讀的事件 API。
+- 目前沒有東西會飛向旅隊：核心對旅隊沒有世界層傷害（§6.8 第 6 點），NPC 打擊只選據點。旅隊節點唯一的作用是攔截從附近經過的航跡（例如飛向殖民地的導彈），收益小於風險。
 
-**何時回來做**：等「世界層導彈能打擊商隊」做出來（商隊成為目標），節點才有實際用途；那時一併評估把節點泛化為 `WorldObject`。另一個較輕的選項（只在 FortifiedVF 做、不進核心網路的獨立屏障：沒有警戒、世界圈、戰情室）也一併記在這裡備查。
+**何時回來做**：等「世界層導彈能打擊旅隊」做出來（旅隊成為目標），節點才有實際用途；那時一併評估把節點泛化為 `WorldObject`。另一個較輕的選項（只在 FortifiedVF 做、不進核心網路的獨立屏障：沒有警戒、世界圈、戰情室）也一併記在這裡備查。
 
 ## 6.13 M5 實作紀錄（2026-12-10）：砲塔頭方向
 
@@ -396,7 +396,7 @@ P3-5（部署過雷達／防空車的載具商隊作為世界層 `IAirDefense` �
 2. **M2（P2a，先驗證 §5-1）**：地圖層空降攔截。（已完成，見 §6.6）
 3. **M3（P2b）**：活目標（掃射機）——核心改動最大，單獨一個里程碑。（VF 1.7 的掃射尚未完成，改做傘兵，見 §6.7；活目標延後到 VF 完成掃射）
 4. **M4（P4）**：傷害與打擊載具。
-5. **M5（P3）**：載具平台。（雷達車、防空車、TEL、電子戰車、砲塔方向已完成，見 §6.9–§6.11、§6.13；商隊節點延後，見 §6.12）
+5. **M5（P3）**：載具平台。（雷達車、防空車、TEL、電子戰車、砲塔方向已完成，見 §6.9–§6.11、§6.13；旅隊節點延後，見 §6.12）
 6. **M6（P6 + 文件）**：多人、效能、使用說明、工作坊說明。
 
 ## 8. 後續（不在本計畫）

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <!-- EN: Paint & Color System -->
+  <!-- EN: Paint &amp; Color System -->
   <FFF_PaintSystemTitle>塗裝與著色系統</FFF_PaintSystemTitle>
   <!-- EN: Change Paint -->
   <FFF_ChangePaint>更改塗裝</FFF_ChangePaint>
@@ -60,18 +60,18 @@
   <FFF_PastePaintConfigDesc>貼上已複製的著色配置</FFF_PastePaintConfigDesc>
   <!-- EN: Paint Equipment -->
   <FFF_PaintEquipment>裝備塗裝</FFF_PaintEquipment>
-  <!-- EN: Choose a weapon or apparel this pawn is carrying and change its paint. Someone with crafting work will apply it using dye. -->
-  <FFF_PaintEquipmentDesc>選擇身上的武器或服裝並更改塗裝，由負責製作工作的人員以染料施工。</FFF_PaintEquipmentDesc>
+  <!-- EN: Choose a weapon or apparel this pawn is carrying and change its paint. Someone with the crafting skill will apply the camouflage. -->
+  <FFF_PaintEquipmentDesc>選擇身上的武器或服裝並更改塗裝，由具備手工技能的人員應用迷彩。</FFF_PaintEquipmentDesc>
   <!-- EN: Reset -->
   <FFF_ResetPaint>還原預設</FFF_ResetPaint>
   <!-- EN: Set the preview back to the default paint. Confirm to apply it. -->
-  <FFF_ResetPaintDesc>將預覽還原為預設塗裝，按下確認後才會施工。</FFF_ResetPaintDesc>
+  <FFF_ResetPaintDesc>將預覽還原為預設塗裝，確認後應用。</FFF_ResetPaintDesc>
   <!-- EN: Set the preview back to unpainted, showing the original color or dye. Confirm to apply it. -->
-  <FFF_ResetPaintApparelDesc>將預覽還原為未塗裝，顯示原本的顏色或染色，按下確認後才會施工。</FFF_ResetPaintApparelDesc>
+  <FFF_ResetPaintApparelDesc>將預覽還原為未塗裝，顯示原本的顏色或染色，確認後應用。</FFF_ResetPaintApparelDesc>
   <!-- EN: Presets -->
   <FFF_PaintPresets>塗裝預設</FFF_PaintPresets>
   <!-- EN: Save the current paint as a preset, or load a saved one. Presets are shared by all mechs, buildings, weapons and apparel, and are available in every save. -->
-  <FFF_PaintPresetsDesc>將目前的塗裝存成預設，或載入已保存的預設。預設由所有機體、建築、武器與服裝共用，在任何存檔中都能使用。</FFF_PaintPresetsDesc>
+  <FFF_PaintPresetsDesc>將目前的塗裝存成預設，或載入已保存的預設。預設由所有機體、建築、武器與服裝共用，並在任何存檔中都可使用。</FFF_PaintPresetsDesc>
   <!-- EN: Save current paint as preset -->
   <FFF_SavePaintPreset>將目前塗裝存為預設</FFF_SavePaintPreset>
   <!-- EN: No saved presets -->

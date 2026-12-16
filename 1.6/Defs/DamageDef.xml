@@ -2,10 +2,10 @@
 <Defs>
   <DamageDef ParentName="Bullet">
     <defName>FFF_ShapeChargeBullet</defName>
-    <label>shape charge</label>
+    <label>shaped-charge explosion</label>
     <workerClass>Fortified.DamageWorker_CountByBodysize</workerClass>
     <externalViolence>true</externalViolence>
-    <deathMessage>{0} has been shot to death.</deathMessage>
+    <deathMessage>{0} has been torn apart by a shaped-charge jet.</deathMessage>
     <hediff>Gunshot</hediff>
     <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
     <impactSoundType>Bullet</impactSoundType>

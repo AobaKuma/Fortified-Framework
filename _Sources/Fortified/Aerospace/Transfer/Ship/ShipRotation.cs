@@ -84,7 +84,7 @@ namespace Fortified
     }
 
     /// <summary>
-    /// 在同一張地圖上把一具活的船體原地旋轉 90° 的倍數（2026-11-30 從 DepthRim 的 HullRotator 移來；轉移艦降落時旋轉用它）：
+    /// 在同一張地圖上把一具活的船體原地旋轉 90° 的倍數（2026-11-30 從 DepthRim 的 HullRotator 移來；轉移船降落時旋轉用它）：
     /// <list type="bullet">
     /// <item>地形（底層、地基、頂層）、屋頂逐格座標變換；舊位置鋪回這張地圖的虛空（<see cref="TransferEnvironment.VoidTerrain(Map)"/>）。</item>
     /// <item>東西（建築、物品、Pawn、藍圖、框架，以及掛在船體牆上的附掛物）先全部移出地圖（建築用 <see cref="DestroyMode.WillReplace"/>：

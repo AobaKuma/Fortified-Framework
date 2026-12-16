@@ -42,7 +42,7 @@
   <ThingDef Name="FFF_MechCapsule_Small" ParentName="FFF_MechCapsuleBase">
     <defName>FFF_MechCapsule_Small</defName>
     <label>deactivated mech (small)</label>
-    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it.</description>
+    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to take control of it and reactivate it.</description>
     <size>(1,1)</size>
     <graphicData>
       <drawSize>(1,1)</drawSize>
@@ -53,7 +53,7 @@
   <ThingDef Name="FFF_MechCapsule_Medium" ParentName="FFF_MechCapsuleBase">
     <defName>FFF_MechCapsule_Medium</defName>
     <label>deactivated mech (medium)</label>
-    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it.</description>
+    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to take control of it and reactivate it.</description>
     <size>(2,2)</size>
     <graphicData>
       <drawSize>(2,2)</drawSize>
@@ -64,7 +64,7 @@
   <ThingDef Name="FFF_MechCapsule_Large" ParentName="FFF_MechCapsuleBase">
     <defName>FFF_MechCapsule_Large</defName>
     <label>deactivated mech (large)</label>
-    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it.</description>
+    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to take control of it and reactivate it.</description>
     <size>(3,3)</size>
     <graphicData>
       <drawSize>(3,3)</drawSize>
@@ -75,7 +75,7 @@
   <ThingDef Name="FFF_MechCapsule_Huge" ParentName="FFF_MechCapsuleBase">
     <defName>FFF_MechCapsule_Huge</defName>
     <label>deactivated mech (huge)</label>
-    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it.</description>
+    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to take control of it and reactivate it.</description>
     <size>(4,4)</size>
     <graphicData>
       <drawSize>(4,4)</drawSize>
@@ -86,7 +86,7 @@
   <ThingDef Name="FFF_MechCapsule_Colossal" ParentName="FFF_MechCapsuleBase">
     <defName>FFF_MechCapsule_Colossal</defName>
     <label>deactivated mech (colossal)</label>
-    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to hack and control it.</description>
+    <description>A deactivated mechanoid in hibernation mode. A mechanitor can attempt to take control of it and reactivate it.</description>
     <size>(5,5)</size>
     <graphicData>
       <drawSize>(5,5)</drawSize>

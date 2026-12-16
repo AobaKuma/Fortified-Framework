@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- 轉移艦：分離出的船體地圖的父物件（docs/CelestialTransfer_轉移飛行重構.md §6-2）。
+  <!-- 轉移船：分離出的船體地圖的父物件（docs/CelestialTransfer_轉移飛行重構.md §6-2）。
        以 ClaimableSpace 為基底：可當玩家據點並接收 Map_PlayerHome 事件，飛行中殖民地照常運作。 -->
   <WorldObjectDef ParentName="ClaimableSpace">
     <defName>FFF_TransferShip</defName>

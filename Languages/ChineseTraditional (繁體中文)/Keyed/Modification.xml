@@ -8,33 +8,33 @@
   <!-- EN: Mech frame not supported -->
   <FFF.Reason.FrameNotSupported>機體框架不支持</FFF.Reason.FrameNotSupported>
   
-  <!-- EN: model not supported -->
-  <!-- EN: model not supported -->
+  <!-- EN: mech model does not support this modification -->
+  <!-- EN: mech model does not support this modification -->
   <FFF.Modification_RaceNotSupported>機械體型號不支持安裝該改裝件</FFF.Modification_RaceNotSupported>
-  <!-- EN: no body part to attach modification -->
-  <!-- EN: no body part to attach modification -->
+  <!-- EN: mech has no free body part for this modification -->
+  <!-- EN: mech has no free body part for this modification -->
   <FFF.Modification_NoValidPart>機械體沒有供改裝件安裝的空餘部位</FFF.Modification_NoValidPart>
   
   <!-- EN: remove {0} -->
   <!-- EN: remove {0} -->
   <FFF.Modification_Remove>移除{0}</FFF.Modification_Remove>
   
-  <!-- EN: The modification durability on one of your mechs has exhausted -->
-  <!-- EN: A modification durability on one of your mechs has exhausted -->
+  <!-- EN: A modification installed on a mech has been completely destroyed -->
+  <!-- EN: A modification installed on a mech has been completely destroyed -->
   <FFF.Message.AddonBroken>安裝於機械體上的改裝模塊已完全損壞</FFF.Message.AddonBroken>
-  <!-- EN: Modification applied -->
-  <!-- EN: Modification applied -->
+  <!-- EN: {0}: modification installed -->
+  <!-- EN: {0}: modification installed -->
   <FFF.Message.Modification.Applied>{0}已完成改裝件安裝</FFF.Message.Modification.Applied>
-  <!-- EN: Modification removed -->
-  <!-- EN: Modification removed -->
+  <!-- EN: {0}: modification removed -->
+  <!-- EN: {0}: modification removed -->
   <FFF.Message.Modification.Removed>{0}已完成改裝件移除</FFF.Message.Modification.Removed>
   
-  <!-- EN: Disposable ceramic armor protects the mecha from damage as ablative armor until its durability is exhausted and needs replacement. -->
-  <!-- EN: Disposable ceramic armor protects the mecha from damage as ablative armor until its durability is exhausted and needs replacement. -->
+  <!-- EN: Disposable protective plating that withstands most damage. Its maximum durability scales with the mech's body size and does not recover on its own. -->
+  <!-- EN: Disposable protective plating that withstands most damage. Its maximum durability scales with the mech's body size and does not recover on its own. -->
   <FFF.PlatingTooltip>能夠抵禦大多數傷害的一次性防護片，其上限值與機械體體型正相關，無法自然恢復耐久。</FFF.PlatingTooltip>
 
   <!-- Weapon mod targeting rejection reasons -->
-  <!-- EN: This weapon mod cannot be applied here -->
+  <!-- EN: This modification cannot be applied here -->
   <FFF.Mod.CannotUseDueToNotSupport>此改裝件無法應用於此處</FFF.Mod.CannotUseDueToNotSupport>
   <!-- EN: Target is not a weapon -->
   <FFF.Mod.NotAGun>目標不是武器</FFF.Mod.NotAGun>

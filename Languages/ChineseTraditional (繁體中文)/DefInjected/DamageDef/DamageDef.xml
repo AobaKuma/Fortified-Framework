@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
-  <!-- EN: shape charge -->
+  <!-- EN: shaped-charge explosion -->
   <FFF_ShapeChargeBullet.label>聚能爆炸</FFF_ShapeChargeBullet.label>
-  <!-- EN: {0} has been shot to death. -->
+  <!-- EN: {0} has been torn apart by a shaped-charge jet. -->
   <FFF_ShapeChargeBullet.deathMessage>{0}被聚能熱流撕碎。</FFF_ShapeChargeBullet.deathMessage>
   
 </LanguageData>

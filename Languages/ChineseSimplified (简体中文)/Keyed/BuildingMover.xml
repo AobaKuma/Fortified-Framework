@@ -29,7 +29,7 @@
   <!-- EN: Close door -->
   <DMS.MachineCabinet.Door.Close>关门</DMS.MachineCabinet.Door.Close>
   <!-- EN: Slides aside to open. Anything in the way is shoved aside and bruised. -->
-  <DMS.MachineCabinet.Door.OpenDesc>滑动开门，挡路者被推到旁边并受到淤伤。</DMS.MachineCabinet.Door.OpenDesc>
+  <DMS.MachineCabinet.Door.OpenDesc>滑动开门，挡路者被推到旁边并受到瘀伤。</DMS.MachineCabinet.Door.OpenDesc>
   <!-- EN: THUNDEROUS CHARGE! -->
   <DMS.MachineCabinet.Charge.Label>雷霆大冲锋！</DMS.MachineCabinet.Charge.Label>
   <!-- EN: Charges forward, crushing everything in its path and tearing ore from the rock. -->

@@ -3,8 +3,8 @@
 <LanguageData>
 
   <!-- 机兵休眠容器 -->
-  <FFF.DeactivateMech>Deactivate</FFF.DeactivateMech>
-  <FFF.DeactivateMechDesc>Put this mech into hibernation mode. It will become a dormant structure that can be reactivated later by a mechanitor.</FFF.DeactivateMechDesc>
+  <FFF.DeactivateMech>Hibernate</FFF.DeactivateMech>
+  <FFF.DeactivateMechDesc>Put this mech into hibernation. It becomes a dormant structure that no longer uses bandwidth and can be reactivated by a mechanitor.</FFF.DeactivateMechDesc>
   <FFF.MechDeactivated>{0} has entered hibernation mode.</FFF.MechDeactivated>
   <FFF.MechActivated>{0} has been activated and is now under {1}'s control.</FFF.MechActivated>
   <FFF.CapsuleMechAlarmed>The alarm has reactivated {0}!</FFF.CapsuleMechAlarmed>
@@ -33,5 +33,5 @@
   <FFF.Mothball.Reason.Drafted>Cannot mothball while drafted</FFF.Mothball.Reason.Drafted>
   <FFF.Mothball.Reason.Downed>Cannot mothball while downed</FFF.Mothball.Reason.Downed>
   <FFF.Mothball.Reason.NoCapsule>No suitable storage frame for this chassis</FFF.Mothball.Reason.NoCapsule>
-  <FFF.DeactivatedMech_Disable>Deactivate mech</FFF.DeactivatedMech_Disable>
+  <FFF.DeactivatedMech_Disable>Dismantle mech</FFF.DeactivatedMech_Disable>
 </LanguageData>

@@ -34,11 +34,11 @@
   <FFF.DamageBlocker.Stat.SourceNone>none</FFF.DamageBlocker.Stat.SourceNone>
 
   <FFF.DamageBlocker.Stat.Era>Trigger behavior</FFF.DamageBlocker.Stat.Era>
-  <FFF.DamageBlocker.Stat.EraValue>{0} reaction(s)</FFF.DamageBlocker.Stat.EraValue>
+  <FFF.DamageBlocker.Stat.EraValue>{0} self-damage effect(s)</FFF.DamageBlocker.Stat.EraValue>
   <FFF.DamageBlocker.Stat.EraTrigger>Triggers on: {0}</FFF.DamageBlocker.Stat.EraTrigger>
   <FFF.DamageBlocker.Stat.EraEntry>{0} {1} to {2}</FFF.DamageBlocker.Stat.EraEntry>
   <FFF.DamageBlocker.Stat.EraEntryCond>If {0} below {1}: {2}</FFF.DamageBlocker.Stat.EraEntryCond>
-  <FFF.DamageBlocker.Stat.EraEntryNone>No counter damage</FFF.DamageBlocker.Stat.EraEntryNone>
+  <FFF.DamageBlocker.Stat.EraEntryNone>No self-damage</FFF.DamageBlocker.Stat.EraEntryNone>
   <FFF.DamageBlocker.Stat.EraPartRandom>a random part</FFF.DamageBlocker.Stat.EraPartRandom>
   <FFF.DamageBlocker.Stat.EraOnHit>any hit</FFF.DamageBlocker.Stat.EraOnHit>
   <FFF.DamageBlocker.Stat.EraOnConsume>charge consumed</FFF.DamageBlocker.Stat.EraOnConsume>

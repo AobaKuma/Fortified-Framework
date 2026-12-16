@@ -3,7 +3,7 @@
 
   <!-- EN: Unrestricted -->
   <FFF.Drone.NoRestrict>无限制</FFF.Drone.NoRestrict>
-  <!-- EN: Set the allow area for Drones, deployed Drone will comply with the platform's area settings. -->
+  <!-- EN: Set the allowed area for drones. Newly deployed and active drones automatically follow the platform's area setting. -->
   <FFF.Drone.AllowedAreaDesc>设置许可活动区域，新部署以及部署中的无人机将自动同步平台的活动区设置。</FFF.Drone.AllowedAreaDesc>
 
   <!-- EN: control platform unavailable -->
@@ -13,11 +13,11 @@
   <!-- EN: platform not controlled -->
   <FFF.Drone.ControllerNotInControl>主控不受控制</FFF.Drone.ControllerNotInControl>
   <!-- EN: platform not drafted -->
-  <FFF.Drone.ControllerNotDrafted>主控未受征招</FFF.Drone.ControllerNotDrafted>
-  <!-- EN: platform not exist in the map -->
+  <FFF.Drone.ControllerNotDrafted>主控未受征召</FFF.Drone.ControllerNotDrafted>
+  <!-- EN: platform is not on this map -->
   <FFF.Drone.ControllerNotInMap>主控不存在于地图内</FFF.Drone.ControllerNotInMap>
 
-  <!-- EN: Will detonate explosives payloads after collision -->
+  <!-- EN: Detonates its explosive payload on collision -->
   <FFF.ExplosiveOnDead>机体在碰撞后会引爆携带的爆炸物</FFF.ExplosiveOnDead>
 
   <!-- EN: Prioritize filling {0}x{1} -->
@@ -25,7 +25,7 @@
 
   <!-- EN: Return to platform -->
   <FFF.Drone.Return>返回部署平台</FFF.Drone.Return>
-  <!-- EN: Commands drone return to the deployment platform and shut down, which will restore the consumed resources. -->
+  <!-- EN: Orders this drone to return to its deployment platform and shut down, recovering the resources spent to deploy it. -->
   <FFF.Drone.ReturnDesc>命令该无人机返回部署平台并关机，这将恢复部署无人机时的资源消耗。</FFF.Drone.ReturnDesc>
 
   <!-- EN: The deployment platform for {0} is unavailable -->
@@ -33,19 +33,19 @@
 
   <!-- EN: Deploy {0} -->
   <FFF.DeployDrone>部署 {0}</FFF.DeployDrone>
-  <!-- EN: Consume stored {0} to deploy up to {1} {2} drones. If the platform is destroyed, all {3} controlled by it will shut down. {4} operates on internal batteries and automatically returns to the platform when the battery is low. -->
-  <FFF.DeployDroneDesc>命令平台消耗储存的{0}来部署最多{1}架的{2}无人机。如果部署平台被破坏，所有受其控制的{3}都会关停。{4}使用内置电池运作，并在电量不足时自动返回平台来回收部署时的消耗。</FFF.DeployDroneDesc>
+  <!-- EN: Order the platform to consume stored {0} to deploy up to {1} {2} drones. If the platform is destroyed, all {3} controlled by it will shut down. {4} runs on an internal battery and automatically returns to the platform when the charge is low, recovering the deployment cost. -->
+  <FFF.DeployDroneDesc>命令平台消耗存储的{0}来部署最多{1}架的{2}无人机。如果部署平台被破坏，所有受其控制的{3}都会关停。{4}使用内置电池运作，并在电量不足时自动返回平台来回收部署时的消耗。</FFF.DeployDroneDesc>
 
   <!-- EN: Auto Deploy -->
   <FFF.AutoDeploy>自动部署</FFF.AutoDeploy>
   <!-- EN: Command this platform to automatically deploy and undeploy drones at a stable interval. -->
   <FFF.AutoDeployDesc>命令此平台以稳定的间隔自动部署与回收无人机。</FFF.AutoDeployDesc>
-  <!-- EN: Auto Deploy Enable -->
+  <!-- EN: Auto deploy enabled -->
   <FFF.AutoDeployEnabled>自动部署激活</FFF.AutoDeployEnabled>
 
   <!-- EN: Retract all {0} -->
   <FFF.RetractDrones>收回所有 {0}</FFF.RetractDrones>
-  <!-- EN: Command all {0} controlled by this platform to withdraw, which will replenish the {1} consumption. -->
+  <!-- EN: Order all {0} controlled by this platform to return to it, recovering the {1} spent to deploy them. -->
   <FFF.RetractDronesDesc>命令所有由此平台所控制的{0}撤回部署平台，这将补充平台部署无人机时的{1}消耗。</FFF.RetractDronesDesc>
 
 

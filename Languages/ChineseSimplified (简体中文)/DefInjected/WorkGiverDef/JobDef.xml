@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
-  <!-- EN: make things -->
+  <!-- EN: use automated production machines -->
   <FFF_DoAutonomousBill.label>使用自动化生产机器</FFF_DoAutonomousBill.label>
   <!-- EN: working at -->
   <FFF_DoAutonomousBill.gerund>工作中</FFF_DoAutonomousBill.gerund>

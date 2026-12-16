@@ -2,36 +2,36 @@
 <LanguageData>
     <!-- EN: Mounted weapon -->
   <FFF.MountedWeapon>挂载型武器</FFF.MountedWeapon>
-    <!-- EN: This weapon can only be equipped with listed automatroid or mech frame -->
+    <!-- EN: This mounted weapon can only be used by the mechanoids listed below, or by pawns with the listed apparel or bionics -->
   <FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>此挂载型武器只能由下列机械体或装备衣物与仿生后所使用</FFF.MountedWeaponCanOnlyBeEquippedBySpecificApparelOrRaces>
-    <!-- EN: This weapon can be equipped with listed specific apparel or bionics -->
+    <!-- EN: This weapon can also be used by the mechanoids listed below, or by pawns with the listed apparel or bionics -->
   <FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>此武器也可以由下列机械体或装备衣物与仿生后所使用</FFF.WeaponCanBeEquippedBySpecificApparelOrRaces>
 
-    <!-- EN: Must be in listed tech level: -->
+    <!-- EN: Must be equipment of the following tech levels: -->
   <FFF.Req_TechLevel>必须是下列科技等级的装备</FFF.Req_TechLevel>
 
-    <!-- EN: Can equip heavy weapon with bodysize requirement below:{0} -->
-  <FFF.Req_BodySize>可直接装备支援体型要求不高于: {0} 的重型武器</FFF.Req_BodySize>
+    <!-- EN: Can directly equip heavy weapons with a supported body size requirement of at most: {0} -->
+  <FFF.Req_BodySize>可直接装备支持体型要求不高于: {0} 的重型武器</FFF.Req_BodySize>
 
-    <!-- EN: Limited to use listed weapon below -->
+    <!-- EN: Can only use the weapons listed below -->
   <FFF.Req_WeaponFilter>仅能够使用下列的武器</FFF.Req_WeaponFilter>
 
     <!-- EN: No other weapon restrictions -->
   <FFF.Req_NoWeaponFilter>没有其他装备限制</FFF.Req_NoWeaponFilter>
 
-    <!-- EN: bodysize not supported (need:{0}) -->
+    <!-- EN: body size not supported (needs: {0}) -->
   <FFF.BodysizeNotSupported>体型尺寸不支持(需要:{0})</FFF.BodysizeNotSupported>
 
     <!-- EN: mounted weapon, needs a supporting frame, apparel or bionics -->
-  <FFF.MountedWeaponNotSupported>挂载型武器，需要支援的机械框架、衣物或仿生体</FFF.MountedWeaponNotSupported>
+  <FFF.MountedWeaponNotSupported>挂载型武器，需要支持的机械框架、衣物或仿生体</FFF.MountedWeaponNotSupported>
     
     <!-- EN: View Usable Weapons -->
   <FFF.ViewUsableWeapons>查看可用武器</FFF.ViewUsableWeapons>
 
     <!-- Used in CanEquip failure: weapon type not supported by this frame -->
     <!-- EN: Weapon not supported -->
-  <FFF.WeaponNotSupported>武器不受支援</FFF.WeaponNotSupported>
+  <FFF.WeaponNotSupported>武器不受支持</FFF.WeaponNotSupported>
     <!-- Used in float menu option when mech frame cannot mount the weapon -->
     <!-- EN: Mech frame not supported -->
-  <FFF.FrameNotSupported>机械框架不受支援</FFF.FrameNotSupported>
+  <FFF.FrameNotSupported>机械框架不受支持</FFF.FrameNotSupported>
 </LanguageData>

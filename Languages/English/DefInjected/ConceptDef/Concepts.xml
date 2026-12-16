@@ -6,11 +6,11 @@
   <!-- EN: Some recipes require a production building to be in a vacuum, clean, or microgravity environment. This means that the production building must be in a specific environment to use these recipes.
 
 You can view the special environment requirements of a recipe in the infocard. -->
-  <FFF_EnvironmentalBill.helpText>Some recipes require a production building to be in a vacuum, clean, or microgravity environment to use these recipes.\n\nYou can view the special environment requirements of a recipe in the infocard.</FFF_EnvironmentalBill.helpText>
+  <FFF_EnvironmentalBill.helpText>Some recipes require the production building to be in a vacuum, clean, or microgravity environment. The building must be in that specific environment before these recipes can be used.\n\nYou will be prompted when selecting such a recipe, and you can also check its environmental requirements in advance on the info card.</FFF_EnvironmentalBill.helpText>
   
   <!-- EN: automatroid trading -->
   <FFF_MechTrade.label>automatroid trading</FFF_MechTrade.label>
-  <!-- EN: Automatroids brought from orbital trader will drop delivered to trade terminal. interaction from mechanitor with sufficient bandwidth is required to activate them. some of them can be disable for storage at any time, but all internal energy will be release during sealing proccess to prevent remote hacking activation. -->
-  <FFF_MechTrade.helpText>Automatroids brought from orbital trader will drop delivered to trade terminal. interaction from mechanitor with sufficient bandwidth is required to activate them. some of them can be disable for storage at any time, but all internal energy will be release during sealing proccess to prevent remote hacking activation.</FFF_MechTrade.helpText>
+  <!-- EN: Automatroids sold by orbital traders are dropped at the trade terminal in a shut-down state. A mechanitor with enough spare bandwidth must interact with them to activate them. After activation, some automatroids can still be deactivated at any time for storage, but sealing them releases all internal energy to prevent them from being hacked and started remotely. -->
+  <FFF_MechTrade.helpText>Automatroids sold by orbital traders are dropped at the trade terminal in a shut-down state. A mechanitor with enough spare bandwidth must interact with them to activate them. After activation, some automatroids can still be deactivated at any time for storage, but sealing them releases all internal energy to prevent them from being hacked and started remotely.</FFF_MechTrade.helpText>
   
 </LanguageData>

@@ -1118,7 +1118,7 @@ namespace Fortified
         }
         /// <summary>
         /// 每 60 ticks 取樣所有 MapParent 的 tile，推導移動速度。
-        /// 只觀測、不 patch 原版，因此轉移艦、會搬遷的 NPC 陣地與其他 mod 的移動 MapParent 都涵蓋。
+        /// 只觀測、不 patch 原版，因此轉移船、會搬遷的 NPC 陣地與其他 mod 的移動 MapParent 都涵蓋。
         /// </summary>
         private void SampleMovement(int now)
         {

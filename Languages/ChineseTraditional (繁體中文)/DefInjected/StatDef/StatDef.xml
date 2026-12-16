@@ -3,8 +3,8 @@
   
   <!-- EN: fear resistance -->
   <FFF_FearResistance.label>恐懼抗性</FFF_FearResistance.label>
-  <!-- EN: Determines the effect of fear on this pawn when facing large mechanoids. Raise to 100% to fully resist. -->
-  <FFF_FearResistance.description>決定PAWN在面對大型機械體時，恐懼所產生的影響。提升至100%以完全抵抗。</FFF_FearResistance.description>
+  <!-- EN: Determines the effect of fear on this pawn when facing large mechanoids. Raise it to 100% or higher to fully resist. -->
+  <FFF_FearResistance.description>決定PAWN在面對大型機械體時，恐懼所產生的影響。提升至100%以上以完全抵抗。</FFF_FearResistance.description>
   
   <!-- EN: supported body size -->
   <FFF_HeavyGears.label>支援體型</FFF_HeavyGears.label>
@@ -21,9 +21,9 @@
   <!-- EN: The radius within which this overseer can command the mechanoids it controls. Mechanoids outside this radius cannot be given orders. -->
   <FFF_MechCommandRange.description>此監督者能夠指揮其所控制機械體的半徑範圍。超出此範圍的機械體將無法接受命令。</FFF_MechCommandRange.description>
   
-  <!-- EN: supported weapons -->
+  <!-- EN: weapon systems -->
   <FFF_UsableWeapons.label>武器系統</FFF_UsableWeapons.label>
-  <!-- EN: Usable weapons that are supported by the OS of this model. -->
+  <!-- EN: Weapons this mechanoid can use without any additional modification or upgrade. -->
   <FFF_UsableWeapons.description>該機械體在沒有任何額外改造或升級時所能夠使用的武器。</FFF_UsableWeapons.description>
   
 </LanguageData>

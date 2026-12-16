@@ -12,11 +12,11 @@
   <FFF_MassCarryCapacity.description>The total mass this person can carry in their inventory and as equipment.</FFF_MassCarryCapacity.description>
   
   <!-- 武器标签 -->
-  <FFF_UsableWeapons.label>supported weapons</FFF_UsableWeapons.label>
+  <FFF_UsableWeapons.label>weapon systems</FFF_UsableWeapons.label>
   <!-- 武器说明 -->
-  <FFF_UsableWeapons.description>Usable weapons that are supported by the OS of this model.</FFF_UsableWeapons.description>
+  <FFF_UsableWeapons.description>Weapons this mechanoid can use without any additional modification or upgrade.</FFF_UsableWeapons.description>
 
   <FFF_FearResistance.label>fear resistance</FFF_FearResistance.label>
-  <FFF_FearResistance.description>Determines the effect of fear on this pawn when facing large mechanoids. Raise to 100% to fully resist.</FFF_FearResistance.description>
+  <FFF_FearResistance.description>Determines the effect of fear on this pawn when facing large mechanoids. Raise it to 100% or higher to fully resist.</FFF_FearResistance.description>
 
 </LanguageData>

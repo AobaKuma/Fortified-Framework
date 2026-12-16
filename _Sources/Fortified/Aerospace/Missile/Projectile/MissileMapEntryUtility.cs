@@ -8,7 +8,7 @@ namespace Fortified
     /// 世界航跡方位 ↔ 地圖邊緣進出點（docs/Missile_Skyfaller轉Projectile_計畫.md §5）。
     ///
     /// 方位一律用原版 <see cref="PlanetLayer.GetHeadingFromTo(Vector3, Vector3)"/>（0 = 北、順時針，北方由圖層的北極決定），
-    /// 與原版商隊離圖（<c>WorldGrid.GetRotFromTo</c> → <c>Pawn.ExitMap(exitDir)</c>）同一套慣例：
+    /// 與原版旅隊離圖（<c>WorldGrid.GetRotFromTo</c> → <c>Pawn.ExitMap(exitDir)</c>）同一套慣例：
     /// heading 0 對應地圖 +Z 邊、90 對應 +X 邊。地圖格座標的方向向量 = (sin h, 0, cos h)。
     ///
     /// 原版 skyfaller 的 <c>angle</c> 也是同一套羅盤角：<c>SkyfallerDrawPosUtility.PosAtDist</c> 的位移方向

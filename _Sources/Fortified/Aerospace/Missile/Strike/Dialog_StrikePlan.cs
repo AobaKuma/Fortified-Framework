@@ -667,7 +667,7 @@ namespace Fortified
         private static readonly Color ChannelEmptyColor = new Color(0.3f, 0.3f, 0.3f, 1f);
 
         /// <summary>
-        /// 仿原版機械師頻寬 Gizmo 的方格：黃色＝本波占用的導引通道，灰色＝空閒，紅色＝超出容量。
+        /// 仿原版機械師帶寬 Gizmo 的方格：黃色＝本波占用的導引通道，灰色＝空閒，紅色＝超出容量。
         /// 方格依可用寬度縮小（太小就只顯示數字），後面附上「占用/容量」小字。
         /// </summary>
         private static void DrawChannelCells(Rect rect, int used, int capacity)

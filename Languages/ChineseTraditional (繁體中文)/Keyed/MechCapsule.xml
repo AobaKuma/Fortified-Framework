@@ -2,9 +2,9 @@
 <LanguageData>
 
   <!-- 机兵休眠容器 -->
-  <!-- EN: Deactivate -->
+  <!-- EN: Hibernate -->
   <FFF.DeactivateMech>休眠</FFF.DeactivateMech>
-  <!-- EN: Put this mech into hibernation mode. It will become a dormant structure that can be reactivated later by a mechanitor. -->
+  <!-- EN: Put this mech into hibernation. It becomes a dormant structure that no longer uses bandwidth and can be reactivated by a mechanitor. -->
   <FFF.DeactivateMechDesc>使機械體進入休眠模式。它會變成一個休眠建築並不再佔用帶寬，並可以由機械師重新啟動。</FFF.DeactivateMechDesc>
   <!-- EN: {0} has entered hibernation mode. -->
   <FFF.MechDeactivated>{0}已進入休眠模式。</FFF.MechDeactivated>
@@ -53,6 +53,6 @@
   <FFF.Mothball.Reason.Downed>倒地狀態下無法封存</FFF.Mothball.Reason.Downed>
   <!-- EN: No suitable storage frame for this chassis -->
   <FFF.Mothball.Reason.NoCapsule>沒有適合此底盤的封存框架</FFF.Mothball.Reason.NoCapsule>
-  <!-- EN: Deactivate mech -->
+  <!-- EN: Dismantle mech -->
   <FFF.DeactivatedMech_Disable>拆解機體</FFF.DeactivatedMech_Disable>
 </LanguageData>

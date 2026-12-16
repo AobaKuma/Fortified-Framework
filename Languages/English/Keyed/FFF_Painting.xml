@@ -30,7 +30,7 @@
   <FFF_PastePaintConfig>Paste Config</FFF_PastePaintConfig>
   <FFF_PastePaintConfigDesc>Paste the copied paint configuration</FFF_PastePaintConfigDesc>
   <FFF_PaintEquipment>Paint Equipment</FFF_PaintEquipment>
-  <FFF_PaintEquipmentDesc>Choose a weapon or apparel this pawn is carrying and change its paint. Someone with crafting work will apply it using dye.</FFF_PaintEquipmentDesc>
+  <FFF_PaintEquipmentDesc>Choose a weapon or apparel this pawn is carrying and change its paint. Someone with the crafting skill will apply the camouflage.</FFF_PaintEquipmentDesc>
   <FFF_ResetPaint>Reset</FFF_ResetPaint>
   <FFF_ResetPaintDesc>Set the preview back to the default paint. Confirm to apply it.</FFF_ResetPaintDesc>
   <FFF_ResetPaintApparelDesc>Set the preview back to unpainted, showing the original color or dye. Confirm to apply it.</FFF_ResetPaintApparelDesc>

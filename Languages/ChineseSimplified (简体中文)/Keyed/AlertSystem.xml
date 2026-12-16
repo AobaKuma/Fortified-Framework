@@ -7,7 +7,7 @@
   <!-- EN: Alert triggered! -->
   <FFF_Alert_AlertLevel_Label_Triggered>警戒已触发！</FFF_Alert_AlertLevel_Label_Triggered>
   <!-- EN: Alert-detection buildings on this map have raised the security alert level to {0}.\n\nIf the level reaches maximum, an automated countermeasure will be triggered. Neutralize the scanners to let it decay.\n\nMonitored buildings: {1} -->
-  <FFF_Alert_AlertLevel_Desc>此地图上的警报侦测建筑已将安全警戒等级提升至 {0}。\n\n警戒值达到上限时将触发自动反制措施。肃清扫描器，让警戒值自然衰减。\n\n监控建筑数：{1}</FFF_Alert_AlertLevel_Desc>
+  <FFF_Alert_AlertLevel_Desc>此地图上的警报探测建筑已将安全警戒等级提升至 {0}。\n\n警戒值达到上限时将触发自动反制措施。肃清扫描器，让警戒值自然衰减。\n\n监控建筑数：{1}</FFF_Alert_AlertLevel_Desc>
   <!-- EN: The security alert level has reached maximum and an automated countermeasure is now active.\n\nMonitored buildings: {0} -->
   <FFF_Alert_AlertLevel_Desc_Triggered>安全警戒等级已达上限，自动反制措施正在执行中。\n\n监控建筑数：{0}</FFF_Alert_AlertLevel_Desc_Triggered>
 
@@ -17,7 +17,7 @@
   <!-- EN: Scanner re-arming: {0} -->
   <FFF_AlertScanner_Rearming>扫描器重新武装中：{0}</FFF_AlertScanner_Rearming>
   <!-- EN: Intruder detected! -->
-  <FFF_AlertScanner_Detecting>侦测到入侵者！</FFF_AlertScanner_Detecting>
+  <FFF_AlertScanner_Detecting>发现入侵者！</FFF_AlertScanner_Detecting>
   <!-- EN: Scanning for intruders -->
   <FFF_AlertScanner_Watching>正在扫描入侵者</FFF_AlertScanner_Watching>
 
@@ -71,12 +71,12 @@
   <!-- EN: Trapped below -->
   <FFF_Lockdown_TrappedLabel>受困地下</FFF_Lockdown_TrappedLabel>
   <!-- EN: Our people are sealed inside the facility, and nobody can get them out: no one below can hack the lockdown controller, and no one on the surface can override or re-hack the entrance.\n\nIf nothing changes within {0}, they will be given up as lost. -->
-  <FFF_Lockdown_TrappedText>地下没有人能骇入封锁中控，而地表也没有人能进行重新骇入。\n\n如果在{0}内情况没有改变，这些受困地下的殖民者将被会失踪。</FFF_Lockdown_TrappedText>
-  <!-- EN: Someone can deal with the lockdown again. The people trapped below still have a chance. -->
+  <FFF_Lockdown_TrappedText>地下没有人能骇入封锁中控，而地表也没有人能重新骇入。\n\n如果在{0}内情况没有改变，这些受困地下的殖民者将会失踪。</FFF_Lockdown_TrappedText>
+  <!-- EN: Someone can deal with the lockdown again. -->
   <FFF_Lockdown_GraceCancelled>已经有人能处理封锁了。</FFF_Lockdown_GraceCancelled>
   <!-- EN: Lost in the facility -->
   <FFF_Lockdown_LostLabel>失踪于设施中</FFF_Lockdown_LostLabel>
-  <!-- EN: Nobody came. The facility stays sealed, and everyone trapped inside is now counted as missing:\n\n{0} -->
+  <!-- EN: The facility remains sealed, and everyone trapped inside has been declared missing:\n\n{0} -->
   <FFF_Lockdown_LostText>由于设施维持封死，所有受困其中的人都被判定为失踪：\n\n{0}</FFF_Lockdown_LostText>
 
   <!-- AlertEffect_AirspaceBlockade : shuttles and pods are grounded for the duration -->

@@ -829,7 +829,7 @@ namespace Fortified
             Scribe_Values.Look(ref impactFadeStarted, "impactFadeStarted");
         }
 
-        /// <summary>預設船名：「轉移艦 N」，N 為目前存在的轉移艦數 + 1。</summary>
+        /// <summary>預設船名：「轉移船 N」，N 為目前存在的轉移船數 + 1。</summary>
         public static string NextDefaultName(PlanetLayerDef layer = null)
         {
             int count = Find.WorldObjects.AllWorldObjects.Count(w => w is WorldObject_TransferShip);

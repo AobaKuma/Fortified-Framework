@@ -53,7 +53,7 @@ namespace Fortified
             return restriction.Restricted ? restriction.Reason : null;
         }
 
-        /// <summary>飛行中的轉移艦會被封鎖攔截；命中時船體地圖上幾處建築爆炸。</summary>
+        /// <summary>飛行中的轉移船會被封鎖攔截；命中時船體地圖上幾處建築爆炸。</summary>
         private sealed class TransferShipBlockadeTarget : IBlockadeTargetHandler
         {
             public bool InFlight(WorldObject target) => target is WorldObject_TransferShip ship && ship.InFlight;

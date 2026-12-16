@@ -64,7 +64,7 @@
 
   <!-- EN: Trigger behavior -->
   <FFF.DamageBlocker.Stat.Era>觸發行為</FFF.DamageBlocker.Stat.Era>
-  <!-- EN: {0} reaction(s) -->
+  <!-- EN: {0} self-damage effect(s) -->
   <FFF.DamageBlocker.Stat.EraValue>{0} 條自傷</FFF.DamageBlocker.Stat.EraValue>
   <!-- EN: Triggers on: {0} -->
   <FFF.DamageBlocker.Stat.EraTrigger>觸發時機：{0}</FFF.DamageBlocker.Stat.EraTrigger>
@@ -72,7 +72,7 @@
   <FFF.DamageBlocker.Stat.EraEntry>對{2}造成 {0} 點{1}</FFF.DamageBlocker.Stat.EraEntry>
   <!-- EN: If {0} below {1}: {2} -->
   <FFF.DamageBlocker.Stat.EraEntryCond>當{0}低於 {1} 時：{2}</FFF.DamageBlocker.Stat.EraEntryCond>
-  <!-- EN: No counter damage -->
+  <!-- EN: No self-damage -->
   <FFF.DamageBlocker.Stat.EraEntryNone>無自傷</FFF.DamageBlocker.Stat.EraEntryNone>
   <!-- EN: a random part -->
   <FFF.DamageBlocker.Stat.EraPartRandom>隨機部位</FFF.DamageBlocker.Stat.EraPartRandom>

@@ -6,17 +6,17 @@
 <!-- EN: Cancel the current process, which will return resources and stop consuming power. -->
   <FFF.CancelActiveBillDesc>取消當前運行的工序，這將返還資源並停止消耗電力。</FFF.CancelActiveBillDesc>
 
-<!-- EN: The currently executing work list has been canceled, but it needs to stop running. -->
+<!-- EN: The current work list has been canceled, but the process still needs to be stopped. -->
   <FFF.Autofacturer.WorkerCanceled>當前執行的工作清單已取消，但需要停止運行。</FFF.Autofacturer.WorkerCanceled>
 
 
   <!-- EN: current bill: {0} -->
   <FFF.Autofacturer.CurrentRecipe>當前進行中: {0}</FFF.Autofacturer.CurrentRecipe>
-<!-- EN: current processes have completed, require colonist to work -->
+<!-- EN: All processes are complete; a colonist is needed to work here -->
   <FFF.Autofacturer.WorkerFinished>所有工序已完成，需要殖民者進行工作</FFF.Autofacturer.WorkerFinished>
 <!-- EN: Remaining work amount: {0}\nRemaining stages: {1} -->
   <FFF.Autofacturer.Information>當前階段剩餘工作時間：{0}\n剩餘階段：{1}</FFF.Autofacturer.Information>
-<!-- EN: Completed, require colonist to work -->
+<!-- EN: Completed; a colonist is needed to work here -->
   <FFF.Autofacturer.Prepared>已完成，需要殖民者進行工作</FFF.Autofacturer.Prepared>
 
 </LanguageData>

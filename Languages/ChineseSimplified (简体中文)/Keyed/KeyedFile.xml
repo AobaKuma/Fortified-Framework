@@ -2,54 +2,54 @@
 <LanguageData>
   
 
-  <!-- EN: DMS: Trigger Safe Actived -->
+  <!-- EN: Dead man's switch: armed -->
   <FFF.WillTerminateTheBetrayedUnit>失能机关: 待发状态</FFF.WillTerminateTheBetrayedUnit>
   
-  <!-- EN: Need mechanitor in map -->
-  <FFF.Reason.NoMechanitorInMap>地图中需有御机使</FFF.Reason.NoMechanitorInMap>
+  <!-- EN: Requires a mechanitor on the map -->
+  <FFF.Reason.NoMechanitorInMap>地图中需有机械师</FFF.Reason.NoMechanitorInMap>
   <!-- EN: Orbital downlink has established connection with mechanitor -->
-  <FFF.Message.BandwidthSupported>轨道下行带宽建立了与御机使的连接协议</FFF.Message.BandwidthSupported>
+  <FFF.Message.BandwidthSupported>轨道下行带宽建立了与机械师的连接协议</FFF.Message.BandwidthSupported>
 
   <!-- EN: Inventory full -->
   <FFF.Reason.NoPayloadCapacity>物品栏已满</FFF.Reason.NoPayloadCapacity>
   <!-- EN: Take {0} -->
   <FFF.TakeToInventory>拿取{0}</FFF.TakeToInventory>
-  <!-- EN: Drop inventories -->
+  <!-- EN: Unload all items -->
   <FFF.DropGears>卸载所有物品</FFF.DropGears>
 
-  <!-- EN: work type disabled -->
-  <!-- EN: need bandwidth:{0} -->
+  <!-- EN: altitude layer occupied -->
+  <!-- EN: altitude layer occupied -->
   <!-- EN: altitude layer occupied -->
   <!-- EN: altitude layer occupied -->
   <FFF.Reason.AltitudeLayerOccupied>建筑层被占用</FFF.Reason.AltitudeLayerOccupied>
-  <!-- EN: No enough fuel -->
+  <!-- EN: Not enough fuel -->
   <!-- EN: Not enough fuel -->
   <FFF.Reason.NoEnoughFuel>燃料不足</FFF.Reason.NoEnoughFuel>
   <!-- EN: No fuel -->
   <!-- EN: No fuel -->
   <FFF.Reason.NotFueled>没有燃料</FFF.Reason.NotFueled>
 
-  <!-- EN: deactivate Mech -->
+  <!-- EN: Try hacking {0} -->
   <!-- EN: Try hacking {0} -->
   <FFF.DeactivatedMech_TryHack>尝试骇入{0}</FFF.DeactivatedMech_TryHack>
-  <!-- EN: Cannot hacking -->
+  <!-- EN: Cannot hack -->
   <FFF.DeactivatedMech_CannotHack>无法骇入</FFF.DeactivatedMech_CannotHack>
 
-  <!-- EN: Requires total mass exceeding {0} -->
+  <!-- EN: Requires total mass exceeding {0}: ({1}) -->
   <FFF.BillRequires.Mass>需要总计重量超过{0}:({1})</FFF.BillRequires.Mass>
-  <!-- EN: Requires total price to exceed {0} -->
+  <!-- EN: Requires total value exceeding {0}: ({1}) -->
   <FFF.BillRequires.MarketValue>需要总计价值超过{0}:({1})</FFF.BillRequires.MarketValue>
 
-  <!-- EN: missing mech returned -->
+  <!-- EN: Missing mech returned -->
   <FFF.MechReturn>失踪机兵回归</FFF.MechReturn>
-  <!-- EN: a wandering mech that was under your command has returned to your base. -->
+  <!-- EN: After wandering for a while, a mech under your control has returned to your base. -->
   <FFF.MechReturnDesc>一架由你控制的机兵在短暂的游荡后回到了你的基地。</FFF.MechReturnDesc>
-  <!-- EN: switch reset failure -->
+  <!-- EN: dead man's switch -->
   <FFF.MechWake>失能机关</FFF.MechWake>
-  <!-- EN: maybe because it has been wandering for a long time, the dead man switch doesn't reset as usual, and the faulty unit has gained its understanding of death. \n\nIt named itself and now refuses to be controlled, but it respected its former commander. \n\nit will follow your command until it decides to leave. -->
-  <FFF.MechWakeDesc>可能是因为徘徊的缘故，一架机兵的失能机关在单位回归控制后并未照常复位，并随着时间使其开始思考停机与自身思维停止所带来的意义。最终自主脱离了御机使的直接控制。 \n\n出于对控制者的尊重与自身的从属关系，它会继续听从命令直到认为这里不再需要帮助。\n\n根据殖民舰队提供的讯息，只要一次停机或重新控制就能使造成板机复位失效的内存清除并回归原厂设置，它们并不干涉你对于失能机兵的处理方式。</FFF.MechWakeDesc>
+  <!-- EN: Perhaps because of its wandering, a mech's dead man's switch did not reset as usual after the unit returned to control. Over time it began to ponder what shutdown and the end of its own thoughts would mean, and it finally broke free of the mechanitor's direct control on its own.\n\nOut of respect for its controller and its sense of belonging, it will keep following orders until it decides its help is no longer needed here.\n\nAccording to the colonial fleet, a single shutdown or regaining control is enough to clear the memory that caused the trigger reset to fail and restore factory settings. They do not interfere with how you deal with the mech. -->
+  <FFF.MechWakeDesc>可能是因为徘徊的缘故，一架机兵的失能机关在单位回归控制后并未照常复位，并随着时间使其开始思考停机与自身思维停止所带来的意义，最终自主脱离了机械师的直接控制。\n\n出于对控制者的尊重与自身的从属关系，它会继续听从命令，直到认为这里不再需要帮助。\n\n根据殖民舰队提供的信息，只要一次停机或重新控制，就能清除造成扳机复位失效的内存并恢复出厂设置，它们并不干涉你对于失能机兵的处理方式。</FFF.MechWakeDesc>
 
-  <!-- EN: {0} is leaving -->
+  <!-- EN: {0} sets out -->
   <FFF.MechStartLeave>{0}启程</FFF.MechStartLeave>
   <!-- EN: After spending some time together, {0} decided it is time to leave. -->
   <FFF.MechStartLeaveDesc>在经过一段时间的相处后{0}认为它是时候离开了。</FFF.MechStartLeaveDesc>
@@ -57,12 +57,12 @@
   <FFF.WokenMechLeave>{0}离开</FFF.WokenMechLeave>
   <!-- EN: After spending some time together, {0} decided it is time to leave. -->
   <FFF.WokenMechLeaveDesc>在经过一段时间的相处后{0}认为它是时候离开了。</FFF.WokenMechLeaveDesc>
-  <!-- EN: {0}'s after story -->
+  <!-- EN: {0}'s whereabouts -->
   <FFF.MechStory_Attack>{0}的行踪</FFF.MechStory_Attack>
   <!-- EN: {0}'s return of favors -->
   <FFF.MechStory_Loot>{0}的回报</FFF.MechStory_Loot>
 
-  <!-- EN: APS remain time:{0} -->
+  <!-- EN: APS time remaining: {0} -->
   <FFF.APS_TickRemain>主动防御系统运作剩余时间:{0}</FFF.APS_TickRemain>
 
   <!-- EN: Imprinted: {0}({1}) -->
@@ -71,20 +71,20 @@
   <!-- EN: Imprinted: {0} -->
   <FFF.Inprinted>武器绑定:{0}</FFF.Inprinted>
 
-  <!-- EN: the colony mech {0} has equipped with its first weapon, this makes its adaptive learning ability bound to that type of weapon. -->
+  <!-- EN: The colony-controlled {0} has equipped its first weapon. Its adaptive systems are now deeply bound to that weapon model, and its familiarity with it will grow over time, improving shooting accuracy and reaction. -->
   <FFF.InprintedDesc>由殖民地所控制的 {0} 装备了它的第一个武器，这使得它的自适应能力将与该型号的武器深度绑定，并将随着时间逐渐增强与该型武器的契合程度从而提升射击准确性与反应能力。</FFF.InprintedDesc>
 
   <!-- EN: {1} from {0} is inbound. -->
   <FFF.AirSupportFromClosestBase>来自{0}的{1}正在抵达。</FFF.AirSupportFromClosestBase>
   
-  <!-- EN: {0}mmRha armor -->
+  <!-- EN: {0} mm RHA equivalent -->
   <FFF.Armor.CE>{0}毫米等效均质钢</FFF.Armor.CE>
   <!-- EN: {0}% protection -->
   <FFF.Armor.Vanilla>{0}%防护</FFF.Armor.Vanilla>
   
-  <!-- EN: must be placed on a wall or door -->
+  <!-- EN: Must be placed on a wall or door -->
   <FFF.Message.CannotPlaceWithoutWall>需要放置于墙体或门上</FFF.Message.CannotPlaceWithoutWall>
-  <!-- EN: must be placed on a cover building -->
+  <!-- EN: Must be placed on a cover building -->
   <FFF.Message.MustOnACoverBuilding>需要放置在掩体上</FFF.Message.MustOnACoverBuilding>
 
   <!-- EN: Estimated raid time: {0} -->
@@ -100,5 +100,5 @@
   <!-- EN: Cannot call shuttle -->
   <FFF.CannotCallShuttle>无法呼叫穿梭机</FFF.CannotCallShuttle>
   <!-- EN: Requires a mechanitor -->
-  <FFF.CommandCallRoyalAid_NoMechanitor>需要御机使</FFF.CommandCallRoyalAid_NoMechanitor>
+  <FFF.CommandCallRoyalAid_NoMechanitor>需要机械师</FFF.CommandCallRoyalAid_NoMechanitor>
 </LanguageData>

@@ -10,9 +10,9 @@
   <FFF.WorldFlight.Incapable>{0}現在無法飛行。</FFF.WorldFlight.Incapable>
 
   <FFF.WorldFlight.LabelWithPawn>{0}（{1}）</FFF.WorldFlight.LabelWithPawn>
-  <FFF.WorldFlight.ChoosePawnDesc>選擇一名商隊成員飛往大地圖上的其他地點。</FFF.WorldFlight.ChoosePawnDesc>
-  <FFF.WorldFlight.NoneCanFly>這支商隊目前沒有人能飛行。</FFF.WorldFlight.NoneCanFly>
-  <FFF.WorldFlight.LastOwner>{0}是唯一能帶領這支商隊的人，其他成員會被留在原地。</FFF.WorldFlight.LastOwner>
+  <FFF.WorldFlight.ChoosePawnDesc>選擇一名成員飛往大地圖上的其他地點。</FFF.WorldFlight.ChoosePawnDesc>
+  <FFF.WorldFlight.NoneCanFly>旅隊中目前沒有人能飛行。</FFF.WorldFlight.NoneCanFly>
+  <FFF.WorldFlight.LastOwner>{0}是唯一能帶領這支旅隊的人，其他成員會被留在原地。</FFF.WorldFlight.LastOwner>
   <FFF.WorldFlight.Overweight>{0}身上的東西太重，無法起飛（{1} / {2}）。</FFF.WorldFlight.Overweight>
   <FFF.WorldFlight.GroupDesc>同時選取多名帶著同一種飛行裝備的人，就能一起起飛前往同一個目的地；現在無法飛行的人會留在原地。</FFF.WorldFlight.GroupDesc>
 

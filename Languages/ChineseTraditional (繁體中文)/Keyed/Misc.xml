@@ -12,7 +12,7 @@
   <!-- EN: Invisible object nearby -->
   <FFF_LadarDetectedInvisible>附近有隱形物體</FFF_LadarDetectedInvisible>
 
-  <!-- EN: Repair {0} (self-repair order for an awakened mech) -->
+  <!-- EN: Repair {0} -->
   <!-- EN: Repair {0} -->
   <RepairMech>維修{0}</RepairMech>
 

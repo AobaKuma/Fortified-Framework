@@ -8,7 +8,7 @@ using Verse;
 namespace Fortified
 {
     // 一次起飛：一名或多名飛行者飛往同一個目的地。地圖上多選幾名帶著同一種飛行物品的持有者再按指令，
-    // 能飛的人全部一起起飛（Command_WorldFlight.ProcessGroupInput）；商隊上一次飛一人。
+    // 能飛的人全部一起起飛（Command_WorldFlight.ProcessGroupInput）；旅隊上一次飛一人。
     // 航程、條件與成本由每個 worker 的群體版本決定（WorldFlightWorker.GroupMaxDistance 等），
     // 例如靈能熵由全隊按剩餘容量分攤；只有一人時和單人飛行相同。
     // 從地圖起飛時每人各自生成起飛 skyfaller，共用一個 groupID，離開地圖時原版 FlyShipLeaving.LeaveMap
@@ -17,7 +17,7 @@ namespace Fortified
     {
         private readonly List<CompWorldFlight> members;
 
-        /// <summary>members 至少一人，帶著同一種物品，都在同一張地圖上（或是商隊裡的一人）。</summary>
+        /// <summary>members 至少一人，帶著同一種物品，都在同一張地圖上（或是旅隊裡的一人）。</summary>
         public WorldFlightGroup(List<CompWorldFlight> members)
         {
             this.members = members;

@@ -9,7 +9,7 @@
   <!-- 照明弹 飞越屋顶式抛射 -->
   <ThingDef ParentName="BaseBullet">
     <defName>FFF_FlareShell</defName>
-    <label>flare shell</label>
+    <label>bombardment marker smoke</label>
     <thingClass>Fortified.Projectile_FFF_Flare</thingClass>
     <graphicData>
       <texPath>Things/Mote/Bombardment</texPath>

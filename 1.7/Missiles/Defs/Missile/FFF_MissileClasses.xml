@@ -30,7 +30,7 @@
   <Fortified.MissileSizeClassDef>
     <defName>Loitering</defName>
     <label>loitering munitions</label>
-    <description>Loitering munition: the earliest beyond-visual-range weapon. Tilt-launched and allowed on gravships. It is slow, but its small radar signature means it is detected later.</description>
+    <description>A slow beyond-visual-range weapon whose small radar signature makes it harder to detect.</description>
     <order>0</order>
     <allowsLoiter>true</allowsLoiter>
     <holdFireClass>Loitering</holdFireClass>
@@ -39,7 +39,7 @@
   <Fortified.MissileSizeClassDef>
     <defName>Light</defName>
     <label>light missiles</label>
-    <description>Light missile: short- to medium-range air defense or ground attack, loaded into multi-round launchers.</description>
+    <description>A missile body under 4 meters long, mostly used for short- to medium-range air defense or ground attack. It can be launched from many types of launch platform.</description>
     <order>10</order>
     <!-- 搬運時放在掛彈車上拖行（車長隨彈長）；個別物品可用 Fortified.MissileTowExtension 覆寫或關閉。 -->
     <tow>
@@ -55,7 +55,7 @@
   <Fortified.MissileSizeClassDef>
     <defName>Medium</defName>
     <label>medium missiles</label>
-    <description>Medium missile: cruise or anti-ballistic missions. Parts can be customized on the item or on a storage rack.</description>
+    <description>A large missile body under 10 meters long, built for supersonic cruise or anti-ballistic missions. It can be fitted with payloads for a wide range of strike missions.</description>
     <order>20</order>
     <tow>
       <cartLength>2.4</cartLength>
@@ -67,7 +67,7 @@
   <Fortified.MissileSizeClassDef>
     <defName>Ballistic</defName>
     <label>ballistic missiles</label>
-    <description>Ballistic missile: long-range strike. Vertical launch only and cannot be built on a gravship. It is built and configured directly on the launch silo.</description>
+    <description>A heavy long-range strike missile that crosses the edge of the atmosphere in flight. It can only be launched, built and assembled in a vertical silo or tower rack.</description>
     <order>30</order>
     <groundChannelCost>2</groundChannelCost>
     <holdFireClass>Ballistic</holdFireClass>

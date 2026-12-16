@@ -404,7 +404,7 @@ namespace Fortified
                 Pawn worker = ResolveNominalWorker(bill);
                 if (worker == null)
                 {
-                    // 料已經進來了，但整張地圖找不到可以掛名的製作者（全滅、全在商隊上）。
+                    // 料已經進來了，但整張地圖找不到可以掛名的製作者（全滅、全在旅隊上）。
                     // 不開工，維持原狀等人回來——容器裡的料不會消失，下一輪會沿用。
                     Log.WarningOnce(
                         $"[FFF] {LabelCap} 已備妥原料，但找不到可用的名義製作者，暫緩自動開工。",

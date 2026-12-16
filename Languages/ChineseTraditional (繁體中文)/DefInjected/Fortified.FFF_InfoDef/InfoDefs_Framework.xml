@@ -18,7 +18,7 @@
   
   <!-- EN: deployable -->
   <FFF_Info_Deployable.label>可部署</FFF_Info_Deployable.label>
-  <!-- EN: This item can be carried by a pawn and deployed in the field as a building. A drafted pawn carrying it can place it directly on an open spot; deploying takes time and the area must be clear. -->
+  <!-- EN: This item can be carried by a pawn and deployed on the spot as a building. A drafted pawn carrying it can be ordered to place it directly on nearby open ground. -->
   <FFF_Info_Deployable.description>此物品可由單位攜帶並在即時部署為建築。徵召中的攜帶者可直接命令將其放置在周圍空地上。</FFF_Info_Deployable.description>
   
   <!-- EN: environmental requirement -->

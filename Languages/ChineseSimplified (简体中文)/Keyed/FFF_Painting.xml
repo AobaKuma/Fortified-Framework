@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  <!-- EN: Paint & Color System -->
+  <!-- EN: Paint &amp; Color System -->
   <FFF_PaintSystemTitle>涂装与着色系统</FFF_PaintSystemTitle>
   <!-- EN: Change Paint -->
   <FFF_ChangePaint>更改涂装</FFF_ChangePaint>
   <!-- EN: Open the custom paint interface. -->
-  <FFF_ChangePaintDesc>打开自定义涂装介面。</FFF_ChangePaintDesc>
+  <FFF_ChangePaintDesc>打开自定义涂装界面。</FFF_ChangePaintDesc>
   <!-- EN: No dye available nearby -->
   <FFF_NoDye>附近没有可用的染料</FFF_NoDye>
   <!-- EN: Cancel Paint -->
@@ -55,29 +55,29 @@
   <!-- EN: Config copied -->
   <FFF_PaintConfigCopied>配置已复制</FFF_PaintConfigCopied>
   <!-- EN: Paste Config -->
-  <FFF_PastePaintConfig>贴上配置</FFF_PastePaintConfig>
+  <FFF_PastePaintConfig>粘贴配置</FFF_PastePaintConfig>
   <!-- EN: Paste the copied paint configuration -->
-  <FFF_PastePaintConfigDesc>贴上已复制的着色配置</FFF_PastePaintConfigDesc>
+  <FFF_PastePaintConfigDesc>粘贴已复制的着色配置</FFF_PastePaintConfigDesc>
   <!-- EN: Paint Equipment -->
   <FFF_PaintEquipment>装备涂装</FFF_PaintEquipment>
-  <!-- EN: Choose a weapon or apparel this pawn is carrying and change its paint. Someone with crafting work will apply it using dye. -->
-  <FFF_PaintEquipmentDesc>选择身上的武器或衣物并更改涂装，由负责制作工作的人员使用染料施工。</FFF_PaintEquipmentDesc>
+  <!-- EN: Choose a weapon or apparel this pawn is carrying and change its paint. Someone with the crafting skill will apply the camouflage. -->
+  <FFF_PaintEquipmentDesc>选择身上的武器或衣物并更改涂装，由具备手工技能的人员应用迷彩。</FFF_PaintEquipmentDesc>
   <!-- EN: Reset -->
   <FFF_ResetPaint>恢复默认</FFF_ResetPaint>
   <!-- EN: Set the preview back to the default paint. Confirm to apply it. -->
-  <FFF_ResetPaintDesc>将预览恢复为默认涂装，点击确认后才会施工。</FFF_ResetPaintDesc>
+  <FFF_ResetPaintDesc>将预览恢复为默认涂装，确认后应用。</FFF_ResetPaintDesc>
   <!-- EN: Set the preview back to unpainted, showing the original color or dye. Confirm to apply it. -->
-  <FFF_ResetPaintApparelDesc>将预览恢复为未涂装，显示原本的颜色或染色，点击确认后才会施工。</FFF_ResetPaintApparelDesc>
+  <FFF_ResetPaintApparelDesc>将预览恢复为未涂装，显示原本的颜色或染色，确认后应用。</FFF_ResetPaintApparelDesc>
   <!-- EN: Presets -->
   <FFF_PaintPresets>涂装预设</FFF_PaintPresets>
   <!-- EN: Save the current paint as a preset, or load a saved one. Presets are shared by all mechs, buildings, weapons and apparel, and are available in every save. -->
-  <FFF_PaintPresetsDesc>将当前的涂装存为预设，或载入已保存的预设。预设由所有机体、建筑、武器与衣物共用，在任何存档中都能使用。</FFF_PaintPresetsDesc>
+  <FFF_PaintPresetsDesc>将当前的涂装存为预设，或加载已保存的预设。预设由所有机体、建筑、武器与衣物共用，并在任何存档中都可使用。</FFF_PaintPresetsDesc>
   <!-- EN: Save current paint as preset -->
   <FFF_SavePaintPreset>将当前涂装存为预设</FFF_SavePaintPreset>
   <!-- EN: No saved presets -->
   <FFF_NoPaintPresets>尚未保存任何预设</FFF_NoPaintPresets>
   <!-- EN: Load -->
-  <FFF_LoadPaintPreset>载入</FFF_LoadPaintPreset>
+  <FFF_LoadPaintPreset>加载</FFF_LoadPaintPreset>
   <!-- EN: Rename -->
   <FFF_RenamePaintPreset>重命名</FFF_RenamePaintPreset>
   <!-- EN: Overwrite with current paint -->

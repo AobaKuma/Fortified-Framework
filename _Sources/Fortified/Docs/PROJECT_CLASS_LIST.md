@@ -196,7 +196,7 @@ Patch/整合：相關 Patch 補入 turret / pawn equipment 的 gizmo，使 UI �
 - FFF 的海上平台與平台支柱（`PlaceWorker_SeaPlatformSupported`、`PlaceWorker_SeaPlatformPillar`）預設只在海上平台地圖顯示；Def 掛了這個擴充時改照擴充的條件。
 - DepthRim 的海上平台（只在平台層）與平台支柱（只在水面層）用這個擴充。
 
-### 轉移艦降落：旋轉與降落過場（Aerospace/Transfer/Ship，2026-11-30 從 DepthRim 移來）
+### 轉移船降落：旋轉與降落過場（Aerospace/Transfer/Ship，2026-11-30 從 DepthRim 移來）
 - ShipRotationMath、ShipRotationUtility（`Blocker`、`Rotate`、事件 `HullRotated`）、TransferLandingCutscene、Designator_LandTransferShip
 
 功能要點：

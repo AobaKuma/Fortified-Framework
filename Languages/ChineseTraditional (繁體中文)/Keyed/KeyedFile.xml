@@ -2,10 +2,10 @@
 <LanguageData>
   
 
-  <!-- EN: DMS: Trigger Safe Actived -->
+  <!-- EN: Dead man's switch: armed -->
   <FFF.WillTerminateTheBetrayedUnit>失能機關: 待發狀態</FFF.WillTerminateTheBetrayedUnit>
   
-  <!-- EN: Need mechanitor in map -->
+  <!-- EN: Requires a mechanitor on the map -->
   <FFF.Reason.NoMechanitorInMap>地圖中需有御機使</FFF.Reason.NoMechanitorInMap>
   <!-- EN: Orbital downlink has established connection with mechanitor -->
   <FFF.Message.BandwidthSupported>軌道下行帶寬建立了與御機使的連接協議</FFF.Message.BandwidthSupported>
@@ -14,42 +14,42 @@
   <FFF.Reason.NoPayloadCapacity>物品欄已滿</FFF.Reason.NoPayloadCapacity>
   <!-- EN: Take {0} -->
   <FFF.TakeToInventory>拿取{0}</FFF.TakeToInventory>
-  <!-- EN: Drop inventories -->
+  <!-- EN: Unload all items -->
   <FFF.DropGears>卸載所有物品</FFF.DropGears>
 
-  <!-- EN: work type disabled -->
-  <!-- EN: need bandwidth:{0} -->
+  <!-- EN: altitude layer occupied -->
+  <!-- EN: altitude layer occupied -->
   <!-- EN: altitude layer occupied -->
   <!-- EN: altitude layer occupied -->
   <FFF.Reason.AltitudeLayerOccupied>建築層被占用</FFF.Reason.AltitudeLayerOccupied>
-  <!-- EN: No enough fuel -->
+  <!-- EN: Not enough fuel -->
   <!-- EN: Not enough fuel -->
   <FFF.Reason.NoEnoughFuel>燃料不足</FFF.Reason.NoEnoughFuel>
   <!-- EN: No fuel -->
   <!-- EN: No fuel -->
   <FFF.Reason.NotFueled>沒有燃料</FFF.Reason.NotFueled>
 
-  <!-- EN: deactivate Mech -->
+  <!-- EN: Try hacking {0} -->
   <!-- EN: Try hacking {0} -->
   <FFF.DeactivatedMech_TryHack>嘗試駭入{0}</FFF.DeactivatedMech_TryHack>
-  <!-- EN: Cannot hacking -->
+  <!-- EN: Cannot hack -->
   <FFF.DeactivatedMech_CannotHack>無法駭入</FFF.DeactivatedMech_CannotHack>
 
-  <!-- EN: Requires total mass exceeding {0} -->
+  <!-- EN: Requires total mass exceeding {0}: ({1}) -->
   <FFF.BillRequires.Mass>需要總計重量超過{0}:({1})</FFF.BillRequires.Mass>
-  <!-- EN: Requires total price to exceed {0} -->
+  <!-- EN: Requires total value exceeding {0}: ({1}) -->
   <FFF.BillRequires.MarketValue>需要總計價值超過{0}:({1})</FFF.BillRequires.MarketValue>
 
-  <!-- EN: missing mech returned -->
+  <!-- EN: Missing mech returned -->
   <FFF.MechReturn>失蹤機兵回歸</FFF.MechReturn>
-  <!-- EN: a wandering mech that was under your command has returned to your base. -->
+  <!-- EN: After wandering for a while, a mech under your control has returned to your base. -->
   <FFF.MechReturnDesc>一架由你控制的機兵在短暫的游蕩後回到了你的基地。</FFF.MechReturnDesc>
-  <!-- EN: switch reset failure -->
+  <!-- EN: dead man's switch -->
   <FFF.MechWake>失能機關</FFF.MechWake>
-  <!-- EN: maybe because it has been wandering for a long time, the dead man switch doesn't reset as usual, and the faulty unit has gained its understanding of death. \n\nIt named itself and now refuses to be controlled, but it respected its former commander. \n\nit will follow your command until it decides to leave. -->
-  <FFF.MechWakeDesc>可能是因為徘徊的緣故，一架機兵的失能機關在單位回歸控制後並未照常復位，並隨著時間使其開始思考停機與自身思維停止所帶來的意義。最終自主脫離了御機使的直接控制。 \n\n出於對控制者的尊重與自身的從屬關係，它會繼續聽從命令直到認為這裡不再需要幫助。\n\n根據殖民艦隊提供的訊息，只要一次停機或重新控制就能使造成板機復位失效的內存清除並回歸原廠設置，它們並不干涉你對於失能機兵的處理方式。</FFF.MechWakeDesc>
+  <!-- EN: Perhaps because of its wandering, a mech's dead man's switch did not reset as usual after the unit returned to control. Over time it began to ponder what shutdown and the end of its own thoughts would mean, and it finally broke free of the mechanitor's direct control on its own.\n\nOut of respect for its controller and its sense of belonging, it will keep following orders until it decides its help is no longer needed here.\n\nAccording to the colonial fleet, a single shutdown or regaining control is enough to clear the memory that caused the trigger reset to fail and restore factory settings. They do not interfere with how you deal with the mech. -->
+  <FFF.MechWakeDesc>可能是因為徘徊的緣故，一架機兵的失能機關在單位回歸控制後並未照常復位，並隨著時間使其開始思考停機與自身思維停止所帶來的意義。最終自主脫離了御機使的直接控制。 \n\n出於對控制者的尊重與自身的從屬關係，它會繼續聽從命令直到認為這裡不再需要幫助。\n\n根據殖民艦隊提供的訊息，只要一次停機或重新控制就能使造成扳機復位失效的內存清除並回歸原廠設置，它們並不干涉你對於失能機兵的處理方式。</FFF.MechWakeDesc>
 
-  <!-- EN: {0} is leaving -->
+  <!-- EN: {0} sets out -->
   <FFF.MechStartLeave>{0}啟程</FFF.MechStartLeave>
   <!-- EN: After spending some time together, {0} decided it is time to leave. -->
   <FFF.MechStartLeaveDesc>在經過一段時間的相處後{0}認為它是時候離開了。</FFF.MechStartLeaveDesc>
@@ -57,12 +57,12 @@
   <FFF.WokenMechLeave>{0}離開</FFF.WokenMechLeave>
   <!-- EN: After spending some time together, {0} decided it is time to leave. -->
   <FFF.WokenMechLeaveDesc>在經過一段時間的相處後{0}認為它是時候離開了。</FFF.WokenMechLeaveDesc>
-  <!-- EN: {0}'s after story -->
+  <!-- EN: {0}'s whereabouts -->
   <FFF.MechStory_Attack>{0}的行蹤</FFF.MechStory_Attack>
   <!-- EN: {0}'s return of favors -->
   <FFF.MechStory_Loot>{0}的回報</FFF.MechStory_Loot>
 
-  <!-- EN: APS remain time:{0} -->
+  <!-- EN: APS time remaining: {0} -->
   <FFF.APS_TickRemain>主動防禦系統運作剩餘時間:{0}</FFF.APS_TickRemain>
 
   <!-- EN: Imprinted: {0}({1}) -->
@@ -71,20 +71,20 @@
   <!-- EN: Imprinted: {0} -->
   <FFF.Inprinted>武器綁定:{0}</FFF.Inprinted>
 
-  <!-- EN: the colony mech {0} has equipped with its first weapon, this makes its adaptive learning ability bound to that type of weapon. -->
+  <!-- EN: The colony-controlled {0} has equipped its first weapon. Its adaptive systems are now deeply bound to that weapon model, and its familiarity with it will grow over time, improving shooting accuracy and reaction. -->
   <FFF.InprintedDesc>由殖民地所控制的 {0} 裝備了它的第一個武器，這使得它的自適應能力將與該型號的武器深度綁定，並將隨著時間逐漸增強與該型武器的契合程度從而提升射擊準確性與反應能力。</FFF.InprintedDesc>
 
   <!-- EN: {1} from {0} is inbound. -->
   <FFF.AirSupportFromClosestBase>來自{0}的{1}正在抵達。</FFF.AirSupportFromClosestBase>
   
-  <!-- EN: {0}mmRha armor -->
+  <!-- EN: {0} mm RHA equivalent -->
   <FFF.Armor.CE>{0}毫米等效均質鋼</FFF.Armor.CE>
   <!-- EN: {0}% protection -->
   <FFF.Armor.Vanilla>{0}%防護</FFF.Armor.Vanilla>
   
-  <!-- EN: must be placed on a wall or door -->
+  <!-- EN: Must be placed on a wall or door -->
   <FFF.Message.CannotPlaceWithoutWall>需要放置於牆體或門上</FFF.Message.CannotPlaceWithoutWall>
-  <!-- EN: must be placed on a cover building -->
+  <!-- EN: Must be placed on a cover building -->
   <FFF.Message.MustOnACoverBuilding>需要放置在掩體上</FFF.Message.MustOnACoverBuilding>
 
   <!-- EN: Estimated raid time: {0} -->

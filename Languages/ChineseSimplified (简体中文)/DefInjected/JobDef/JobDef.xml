@@ -16,7 +16,7 @@
   <!-- EN: equipping TargetA. -->
   <FFF_EquipDeployable.reportString>正在装备TargetA。</FFF_EquipDeployable.reportString>
   
-  <!-- EN: Equiping turret -->
+  <!-- EN: equipping turret -->
   <FFF_EquipTurret.reportString>装备炮塔</FFF_EquipTurret.reportString>
   
   <!-- EN: working. -->
@@ -49,7 +49,7 @@
   <!-- EN: repairing TargetA. -->
   <FFF_RepairSelf.reportString>维修TargetA</FFF_RepairSelf.reportString>
   
-  <!-- EN: Replenishing -->
+  <!-- EN: replenishing -->
   <FFF_Replenish.reportString>替换</FFF_Replenish.reportString>
   
   <!-- EN: rebooting TargetA. -->

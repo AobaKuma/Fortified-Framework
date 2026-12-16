@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- P0–P3 point-defense tuning. All missiles (including the player's) use this time scale. -->
+  <!--  point-defense tuning. All missiles (including the player's) use this time scale. -->
   <Fortified.AirDefenseTuningDef>
     <defName>FFF_BVRWorldTuning</defName>
     <ticksPerTileAtSpeed1>150</ticksPerTileAtSpeed1>
@@ -121,7 +121,7 @@
     <selectable>true</selectable>
   </WorldObjectDef>
 
-  <!-- 防空封鎖的主動攔截：追向穿越封鎖圈的載具（運輸艙、穿梭機、逆重船、轉移艦）。 -->
+  <!-- 防空封鎖的主動攔截：追向穿越封鎖圈的載具（運輸艙、穿梭機、逆重船、轉移船）。 -->
   <WorldObjectDef>
     <defName>FFF_BlockadeInterceptor</defName>
     <label>blockade interceptor</label>

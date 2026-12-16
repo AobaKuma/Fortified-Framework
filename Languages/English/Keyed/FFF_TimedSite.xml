@@ -10,5 +10,5 @@
   <FFF_TimedSite_ClearedText>All hostiles at the site have been neutralized. Whatever remains on-site is yours to claim.</FFF_TimedSite_ClearedText>
 
   <FFF_TimedSite_EntryCountdownLabel>Hostile site: reinforcements inbound</FFF_TimedSite_EntryCountdownLabel>
-  <FFF_TimedSite_EntryCountdownText>You have entered a hostile installation and your presence has been flagged.\n\nEnemy reinforcements will arrive in {0}. Finish your business and get out — or dig in.</FFF_TimedSite_EntryCountdownText>
+  <FFF_TimedSite_EntryCountdownText>You have entered a hostile installation and your presence has been flagged.\n\nEnemy reinforcements will arrive in {0}.</FFF_TimedSite_EntryCountdownText>
 </LanguageData>

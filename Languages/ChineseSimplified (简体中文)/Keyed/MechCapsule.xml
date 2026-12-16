@@ -2,9 +2,9 @@
 <LanguageData>
 
   <!-- 机兵休眠容器 -->
-  <!-- EN: Deactivate -->
+  <!-- EN: Hibernate -->
   <FFF.DeactivateMech>休眠</FFF.DeactivateMech>
-  <!-- EN: Put this mech into hibernation mode. It will become a dormant structure that can be reactivated later by a mechanitor. -->
+  <!-- EN: Put this mech into hibernation. It becomes a dormant structure that no longer uses bandwidth and can be reactivated by a mechanitor. -->
   <FFF.DeactivateMechDesc>使机械体进入休眠模式。它会变成一个休眠建筑并不再占用带宽，并可以由机械师重新启动。</FFF.DeactivateMechDesc>
   <!-- EN: {0} has entered hibernation mode. -->
   <FFF.MechDeactivated>{0}已进入休眠模式。</FFF.MechDeactivated>
@@ -40,7 +40,7 @@
   <FFF.HackFailedDesc>{0}骇入机兵失败。机兵已苏醒并变为敌对状态！</FFF.HackFailedDesc>
 
 
-  <!-- 原地封存技能（CompAbilityEffect_DeactivateToCapsule）-->
+  <!-- 原地封存技能（CompAbilityEffect_DeactivateToCapsule） -->
   <!-- EN: Not deployed -->
   <FFF.Mothball.Reason.NotSpawned>未展开</FFF.Mothball.Reason.NotSpawned>
   <!-- EN: Not a mechanoid -->
@@ -53,6 +53,6 @@
   <FFF.Mothball.Reason.Downed>倒地状态下无法封存</FFF.Mothball.Reason.Downed>
   <!-- EN: No suitable storage frame for this chassis -->
   <FFF.Mothball.Reason.NoCapsule>没有适合此底盘的封存框架</FFF.Mothball.Reason.NoCapsule>
-  <!-- EN: Deactivate mech -->
+  <!-- EN: Dismantle mech -->
   <FFF.DeactivatedMech_Disable>拆解机体</FFF.DeactivatedMech_Disable>
 </LanguageData>
