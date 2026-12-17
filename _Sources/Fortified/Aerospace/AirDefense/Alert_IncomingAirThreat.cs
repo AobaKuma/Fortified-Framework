@@ -50,7 +50,7 @@ namespace Fortified
             int now = Find.TickManager.TicksGame;
             int timeLeft = wave.tickToImpact - now;
             MapComponent_AirDefense comp = map.GetComponent<MapComponent_AirDefense>();
-            int terminalWindow = comp != null ? comp.TerminalWindowTicks(wave.defenderFaction) : 0;
+            int terminalWindow = comp != null ? comp.TerminalWindowTicks(wave.defenderFaction, wave.MaxSpeed) : 0;
             int midcourseLeft = Mathf.Max(0, timeLeft - terminalWindow);
 
             StringBuilder sb = new StringBuilder();

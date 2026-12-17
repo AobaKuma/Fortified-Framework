@@ -62,7 +62,7 @@
 地圖層是來襲物（空投艙、導彈）已經落向這張地圖、被防禦方的感測器收進「波次」之後的階段。分兩段：
 
 - **中過程**（`MapAirPhase.Midcourse`）：還在末端窗口外。出貨裝置是火控雷達＋攔截彈發射架。
-- **末端**（`MapAirPhase.Terminal`）：進入末端窗口、只走末端（世界層已結算的導彈），或在目標上空盤旋。末端窗口來自防禦方能接戰的 CIWS；沒有 CIWS 時窗口是 0，整段都算中過程。
+- **末端**（`MapAirPhase.Terminal`）：進入末端窗口、只走末端（世界層已結算的導彈），或在目標上空盤旋。末端窗口來自防禦方能接戰的 CIWS；窗口依來襲物的 `AirTargetExtension.speed` 縮短（`FFF_BVRWorldTuning` 的 `terminalWindowMaxTicks`、`terminalWindowRefSpeed`、`terminalWindowMinSpeedFactor`）；沒有 CIWS 時窗口是 0，整段都算中過程。
 
 `IMapAirEffector` 是點防禦式、瞬間命中的武器：
 

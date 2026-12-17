@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: building relocation -->
+  <FFF_Feature_Relocatable.label>建築搬移</FFF_Feature_Relocatable.label>
+  <!-- EN: Colonists push buildings that cannot be uninstalled to a new spot, keeping their contents. -->
+  <FFF_Feature_Relocatable.description>殖民者可以把不能拆裝的建築搬到新位置，內容物會保留。</FFF_Feature_Relocatable.description>
+</LanguageData>

@@ -22,6 +22,17 @@ namespace Fortified
         Tow,
     }
 
+    /// <summary>搬移時要不要用拖車（<see cref="CompTowCart"/>）。</summary>
+    public enum TowCartUse
+    {
+        /// <summary>不用拖車，徒手推或拉。</summary>
+        None,
+        /// <summary>取車距離內有合用的車就用（在忙就等），沒有就徒手。</summary>
+        Preferred,
+        /// <summary>一定要有車。</summary>
+        Required,
+    }
+
     public class CompProperties_Relocatable : CompProperties
     {
         /// <summary>拆固定（開始推）的工作時間。</summary>
@@ -39,6 +50,14 @@ namespace Fortified
         public RelocationCarryStyle carryStyle = RelocationCarryStyle.Push;
         /// <summary>拖行時的朝向分成幾個方向（8 = 每 45°）。</summary>
         public int towDirections = 8;
+        /// <summary>要不要用拖車。</summary>
+        public TowCartUse cartUse = TowCartUse.None;
+        /// <summary>能用的拖車類別（<see cref="CompProperties_TowCart.tags"/>），任一符合即可。</summary>
+        public List<string> cartTags = new List<string>();
+        /// <summary>拖車噸位等級的下限。</summary>
+        public int cartMinCapacity = 1;
+        /// <summary>拖車離建築超過這個距離（格）就不取；Required 且沒有更近的車時例外。</summary>
+        public float maxFetchDistance = 100f;
 
         public CompProperties_Relocatable()
         {
@@ -50,6 +69,7 @@ namespace Fortified
             foreach (string e in base.ConfigErrors(parentDef)) { yield return e; }
             if (parentDef.category != ThingCategory.Building) { yield return "CompRelocatable needs a building"; }
             if (moveSpeedFactor <= 0f) { yield return "moveSpeedFactor must be positive"; }
+            if (cartUse != TowCartUse.None && cartTags.NullOrEmpty()) { yield return "cartUse is " + cartUse + " but cartTags is empty"; }
         }
     }
 
@@ -99,7 +119,10 @@ namespace Fortified
         {
             if (map == null || !cell.InBounds(map)) { return "OutOfBounds".Translate(); }
             if (!Props.allowRotate && rot != parent.Rotation) { return "FFF.Relocate.NoRotate".Translate(); }
-            AcceptanceReport r = GenConstruct.CanPlaceBlueprintAt_NewTemp(parent.def, cell, rot, map, false, parent, parent, parent.Stuff);
+            // 停在目標上的那台車等一下會來拖這座建築，不算擋路（見 TowCartFinder.CartOnTarget）。
+            Thing ownCart = TowCartFinder.CartOnTarget(this, cell, rot, map)?.parent;
+            AcceptanceReport r = GenConstruct.CanPlaceBlueprintAt_NewTemp(parent.def, cell, rot, map, false, parent, parent, parent.Stuff,
+                skipBlockingThing: ownCart == null ? null : t => t == ownCart);
             if (!r.Accepted) { return r; }
             if (parent.Spawned && parent.Map == map && !map.reachability.CanReach(parent.Position, cell, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors)))
             {
@@ -125,11 +148,7 @@ namespace Fortified
         }
 
         /// <summary>搬移完成（由 <see cref="MapComponent_RelocationTransit"/> 呼叫）。</summary>
-        internal void Notify_Placed()
-        {
-            hasOrder = false;
-            targetCell = IntVec3.Invalid;
-        }
+        internal void Notify_Placed() => CancelOrder(); // 落地時 PostSpawnSetup 又登記了一次，要一併移除
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
@@ -185,7 +204,10 @@ namespace Fortified
 
         public override string CompInspectStringExtra()
         {
-            return hasOrder ? "FFF.Relocate.Pending".Translate(targetCell.ToString()).ToString() : null;
+            if (!hasOrder) { return null; }
+            string s = "FFF.Relocate.Pending".Translate(targetCell.ToString());
+            string wait = TowCartFinder.WaitReason(TowCartFinder.Decide(null, this, out _));
+            return wait == null ? s : s + "\n" + wait;
         }
 
         public override void PostExposeData()

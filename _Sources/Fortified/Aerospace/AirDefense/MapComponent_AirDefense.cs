@@ -37,7 +37,10 @@ namespace Fortified
 
         /// <summary>地圖上是否存在任何運作中的搜索雷達（決定是否啟用攔截流程）。</summary>
         /// <summary>末端攔截窗口：取防禦方所有能接戰（運作中且未停火）的 CIWS 中最大的窗口；沒有則為 0。</summary>
-        public int TerminalWindowTicks(Faction defender)
+        public int TerminalWindowTicks(Faction defender) => TerminalWindowTicks(defender, 0f);
+
+        /// <summary>同上，CIWS 的窗口依來襲速度縮短（<see cref="TerminalTiming.CiwsWindow"/>）；<paramref name="speed"/> 不大於 0 時不縮短。</summary>
+        public int TerminalWindowTicks(Faction defender, float speed)
         {
             int max = 0;
             foreach (CompTerminalCIWS c in ciwsTurrets)
@@ -47,6 +50,7 @@ namespace Fortified
                     max = c.Props.terminalWindowTicks;
                 }
             }
+            max = TerminalTiming.CiwsWindow(max, speed);
             // 單兵防空發射具：保留足夠的時間讓裝備者瞄準、發射（沒有 CIWS 時窗口原本是 0，導彈立刻落地）。
             foreach (CompManPortableSAM sam in CompManPortableSAM.TerminalDefendersOn(map))
             {
@@ -62,8 +66,10 @@ namespace Fortified
         /// 末端落點標記與末端重鎖共用的窗口：防禦方能接戰 CIWS 的窗口；沒有時用
         /// <see cref="AirDefenseTuningDef.terminalMarkerFallbackTicks"/>（docs/末端落點顯示與導引頭重新鎖定_實作計畫.md §3.1、§4.2）。
         /// </summary>
-        public int EffectiveTerminalWindow(Faction defender)
-            => TerminalTiming.EffectiveWindow(TerminalWindowTicks(defender), AirDefenseTuningDef.Current.terminalMarkerFallbackTicks);
+        public int EffectiveTerminalWindow(Faction defender) => EffectiveTerminalWindow(defender, 0f);
+
+        public int EffectiveTerminalWindow(Faction defender, float speed)
+            => TerminalTiming.EffectiveWindow(TerminalWindowTicks(defender, speed), AirDefenseTuningDef.Current.terminalMarkerFallbackTicks);
 
         /// <summary>
         /// 決定有資格攔截此空投的「防禦方」：擁有運作中搜索雷達、且與空投內容物敵對的陣營。
@@ -126,7 +132,7 @@ namespace Fortified
 
         public void RegisterTerminal(Thing faller, IntVec3 pos, Faction defender)
         {
-            AddIncoming(faller, pos, defender, TerminalWindowTicks(defender), true);
+            AddIncoming(faller, pos, defender, TerminalWindowTicks(defender, AirTargetExtension.Of(faller).speed), true);
         }
 
         private void AddIncoming(Thing faller, IntVec3 pos, Faction defender, int window, bool terminalOnly)
@@ -136,7 +142,10 @@ namespace Fortified
             AirDefenseTarget target = new AirDefenseTarget(faller, pos, map, nextTargetId++) { terminalOnly = terminalOnly };
 
             // 短時間內（MergeWindowTicks 容差）抵達的目標合併到同一個攔截窗口（同一波次）。
+            // 末端窗口依速度不同的導彈不合併：合併取最早抵達者，一枚快速彈會把慢速彈的窗口一起縮短。
+            float speedFactor = TerminalTiming.SpeedFactor(target.speed);
             AirDefenseWave wave = Waves.Find(w => w.defenderFaction == defender && w.targets.All(t => t.terminalOnly == terminalOnly)
+                && (!terminalOnly || Mathf.Approximately(TerminalTiming.SpeedFactor(w.MaxSpeed), speedFactor))
                 && Mathf.Abs(w.tickToImpact - impactTick) <= AirDefenseTuningDef.Current.waveMergeTicks);
             if (wave == null)
             {
@@ -310,7 +319,7 @@ namespace Fortified
                     continue;
                 }
 
-                int terminalWindow = TerminalWindowTicks(wave.defenderFaction);
+                int terminalWindow = TerminalWindowTicks(wave.defenderFaction, wave.MaxSpeed);
 
                 // 移動目標鎖定：已鎖定的導彈落點跟著目標移動（在重鎖與分流之前，CIWS 本 tick 就用新落點瞄準）。
                 TrackLockedTargets(wave);

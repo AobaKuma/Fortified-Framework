@@ -17,7 +17,7 @@ namespace Fortified
         /// <summary>末端攔截彈（朝天空發射的曳光彈；命中與否由 interceptChance 決定）。</summary>
         public ThingDef projectile;
 
-        /// <summary>末端攔截窗口（ticks，約 30 秒 = 1800）。剩餘時間進入此區間才啟動。</summary>
+        /// <summary>末端攔截窗口（ticks，60 = 1 秒）。剩餘時間進入此區間才啟動；實際窗口另受上限與來襲速度影響（<see cref="TerminalTiming.CiwsWindow"/>）。</summary>
         public int terminalWindowTicks = 1800;
 
         /// <summary>兩次連射之間的冷卻（ticks）。</summary>
@@ -188,10 +188,11 @@ namespace Fortified
             // 盤旋中的導彈就停在目標上空，迫近進度視為已到位。
             int timeLeft = wave.tickToImpact - now;
             bool loitering = wave.loitering;
+            int terminalWindow = TerminalTiming.CiwsWindow(Props.terminalWindowTicks, wave.MaxSpeed);
             float approach = loitering
                 ? 1f
-                : (Props.terminalWindowTicks > 0
-                    ? Mathf.Clamp01(1f - (float)timeLeft / Props.terminalWindowTicks)
+                : (terminalWindow > 0
+                    ? Mathf.Clamp01(1f - (float)timeLeft / terminalWindow)
                     : 0f);
 
             FireVisual(target, approach, loitering);

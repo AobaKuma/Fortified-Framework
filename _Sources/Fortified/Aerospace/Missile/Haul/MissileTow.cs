@@ -140,17 +140,6 @@ namespace Fortified
         /// <summary>這件導彈拖行時的拉距（車身中心到拉的人）。</summary>
         public static float ReachFor(Thing thing, MissileTowProps props) => props.ReachFor(thing);
 
-        // 排序：車 < 拖桿 < 彈 < 握把（拖桿從彈頭下方伸出），全在站立的人之下。
-        private static float BaseAltitude => AltitudeLayer.LayingPawn.AltitudeFor();
-
-        /// <summary>車身朝向用哪張方向貼圖：東西向 ±22.5° 內用側面貼圖，其餘（含斜向）用俯視的南北貼圖再轉過去。</summary>
-        private static Rot4 CartRotFor(float angle)
-        {
-            if (Mathf.Abs(Mathf.DeltaAngle(angle, 90f)) <= 22.5f) { return Rot4.East; }
-            if (Mathf.Abs(Mathf.DeltaAngle(angle, 270f)) <= 22.5f) { return Rot4.West; }
-            return Mathf.Abs(Mathf.DeltaAngle(angle, 0f)) <= 90f ? Rot4.North : Rot4.South;
-        }
-
         /// <summary>畫拖車；回傳 false 表示這不是世界中的繪製（例如肖像），交回原版。</summary>
         public static bool TryDraw(Pawn pawn, Vector3 drawLoc, Thing thing, MissileTowProps props)
         {
@@ -178,22 +167,12 @@ namespace Fortified
 
             Vector3 fwd = TowKinematics.Heading(s.angle);
             Quaternion rot = Quaternion.AngleAxis(s.angle, Vector3.up);
-            float y = BaseAltitude;
+            float y = TowCartRenderer.BaseAltitude;
 
             // 掛彈車：中心比彈體略低（畫面下方），掛鉤跟著車身
             float canvas = props.CartCanvasFor(thing);
             Vector3 cartCenter = s.center + new Vector3(0f, 0f, props.cartOffsetZ * canvas);
-            Graphic cart = props.CartGraphic;
-            if (cart != null)
-            {
-                Vector3 loc = cartCenter;
-                loc.y = y;
-                Rot4 cartRot = CartRotFor(s.angle);
-                // 方向貼圖本身已朝向該方位，只補上與實際角度的差。
-                Quaternion cartQuat = Quaternion.AngleAxis(Mathf.DeltaAngle(cartRot.AsAngle, s.angle), Vector3.up);
-                Mesh cartMesh = cartRot == Rot4.West && cart.WestFlipped ? MeshPool.plane10Flip : MeshPool.plane10;
-                Graphics.DrawMesh(cartMesh, Matrix4x4.TRS(loc, cartQuat, new Vector3(canvas, 1f, canvas)), cart.MatAt(cartRot), 0);
-            }
+            TowCartRenderer.DrawBody(props.CartGraphic, cartCenter, s.angle, new Vector2(canvas, canvas), y);
 
             // 彈體
             Graphic g = thing.Graphic;
@@ -201,34 +180,14 @@ namespace Fortified
             if (missileMat != null)
             {
                 Vector3 loc = s.center + fwd * props.missileOffset;
-                loc.y = y + 0.002f;
+                loc.y = y + TowCartRenderer.LoadLayer;
                 Vector2 size = g.drawSize * props.missileScale;
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(loc, rot, new Vector3(size.x, 1f, size.y)), missileMat, 0);
             }
 
             // 拖桿：掛鉤（前橫樑，比輪胎前緣略縮）→ 手
             Vector3 hitch = cartCenter + fwd * (cartLength * 0.46f);
-            hitch.y = 0f;
-            Vector3 p0 = new Vector3(puller.x, 0f, puller.z);
-            Vector3 toHand = p0 - hitch;
-            float len = toHand.MagnitudeHorizontal();
-            Vector3 hand = len > 0.25f ? p0 - toHand.normalized * 0.15f : p0;
-            if (props.HandleMat != null && len > 0.05f)
-            {
-                Vector3 d = hand - hitch;
-                float l = d.MagnitudeHorizontal();
-                Vector3 mid = (hitch + hand) * 0.5f;
-                mid.y = y + 0.001f;
-                Quaternion hRot = Quaternion.AngleAxis(d.AngleFlat(), Vector3.up);
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(mid, hRot, new Vector3(props.handleWidth, 1f, l)), props.HandleMat, 0);
-            }
-            if (props.GripMat != null)
-            {
-                Vector3 loc = hand;
-                loc.y = y + 0.006f;
-                Quaternion gRot = Quaternion.AngleAxis((hand - hitch).AngleFlat(), Vector3.up);
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(loc, gRot, new Vector3(props.gripSize, 1f, props.gripSize)), props.GripMat, 0);
-            }
+            TowCartRenderer.DrawHandle(hitch, puller, props.HandleMat, props.handleWidth, props.GripMat, props.gripSize, y);
             return true;
         }
 

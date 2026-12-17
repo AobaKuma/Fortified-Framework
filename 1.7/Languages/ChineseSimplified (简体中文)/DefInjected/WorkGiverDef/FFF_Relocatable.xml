@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: put tow carts away -->
+  <FFF_ReturnTowCart.label>停放拖车</FFF_ReturnTowCart.label>
+  <!-- EN: put away -->
+  <FFF_ReturnTowCart.verb>停放</FFF_ReturnTowCart.verb>
+  <!-- EN: putting away -->
+  <FFF_ReturnTowCart.gerund>停放</FFF_ReturnTowCart.gerund>
+  <!-- EN: push buildings to new spots -->
+  <FFF_Relocate.label>搬迁建筑</FFF_Relocate.label>
+  <!-- EN: push -->
+  <FFF_Relocate.verb>搬迁</FFF_Relocate.verb>
+  <!-- EN: pushing -->
+  <FFF_Relocate.gerund>搬迁</FFF_Relocate.gerund>
+</LanguageData>

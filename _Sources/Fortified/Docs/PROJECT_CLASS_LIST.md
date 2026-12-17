@@ -17,6 +17,7 @@
   - InfoDisplay（訊息卡特殊機制條目）
   - Recycleable（倒地／死亡單位原地拆解）
   - Huntdown（派系追緝）
+  - Relocatable（建築搬移與拖車）
   - 其他（Bossgroup、SignalAreaTrigger、ForceTargetable、PawnReplace...）
 - Mech（機甲子系統）
 - Thing / Projectile / Explosions
@@ -185,6 +186,20 @@ Patch/整合：相關 Patch 補入 turret / pawn equipment 的 gizmo，使 UI �
   - Patch_Huntdown_PostGravshipLanded / Patch_Huntdown_MapRemoved — 掛在 Scenario 上，讓非開局啟動的追緝也能跟著重力船、隨地圖移除清理。
 - Def：1.6/Defs/ScenPartDef.xml（FFF_Huntdown）；預設文字 Keyed/Huntdown.xml。
 - 用法：見 Docs/Huntdown_Usage.md。
+
+### Relocatable（建築搬移與拖車，只支援 1.7）
+- 關鍵類別 (StandaloneFunctions/Relocatable/*):
+  - CompProperties_Relocatable / CompRelocatable — 掛在建築上，玩家下搬移命令（位置＋朝向），規則與建造相同；`cartUse`（None / Preferred / Required）決定要不要用拖車。
+  - CompProperties_TowCart / CompTowCart — 拖車建築：類別 `tags`、等級 `capacity`、速度倍率、`mount`（Carry / Tug）；記住取車前的位置與是否待歸位。
+  - CompProperties_TowCartSpot / CompTowCartSpot / PlaceWorker_TowCartSpot — 有方向的停放點，一點停一台。
+  - TowCartFinder — 選車（`Decide`）、等待原因（`WaitReason`）、下一單（`NextLoad`）；`KeepClearRules` 讓其他系統登記拖車不能自動停放的地方。
+  - MapComponent_RelocationTransit / RelocationEntry — 拖車、停放點、命令的登記，以及途中建築與拖車的保管、落地、歸位與繪製。
+  - JobDriver_Relocate / WorkGiver_Relocate — 取車 → 裝上 → 拖運 → 放下 → 接下一單 → 停車；JobDriver_ReturnTowCart / WorkGiver_ReturnTowCart 送回中途放下的空車。
+  - TowCartRenderer / TowCartDrawProps — 車身、拖桿、握把的繪製，與導彈拖車（MissileTowUtility）共用。
+  - IRelocationBlocker — 建築或元件作業中時禁止搬移。
+- 跑道淨空規則：Aerospace/Aerocraft/Gates/AirGateKeepClear.cs。
+- Def：1.7/Defs/Relocatable/FFF_Relocatable.xml（JobDef / WorkGiverDef / 基底 `FFF_TowCartBase`、`FFF_TowCartSpotBase`）。
+- 用法：見 Docs/TowCart_Usage.md。
 
 ### 其他小型子系統
 - Bossgroup（CompUseEffect_SummonRaid）、SignalAreaTrigger、ForceTargetable、PawnReplace 等，皆以 Comp / ModExtension / Patch 組合驅動特定互動或事件。

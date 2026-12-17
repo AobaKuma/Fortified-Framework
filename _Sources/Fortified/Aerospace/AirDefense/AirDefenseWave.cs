@@ -13,6 +13,16 @@ namespace Fortified
         public int tickToImpact;
         public List<AirDefenseTarget> targets = new List<AirDefenseTarget>();
         public bool TerminalOnly => targets.Count > 0 && targets.All(t => t.terminalOnly);
+        /// <summary>波次中最快目標的速度（決定末端窗口）；沒有目標時為 0。</summary>
+        public float MaxSpeed
+        {
+            get
+            {
+                float max = 0f;
+                for (int i = 0; i < targets.Count; i++) { if (targets[i].speed > max) { max = targets[i].speed; } }
+                return max;
+            }
+        }
         public Lord lord;
         public List<string> signal = new List<string>();
 

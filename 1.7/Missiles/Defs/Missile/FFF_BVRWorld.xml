@@ -31,7 +31,11 @@
     <altitudeEdgeHitFactor>0.6</altitudeEdgeHitFactor>
     <!-- 地圖層波次：合併容差、每多一個目標縮短的窗口、搜索雷達功率指數、反隱身折扣與加成、盤旋後的俯衝時間。 -->
     <waveMergeTicks>600</waveMergeTicks>
-    <windowPenaltyPerExtraTarget>60</windowPenaltyPerExtraTarget>
+    <windowPenaltyPerExtraTarget>20</windowPenaltyPerExtraTarget>
+    <!-- CIWS 末端窗口 = min(砲塔 terminalWindowTicks, 上限) × clamp(參考速度 ÷ 來襲速度, 倍率下限, 1)。上限 0 = 不限；參考速度 0 = 不依速度縮短。 -->
+    <terminalWindowMaxTicks>1200</terminalWindowMaxTicks>
+    <terminalWindowRefSpeed>20</terminalWindowRefSpeed>
+    <terminalWindowMinSpeedFactor>0.3</terminalWindowMinSpeedFactor>
     <searchPowerWindowExponent>2</searchPowerWindowExponent>
     <mapStealthWindowFactor>0.4</mapStealthWindowFactor>
     <mapAntiStealthWindowBonusPerLevel>0.5</mapAntiStealthWindowBonusPerLevel>

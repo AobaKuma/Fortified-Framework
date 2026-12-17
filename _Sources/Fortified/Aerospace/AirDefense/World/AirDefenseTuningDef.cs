@@ -27,6 +27,15 @@ namespace Fortified
         public int waveMergeTicks = 600;
         /// <summary>波次合併時，每多一個目標整體攔截窗口縮短的 ticks。</summary>
         public int windowPenaltyPerExtraTarget = 60;
+        /// <summary>CIWS 末端窗口的上限（ticks，依速度縮放之前）；0 = 不限。地圖取所有 CIWS 中最大的窗口，這裡讓其他 mod 的砲塔不會單獨把窗口拉長。</summary>
+        public int terminalWindowMaxTicks;
+        /// <summary>
+        /// 末端窗口依來襲速度縮短：窗口 × clamp(此值 ÷ <see cref="AirTargetExtension.speed"/>, <see cref="terminalWindowMinSpeedFactor"/>, 1)；0 = 不縮短。
+        /// 只影響 CIWS 的窗口，單兵防空的窗口不變。
+        /// </summary>
+        public float terminalWindowRefSpeed;
+        /// <summary>依速度縮短的倍率下限（0–1）。</summary>
+        public float terminalWindowMinSpeedFactor = 0.3f;
         /// <summary>搜索雷達功率對預警窗口的指數（大於 1 即超線性）。</summary>
         public float searchPowerWindowExponent = 2f;
         /// <summary>地圖層：反隱身不足時預警窗口的折扣係數（世界層是 <see cref="stealthDetectFactor"/>）。</summary>
@@ -107,6 +116,8 @@ namespace Fortified
                 yield return "BVR motion, interval and range values must be positive (margin/radius may be zero).";
             if (terminalMarkerFallbackTicks < 0 || terminalMarkerMergeCells < 0 || terminalRetargetTicks < 0 || terminalRetargetMaxShiftCells < 0)
                 yield return "Terminal marker / retarget ticks and cell values must not be negative.";
+            if (terminalWindowMaxTicks < 0 || terminalWindowRefSpeed < 0 || terminalWindowMinSpeedFactor < 0 || terminalWindowMinSpeedFactor > 1)
+                yield return "terminalWindowMaxTicks and terminalWindowRefSpeed must not be negative; terminalWindowMinSpeedFactor must be within 0-1.";
             foreach (RadarRangeReference reference in radarRangeReferences)
             {
                 if (reference?.target == null || reference.labelKey.NullOrEmpty())

@@ -31,6 +31,21 @@ namespace Fortified
         /// <summary>有效末端窗口：有能接戰的 CIWS 用它的窗口，否則用 fallback。</summary>
         public static int EffectiveWindow(int ciwsWindow, int fallback) => ciwsWindow > 0 ? ciwsWindow : Mathf.Max(0, fallback);
 
+        /// <summary>來襲速度對末端窗口的倍率；速度或參考速度不大於 0 時為 1。</summary>
+        public static float SpeedFactor(float speed, float refSpeed, float minFactor)
+            => speed <= 0f || refSpeed <= 0f ? 1f : Mathf.Clamp(refSpeed / speed, Mathf.Clamp01(minFactor), 1f);
+
+        public static float SpeedFactor(float speed)
+            => SpeedFactor(speed, AirDefenseTuningDef.Current.terminalWindowRefSpeed, AirDefenseTuningDef.Current.terminalWindowMinSpeedFactor);
+
+        /// <summary>CIWS 窗口：先套上限，再依來襲速度縮短。</summary>
+        public static int CiwsWindow(int baseTicks, float speed)
+        {
+            if (baseTicks <= 0) { return 0; }
+            int max = AirDefenseTuningDef.Current.terminalWindowMaxTicks;
+            return Mathf.Max(1, Mathf.RoundToInt((max > 0 ? Mathf.Min(baseTicks, max) : baseTicks) * SpeedFactor(speed)));
+        }
+
         /// <summary>
         /// 標記是否顯示：盤旋中一律顯示；其餘需尚未交接（timeLeft &gt; 0），且已在末端窗口內。
         /// terminalOnly 波次（世界層抵達的導彈）整段生命都是末端窗口：CIWS 中途停火或被摧毀讓窗口變短時仍顯示。
@@ -118,7 +133,7 @@ namespace Fortified
                 bool loitering = wave.loitering;
                 bool terminalOnly = wave.TerminalOnly;
                 // 窗口只在需要時才算（要掃 CIWS 清單）。
-                int window = loitering || terminalOnly ? 0 : bvr.EffectiveTerminalWindow(wave.defenderFaction);
+                int window = loitering || terminalOnly ? 0 : bvr.EffectiveTerminalWindow(wave.defenderFaction, wave.MaxSpeed);
                 if (!TerminalTiming.MarkerVisible(loitering, terminalOnly, timeLeft, window)) { continue; }
 
                 foreach (AirDefenseTarget target in wave.targets)

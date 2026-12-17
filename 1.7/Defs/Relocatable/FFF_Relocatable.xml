@@ -9,6 +9,8 @@
     <harmonyCategory>FFF.Relocatable</harmonyCategory>
     <autoEnableIfDefUses>
       <li>Fortified.CompProperties_Relocatable</li>
+      <li>Fortified.CompProperties_TowCart</li>
+      <li>Fortified.CompProperties_TowCartSpot</li>
     </autoEnableIfDefUses>
   </Fortified.FFF_FeatureDef>
 
@@ -18,6 +20,26 @@
     <reportString>moving TargetA.</reportString>
     <suspendable>false</suspendable>
   </JobDef>
+
+  <JobDef>
+    <defName>FFF_ReturnTowCart</defName>
+    <driverClass>Fortified.JobDriver_ReturnTowCart</driverClass>
+    <reportString>putting TargetA away.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>FFF_ReturnTowCart</defName>
+    <label>put tow carts away</label>
+    <giverClass>Fortified.WorkGiver_ReturnTowCart</giverClass>
+    <workType>Hauling</workType>
+    <verb>put away</verb>
+    <gerund>putting away</gerund>
+    <priorityInType>16</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
 
   <WorkGiverDef>
     <defName>FFF_Relocate</defName>
@@ -31,5 +53,81 @@
       <li>Manipulation</li>
     </requiredCapacities>
   </WorkGiverDef>
+
+  <!--
+    拖車與停放點的基底（Plans/Relocation_TowCart.md）。FFF 不提供成品，各模組繼承後設定
+    defName、label、description、graphicData、size、costList、designationCategory 與 CompProperties_TowCart。
+  -->
+  <ThingDef Name="FFF_TowCartBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <canOverlapZones>true</canOverlapZones>
+    <blockWind>false</blockWind>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>60</Mass>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <comps>
+      <!-- 禁用 = 殖民者不會取用這台車 -->
+      <li Class="CompProperties_Forbiddable" />
+      <!-- 玩家也可以手動搬移拖車 -->
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>60</workTicksPickup>
+        <workTicksPlace>60</workTicksPlace>
+        <moveSpeedFactor>0.9</moveSpeedFactor>
+        <carryStyle>Tow</carryStyle>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- size 要容得下拖車；CompProperties_TowCartSpot.acceptTags 空白 = 全收 -->
+  <ThingDef Name="FFF_TowCartSpotBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/FFF_TowCartSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <useHitPoints>false</useHitPoints>
+    <canOverlapZones>true</canOverlapZones>
+    <clearBuildingArea>false</clearBuildingArea>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <wakeDormantPawnsOnConstruction>false</wakeDormantPawnsOnConstruction>
+    </building>
+    <placeWorkers>
+      <li>Fortified.PlaceWorker_TowCartSpot</li>
+    </placeWorkers>
+    <comps>
+      <li Class="Fortified.CompProperties_TowCartSpot" />
+    </comps>
+  </ThingDef>
 
 </Defs>

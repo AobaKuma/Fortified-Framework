@@ -14,4 +14,12 @@
   <FFF.Relocate.PlacedNearby>The target was taken, so {0} was set down nearby.</FFF.Relocate.PlacedNearby>
   <FFF.Relocate.AlertLabel>Move interrupted</FFF.Relocate.AlertLabel>
   <FFF.Relocate.AlertDesc>A building was left halfway on its way. Any colonist who can haul will pick it up and push it to its target.</FFF.Relocate.AlertDesc>
+  <FFF.TowCart.Capacity>Towing capacity: {0}</FFF.TowCart.Capacity>
+  <FFF.TowCart.SpotParked>Parked: {0}</FFF.TowCart.SpotParked>
+  <FFF.TowCart.SpotEmpty>Parking spot: empty</FFF.TowCart.SpotEmpty>
+  <FFF.TowCart.SpotOverlap>Overlaps cart spot</FFF.TowCart.SpotOverlap>
+  <FFF.TowCart.WaitBusy>Waiting for a cart (all in use)</FFF.TowCart.WaitBusy>
+  <FFF.TowCart.NeedsCart>Needs a cart</FFF.TowCart.NeedsCart>
+  <FFF.TowCart.ReportFetch>fetching {0} to move {1}.</FFF.TowCart.ReportFetch>
+  <FFF.TowCart.ReportReturn>putting {0} away.</FFF.TowCart.ReportReturn>
 </LanguageData>

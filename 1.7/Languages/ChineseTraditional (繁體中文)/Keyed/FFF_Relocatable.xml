@@ -14,4 +14,12 @@
   <FFF.Relocate.PlacedNearby>目標被佔了，{0}放在附近。</FFF.Relocate.PlacedNearby>
   <FFF.Relocate.AlertLabel>搬移中斷</FFF.Relocate.AlertLabel>
   <FFF.Relocate.AlertDesc>有建築推到一半停在路上。任何會搬運的殖民者都會接手推到目標。</FFF.Relocate.AlertDesc>
+  <FFF.TowCart.Capacity>牽引等級：{0}</FFF.TowCart.Capacity>
+  <FFF.TowCart.SpotParked>停放中：{0}</FFF.TowCart.SpotParked>
+  <FFF.TowCart.SpotEmpty>停放點：空</FFF.TowCart.SpotEmpty>
+  <FFF.TowCart.SpotOverlap>與另一個拖車停放點重疊</FFF.TowCart.SpotOverlap>
+  <FFF.TowCart.WaitBusy>等待拖車（都在使用中）</FFF.TowCart.WaitBusy>
+  <FFF.TowCart.NeedsCart>需要拖車</FFF.TowCart.NeedsCart>
+  <FFF.TowCart.ReportFetch>正在取{0}來搬移{1}。</FFF.TowCart.ReportFetch>
+  <FFF.TowCart.ReportReturn>正在停放{0}。</FFF.TowCart.ReportReturn>
 </LanguageData>

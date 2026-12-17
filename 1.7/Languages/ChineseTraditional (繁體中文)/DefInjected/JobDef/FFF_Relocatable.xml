@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: moving TargetA. -->
+  <FFF_RelocateBuilding.reportString>正在搬移TargetA。</FFF_RelocateBuilding.reportString>
+  <!-- EN: putting TargetA away. -->
+  <FFF_ReturnTowCart.reportString>正在停放TargetA。</FFF_ReturnTowCart.reportString>
+</LanguageData>

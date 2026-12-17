@@ -430,7 +430,11 @@ namespace Fortified
             string waiting = "FFF.Aerocraft.Plan.Status.Positioning".Translate();
             if (map.GetComponent<MapComponent_RelocationTransit>()?.IsCarrying(s.Plane) == true) { return waiting; }
             if (!s.Plane.Spawned) { return waiting; }
-            if (reloc.HasOrder && reloc.TargetCell == s.ParkCell && reloc.TargetRot == s.ParkRot) { return waiting; }
+            if (reloc.HasOrder && reloc.TargetCell == s.ParkCell && reloc.TargetRot == s.ParkRot)
+            {
+                string cart = TowCartFinder.WaitReason(TowCartFinder.Decide(null, reloc, out _));
+                return cart == null ? waiting : waiting + ": " + cart;
+            }
             if (!reloc.CanRelocateNow(out string why)) { return why; }
             AcceptanceReport place = reloc.CanPlaceAt(s.ParkCell, s.ParkRot, map);
             if (!place.Accepted) { return place.Reason; }
