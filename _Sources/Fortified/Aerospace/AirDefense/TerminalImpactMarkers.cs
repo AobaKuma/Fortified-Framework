@@ -191,6 +191,7 @@ namespace Fortified
     /// 繪製放在 <see cref="MapComponentUpdate"/>（與本模組其他地圖特效一致），標籤在 <see cref="MapComponentOnGUI"/>。
     /// </summary>
     [FFF_Feature(FFF_AerospaceFeatures.Missiles)]
+    [StaticConstructorOnStartup]
     public class MapComponent_TerminalImpactMarkers : MapComponent
     {
         public MapComponent_TerminalImpactMarkers(Map map) : base(map) { }

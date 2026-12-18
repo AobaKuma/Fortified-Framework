@@ -86,12 +86,8 @@ namespace Fortified
 			base.SpawnSetup(map, respawningAfterLoad);
 			if (!respawningAfterLoad && MapGenerator.mapBeingGenerated == map)
 			{
-				IntVec3 cell = this.OccupiedRect().ExpandedBy(1).EdgeCells.FirstOrDefault((x) => x.Standable(map));
-				if(cell == null || !cell.IsValid)
-				{
-					return;
-				}
-				MapGenerator.PlayerStartSpot = cell;
+				// 出口四周沒有可站立的格子時用出口本身的位置：起始點無效的話，地下地圖的 GenStep_Fog 找不到露天格子，整張圖都不會揭霧。
+				MapGenerator.PlayerStartSpot = this.OccupiedRect().ExpandedBy(1).EdgeCells.FirstOrFallback((x) => x.Standable(map), Position);
 			}
 		}
 	}

@@ -148,9 +148,13 @@ namespace Fortified
     {
         static BuildVisibilityConfigCheck()
         {
-            foreach (BuildableDef def in DefDatabase<ThingDef>.AllDefs)
+            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs)
             {
-                Check(def);
+                // 原版自動產生的藍圖與施工框架會複製 placeWorkers、不複製 modExtensions；建築面板只看建築本體，不檢查它們。
+                if (def.entityDefToBuild == null)
+                {
+                    Check(def);
+                }
             }
             foreach (BuildableDef def in DefDatabase<TerrainDef>.AllDefs)
             {
