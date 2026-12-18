@@ -36,7 +36,7 @@ namespace Fortified
         /// <summary>
         /// 掛載物畫在機體上的樣子（原版 <see cref="GraphicData"/>，用於停放與起降；null = 不畫）：
         /// <c>drawOffset</c>（機頭朝北、機體中心為原點，y 是高度差，負值畫在機體下面）與 <c>drawOffsetNorth/East/South/West</c>（停放朝該方向時直接用）、
-        /// <c>drawSize</c>（掛載物畫多大）；<c>texPath</c> 留空時用掛載物自己的貼圖，有寫時改畫這張（例如連掛架的貼圖）。
+        /// <c>drawSize</c>（<c>texPath</c> 留空時是掛載物自己貼圖大小的倍率，預設 1 = 原尺寸；有寫 <c>texPath</c> 時是那張貼圖的大小）；<c>texPath</c> 留空時用掛載物自己的貼圖，有寫時改畫這張（例如連掛架的貼圖）。
         /// 座標對應的機體貼圖寬度見 <see cref="AerocraftExtension.HardpointReferenceSize(ThingDef)"/>。count 大於 1 的掛點共用同一個位置，位置不同就分開列。
         /// </summary>
         public GraphicData graphicData;

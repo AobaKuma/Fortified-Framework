@@ -76,12 +76,19 @@ namespace Fortified
                 {
                     pos = pos,
                     angle = angle + g.DrawRotatedExtraAngleOffset,
-                    size = data.drawSize * factor,
+                    size = MountedSize(data, g) * factor,
                     mat = g.MatAt(Rot4.North, thing),
                 });
             }
             return pieces.Count > 0;
         }
+
+        /// <summary>
+        /// 掛載物畫多大：沒指定 texPath 時 drawSize 是倍率，乘上掛載物自己貼圖的 drawSize（1 = 與放在地上、架上時同大）；
+        /// 指定 texPath 時 drawSize 就是那張貼圖的大小。
+        /// </summary>
+        private static Vector2 MountedSize(GraphicData data, Graphic g)
+            => data.texPath.NullOrEmpty() ? Vector2.Scale(g.drawSize, data.drawSize) : data.drawSize;
 
         /// <summary>
         /// 機頭朝 <paramref name="angle"/> 時的位移：剛好朝東／南／西且寫了該方向的 drawOffsetEast/South/West 時直接用它（同原版建築），
