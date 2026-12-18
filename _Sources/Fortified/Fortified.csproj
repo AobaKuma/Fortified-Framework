@@ -118,6 +118,8 @@
     <Publicize Include="Assembly-CSharp:Verse.RegionDirtyer.Notify_ThingAffectingRegionsDespawned" />
     <Publicize Include="Assembly-CSharp:Verse.RegionDirtyer.Notify_WalkabilityChanged" />
     <Publicize Include="Assembly-CSharp:Verse.GenExplosion.CalculateNeededLOSToCells" />
+    <Publicize Include="Assembly-CSharp:Verse.AI.Group.Lord.ShouldExist" />
+    <Publicize Include="Assembly-CSharp:Verse.AI.Group.Lord.Destroy" />
   </ItemGroup>
   <ItemGroup>
     <Reference Update="System">

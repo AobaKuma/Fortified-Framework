@@ -352,7 +352,9 @@ namespace Fortified
 
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
-            MapComponent_RelocationTransit t = pawn.Map.GetComponent<MapComponent_RelocationTransit>();
+            // 功能沒啟用時地圖上沒有這個組件；右鍵選單會先呼叫這裡才問 ShouldSkip，不能靠它擋。
+            MapComponent_RelocationTransit t = pawn.Map?.GetComponent<MapComponent_RelocationTransit>();
+            if (t == null) { yield break; }
             for (int i = 0; i < t.Carts.Count; i++)
             {
                 if (t.Carts[i].NeedsReturn) { yield return t.Carts[i].parent; }

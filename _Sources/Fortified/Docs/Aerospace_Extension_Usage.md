@@ -2,6 +2,8 @@
 
 適用：RimWorld 1.7，不需要 Odyssey。程式在 `Fortified.dll`（namespace `Fortified`，只編進 1.7），Def 在 `1.7/Missiles/`。
 
+Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打載具）見 [VehicleFramework_Compat_Usage.md](VehicleFramework_Compat_Usage.md)。
+
 範例 mod：`_Sources/Examples/AerospaceSample/`（不隨 FFF 發布；複製到 `Mods/` 就能載入，原始碼在 `Source/`）。
 
 ## 開啟功能

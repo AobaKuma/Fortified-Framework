@@ -922,6 +922,30 @@ namespace Fortified
             base.ExposeData();
             Scribe_Collections.Look(ref waves, "waves", LookMode.Deep);
             Scribe_Values.Look(ref nextTargetId, "nextTargetId", 0);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { DropUnloadableTargets(); }
+        }
+
+        /// <summary>
+        /// 被收起的來襲物是整個存在目標裡的；它的類別來自已移除的模組（例如移除 Vehicle Framework 後的 VF 載具）時，
+        /// 載入後目標是空的。空目標與因此變空的波次在這裡丟掉，不讓它們留在警報與攔截流程裡。
+        /// </summary>
+        private void DropUnloadableTargets()
+        {
+            if (waves == null) { waves = new List<AirDefenseWave>(); return; }
+            int dropped = 0;
+            for (int i = waves.Count - 1; i >= 0; i--)
+            {
+                AirDefenseWave wave = waves[i];
+                if (wave == null) { waves.RemoveAt(i); continue; }
+                int before = wave.targets.Count;
+                wave.targets.RemoveAll(t => t == null || t.Payload == null);
+                dropped += before - wave.targets.Count;
+                if (before > 0 && wave.targets.Count == 0) { waves.RemoveAt(i); }
+            }
+            if (dropped > 0)
+            {
+                Log.Warning($"[Fortified] {map}: dropped {dropped} held air target(s) whose incoming object could not be loaded (its mod was probably removed).");
+            }
         }
 
         private List<AirDefenseWave> waves = new List<AirDefenseWave>();

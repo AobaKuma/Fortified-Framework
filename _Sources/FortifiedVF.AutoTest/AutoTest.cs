@@ -366,7 +366,6 @@ namespace FortifiedVF_AutoTest
             Check(track.Destination == home, "Its destination is the player's home", track.Destination + " vs " + home);
             Check(track.TargetParent == Home, "Its target is the home settlement", track.TargetParent?.Label);
             Check(track.Attacker == HostileFaction, "Its attacker is the aircraft's faction", track.Attacker?.Name);
-            Check(WorldComponent_AirDefenseNetwork.Current.TrackOf(aerial) != null, "The air defense network knows it as a track");
             Check(BlockadeHitUtility.InFlight(aerial), "The blockade sees it as an aircraft in flight");
 
             int bend = Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(start, mid) / Mathf.Max(0.0001f, TilesPerTick(track))) + 200;
@@ -379,6 +378,8 @@ namespace FortifiedVF_AutoTest
             TickFor(30);
             float err30 = MissileWorldUtility.SurfaceTilesBetween(at30, aerial.DrawPos);
             Check(err30 < 0.25f, "The predicted position 30 ticks ahead matches", err30.ToString("0.000") + " tiles off");
+            // 網路每 tick 只問一次來源：同一 tick 中途生成的載具要到下一 tick 才看得到，所以在走過幾 tick 後才檢查。
+            Check(WorldComponent_AirDefenseNetwork.Current.TrackOf(aerial) != null, "The air defense network knows it as a track once a tick has passed");
 
             if (bend < eta)
             {

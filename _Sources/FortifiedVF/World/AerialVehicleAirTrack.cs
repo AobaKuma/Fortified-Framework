@@ -25,6 +25,45 @@ namespace FortifiedVF
         private PlanetTile lastDestination = PlanetTile.Invalid;
         private int routeRevision;
 
+        // 一個 tick 內航線不會變：攔截求解反覆呼叫 PositionAt，航點與各航段弧長每 tick 只算一次。
+        private int legsTick = -1;
+        private int legsCount = -1;
+        private PlanetTile legsDestination = PlanetTile.Invalid;
+        private readonly List<Vector3> legEnds = new List<Vector3>();
+        private readonly List<float> legArcs = new List<float>();
+        private Vector3 legsStart;
+        private float legsTotal;
+
+        /// <summary>這個 tick 的航段（起點是目前位置）；同一 tick 再呼叫直接回傳快取。</summary>
+        private void EnsureLegs()
+        {
+            int now = Find.TickManager?.TicksGame ?? 0;
+            List<FlightNode> path = Nodes;
+            int count = path?.Count ?? 0;
+            PlanetTile destination = Destination;
+            // 同一 tick 內重新規劃航線（節點數或終點變了）也要重算。
+            if (legsTick == now && legsCount == count && legsDestination == destination) { return; }
+            legsTick = now;
+            legsCount = count;
+            legsDestination = destination;
+            legEnds.Clear();
+            legArcs.Clear();
+            legsTotal = 0f;
+            legsStart = aerial.DrawPos;
+            List<FlightNode> nodes = Nodes;
+            if (nodes == null) { return; }
+            Vector3 from = legsStart;
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                Vector3 to = nodes[i].GetCenter(aerial);
+                float arc = Arc(from, to);
+                legEnds.Add(to);
+                legArcs.Add(arc);
+                legsTotal += arc;
+                from = to;
+            }
+        }
+
         public AerialVehicleAirTrack(AerialVehicleInFlight aerial) { this.aerial = aerial; }
 
         public AerialVehicleInFlight Aerial => aerial;
@@ -103,15 +142,15 @@ namespace FortifiedVF
 
         public Vector3 PositionAt(int ticksAhead)
         {
-            Vector3 from = aerial.DrawPos;
-            List<FlightNode> nodes = Nodes;
+            EnsureLegs();
+            Vector3 from = legsStart;
             float speed = AngularSpeed;
-            if (ticksAhead <= 0 || speed <= 0f || nodes.NullOrEmpty()) { return from; }
+            if (ticksAhead <= 0 || speed <= 0f || legEnds.Count == 0) { return from; }
             float left = speed * ticksAhead;
-            for (int i = 0; i < nodes.Count; i++)
+            for (int i = 0; i < legEnds.Count; i++)
             {
-                Vector3 to = nodes[i].GetCenter(aerial);
-                float arc = Arc(from, to);
+                Vector3 to = legEnds[i];
+                float arc = legArcs[i];
                 if (left <= arc) { return arc <= 1e-6f ? to : Vector3.Slerp(from, to, left / arc); }
                 left -= arc;
                 from = to;
@@ -122,17 +161,8 @@ namespace FortifiedVF
         /// <summary>從目前位置沿剩下的節點到終點的總弧長（弧度）。</summary>
         private float RemainingArc()
         {
-            List<FlightNode> nodes = Nodes;
-            if (nodes.NullOrEmpty()) { return 0f; }
-            Vector3 from = aerial.DrawPos;
-            float total = 0f;
-            for (int i = 0; i < nodes.Count; i++)
-            {
-                Vector3 to = nodes[i].GetCenter(aerial);
-                total += Arc(from, to);
-                from = to;
-            }
-            return total;
+            EnsureLegs();
+            return legsTotal;
         }
 
         private static float Arc(Vector3 a, Vector3 b)

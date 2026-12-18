@@ -11,6 +11,7 @@ namespace FortifiedVF
     /// 把所有飛行中的 VF 載具交給防空網路。所有陣營都列出，敵我由防空節點自己判斷。
     /// 正在違反封鎖空域的載具不列：封鎖攔截已把它包成 <see cref="BlockadeViolatorTrack"/>，
     /// 同一個世界物件只能有一條航跡（防空網路依物件 ID 保存偵測與鎖定狀態）。
+    /// 只掃 VF 的 VehicleWorldObjectsHolder.AerialVehicles，成本跟飛行中的載具數成正比，不跟據點數。
     /// 包裝物件依 ID 快取，保留航線版本（<see cref="AerialVehicleAirTrack.RouteRevision"/>）與上次的角速度。
     /// </summary>
     public sealed class AerialVehicleTrackProvider : AirTrackProvider
@@ -35,18 +36,16 @@ namespace FortifiedVF
             }
 
             seen.Clear();
-            List<WorldObject> objects = Find.WorldObjects.AllWorldObjects;
-            for (int i = 0; i < objects.Count; i++)
+            // VF 自己維護飛行中載具的清單（依加入順序，所有客戶端相同），只掃它；沒有這個元件時才掃全部世界物件。
+            List<AerialVehicleInFlight> aerials = Find.World?.GetComponent<VehicleWorldObjectsHolder>()?.AerialVehicles;
+            if (aerials != null)
             {
-                if (!(objects[i] is AerialVehicleInFlight aerial) || !IsTrackable(aerial)) { continue; }
-                seen.Add(aerial.ID);
-                if (violators.Contains(aerial.ID)) { continue; }
-                if (!tracks.TryGetValue(aerial.ID, out AerialVehicleAirTrack track) || track.Aerial != aerial)
-                {
-                    track = new AerialVehicleAirTrack(aerial);
-                    tracks[aerial.ID] = track;
-                }
-                into.Add(track);
+                for (int i = 0; i < aerials.Count; i++) { Consider(aerials[i], into); }
+            }
+            else
+            {
+                List<WorldObject> objects = Find.WorldObjects.AllWorldObjects;
+                for (int i = 0; i < objects.Count; i++) { Consider(objects[i] as AerialVehicleInFlight, into); }
             }
 
             if (tracks.Count > seen.Count)
@@ -58,6 +57,17 @@ namespace FortifiedVF
                 }
                 for (int i = 0; i < stale.Count; i++) { tracks.Remove(stale[i]); }
             }
+        }
+
+        private void Consider(AerialVehicleInFlight aerial, List<IAirTrack> into)
+        {
+            if (!IsTrackable(aerial) || !seen.Add(aerial.ID) || violators.Contains(aerial.ID)) { return; }
+            if (!tracks.TryGetValue(aerial.ID, out AerialVehicleAirTrack track) || track.Aerial != aerial)
+            {
+                track = new AerialVehicleAirTrack(aerial);
+                tracks[aerial.ID] = track;
+            }
+            into.Add(track);
         }
 
         /// <summary>正在世界地圖上飛、有航線、有陣營的 VF 載具。</summary>
