@@ -196,7 +196,8 @@ _Sources/FortifiedVF/FortifiedVF.csproj   只有 net10.0 → 1.7/VF/Assemblies�
 | T1 | 敵對 VF 飛機（dev 生成 `AerialVehicleInFlight`）飛向有 FFF 雷達＋SAM 的玩家據點 | 世界警報出現、鎖定、攔截彈飛出、命中後 VF 墜機事件，墜機點有載具與乘員 |
 | T2 | 同上但沒有 FFF 防空，VF 防空開啟 | VF Flak 照常 |
 | T3 | 接管開／關 × 據點有／無 FFF 防空 四種組合 | 只有一套在打 |
-| T4 | 玩家 VF 飛機穿越 NPC 封鎖圈 | 起飛規劃顯示警告；飛行中被接戰 |
+| T4 | 玩家 VF 飛機穿越敵對 NPC 封鎖圈 | 起飛規劃顯示警告；飛行中被接戰 |
+| T4b | 玩家 VF 飛機飛越中立陣營（含它的封鎖圈） | 被偵測到時扣 5 好感，每趟每陣營一次；不鎖定、不發射；從該陣營據點起降不扣（`World/NeutralOverflight.cs`） |
 | T5 | AI 空降（`PawnsArrivalModeWorker_Airdrop`）到有雷達的玩家地圖 | 地圖層警報與攔截；被攔截者以 `_Crashing` 墜毀 |
 | T6 | VF 掃射（StrafeMap）經過有 CIWS／MANPADS 的地圖 | 掃射途中被擊落、在當下位置墜毀；未擊落則照常掃射離場 |
 | T7 | 存讀檔：T1、T5、T6 進行中存檔再讀 | 狀態延續，無錯誤 |

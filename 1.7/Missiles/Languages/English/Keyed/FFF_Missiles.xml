@@ -127,6 +127,7 @@
   <FFF.Blockade.TransferHitText>{0} was hit by {1}'s air defense while flying through its blockade. Explosions tore through {2} spots aboard.</FFF.Blockade.TransferHitText>
   <FFF.BVR.World.TrackAltitude>Flight altitude: {0}</FFF.BVR.World.TrackAltitude>
   <FFF.BVR.World.AltitudeDenied>Outside intercept altitude</FFF.BVR.World.AltitudeDenied>
+  <FFF.BVR.World.RangeDenied>Outside engagement range</FFF.BVR.World.RangeDenied>
   <FFF.BVR.FireControlAltitude>Intercept altitude: {0} – {1}</FFF.BVR.FireControlAltitude>
   <FFF.Mirv.Role.Warhead>MIRV warhead (group #{0})</FFF.Mirv.Role.Warhead>
   <FFF.Mirv.Role.Decoy>MIRV decoy (group #{0})</FFF.Mirv.Role.Decoy>
@@ -284,6 +285,10 @@
   <FFF.Card.InterceptDesc>When fired as an interceptor, this multiplies the hit chance computed by the fire-control radar.</FFF.Card.InterceptDesc>
   <FFF.Card.InterceptBonus>Warhead bonus: hit chance +{0}</FFF.Card.InterceptBonus>
   <FFF.Card.InterceptRolls>Extra intercept rolls: {0}</FFF.Card.InterceptRolls>
+  <FFF.Card.EngageRange>Engagement range</FFF.Card.EngageRange>
+  <FFF.Card.EngageRangeValue>{0}–{1} tiles</FFF.Card.EngageRangeValue>
+  <FFF.Card.EngageRangeMin>{0}+ tiles</FFF.Card.EngageRangeMin>
+  <FFF.Card.EngageRangeDesc>As an interceptor, it is launched only when the predicted intercept point is within this distance of the launch site on the world map. Targets outside it are left to other interceptors or air defense sites. Does not apply to man-portable launches, aircraft launches or combat on a map.</FFF.Card.EngageRangeDesc>
   <FFF.Card.SignatureDesc>Multiplies the detection range level of the world-map track. Above 1, the missile is detected earlier and draws air defenses that use threat assessment. Below 1, it is detected later.</FFF.Card.SignatureDesc>
   <FFF.Card.ChaffDesc>Chaff charges and jamming strength. On the world map, a charge is used whenever enemy fire control locks on, with a {0} chance to break the lock and delay the next one. Charges are not replenished in flight. When intercepted on a map, the enemy hit chance is reduced by {1}.</FFF.Card.ChaffDesc>
   <FFF.Card.WarheadEffect>Warhead effect</FFF.Card.WarheadEffect>

@@ -40,6 +40,22 @@ namespace Fortified
             return !rack.Full;
         }
 
+        /// <summary>還有彈而且有來襲目標：留在崗位上把剩下的彈打完，不離開補彈。</summary>
+        private static bool HoldPost(IMissileRack rack)
+            => rack?.RackThing.TryGetComp<CompMissileLauncher_Interceptor>() is CompMissileLauncher_Interceptor launcher
+               && launcher.HasAmmo && launcher.ThreatIncoming(Find.TickManager.TicksGame);
+
+        private const int RefillCheckInterval = 120;
+
+        /// <summary>操作中是否該離開去補彈：打光了立刻去；還有彈時只在沒有威脅、且確實找得到備彈時才去。</summary>
+        private bool ShouldLeaveToReload(IMissileRack rack)
+        {
+            if (!NeedsReload(rack)) { return false; }
+            if (rack.StoredCount == 0) { return true; }
+            return pawn.IsHashIntervalTick(RefillCheckInterval) && !HoldPost(rack)
+                && WorkGiver_LoadMissileLauncher.FindSourceRack(pawn, rack) != null;
+        }
+
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedNullOrForbidden(LauncherInd);
@@ -57,7 +73,7 @@ namespace Fortified
                     return;
                 }
 
-                if (!NeedsReload(launcher))
+                if (!NeedsReload(launcher) || HoldPost(launcher))
                 {
                     JumpToToil(gotoLauncherToOperate);
                     return;
@@ -178,7 +194,7 @@ namespace Fortified
             // ── 前往操作位置 ──
             yield return gotoLauncherToOperate;
 
-            // ── 操作中：每 tick 檢查是否又需要裝填（彈藥被打光時自動中斷、重新取彈）。 ──
+            // ── 操作中：打光，或沒有威脅而且找得到備彈時，才離開裝填（ShouldLeaveToReload）。 ──
             Toil manToil = ToilMaker.MakeToil("FFF_ManMissileLauncher");
             manToil.tickAction = delegate
             {
@@ -192,7 +208,7 @@ namespace Fortified
                     return;
                 }
 
-                if (NeedsReload(MissileRackUtility.Of(building)))
+                if (ShouldLeaveToReload(MissileRackUtility.Of(building)))
                 {
                     JumpToToil(checkReload);
                     return;

@@ -112,6 +112,14 @@ namespace Fortified
                     + (interceptBonus > 0f ? " +" + interceptBonus.ToStringPercent() : string.Empty),
                     sb.ToString(), 4660);
             }
+            if (config.MinEngageTiles > 0f || config.MaxEngageTiles > 0f)
+            {
+                yield return new StatDrawEntry(Mechanics, "FFF.Card.EngageRange".Translate(),
+                    config.MaxEngageTiles > 0f
+                        ? "FFF.Card.EngageRangeValue".Translate(config.MinEngageTiles.ToString("0.#"), config.MaxEngageTiles.ToString("0.#"))
+                        : "FFF.Card.EngageRangeMin".Translate(config.MinEngageTiles.ToString("0.#")),
+                    "FFF.Card.EngageRangeDesc".Translate(), 4655);
+            }
             if (config.SignatureFactor != 1f)
             {
                 yield return new StatDrawEntry(Mechanics, "FFF.Bench.Stat.Signature".Translate(),

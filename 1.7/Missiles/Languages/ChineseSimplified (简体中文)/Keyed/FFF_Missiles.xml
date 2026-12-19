@@ -257,6 +257,7 @@
   <FFF.BVR.World.TrackAltitude>飞行高度：{0}</FFF.BVR.World.TrackAltitude>
   <!-- EN: Outside intercept altitude -->
   <FFF.BVR.World.AltitudeDenied>超出拦截高度</FFF.BVR.World.AltitudeDenied>
+  <FFF.BVR.World.RangeDenied>不在接战距离内</FFF.BVR.World.RangeDenied>
   <!-- EN: Intercept altitude: {0} – {1} -->
   <FFF.BVR.FireControlAltitude>拦截高度：{0} – {1}</FFF.BVR.FireControlAltitude>
   <!-- EN: MIRV warhead (group #{0}) -->
@@ -575,6 +576,10 @@
   <FFF.Card.InterceptBonus>战斗部加成：命中率 +{0}</FFF.Card.InterceptBonus>
   <!-- EN: Extra intercept rolls: {0} -->
   <FFF.Card.InterceptRolls>额外拦截判定：{0} 次</FFF.Card.InterceptRolls>
+  <FFF.Card.EngageRange>接战距离</FFF.Card.EngageRange>
+  <FFF.Card.EngageRangeValue>{0}–{1} 格</FFF.Card.EngageRangeValue>
+  <FFF.Card.EngageRangeMin>{0} 格以上</FFF.Card.EngageRangeMin>
+  <FFF.Card.EngageRangeDesc>作为拦截弹时，预计拦截点与阵地的世界地图距离在这个范围内才会发射。范围外的目标交给其他拦截弹或防空阵地。单兵发射、飞行器空射与地图内的拦截不受影响。</FFF.Card.EngageRangeDesc>
   <!-- EN: Multiplies the detection range level of the world-map track. Above 1, the missile is detected earlier and draws air defenses that use threat assessment. Below 1, it is detected later. -->
   <FFF.Card.SignatureDesc>乘在世界航迹的探测距离等级上。大于 1 会更早被发现，可吸引具威胁评估的防空优先接战；小于 1 会更晚被发现。</FFF.Card.SignatureDesc>
   <!-- EN: Chaff charges and jamming strength. On the world map, a charge is used whenever enemy fire control locks on, with a {0} chance to break the lock and delay the next one. Charges are not replenished in flight. When intercepted on a map, the enemy hit chance is reduced by {1}. -->

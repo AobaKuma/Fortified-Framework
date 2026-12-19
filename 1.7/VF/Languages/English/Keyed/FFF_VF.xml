@@ -5,6 +5,7 @@
   <FFF.VF.AerialVehicleDestroyed>{0} was shot down by {1}'s air defense.</FFF.VF.AerialVehicleDestroyed>
   <FFF.VF.ShotDownReason>Shot down by {0}'s air defense.</FFF.VF.ShotDownReason>
   <FFF.VF.LaunchAirspaceWarning>Route crosses restricted airspace and will be engaged in flight:\n{0}</FFF.VF.LaunchAirspaceWarning>
+  <FFF.VF.NeutralOverflight>{0} was detected overflying {1}. Goodwill -{2}.</FFF.VF.NeutralOverflight>
   <FFF.VF.VehicleLandingIntercepted>{0} was hit by air defense while landing and is crashing.</FFF.VF.VehicleLandingIntercepted>
   <FFF.VF.Deploy>Deploy</FFF.VF.Deploy>
   <FFF.VF.DeployDesc>Deploy this vehicle's equipment (takes {0}). It cannot move while deployed.</FFF.VF.DeployDesc>

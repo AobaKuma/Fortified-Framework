@@ -57,6 +57,8 @@ Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打�
 - `UsesFireControl = false`：點防禦式。不鎖定、不佔通道；陣營看得到航跡且政策允許時，每次掃描都會詢問。
 - `PrepareShot` 回傳的 `AngularSpeed <= 0` 表示瞬間命中，當場擲骰；大於 0 會產生攔截物飛過去。
 - `CanEngage`、`PrepareShot` 不可有副作用；扣彈藥與冷卻放在 `TryFire`。
+- `MinRangeTiles`、`MaxRangeTiles`（最大值 0 = 不限）限制陣地到會合點的距離；不在範圍內時節點會等待或換別的武器。
+- 同時裝多種彈就加實作 `IMultiRoundEffector.PrepareShots`，每種彈回傳一筆；`TryFire` 從 `engagement.Shot` 得知選了哪一發。
 - 要限制交戰領域（空中、海面）時再實作 `IDomainAwareEffector`。
 
 ### 地圖層武器 `IMapAirEffector`
@@ -95,6 +97,7 @@ Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打�
 - **抵達時**（移除物件之前）呼叫 `WorldComponent_AirDefenseNetwork.ReportArrival(this)`：發出 `TrackArrived` 事件並通報 NPC 防空警戒。飛彈和空投幽靈航跡自己會處理。
 - 想被識別成誘餌就再實作 `IDecoyTrack`。
 - 想讓戰情終端的分類禁射管到它，覆寫 `HoldFireClass` 回傳一個 `HoldFireClassDef`。
+- 某些陣營不該對它開火（例如中立過境）時，覆寫 `MayBeEngagedBy(陣營)` 回傳 false：照常偵測，但不鎖定、不發射、空爆不波及。封鎖攔截對應的是 `IBlockadeTargetHandler.MayBeEngagedBy`。
 
 ## 分類 Def
 

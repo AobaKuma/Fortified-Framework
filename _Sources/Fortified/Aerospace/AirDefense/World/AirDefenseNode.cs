@@ -123,16 +123,62 @@ namespace Fortified
         /// <summary>有點防禦式的武器：不走火控，每次掃描各自判斷。</summary>
         public bool HasAutonomousEffector => Effectors.Any(e => !e.UsesFireControl);
 
-        /// <summary>現在能打這個目標的火控武器，最閒置的優先；沒有時回傳 null。</summary>
-        public IAirEffector ReadyEffector(int now, AirEngagement engagement)
+        /// <summary>這具武器能選的每一發；只有一種彈的武器就是 <see cref="IAirEffector.PrepareShot"/> 那一發。</summary>
+        public static IEnumerable<AirEffectorShot> ShotsOf(IAirEffector effector, AirEngagement engagement)
         {
-            IAirEffector best = null;
+            if (effector is IMultiRoundEffector multi)
+            {
+                foreach (AirEffectorShot shot in multi.PrepareShots(engagement))
+                {
+                    if (shot != null) { yield return shot; }
+                }
+                yield break;
+            }
+            AirEffectorShot single = effector.PrepareShot(engagement);
+            if (single != null) { yield return single; }
+        }
+
+        /// <summary>可用（現在或冷卻後）的火控武器所能選的每一發。</summary>
+        private IEnumerable<AirEffectorShot> ArmedShots(IAirDefenseTrack track)
+        {
+            CombatDomainDef domain = CombatDomainUtility.Of(track);
+            AirEngagement engagement = null;
             foreach (IAirEffector effector in Effectors)
             {
-                if (!effector.UsesFireControl || !effector.CanFire(now) || !effector.CanEngage(engagement)) { continue; }
-                if (best == null || effector.ReadyTick < best.ReadyTick) { best = effector; }
+                if (!effector.UsesFireControl || !effector.Armed || !CombatDomainUtility.Engages(effector, domain)) { continue; }
+                engagement ??= EngagementFor(track, track.Self, track.PositionAt(0), track.TicksToArrival, track.AltitudeAt(0));
+                foreach (AirEffectorShot shot in ShotsOf(effector, engagement)) { yield return shot; }
             }
-            return best;
+        }
+
+        /// <summary>每一發可用的彈都有接戰距離限制（沒有可用的彈時為 false）。</summary>
+        public bool RangeLimited(IAirDefenseTrack track)
+        {
+            bool any = false;
+            foreach (AirEffectorShot shot in ArmedShots(track))
+            {
+                if (!shot.HasRangeLimits) { return false; }
+                any = true;
+            }
+            return any;
+        }
+
+        /// <summary><paramref name="lead"/> ticks 後發射時，至少有一發的會合點落在接戰距離內。</summary>
+        public bool InReach(IAirDefenseTrack track, int lead)
+        {
+            List<(float, float, float)> tried = new List<(float, float, float)>();
+            foreach (AirEffectorShot shot in ArmedShots(track))
+            {
+                // 同型彈的解相同，只算一次。
+                (float, float, float) key = (shot.AngularSpeed, shot.MinRangeTiles, shot.MaxRangeTiles);
+                if (tried.Contains(key)) { continue; }
+                tried.Add(key);
+                Vector3 point;
+                if (shot.AngularSpeed <= 0f) { point = track.PositionAt(lead); }
+                else if (!InterceptSolver.TrySolveGeneral(track, Center, shot.AngularSpeed, out _, out point, lead)) { continue; }
+                if (shot.InRange(Center, point)) { return true; }
+            }
+            return false;
         }
 
         public AirEngagement EngagementFor(IAirDefenseTrack track, WorldObject targetObject, Vector3 position, int eta, float altitude) => new AirEngagement
@@ -191,6 +237,7 @@ namespace Fortified
         /// </summary>
         public bool PolicyAllows(IAirDefenseTrack track) => BlockadeViolatorTrack.Of(track) is BlockadeViolatorTrack violator
             ? violator.IsZoneOf(parent, faction)
+            : !track.MayBeEngagedBy(faction) ? false
             : UsesAlertRules
             ? AirDefenseAlertPolicy.MayEngage(alertStage, faction, track.Attacker, WorldComponent_FactionAirDefenseAlert.TargetSite(track)?.Faction)
             : Roe?.AllowsTrack(track) ?? AirDefenseAlertPolicy.LegacyMayEngage(faction, track.Attacker);

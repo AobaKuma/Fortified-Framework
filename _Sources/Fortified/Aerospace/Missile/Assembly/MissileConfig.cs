@@ -194,6 +194,10 @@ namespace Fortified
         /// <summary>作為攔截彈時的命中率係數（彈體決定；沒有彈體為 1）。</summary>
         public float InterceptHitFactor => body != null ? Mathf.Max(0f, body.interceptHitFactor) : 1f;
 
+        /// <summary>作為攔截彈時的最小／最大接戰距離（世界地表格；最大值 0 = 不限）。</summary>
+        public float MinEngageTiles => body != null ? Mathf.Max(0f, body.minEngageTiles) : 0f;
+        public float MaxEngageTiles => body != null ? Mathf.Max(0f, body.maxEngageTiles) : 0f;
+
         /// <summary>飛行中可更新終端位置的次數（由彈體決定，加上導引頭加成；無導引能力為 0）。</summary>
         public int TerminalUpdates => HasTerminalGuidance && body != null
             ? Mathf.Max(0, body.terminalUpdates + (TargetingGuidance?.ExtraTerminalUpdates ?? 0))

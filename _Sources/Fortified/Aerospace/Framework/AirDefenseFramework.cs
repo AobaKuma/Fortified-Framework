@@ -72,6 +72,12 @@ namespace Fortified
         /// <summary>戰情終端分類禁射用的類別；null = 不受分類禁射影響。飛彈與空投幽靈航跡由框架判斷，不看這裡。</summary>
         HoldFireClassDef HoldFireClass => null;
 
+        /// <summary>
+        /// 這個防禦陣營能不能對它開火。false = 照常偵測與記錄，但不鎖定、不發射、空爆也不波及
+        /// （例如飛越中立陣營的民用航班）。true 時仍要通過節點自己的交戰規則。
+        /// </summary>
+        bool MayBeEngagedBy(Faction defender) => true;
+
         /// <summary>為 false 時略過 <see cref="ModifyDefense"/>，省下建立查詢的成本。</summary>
         bool ModifiesDefense => false;
 
@@ -340,6 +346,9 @@ namespace Fortified
 
         /// <summary>目標的交戰領域（<see cref="CombatDomainDef"/>）；null 當成空中。</summary>
         public CombatDomainDef Domain { get; set; }
+
+        /// <summary>節點選定的這一發；只在 <see cref="IAirEffector.TryFire"/> 時有值。</summary>
+        public AirEffectorShot Shot { get; set; }
     }
 
     /// <summary>效果器這一發的參數。</summary>
@@ -368,6 +377,35 @@ namespace Fortified
         /// 這個欄位用來換外觀與名稱，不是換飛行或結算方式。
         /// </summary>
         public WorldObjectDef ShotDef { get; set; }
+
+        /// <summary>
+        /// 最小／最大接戰距離（世界地表格；最大值 0 = 不限）：陣地到預計會合點的距離不在範圍內就不發射，
+        /// 節點會等目標進入範圍，或交給其他打得到的武器與節點。
+        /// </summary>
+        public float MinRangeTiles { get; set; }
+        public float MaxRangeTiles { get; set; }
+
+        /// <summary>這一發要用掉的實體彈；發射架裝了多種彈時用來分辨。沒有實體彈時為 null。</summary>
+        public Thing Round { get; set; }
+
+        public bool HasRangeLimits => MinRangeTiles > 0f || MaxRangeTiles > 0f;
+
+        public bool InRange(Vector3 origin, Vector3 point)
+        {
+            if (!HasRangeLimits) { return true; }
+            float distance = MissileWorldUtility.SurfaceTilesBetween(origin, point);
+            return distance >= MinRangeTiles && (MaxRangeTiles <= 0f || distance <= MaxRangeTiles);
+        }
+    }
+
+    /// <summary>
+    /// 選用：同時裝了多種彈的 <see cref="IAirEffector"/>。節點會從這些候選裡依接戰距離挑一發，
+    /// 再以 <see cref="AirEngagement.Shot"/> 告訴 <see cref="IAirEffector.TryFire"/> 選了哪一發。
+    /// </summary>
+    public interface IMultiRoundEffector
+    {
+        /// <summary>目前能對這個目標發射的每一種彈，各一筆。不可有副作用。</summary>
+        IEnumerable<AirEffectorShot> PrepareShots(AirEngagement engagement);
     }
 
     /// <summary>

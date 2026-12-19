@@ -5,6 +5,7 @@
   <FFF.VF.AerialVehicleDestroyed>{0}已被{1}的防空火力擊落。</FFF.VF.AerialVehicleDestroyed>
   <FFF.VF.ShotDownReason>遭{0}的防空火力擊落。</FFF.VF.ShotDownReason>
   <FFF.VF.LaunchAirspaceWarning>航線穿越管制空域，飛行中會遭到攔截：\n{0}</FFF.VF.LaunchAirspaceWarning>
+  <FFF.VF.NeutralOverflight>{0}飛越{1}領空時被偵測到，好感度 -{2}。</FFF.VF.NeutralOverflight>
   <FFF.VF.VehicleLandingIntercepted>{0}在降落途中被防空火力命中，正在墜落。</FFF.VF.VehicleLandingIntercepted>
   <FFF.VF.Deploy>部署</FFF.VF.Deploy>
   <FFF.VF.DeployDesc>部署載具設備(需要 {0})。部署期間無法移動。</FFF.VF.DeployDesc>

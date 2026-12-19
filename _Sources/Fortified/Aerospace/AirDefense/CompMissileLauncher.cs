@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using AirEffectorShot = Fortified.AirEffectorShot;
 using AirEngagement = Fortified.AirEngagement;
 using IAirEffector = Fortified.IAirEffector;
@@ -48,7 +49,7 @@ namespace Fortified
     /// 世界航跡由 WorldComponent_AirDefenseNetwork 呼叫 FireWorldInterceptor：消耗實體彈、生成純視覺升空彈，
     /// 世界物件接手會合結算；空投與舊波次仍由 MapComponent_AirDefense 呼叫 FireInterceptor。
     /// </summary>
-    public class CompMissileLauncher_Interceptor : CompMissileLauncher, IAirEffector, IDomainAwareEffector
+    public class CompMissileLauncher_Interceptor : CompMissileLauncher, IAirEffector, IMultiRoundEffector, IDomainAwareEffector
     {
         // ---- IAirEffector：世界層接戰 ----
         public Thing Source => parent;
@@ -58,12 +59,52 @@ namespace Fortified
         public int ReadyTick => CooldownUntil;
         public bool CanFire(int now) => ReadyToFire(now);
         /// <summary>只打和裝填中的攔截彈同一領域的目標（<see cref="MissileBodyDef.domain"/>）。</summary>
-        public bool CanEngage(AirEngagement engagement) => engagement == null || Engages(engagement.Domain);
+        public bool CanEngage(AirEngagement engagement) => engagement == null || (Engages(engagement.Domain) && !AimingAtOther(WorldAimKey(engagement)));
 
         public bool Engages(CombatDomainDef domain) => CombatDomainUtility.Resolve(GetLoadedMissileConfig()?.body?.domain) == CombatDomainUtility.Resolve(domain);
-        public AirEffectorShot PrepareShot(AirEngagement engagement) => AirDefenseHooks.ShotFrom(GetLoadedMissileConfig());
+        public AirEffectorShot PrepareShot(AirEngagement engagement) => ShotOf(LoadedMissile);
+
+        /// <summary>彈艙裡每一種可用的攔截彈（同彈體同戰鬥部只列一次）；節點依接戰距離挑一發。</summary>
+        public IEnumerable<AirEffectorShot> PrepareShots(AirEngagement engagement)
+        {
+            ThingOwner owner = HeldContainer;
+            if (owner == null) { yield break; }
+            CombatDomainDef domain = CombatDomainUtility.Resolve(engagement?.Domain);
+            MapComponent_StrikePlanner planner = StrikeReservation.PlannerFor(parent);
+            HashSet<(MissileBodyDef, MissilePartDef)> seen = new HashSet<(MissileBodyDef, MissilePartDef)>();
+            for (int i = 0; i < owner.Count; i++)
+            {
+                Thing missile = owner[i];
+                if (!MissileRoleExtension.CanIntercept(missile) || (planner != null && planner.IsReserved(missile))) { continue; }
+                MissileConfig config = MissileItemExtension.ConfigFor(missile);
+                if (CombatDomainUtility.Resolve(config?.body?.domain) != domain) { continue; }
+                if (!seen.Add((config?.body, config?.PartFor(MissilePartCategoryDefOf.Warhead)))) { continue; }
+                yield return ShotOf(missile);
+            }
+        }
+
+        private static AirEffectorShot ShotOf(Thing missile)
+        {
+            AirEffectorShot shot = AirDefenseHooks.ShotFrom(MissileItemExtension.ConfigFor(missile));
+            shot.Round = missile;
+            return shot;
+        }
+
+        /// <summary>
+        /// 人工瞄準的發射架與地圖層同樣條件：有人操作、砲頭對準會合點方位，並持續追蹤滿瞄準時間。
+        /// 瞄準中回傳 false，網路保留鎖定並在下次掃描重試。
+        /// </summary>
         public bool TryFire(AirEngagement engagement, int now, Vector3 meetingPoint)
-            => parent.Map != null && FireWorldInterceptor(now, MissileProjectileMaker.WorldInterceptBearing(parent.Map.Tile, meetingPoint));
+        {
+            if (parent.Map == null || !ReadyToFire(now)) { return false; }
+            float? heading = MissileProjectileMaker.WorldInterceptBearing(parent.Map.Tile, meetingPoint);
+            if (MissileLauncherExtension.AimTicksOf(parent) > 0)
+            {
+                int gap = Mathf.Max(1, AirDefenseTuningDef.Current.scanIntervalTicks) + 1;
+                if (!FaceHeading(heading, gap) || !TrackAim(WorldAimKey(engagement), now, gap)) { return false; }
+            }
+            return FireWorldInterceptor(now, heading, engagement?.Shot?.Round);
+        }
 
         public CompProperties_MissileLauncher Props => (CompProperties_MissileLauncher)props;
 
@@ -122,7 +163,7 @@ namespace Fortified
         }
 
         private int FireInterceptorRounds(AirDefenseTarget target, float hitChance, int now, float? heading, int requestedRounds,
-            out int lastSpawnTick)
+            out int lastSpawnTick, Thing only = null)
         {
             lastSpawnTick = now;
             if (!Props.CanIntercept || parent.Map == null) { return 0; }
@@ -142,6 +183,7 @@ namespace Fortified
                 for (int i = 0; i < owner.Count && rounds.Count < requested; i++)
                 {
                     Thing missile = owner[i];
+                    if (only != null && missile != only) { continue; }
                     if (!MissileRoleExtension.CanIntercept(missile)) { continue; }
                     if (planner != null && planner.IsReserved(missile)) { continue; }
                     Vector3 launchOffset = Vector3.zero;
@@ -195,6 +237,7 @@ namespace Fortified
 
         // 攔截的人工瞄準追蹤（不存檔：讀檔後重新瞄準）。
         private const int AimTrackGapTicks = 5;
+        private int aimGapTicks = AimTrackGapTicks;   // 世界層每次掃描才重試一次，容許的間隔較長
         private int aimTargetId = int.MinValue;
         private int aimSinceTick;
         private int aimLastTick = -100000;
@@ -204,11 +247,62 @@ namespace Fortified
         {
             int left = 0;
             int aim = MissileLauncherExtension.AimTicksOf(parent);
-            if (aim > 0 && now - aimLastTick <= AimTrackGapTicks)
+            if (aim > 0 && now - aimLastTick <= aimGapTicks)
             {
                 left = Mathf.Max(left, aim - (now - aimSinceTick));
             }
             return left;
+        }
+
+        /// <summary>世界航跡的瞄準鍵：用負值，不會和地圖目標的 id 相撞。</summary>
+        private static int WorldAimKey(AirEngagement engagement) => -2 - (engagement?.TargetObject?.ID ?? 0);
+
+        /// <summary>正在瞄準另一個目標：一名操作員一次只追蹤一個，其他目標交給別座或等這座射完。</summary>
+        private bool AimingAtOther(int key)
+            => aimTargetId != key && Find.TickManager.TicksGame - aimLastTick <= aimGapTicks && MissileLauncherExtension.AimTicksOf(parent) > 0;
+
+        /// <summary>砲頭轉向方位並回報是否已對準；沒有砲頭或沒有水平方位時視為對準。</summary>
+        private bool FaceHeading(float? heading, int holdTicks)
+        {
+            ITurretFacing facing = TurretFacing.For(parent);
+            if (facing == null || !heading.HasValue) { return true; }
+            Vector3 aimPoint = parent.DrawPos + MissileMapEntryUtility.HeadingVector(heading.Value) * 10f;
+            facing.ForceFaceTarget(aimPoint, holdTicks);
+            return facing.IsFacing(aimPoint, Mathf.Max(1f, facing.TurnSpeedDegPerTick * 0.5f));
+        }
+
+        /// <summary>
+        /// 人工瞄準（MissileLauncherExtension.aimTicks）：對準後還要持續追蹤同一個目標滿這段時間；
+        /// 換目標或中斷追蹤超過 <paramref name="gap"/> 就重新計時。沒有瞄準時間的發射架一律回傳 true。
+        /// </summary>
+        private bool TrackAim(int key, int now, int gap)
+        {
+            int aim = MissileLauncherExtension.AimTicksOf(parent);
+            if (aim <= 0) { return true; }
+            if (key != aimTargetId || now - aimLastTick > gap)
+            {
+                aimTargetId = key;
+                aimSinceTick = now;
+            }
+            aimLastTick = now;
+            aimGapTicks = gap;
+            return now - aimSinceTick >= aim;
+        }
+
+        // 接戰空檔（攔截彈結算到重新鎖定之間）也算還在接戰。
+        private const int ThreatCheckInterval = 30, ThreatLingerTicks = 120;
+        private int threatCheckTick = -100000, threatSeenTick = -100000;
+
+        /// <summary>有來襲目標要由本地圖防禦：操作員此時不離開崗位去補彈（<see cref="JobDriver_ManMissileLauncher"/>）。</summary>
+        public bool ThreatIncoming(int now)
+        {
+            if (now - threatCheckTick >= ThreatCheckInterval)
+            {
+                threatCheckTick = now;
+                bool onMap = Manager?.Waves.Any(w => w.defenderFaction == parent.Faction) == true;
+                if (onMap || WorldComponent_AirDefenseNetwork.Current?.ThreatTo(parent.Map?.Parent, parent.Faction) == true) { threatSeenTick = now; }
+            }
+            return now - threatSeenTick <= ThreatLingerTicks;
         }
 
         /// <summary>
@@ -219,29 +313,8 @@ namespace Fortified
         {
             roundsFired = 0;
             lastSpawnTick = now;
-            ITurretFacing facing = TurretFacing.For(parent);
             float? heading = MissileProjectileMaker.IncomingBearing(target, parent.Position);
-            if (facing != null && heading.HasValue)
-            {
-                Vector3 aimPoint = parent.DrawPos + MissileMapEntryUtility.HeadingVector(heading.Value) * 10f;
-                facing.ForceFaceTarget(aimPoint, 2);
-                float tolerance = Mathf.Max(1f, facing.TurnSpeedDegPerTick * 0.5f);
-                if (!facing.IsFacing(aimPoint, tolerance)) { return false; }
-            }
-
-            // 人工瞄準（MissileLauncherExtension.aimTicks）：對準後還要持續追蹤同一個目標滿這段時間；
-            // 換目標或中斷追蹤（火控不再逐 tick 重試）就重新計時。
-            int aim = MissileLauncherExtension.AimTicksOf(parent);
-            if (aim > 0)
-            {
-                if (target.id != aimTargetId || now - aimLastTick > AimTrackGapTicks)
-                {
-                    aimTargetId = target.id;
-                    aimSinceTick = now;
-                }
-                aimLastTick = now;
-                if (now - aimSinceTick < aim) { return false; }
-            }
+            if (!FaceHeading(heading, 2) || !TrackAim(target.id, now, AimTrackGapTicks)) { return false; }
 
             roundsFired = FireInterceptorRounds(target, hitChance, now, heading, Props.interceptorSalvoSize, out lastSpawnTick);
             return roundsFired > 0;
@@ -250,12 +323,12 @@ namespace Fortified
         /// <summary>
         /// Consume a real missile and launch a visual-only interceptor; world scheduling owns the roll.
         /// <paramref name="heading"/>: bearing toward the world meeting point, so the missile turns that way after the ascent.
+        /// <paramref name="round"/>: the loaded missile to use; null takes the first usable one.
         /// </summary>
-        public bool FireWorldInterceptor(int now, float? heading = null)
+        public bool FireWorldInterceptor(int now, float? heading = null, Thing round = null)
         {
             if (!ReadyToFire(now) || parent.Map == null) return false;
-            FireInterceptor(new AirDefenseTarget { id = -1 }, 0f, now, heading);
-            return true;
+            return FireInterceptorRounds(new AirDefenseTarget { id = -1 }, 0f, now, heading, 1, out _, round) > 0;
         }
 
         protected override string LoadedStatusText => "FFF.MissileLauncher.Interceptor.Ready".Translate();

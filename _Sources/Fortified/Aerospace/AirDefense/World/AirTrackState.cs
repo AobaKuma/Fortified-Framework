@@ -81,10 +81,14 @@ namespace Fortified
         /// <summary>有節點會接戰，但都打不到目前高度；每次掃描重算，不存檔。</summary>
         public bool altitudeDenied;
 
+        /// <summary>有節點會接戰，但會合點都不在攔截彈的接戰距離內；每次掃描重算，不存檔。</summary>
+        public bool rangeDenied;
+
         public string StatusKey => DecoyIdentifiedBy(Faction.OfPlayer) ? "FFF.BVR.World.Status.DecoyIdentified"
             : interceptor != null && !interceptor.Destroyed ? "FFF.BVR.World.InFlight"
             : lockUntil >= 0 ? "FFF.BVR.World.Locking"
             : altitudeDenied ? "FFF.BVR.World.AltitudeDenied"
+            : rangeDenied ? "FFF.BVR.World.RangeDenied"
             : detectedByFaction != null ? "FFF.BVR.World.Detected" : "FFF.BVR.World.Undetected";
         public void ExposeData()
         {

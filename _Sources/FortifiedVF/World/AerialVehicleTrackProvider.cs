@@ -96,6 +96,10 @@ namespace FortifiedVF
         public bool InFlight(WorldObject target)
             => target is AerialVehicleInFlight aerial && AerialVehicleTrackProvider.IsTrackable(aerial);
 
+        /// <summary>中立陣營的封鎖圈對玩家的飛行器不開火：不算違規，改由一般航跡偵測並扣好感。</summary>
+        public bool MayBeEngagedBy(WorldObject target, Faction defender)
+            => !NeutralOverflight.Exempt((target as AerialVehicleInFlight)?.Vehicle?.Faction ?? target?.Faction, defender);
+
         public bool TryApplyHit(WorldObject target, Faction by)
         {
             if (!(target is AerialVehicleInFlight aerial)) { return false; }

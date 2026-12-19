@@ -218,9 +218,11 @@ namespace Fortified
         /// 接戰節點：目的地節點優先（點防禦）；否則由最近的「看得到或航跡飛越其覆蓋範圍」的節點接手
         /// （P4 區域防禦）。NPC 節點依警戒階段政策篩選，且本陣營必須在 <paramref name="intelSince"/> 之後
         /// 實際看到這條航跡（本地或同陣營資料鏈），避免先選最近節點後才發現沒有情報而放棄其他可用節點。
+        /// 攔截彈的接戰距離搆不到會合點的節點也跳過，由射程較長（或較適合近距離）的節點接手，形成分層防空。
         /// </summary>
-        private AirDefenseNode NodeFor(IAirDefenseTrack track, int intelSince, bool checkAltitude = true)
+        private AirDefenseNode NodeFor(IAirDefenseTrack track, int intelSince, bool checkAltitude = true, bool checkRange = true)
         {
+            int now = Find.TickManager.TicksGame;
             AirDefenseNode best = null;
             float altitude = track.AltitudeAt(0);
             float bestDistance = float.MaxValue;
@@ -237,9 +239,97 @@ namespace Fortified
                     || (n.DestinationIs(track) == best.DestinationIs(track)
                         && (distance < bestDistance - 0.01f
                             || (Mathf.Abs(distance - bestDistance) <= 0.01f && n.faction.IsPlayer && !best.faction.IsPlayer)));
-                if (better) { best = n; bestDistance = distance; }
+                if (better && (!checkRange || WithinReach(n, track, now))) { best = n; bestDistance = distance; }
             }
             return best;
+        }
+
+        /// <summary>
+        /// 這個節點的攔截彈能不能在接戰距離內會合。還沒鎖定時看「現在開始鎖定、鎖定完成時發射」的會合點，
+        /// 所以目標一進入接戰距離就能發射；已鎖定的節點在鎖定完成前不重判。封鎖違規者不限：封鎖圈就是接戰範圍。
+        /// </summary>
+        private static bool WithinReach(AirDefenseNode node, IAirDefenseTrack track, int now)
+        {
+            if (BlockadeViolatorTrack.Of(track) != null || !node.RangeLimited(track)) { return true; }
+            AirTrackState state = track.State;
+            if (state.lockUntil >= 0 && state.lockNode == node.parent && state.lockFaction == node.faction)
+            {
+                if (state.lockUntil > now || node.InReach(track, 0)) { return true; }
+            }
+            int eta = track.TicksToArrival;
+            AirDefenseTarget target = FireControlTarget(track);
+            CompFireControlRadar radar = node.BestRadar(target, eta);
+            CompProperties_FireControlRadar settings = radar?.Props ?? node.DefenseFireControl;
+            return settings == null || node.InReach(track, LockTicksFor(node, track, target, radar, settings, eta));
+        }
+
+        /// <summary>本陣營看得到、敵對、正飛向這個據點，或這個據點正在接戰的航跡。</summary>
+        public bool ThreatTo(MapParent site, Faction faction)
+        {
+            if (site == null || faction == null) { return false; }
+            int since = Find.TickManager.TicksGame - Mathf.Max(1, AirDefenseTuningDef.Current.scanIntervalTicks) * 2;
+            foreach (IAirDefenseTrack track in Tracks)
+            {
+                AirTrackState state = track.State;
+                if (!state.FactionSees(faction, since) || state.DecoyIdentifiedBy(faction)) { continue; }
+                if (state.lockNode == site && state.lockFaction == faction) { return true; }
+                if (state.interceptor != null && !state.interceptor.Destroyed && state.interceptor.launchNode == site) { return true; }
+                if (track.Destination == site.Tile && track.Attacker != null && track.Attacker.HostileTo(faction) && track.MayBeEngagedBy(faction)) { return true; }
+            }
+            return false;
+        }
+
+        private static AirDefenseTarget FireControlTarget(IAirDefenseTrack track) => new AirDefenseTarget
+        {
+            stealthLevel = track.TargetProps.stealthLevel,
+            speed = track.TargetProps.speed,
+            altitude = track.AltitudeAt(0),
+            domain = CombatDomainUtility.Of(track),
+        };
+
+        /// <summary>火控鎖定時間：雷達（或抽象節點的火控設定）× 干擾 × 修正鏈。</summary>
+        private static int LockTicksFor(AirDefenseNode node, IAirDefenseTrack track, AirDefenseTarget target,
+            CompFireControlRadar radar, CompProperties_FireControlRadar settings, int eta)
+        {
+            int lockTicks = radar != null ? radar.LockOnTicksFor(target) : CompFireControlRadar.LockOnTicksFor(settings, target);
+            float lockCost = AirDefenseHooks.WorldStat(AirDefenseStat.LockTicks, lockTicks * EWEnvironment.LockFactor(node.jamEff),
+                node, track, null, sensor: radar?.parent, eta: eta);
+            return Mathf.Max(1, Mathf.RoundToInt(lockCost));
+        }
+
+        /// <summary>
+        /// 挑一發：能開火的武器裡，會合點在接戰距離內的彈，最大接戰距離最短的優先（把長程彈留給遠處的目標），
+        /// 其次是最閒置的武器。<paramref name="hold"/>：現在打不到但值得保留鎖定（武器冷卻中，或目標還不在接戰距離內）。
+        /// </summary>
+        private static bool PickShot(AirDefenseNode node, IAirDefenseTrack track, AirEngagement engagement, int now,
+            out IAirEffector effector, out AirEffectorShot shot, out int ticks, out Vector3 point, out bool hold)
+        {
+            effector = null;
+            shot = null;
+            ticks = 0;
+            point = default;
+            bool ignoreRange = BlockadeViolatorTrack.Of(track) != null;
+            bool anyReady = false, outOfRange = false;
+            float bestReach = float.PositiveInfinity;
+            foreach (IAirEffector candidate in node.Effectors)
+            {
+                if (!candidate.UsesFireControl || !candidate.CanFire(now) || !candidate.CanEngage(engagement)) { continue; }
+                foreach (AirEffectorShot option in AirDefenseNode.ShotsOf(candidate, engagement))
+                {
+                    anyReady = true;
+                    float reach = option.MaxRangeTiles > 0f ? option.MaxRangeTiles : float.PositiveInfinity;
+                    if (shot != null && (reach > bestReach || (reach == bestReach && candidate.ReadyTick >= effector.ReadyTick))) { continue; }
+                    if (!SolveShot(node, track, option, out int optionTicks, out Vector3 optionPoint)) { continue; }
+                    if (!ignoreRange && !option.InRange(node.Center, optionPoint)) { outOfRange = true; continue; }
+                    effector = candidate;
+                    shot = option;
+                    ticks = optionTicks;
+                    point = optionPoint;
+                    bestReach = reach;
+                }
+            }
+            hold = !anyReady || outOfRange;
+            return shot != null;
         }
 
         /// <summary>
@@ -667,7 +757,7 @@ namespace Fortified
             PruneExternal(live);
             // 排序只看哪個節點會接手（不看本次掃描的情報），與接戰時的情報檢查分開。
             foreach (IAirDefenseTrack track in InEngagementOrder(live,
-                t => NodeFor(t, int.MinValue)?.ThreatAssessment == true ? t.TargetProps.distanceLevel : 0f))
+                t => NodeFor(t, int.MinValue, checkRange: false)?.ThreatAssessment == true ? t.TargetProps.distanceLevel : 0f))
             {
                 // 事件處理者可能已經移除後面的航跡。
                 if (!track.Self.Destroyed) { Scan(track, now); }
@@ -716,7 +806,8 @@ namespace Fortified
             // 資料鏈：本節點自己看不到時，只要同陣營本次掃描看到仍可接戰（NodeFor 已檢查情報）。
             // 每次掃描都重查政策：鎖定期間降級、聯盟改變或改靶都會在發射前放掉鎖定。
             AirDefenseNode node = NodeFor(track, now);
-            state.altitudeDenied = node == null && NodeFor(track, now, checkAltitude: false) != null;
+            state.rangeDenied = node == null && NodeFor(track, now, checkRange: false) != null;
+            state.altitudeDenied = node == null && !state.rangeDenied && NodeFor(track, now, checkAltitude: false, checkRange: false) != null;
             if (node == null)
             {
                 state.ClearLock();
@@ -730,8 +821,7 @@ namespace Fortified
             }
             if (state.lockUntil >= 0 && (state.lockNode != node.parent || state.lockFaction != node.faction)) state.ClearLock();
             int eta = track.TicksToArrival;
-            var target = new AirDefenseTarget { stealthLevel = track.TargetProps.stealthLevel, speed = track.TargetProps.speed, altitude = track.AltitudeAt(0),
-                domain = CombatDomainUtility.Of(track) };
+            AirDefenseTarget target = FireControlTarget(track);
             CompFireControlRadar radar = node.BestRadar(target, eta);
             CompProperties_FireControlRadar settings = radar?.Props ?? node.DefenseFireControl;
             if (settings == null || eta > settings.maxRangeTicks || !settings.InAltitudeEnvelope(target.altitude) || !settings.Covers(target.domain))
@@ -746,10 +836,7 @@ namespace Fortified
                 if (!armed || node.FreeChannels <= 0) return;
                 // 否決者（AirCombatVeto）可以擋下這次鎖定：不鎖定、不佔通道，下次掃描再問。
                 if (!AirDefenseHooks.WorldAllows(AirCombatEventKind.LockStarted, track, node.faction, node.parent, node.local?.map, effector: radar?.parent)) return;
-                int lockTicks = radar != null ? radar.LockOnTicksFor(target) : CompFireControlRadar.LockOnTicksFor(settings, target);
-                float lockCost = AirDefenseHooks.WorldStat(AirDefenseStat.LockTicks, lockTicks * EWEnvironment.LockFactor(node.jamEff),
-                    node, track, null, sensor: radar?.parent, eta: eta);
-                state.lockUntil = now + Mathf.Max(1, Mathf.RoundToInt(lockCost));
+                state.lockUntil = now + LockTicksFor(node, track, target, radar, settings, eta);
                 state.lockNode = node.parent;
                 state.lockFaction = node.faction;
                 state.lockNodeTile = node.Tile;
@@ -771,12 +858,9 @@ namespace Fortified
                 return;
             }
             AirEngagement engagement = node.EngagementFor(track, track.Self, track.PositionAt(0), eta, target.altitude);
-            IAirEffector effector = node.ReadyEffector(now, engagement);
-            if (effector == null) return;
-            AirEffectorShot shot = effector.PrepareShot(engagement);
-            if (!SolveShot(node, track, shot, out int ticks, out Vector3 point))
+            if (!PickShot(node, track, engagement, now, out IAirEffector effector, out AirEffectorShot shot, out int ticks, out Vector3 point, out bool hold))
             {
-                state.ClearLock();
+                if (!hold) { state.ClearLock(); }
                 return;
             }
             // 命中率看會合點的高度：飛行剖面可能在攔截彈到達前離開可攔截的高度。
@@ -794,6 +878,7 @@ namespace Fortified
                 state.ClearLock();
                 return;
             }
+            engagement.Shot = shot;
             if (!effector.TryFire(engagement, now, point)) return;
             WorldObject_Interceptor interceptor = Launch(AirLaunchOrigin.Of(node), track, effector.Source, shot, chance, ticks, point, now, usesChannel: true);
             state.ClearLock();
@@ -845,7 +930,8 @@ namespace Fortified
                 {
                     if (!CombatDomainUtility.Engages(effector, domain) || !effector.CanFire(now) || !effector.CanEngage(engagement)) { continue; }
                     AirEffectorShot shot = effector.PrepareShot(engagement);
-                    if (!SolveShot(node, track, shot, out int ticks, out Vector3 point)) { continue; }
+                    if (!SolveShot(node, track, shot, out int ticks, out Vector3 point) || !shot.InRange(node.Center, point)) { continue; }
+                    engagement.Shot = shot;
                     float chance = ShotChance(shot.BaseHitChance, shot, node, track, effector.Source, eta);
                     if (!AirDefenseHooks.WorldAllows(AirCombatEventKind.InterceptorLaunched, track, node.faction, node.parent, node.local?.map,
                         shot.Loadout, effector.Source, chance)) { continue; }
@@ -1100,6 +1186,7 @@ namespace Fortified
                         : !track.State.FactionSees(n.faction, since) ? "no fresh intel"
                         : !n.CanEngage(track) ? "outside coverage"
                         : !n.HasInterceptorAmmo ? "no interceptors"
+                        : !WithinReach(n, track, now) ? "outside engagement range"
                         : "may engage";
                     sb.AppendLine($"    {n.parent.Label} [{n.faction.Name}] stage={(n.UsesAlertRules ? n.alertStage.ToString() : "legacy")} range={n.DetectionRange(track.TargetProps, track):0.#}: {verdict}");
                 }
@@ -1112,7 +1199,7 @@ namespace Fortified
         /// <summary>空爆波及：玩家（或警戒系統關閉時）只波及敵對導彈；NPC 波及非盟友導彈。</summary>
         private static bool WouldAirburst(Faction by, IAirDefenseTrack other)
         {
-            if (by == null) { return false; }
+            if (by == null || !other.MayBeEngagedBy(by)) { return false; }
             if (by.IsPlayer || !WorldComponent_FactionAirDefenseAlert.Enabled) { return by.HostileTo(other.Attacker); }
             return AirDefenseAlertPolicy.IsNonAlly(by, other.Attacker);
         }

@@ -104,6 +104,13 @@ namespace Fortified
         public float interceptHitFactor = 1f;
 
         /// <summary>
+        /// 作為攔截彈時的最小／最大接戰距離（世界地表格）：陣地到預計會合點的距離要在範圍內才發射。
+        /// 最大值 0 = 不限。只用在世界層陣地防空；地圖層、單兵發射與飛行器空射各有自己的射程。
+        /// </summary>
+        public float minEngageTiles = 0f;
+        public float maxEngageTiles = 0f;
+
+        /// <summary>
         /// 交戰領域（<see cref="CombatDomainDef"/>）：這個彈體的航跡屬於哪個領域、當攔截彈時打哪個領域。
         /// DMSE 的導彈全是空中；其他 mod 的魚雷可設成 Underwater，只會被打水下的火控與攔截彈接戰。
         /// </summary>
@@ -201,6 +208,10 @@ namespace Fortified
             if (releasedInFlight && customizeLocation != MissileCustomizeLocation.None)
             {
                 yield return $"{defName}: releasedInFlight bodies must use customizeLocation None";
+            }
+            if (minEngageTiles < 0f || maxEngageTiles < 0f || (maxEngageTiles > 0f && maxEngageTiles <= minEngageTiles))
+            {
+                yield return $"{defName}: minEngageTiles ({minEngageTiles}) and maxEngageTiles ({maxEngageTiles}) must not be negative, and the maximum must be larger than the minimum (0 = unlimited)";
             }
             if (decoy != null && !releasedInFlight)
             {

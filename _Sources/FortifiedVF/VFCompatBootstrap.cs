@@ -46,6 +46,7 @@ namespace FortifiedVF
             }
             AirDefenseExtensions.AddProvider(AerialVehicleTrackProvider.Instance);
             BlockadeHitUtility.RegisterTarget(AerialVehicleBlockadeTarget.Instance);
+            AirCombatEvents.AddListener(NeutralOverflight.Instance);
             AirPayloadAdapters.Register(VehicleSkyfallerPayloadAdapter.Instance);
             MissileDirectDamage.Override = VehicleDirectDamage.Apply;
             MissileDirectDamage.IsVehicle = VehicleDirectDamage.IsVehicle;

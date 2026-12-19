@@ -67,7 +67,8 @@ namespace FortifiedVF
             cachedWarning = null;
             for (int i = 1; i < route.Count; i++)
             {
-                AirspaceRestriction restriction = AirspaceRestrictionUtility.CheckRoute(Faction.OfPlayer, route[i - 1], route[i]);
+                AirspaceRestriction restriction = AirspaceRestrictionUtility.CheckRoute(Faction.OfPlayer, route[i - 1], route[i],
+                    zone => NeutralOverflight.Exempt(Faction.OfPlayer, zone.faction));
                 if (restriction.Restricted)
                 {
                     cachedWarning = "FFF.VF.LaunchAirspaceWarning".Translate(restriction.Reason);

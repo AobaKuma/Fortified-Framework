@@ -19,17 +19,18 @@ namespace Fortified
         /// Area defense: the target may cross the node's envelope instead of flying at it, so the head-on
         /// solution above does not apply. Solve g(t) = angle(origin, target(t)) - ω_i·t = 0 by bisection
         /// over [0, ETA]; g(0) > 0 and a hit exists exactly when g(ETA) ≤ 0.
+        /// <paramref name="lead"/>: solve for a launch that many ticks from now; <paramref name="ticks"/> counts from the launch.
         /// </summary>
-        public static bool TrySolveGeneral(IAirDefenseTrack track, Vector3 origin, float interceptorSpeed, out int ticks, out Vector3 point)
+        public static bool TrySolveGeneral(IAirDefenseTrack track, Vector3 origin, float interceptorSpeed, out int ticks, out Vector3 point, int lead = 0)
         {
             ticks = 0;
             point = origin;
-            int eta = track.TicksToArrival;
+            int eta = track.TicksToArrival - lead;
             float speed = Mathf.Max(0.0000001f, interceptorSpeed);
             if (eta <= 0) { return false; }
 
             float Gap(int ahead)
-                => MissileWorldUtility.SphericalDistance(origin.normalized, track.PositionAt(ahead).normalized) - speed * ahead;
+                => MissileWorldUtility.SphericalDistance(origin.normalized, track.PositionAt(lead + ahead).normalized) - speed * ahead;
 
             if (Gap(eta) > 0f) { return false; }   // the target outruns the interceptor
 
@@ -40,7 +41,7 @@ namespace Fortified
                 if (Gap(mid) <= 0f) { hi = mid; } else { lo = mid; }
             }
             ticks = hi;
-            point = track.PositionAt(hi);
+            point = track.PositionAt(lead + hi);
             return ticks < eta - AirDefenseTuningDef.Current.minInterceptMarginTicks;
         }
     }

@@ -63,6 +63,7 @@ namespace Fortified
                 {
                     if (zone.tile.Layer != flyer.Tile.Layer || AirspaceRestrictionUtility.AllowedThrough(zone, flyer.Faction)) { continue; }
                     if (MissileWorldUtility.SurfaceTilesBetween(zone.center, position) > zone.radius) { continue; }
+                    if (!BlockadeHitUtility.MayBeEngagedBy(flyer, zone.faction)) { continue; }
                     (violated ??= new List<BlockadeZone>()).Add(zone);
                 }
                 if (violated == null) { continue; }
@@ -331,6 +332,9 @@ namespace Fortified
 
         /// <summary>是自己負責的物件時套用命中效果並回傳 true。</summary>
         bool TryApplyHit(WorldObject target, Faction by);
+
+        /// <summary>這個封鎖陣營能不能對它開火；false = 不算違反它的封鎖圈（見 <see cref="IAirTrack.MayBeEngagedBy"/>）。</summary>
+        bool MayBeEngagedBy(WorldObject target, Faction defender) => true;
     }
 
     /// <summary>封鎖攔截命中各類載具的效果。</summary>
@@ -360,6 +364,16 @@ namespace Fortified
                 if (extraTargets[i].InFlight(o)) { return true; }
             }
             return false;
+        }
+
+        /// <summary>這個封鎖陣營能不能對它開火；由負責這個物件的處理器決定，原版載具一律可以。</summary>
+        public static bool MayBeEngagedBy(WorldObject o, Faction defender)
+        {
+            for (int i = 0; i < extraTargets.Count; i++)
+            {
+                if (extraTargets[i].InFlight(o)) { return extraTargets[i].MayBeEngagedBy(o, defender); }
+            }
+            return true;
         }
 
         public static void ApplyHit(WorldObject target, Faction by)

@@ -110,35 +110,40 @@ namespace Fortified
         /// 航線查詢：同圖層檢查整段航線（線段與覆蓋區相交，不只查起終點）；跨圖層檢查出發點，
         /// 以及在目的地圖層實際飛行的航段（從最接近出發點的格子到目的地），不把另一圖層的 tile 編號拿來量距離。
         /// </summary>
-        public static AirspaceRestriction CheckRoute(Faction traveller, PlanetTile from, PlanetTile to)
+        public static AirspaceRestriction CheckRoute(Faction traveller, PlanetTile from, PlanetTile to) => CheckRoute(traveller, from, to, null);
+
+        /// <summary>同上，但略過 <paramref name="ignore"/> 回傳 true 的封鎖圈（不會對這種載具開火的陣營）。</summary>
+        public static AirspaceRestriction CheckRoute(Faction traveller, PlanetTile from, PlanetTile to, System.Predicate<BlockadeZone> ignore)
         {
-            if (!to.Valid) { return from.Valid ? CheckPoint(traveller, from) : AirspaceRestriction.None; }
-            if (!from.Valid) { return CheckPoint(traveller, to); }
+            if (!to.Valid) { return from.Valid ? CheckPoint(traveller, from, ignore) : AirspaceRestriction.None; }
+            if (!from.Valid) { return CheckPoint(traveller, to, ignore); }
             if (ActiveZones.Count == 0) { return AirspaceRestriction.None; }
             if (from.Layer == to.Layer)
             {
-                return CheckSegment(traveller, from.Layer, MissileWorldUtility.TileCenter(from), MissileWorldUtility.TileCenter(to));
+                return CheckSegment(traveller, from.Layer, MissileWorldUtility.TileCenter(from), MissileWorldUtility.TileCenter(to), ignore);
             }
-            AirspaceRestriction takeoff = CheckPoint(traveller, from);
+            AirspaceRestriction takeoff = CheckPoint(traveller, from, ignore);
             if (takeoff.Restricted) { return takeoff; }
             PlanetTile entry = to.Layer.GetClosestTile_NewTemp(from);
             Vector3 start = entry.Valid ? MissileWorldUtility.TileCenter(entry) : MissileWorldUtility.TileCenter(to);
-            return CheckSegment(traveller, to.Layer, start, MissileWorldUtility.TileCenter(to));
+            return CheckSegment(traveller, to.Layer, start, MissileWorldUtility.TileCenter(to), ignore);
         }
 
         /// <summary>單點查詢（起飛、降落、空投落點）。</summary>
-        public static AirspaceRestriction CheckPoint(Faction traveller, PlanetTile tile)
+        public static AirspaceRestriction CheckPoint(Faction traveller, PlanetTile tile) => CheckPoint(traveller, tile, null);
+
+        private static AirspaceRestriction CheckPoint(Faction traveller, PlanetTile tile, System.Predicate<BlockadeZone> ignore)
         {
             if (!tile.Valid || ActiveZones.Count == 0) { return AirspaceRestriction.None; }
             Vector3 c = MissileWorldUtility.TileCenter(tile);
-            return CheckSegment(traveller, tile.Layer, c, c);
+            return CheckSegment(traveller, tile.Layer, c, c, ignore);
         }
 
-        private static AirspaceRestriction CheckSegment(Faction traveller, PlanetLayer layer, Vector3 a, Vector3 b)
+        private static AirspaceRestriction CheckSegment(Faction traveller, PlanetLayer layer, Vector3 a, Vector3 b, System.Predicate<BlockadeZone> ignore)
         {
             foreach (BlockadeZone zone in ActiveZones)
             {
-                if (zone.tile.Layer != layer || AllowedThrough(zone, traveller)) { continue; }
+                if (zone.tile.Layer != layer || AllowedThrough(zone, traveller) || ignore?.Invoke(zone) == true) { continue; }
                 if (SegmentDistanceTiles(zone.center, a, b) <= zone.radius)
                 {
                     return new AirspaceRestriction

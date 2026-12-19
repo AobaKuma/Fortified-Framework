@@ -284,6 +284,7 @@ namespace FortifiedVF_AutoTest
                 case 20: AfterLoadLanding(); break;
                 case 21: AfterLoadPlatforms(); break;
                 case 22: Engagement(); break;
+                case 23: NeutralOverflightStep(); break;
                 default: Finish(); return;
             }
             step++;
@@ -1283,6 +1284,68 @@ namespace FortifiedVF_AutoTest
             {
                 RemoveCrashSite(made);
             }
+        }
+
+        /// <summary>
+        /// A neutral faction's air defense, in blockade: a player aircraft passing over is detected, costs goodwill once
+        /// and is not engaged; flying to one of its settlements costs nothing.
+        /// </summary>
+        private static void NeutralOverflightStep()
+        {
+            Section("Neutral overflight");
+            WorldComponent_SettlementDefense defense = WorldComponent_SettlementDefense.Current;
+            Settlement site = Find.WorldObjects.Settlements
+                .Where(s => s.Faction != null && !s.Faction.IsPlayer && s.Faction.HasGoodwill && !s.Faction.def.PermanentlyHostileTo(Faction.OfPlayer.def)
+                    && s.Tile.Layer == Home.Tile.Layer && (defense?.DefenseFor(s)?.Stock ?? 0) > 0)
+                .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(s.Tile, Home.Tile))
+                .FirstOrDefault();
+            if (site == null)
+            {
+                Info("SKIP  no settlement with an air defense whose faction can be neutral (the doctrine comes from a content mod, e.g. DMS Expedition).");
+                return;
+            }
+            Faction neutral = site.Faction;
+            foreach (FactionRelation relation in new[] { neutral.RelationWith(Faction.OfPlayer), Faction.OfPlayer.RelationWith(neutral) })
+            {
+                relation.baseGoodwill = 20;
+                relation.kind = FactionRelationKind.Neutral;
+            }
+            Find.GoodwillSituationManager.RecalculateAll(canSendHostilityChangedLetter: false);
+            Info("Using " + site.Label + " (" + neutral.Name + "), goodwill " + neutral.PlayerGoodwill + ", " + neutral.PlayerRelationKind + ".");
+            Check(neutral.PlayerRelationKind == FactionRelationKind.Neutral, "The faction is neutral");
+            WorldComponent_FactionAirDefenseAlert.Current.DevSetStage(site, 5);
+            AirspaceRestrictionUtility.Invalidate();
+            Check(AirspaceRestrictionUtility.ActiveZones.Any(z => z.site == site), "Its blockade zone is active");
+
+            SetExt(0f, 0f);
+            PlanetTile start = FindTile(site.Tile, 10, 13);
+            PlanetTile end = FindTile(site.Tile, 10, 13, t => Find.WorldGrid.ApproxDistanceInTiles(start, t) > 20f);
+            Check(start.Valid && end.Valid, "Found a route over the settlement");
+            if (!start.Valid || !end.Valid) { return; }
+
+            int before = neutral.PlayerGoodwill;
+            AerialVehicleInFlight aerial = Launch(Faction.OfPlayer, start, end);
+            int id = aerial.ID;
+            bool violated = false;
+            TickUntil(() =>
+            {
+                violated |= WorldComponent_BlockadeInterception.Current?.Violators.Any(t => t.Self == aerial && ((BlockadeViolatorTrack)t).Zones.Any(z => z.faction == neutral)) ?? false;
+                return aerial.Destroyed || !aerial.Flying;
+            }, 60000);
+            List<AirCombatEvent> theirs = EventsFor(id).Where(e => e.Defender == neutral).ToList();
+            Info("Their events: " + (theirs.Count == 0 ? "none" : string.Join(", ", theirs.Select(e => e.Kind))));
+            Check(theirs.Any(e => e.Kind == AirCombatEventKind.TrackDetected), "The neutral faction detects the overflight");
+            Check(!violated && !theirs.Any(e => e.Kind == AirCombatEventKind.LockStarted || e.Kind == AirCombatEventKind.InterceptorLaunched), "It neither locks nor fires");
+            Check(neutral.PlayerGoodwill == before - NeutralOverflight.GoodwillPenalty, "The overflight costs goodwill once", before + " -> " + neutral.PlayerGoodwill);
+
+            before = neutral.PlayerGoodwill;
+            AerialVehicleInFlight visitor = Launch(Faction.OfPlayer, start, site.Tile);
+            int visitorId = visitor.ID;
+            TickUntil(() => visitor.Destroyed || !visitor.Flying, 60000);
+            theirs = EventsFor(visitorId).Where(e => e.Defender == neutral).ToList();
+            Check(theirs.Any(e => e.Kind == AirCombatEventKind.TrackDetected), "A flight to the settlement is detected");
+            Check(neutral.PlayerGoodwill == before, "It costs no goodwill", before + " -> " + neutral.PlayerGoodwill);
+            Check(!theirs.Any(e => e.Kind == AirCombatEventKind.InterceptorLaunched), "It is not fired at");
         }
 
         // ---------------------------------------------------------------- helpers

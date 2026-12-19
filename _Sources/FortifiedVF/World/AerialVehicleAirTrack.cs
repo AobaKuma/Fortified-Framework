@@ -168,6 +168,9 @@ namespace FortifiedVF
         private static float Arc(Vector3 a, Vector3 b)
             => a == Vector3.zero || b == Vector3.zero ? 0f : Vector3.Angle(a, b) * Mathf.Deg2Rad;
 
+        /// <summary>中立陣營只偵測並扣好感，不對玩家的飛行器開火（<see cref="NeutralOverflight"/>）。</summary>
+        public bool MayBeEngagedBy(Faction defender) => !NeutralOverflight.Exempt(Attacker, defender);
+
         public void Notify_Intercepted(Faction by) => AerialVehicleHitUtility.ApplyHit(aerial, by);
     }
 }

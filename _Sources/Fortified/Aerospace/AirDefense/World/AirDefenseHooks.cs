@@ -38,6 +38,7 @@ namespace Fortified
         public bool Persistent => Inner.Persistent;
         public HoldFireClassDef HoldFireClass => Inner.HoldFireClass;
         public float AltitudeAt(int ticksAhead) => Inner.AltitudeAt(ticksAhead);
+        public bool MayBeEngagedBy(Faction defender) => Inner.MayBeEngagedBy(defender);
         public bool ModifiesDefense => Inner.ModifiesDefense;
         public UnityEngine.Vector3 PositionAt(int ticksAhead) => Inner.PositionAt(ticksAhead);
         public void ModifyDefense(AirDefenseQuery query, ref float value) => Inner.ModifyDefense(query, ref value);
@@ -87,6 +88,8 @@ namespace Fortified
                 HitBonus = warhead?.warheadEffect?.InterceptBonus(payload) ?? 0f,
                 ExtraRolls = warhead?.warheadEffect?.ExtraInterceptRolls(payload) ?? 0,
                 Loadout = config,
+                MinRangeTiles = config?.MinEngageTiles ?? 0f,
+                MaxRangeTiles = config?.MaxEngageTiles ?? 0f,
             };
         }
 
