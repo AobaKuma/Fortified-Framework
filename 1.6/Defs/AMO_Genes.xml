@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>FFF_ImplantGenepack</defName>
+    <driverClass>Fortified.JobDriver_ImplantGenepack</driverClass>
+    <reportString>implanting TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- 代謝汰換期：植入後的冷卻。持續時間由 CompAMOGeneHost 依本次植入的複雜度覆寫。 -->
+  <HediffDef>
+    <defName>FFF_MetabolicTurnover</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>metabolic turnover</label>
+    <description>This unit's artificial metabolism is still integrating newly implanted genes. No further genepacks can be implanted until the turnover is complete.</description>
+    <defaultLabelColor>(0.6, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

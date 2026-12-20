@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <FFF.AMOGene.Order>Implant {0}</FFF.AMOGene.Order>
+  <FFF.AMOGene.CannotImplant>cannot implant genes</FFF.AMOGene.CannotImplant>
+  <FFF.AMOGene.InTurnover>metabolic turnover in progress ({0} left)</FFF.AMOGene.InTurnover>
+  <FFF.AMOGene.EmptyPack>genepack contains no genes</FFF.AMOGene.EmptyPack>
+  <FFF.AMOGene.HasIncompatible>incompatible genes: {0}</FFF.AMOGene.HasIncompatible>
+  <FFF.AMOGene.AllOwned>already has all of these genes</FFF.AMOGene.AllOwned>
+  <FFF.AMOGene.MissingPrerequisite>{0} requires {1}</FFF.AMOGene.MissingPrerequisite>
+  <FFF.AMOGene.TooComplex>complexity would be {0} (max {1})</FFF.AMOGene.TooComplex>
+  <FFF.AMOGene.MetabolismOutOfRange>metabolism would be {0} (allowed {1} to {2})</FFF.AMOGene.MetabolismOutOfRange>
+  <FFF.AMOGene.Implanted>{PAWN_labelShort} has implanted {1}.</FFF.AMOGene.Implanted>
+
+  <FFF.AMOGene.Confirm.Header>{0} will implant the following genes:</FFF.AMOGene.Confirm.Header>
+  <FFF.AMOGene.Confirm.Effective>Expressed (take effect):</FFF.AMOGene.Confirm.Effective>
+  <FFF.AMOGene.Confirm.Inert>Dormant (recorded only, no visible effect):</FFF.AMOGene.Confirm.Inert>
+  <FFF.AMOGene.Confirm.Duplicate>Already present (skipped):</FFF.AMOGene.Confirm.Duplicate>
+  <FFF.AMOGene.Confirm.Conflicting>Conflicts with existing genes (one side will be overridden):</FFF.AMOGene.Confirm.Conflicting>
+  <FFF.AMOGene.Confirm.Metabolism>Metabolism: {0} → {1} (energy usage x{2})</FFF.AMOGene.Confirm.Metabolism>
+  <FFF.AMOGene.Confirm.Complexity>Complexity: {0} / {1}</FFF.AMOGene.Confirm.Complexity>
+  <FFF.AMOGene.Confirm.Turnover>Metabolic turnover: {0}</FFF.AMOGene.Confirm.Turnover>
+  <FFF.AMOGene.Confirm.Consumed>The genepack will be consumed.</FFF.AMOGene.Confirm.Consumed>
+
+  <FFF.AMOGene.InspectDesc>View the genes integrated into this unit. Dormant genes are listed in the inspect pane.</FFF.AMOGene.InspectDesc>
+  <FFF.AMOGene.InspectMetabolism>Gene metabolism: {0} (energy usage x{1})</FFF.AMOGene.InspectMetabolism>
+  <FFF.AMOGene.InspectInert>Dormant genes: {0}</FFF.AMOGene.InspectInert>
+  <FFF.AMOGene.InspectTurnover>Metabolic turnover: {0} left</FFF.AMOGene.InspectTurnover>
+  <FFF.AMOGene.StatPartMetabolism>Gene metabolism {0}</FFF.AMOGene.StatPartMetabolism>
+
+</LanguageData>

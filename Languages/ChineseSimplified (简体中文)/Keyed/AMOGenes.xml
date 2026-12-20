@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: Implant {0} -->
+  <FFF.AMOGene.Order>植入{0}</FFF.AMOGene.Order>
+  <!-- EN: cannot implant genes -->
+  <FFF.AMOGene.CannotImplant>无法植入基因</FFF.AMOGene.CannotImplant>
+  <!-- EN: metabolic turnover in progress ({0} left) -->
+  <FFF.AMOGene.InTurnover>代谢汰换期中（剩余{0}）</FFF.AMOGene.InTurnover>
+  <!-- EN: genepack contains no genes -->
+  <FFF.AMOGene.EmptyPack>基因包内没有基因</FFF.AMOGene.EmptyPack>
+  <!-- EN: incompatible genes: {0} -->
+  <FFF.AMOGene.HasIncompatible>含不兼容基因：{0}</FFF.AMOGene.HasIncompatible>
+  <!-- EN: already has all of these genes -->
+  <FFF.AMOGene.AllOwned>已拥有这些基因</FFF.AMOGene.AllOwned>
+  <!-- EN: {0} requires {1} -->
+  <FFF.AMOGene.MissingPrerequisite>{0}需要前置基因{1}</FFF.AMOGene.MissingPrerequisite>
+  <!-- EN: complexity would be {0} (max {1}) -->
+  <FFF.AMOGene.TooComplex>复杂度将达{0}（上限{1}）</FFF.AMOGene.TooComplex>
+  <!-- EN: metabolism would be {0} (allowed {1} to {2}) -->
+  <FFF.AMOGene.MetabolismOutOfRange>代谢效率将为{0}（允许范围{1}～{2}）</FFF.AMOGene.MetabolismOutOfRange>
+  <!-- EN: {PAWN_labelShort} has implanted {1}. -->
+  <FFF.AMOGene.Implanted>{PAWN_labelShort}已植入{1}。</FFF.AMOGene.Implanted>
+
+  <!-- EN: {0} will implant the following genes: -->
+  <FFF.AMOGene.Confirm.Header>{0}将植入以下基因：</FFF.AMOGene.Confirm.Header>
+  <!-- EN: Expressed (take effect): -->
+  <FFF.AMOGene.Confirm.Effective>显性（生效）：</FFF.AMOGene.Confirm.Effective>
+  <!-- EN: Dormant (recorded only, no visible effect): -->
+  <FFF.AMOGene.Confirm.Inert>隐性（仅记录，不会显现）：</FFF.AMOGene.Confirm.Inert>
+  <!-- EN: Already present (skipped): -->
+  <FFF.AMOGene.Confirm.Duplicate>已拥有（跳过）：</FFF.AMOGene.Confirm.Duplicate>
+  <!-- EN: Conflicts with existing genes (one side will be overridden): -->
+  <FFF.AMOGene.Confirm.Conflicting>与现有基因冲突（其中一方会被覆盖）：</FFF.AMOGene.Confirm.Conflicting>
+  <!-- EN: Metabolism: {0} → {1} (energy usage x{2}) -->
+  <FFF.AMOGene.Confirm.Metabolism>代谢效率：{0} → {1}（能量消耗 x{2}）</FFF.AMOGene.Confirm.Metabolism>
+  <!-- EN: Complexity: {0} / {1} -->
+  <FFF.AMOGene.Confirm.Complexity>复杂度：{0} / {1}</FFF.AMOGene.Confirm.Complexity>
+  <!-- EN: Metabolic turnover: {0} -->
+  <FFF.AMOGene.Confirm.Turnover>代谢汰换期：{0}</FFF.AMOGene.Confirm.Turnover>
+  <!-- EN: The genepack will be consumed. -->
+  <FFF.AMOGene.Confirm.Consumed>植入后基因包将被消耗。</FFF.AMOGene.Confirm.Consumed>
+
+  <!-- EN: View the genes integrated into this unit. Dormant genes are listed in the inspect pane. -->
+  <FFF.AMOGene.InspectDesc>查看此单位已整合的基因。隐性基因列于检视面板中。</FFF.AMOGene.InspectDesc>
+  <!-- EN: Gene metabolism: {0} (energy usage x{1}) -->
+  <FFF.AMOGene.InspectMetabolism>基因代谢效率：{0}（能量消耗 x{1}）</FFF.AMOGene.InspectMetabolism>
+  <!-- EN: Dormant genes: {0} -->
+  <FFF.AMOGene.InspectInert>隐性基因：{0}</FFF.AMOGene.InspectInert>
+  <!-- EN: Metabolic turnover: {0} left -->
+  <FFF.AMOGene.InspectTurnover>代谢汰换期：剩余{0}</FFF.AMOGene.InspectTurnover>
+  <!-- EN: Gene metabolism {0} -->
+  <FFF.AMOGene.StatPartMetabolism>基因代谢效率 {0}</FFF.AMOGene.StatPartMetabolism>
+
+</LanguageData>

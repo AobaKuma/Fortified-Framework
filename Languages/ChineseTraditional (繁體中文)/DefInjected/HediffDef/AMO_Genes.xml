@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: metabolic turnover -->
+  <FFF_MetabolicTurnover.label>代謝汰換期</FFF_MetabolicTurnover.label>
+  <!-- EN: This unit's artificial metabolism is still integrating newly implanted genes. No further genepacks can be implanted until the turnover is complete. -->
+  <FFF_MetabolicTurnover.description>此單位的人工代謝系統正在整合新植入的基因。汰換期結束前無法再植入其他基因包。</FFF_MetabolicTurnover.description>
+
+</LanguageData>
