@@ -381,6 +381,7 @@ namespace Fortified
 
             // ── 步驟 10：口袋地圖改掛到船上
             RelinkPocketMaps(origin, shipMap, snap);
+            netComp.transferShipDeparted = true;
 
             // ── 步驟 12：離軌點火開始（開發者分離則直接停泊）；計畫完成；相機切到船上
             if (!debugPark)
@@ -1506,7 +1507,8 @@ namespace Fortified
 
         /// <summary>
         /// 臨時太空據點交給它自己的 ShouldRemoveMapNow；玩家據點若已無殖民者與玩家建築則棄置，否則保留
-        /// （玩家得到兩個據點）。
+        /// （玩家得到兩個據點，
+        /// 不要的可以從世界地圖放棄，見 <see cref="TransferSiteAbandonUtility"/>）。
         /// </summary>
         private static void HandleOrigin(Map origin, Report report)
         {

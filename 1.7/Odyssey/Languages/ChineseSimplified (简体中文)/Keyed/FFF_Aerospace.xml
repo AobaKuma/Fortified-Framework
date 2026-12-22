@@ -213,6 +213,18 @@
   <FFF.Transfer.Ship.AbandonConfirm>要放弃 {0} 吗？船上的一切都会失去。</FFF.Transfer.Ship.AbandonConfirm>
   <!-- EN: There are still colonists on board. -->
   <FFF.Transfer.Ship.AbandonHasColonists>船上还有殖民者。</FFF.Transfer.Ship.AbandonHasColonists>
+  <!-- EN: Abandon site -->
+  <FFF.Transfer.Site.Abandon>放弃据点</FFF.Transfer.Site.Abandon>
+  <!-- EN: Abandon this site and everything left on it. The map is removed and you cannot return to it. -->
+  <FFF.Transfer.Site.AbandonDesc>放弃这个地点与留在上面的一切。地图会被移除，无法再回来。</FFF.Transfer.Site.AbandonDesc>
+  <!-- EN: Transport pods, a shuttle or a gravship are on their way here or landing. -->
+  <FFF.Transfer.Site.AbandonIncoming>有运输舱、穿梭机或逆重船正飞往这里或正在降落。</FFF.Transfer.Site.AbandonIncoming>
+  <!-- EN: Abandon {0}? The map and everything left on it will be lost. -->
+  <FFF.Transfer.Site.AbandonConfirm>要放弃 {0} 吗？地图与留在上面的一切都会失去。</FFF.Transfer.Site.AbandonConfirm>
+  <!-- EN: Ongoing quests tied to this site, which may end or fail: -->
+  <FFF.Transfer.Site.AbandonQuests>与这个地点有关、可能因此结束或失败的任务：</FFF.Transfer.Site.AbandonQuests>
+  <!-- EN: Ships planning to land here, which will have to stop nearby instead: -->
+  <FFF.Transfer.Site.AbandonShips>原本要降落到这里、只能改停在附近的船：</FFF.Transfer.Site.AbandonShips>
   <!-- EN: People outside departing ship -->
   <FFF.Transfer.Alert.PawnsOutside>人员在起飞船只外</FFF.Transfer.Alert.PawnsOutside>
   <!-- EN: These people are outside the departing ship and will be left behind. -->

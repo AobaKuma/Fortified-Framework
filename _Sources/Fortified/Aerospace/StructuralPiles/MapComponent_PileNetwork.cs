@@ -8,7 +8,7 @@ namespace Fortified
 {
     /// <summary>
     /// 地圖上所有結構樁的索引與網路快取（設計稿 §3-6）。連結與施工單存在各樁的 Comp 上，
-    /// 這裡不存檔，讀檔時由樁的 PostSpawnSetup 重新註冊。
+    /// 這裡不存（只存 <see cref="transferShipDeparted"/>），讀檔時由樁的 PostSpawnSetup 重新註冊。
     /// </summary>
     [FFF_Feature(FFF_AerospaceFeatures.StructuralPiles)]
     public class MapComponent_PileNetwork : MapComponent
@@ -27,8 +27,17 @@ namespace Fortified
 
         private bool dirty = true;
 
+        /// <summary>有轉移船從這張地圖分離離開過（<see cref="TransferSiteAbandonUtility"/>）。</summary>
+        public bool transferShipDeparted;
+
         public MapComponent_PileNetwork(Map map) : base(map)
         {
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref transferShipDeparted, "transferShipDeparted", defaultValue: false);
         }
 
         public static MapComponent_PileNetwork For(Map map)

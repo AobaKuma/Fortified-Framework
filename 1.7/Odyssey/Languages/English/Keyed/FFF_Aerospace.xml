@@ -107,6 +107,12 @@
   <FFF.Transfer.Ship.AbandonDesc>Abandon this ship and everything on it.</FFF.Transfer.Ship.AbandonDesc>
   <FFF.Transfer.Ship.AbandonConfirm>Abandon {0}? Everything aboard will be lost.</FFF.Transfer.Ship.AbandonConfirm>
   <FFF.Transfer.Ship.AbandonHasColonists>There are still colonists on board.</FFF.Transfer.Ship.AbandonHasColonists>
+  <FFF.Transfer.Site.Abandon>Abandon site</FFF.Transfer.Site.Abandon>
+  <FFF.Transfer.Site.AbandonDesc>Abandon this site and everything left on it. The map is removed and you cannot return to it.</FFF.Transfer.Site.AbandonDesc>
+  <FFF.Transfer.Site.AbandonIncoming>Transport pods, a shuttle or a gravship are on their way here or landing.</FFF.Transfer.Site.AbandonIncoming>
+  <FFF.Transfer.Site.AbandonConfirm>Abandon {0}? The map and everything left on it will be lost.</FFF.Transfer.Site.AbandonConfirm>
+  <FFF.Transfer.Site.AbandonQuests>Ongoing quests tied to this site, which may end or fail:</FFF.Transfer.Site.AbandonQuests>
+  <FFF.Transfer.Site.AbandonShips>Ships planning to land here, which will have to stop nearby instead:</FFF.Transfer.Site.AbandonShips>
   <FFF.Transfer.Alert.PawnsOutside>People outside departing ship</FFF.Transfer.Alert.PawnsOutside>
   <FFF.Transfer.Alert.PawnsOutsideDesc>These people are outside the departing ship and will be left behind.</FFF.Transfer.Alert.PawnsOutsideDesc>
   <FFF.Transfer.Alert.ExhaustDanger>Standing in engine exhaust</FFF.Transfer.Alert.ExhaustDanger>
