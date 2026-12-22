@@ -286,7 +286,7 @@ namespace Fortified
             {
                 defaultLabel = "FFF_ChangePaint".Translate(),
                 defaultDesc = "FFF_ChangePaintDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Toggle"),
+                icon = ContentFinder<Texture2D>.Get("UI/Paintjob"),
                 action = () => Find.WindowStack.Add(new Dialog_PaintConfig(this))
             };
 

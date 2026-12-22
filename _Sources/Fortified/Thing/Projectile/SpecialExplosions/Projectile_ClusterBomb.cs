@@ -65,7 +65,8 @@ namespace Fortified
 
         private void CheckAndExecuteDismantle()
         {
-            if (Vector2.Distance(origin, ExactPosition) <= Extension.safetyDistance)
+            // 只算水平距離。Vector3 隱式轉 Vector2 會取 (x, y) 而丟掉 z（南北向），還會混入繪製高度。
+            if ((ExactPosition - origin).MagnitudeHorizontal() <= Extension.safetyDistance)
             {
                 return;
             }
@@ -91,9 +92,10 @@ namespace Fortified
 
         private bool CheckDefaultDismantle()
         {
-            Vector3 launcherPos = launcher.Position.ToVector3();
+            // 以彈體的發射點（origin）為準，而不是 launcher 的位置：
+            // 空中支援的 launcher 是呼叫者（通訊台、殖民者），砲彈卻是從地圖邊緣飛來。
             Vector3 targetPos = base.DestinationCell.ToVector3();
-            int totalDistance = CalculateDistance(launcherPos, targetPos);
+            int totalDistance = CalculateDistance(origin, targetPos);
 
             if (dismantleDistance == 0)
             {
@@ -101,9 +103,9 @@ namespace Fortified
             }
 
             Vector3 currentPos = ExactPosition;
-            int distanceFromLauncher = CalculateDistance(currentPos, launcherPos);
+            int distanceFromOrigin = CalculateDistance(currentPos, origin);
 
-            if (tickCounter >= DefaultDismantlTickThreshold && distanceFromLauncher >= dismantleDistance)
+            if (tickCounter >= DefaultDismantlTickThreshold && distanceFromOrigin >= dismantleDistance)
             {
                 tickCounter = 0;
                 return true;
@@ -116,12 +118,11 @@ namespace Fortified
         {
             Vector3 currentPos = ExactPosition;
             Vector3 targetPos = base.DestinationCell.ToVector3();
-            Vector3 launcherPos = launcher.Position.ToVector3();
 
             int distanceToTarget = CalculateDistance(currentPos, targetPos);
-            int distanceFromLauncher = CalculateDistance(currentPos, launcherPos);
+            int distanceFromOrigin = CalculateDistance(currentPos, origin);
 
-            if (distanceToTarget <= maxDistance && distanceFromLauncher >= minDistance)
+            if (distanceToTarget <= maxDistance && distanceFromOrigin >= minDistance)
             {
                 tickCounter = 0;
                 return true;

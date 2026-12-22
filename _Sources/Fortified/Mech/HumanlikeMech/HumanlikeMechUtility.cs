@@ -104,12 +104,7 @@ namespace Fortified
 				}
 			}
 
-			// 初始化工作設置，讓機械體能夠被分配工作
-			if (pawn.workSettings == null)
-			{
-				pawn.workSettings = new Pawn_WorkSettings(pawn);
-				pawn.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
-			}
+			EnsureWorkSettings(pawn);
 
 			// 不論 workSettings 是本次新建、還是讀檔／其他來源帶進來的，都重新套用白名單。
 			// 舊存檔中的非玩家機兵帶著超出設計的 priorities，只有每次都套用才能修正。
@@ -117,6 +112,24 @@ namespace Fortified
 			{
 				ApplyWorkTypeRestrictions(pawn);
 			}
+		}
+
+		/// <summary>
+		/// 建立並初始化工作設置，讓機械體能夠被分配工作；已初始化的不會重設。
+		///
+		/// <para>PostMake 階段（health 尚未建立）直接跳過：EnableAndInitialize 會讀 SkillRecord.GetLevel，
+		/// 其他 mod 若在那裡計算 stat，StatWorker 會因為 pawn.health 為 null 而 NRE 並中斷 pawn 生成。
+		/// 之後由 PawnComponentsUtility 的 postfix（CompDrone.cs）、GeneratePawn postfix 與 SpawnSetup 補上。
+		/// Humanlike 種族的 workSettings 由原版先建立但未初始化，所以不能只看是否為 null。</para>
+		/// </summary>
+		public static void EnsureWorkSettings(Pawn pawn)
+		{
+			if (pawn?.health == null || Extension(pawn) == null)
+			{
+				return;
+			}
+			pawn.workSettings ??= new Pawn_WorkSettings(pawn);
+			pawn.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
 		}
 
 		/// <summary>讀檔期間延後處理的 pawn，避免同一次讀檔對同一隻重複排隊。</summary>

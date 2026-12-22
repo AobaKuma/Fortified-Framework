@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -11,12 +11,18 @@ namespace Fortified
     /// 雙線性 / 三線性取樣在 u=0、u=1 會混入另一側的像素——例如 Edge_Left 最左欄透明、最右欄不透明，
     /// 與 Edge_Right 相鄰處就出現一條半透明細縫。這裡把非官方地形的邊緣貼圖改為 Clamp。
     /// 主地板貼圖要跨格平鋪，不處理。
+    ///
+    /// <para>只用路徑找貼圖，找不到就略過，不經過 <c>SpaceEdgeGraphicData.GetMaterial</c>：
+    /// 原版 NaturalTerrainBase 的 spaceEdgeGraphicData 雖然標了 MayRequire Odyssey，但 XML 載入器只在 Def 欄位與清單項目檢查 MayRequire，
+    /// 所以沒有 Odyssey 時，繼承它的 mod 地形仍帶著小行星貼圖的路徑，建立材質就會報找不到貼圖的紅字。</para>
     /// </summary>
     [StaticConstructorOnStartup]
     public static class PlatformEdgeTextureFix
     {
         static PlatformEdgeTextureFix()
         {
+            // 大多數 mod 地形共用原版的同一組路徑，去重後每張貼圖只找一次
+            HashSet<string> paths = new HashSet<string>();
             foreach (TerrainDef def in DefDatabase<TerrainDef>.AllDefsListForReading)
             {
                 TerrainDef.SpaceEdgeGraphicData edge = def.spaceEdgeGraphicData;
@@ -24,24 +30,30 @@ namespace Fortified
                 {
                     continue;
                 }
-                try
+                paths.Add(edge.OShapeTexPath);
+                paths.Add(edge.UShapeTexPath);
+                paths.Add(edge.CornerInnerTexPath);
+                paths.Add(edge.CornerOuterTexPath);
+                paths.Add(edge.FlatTexPath);
+                paths.Add(edge.LoopLeftTexPath);
+                paths.Add(edge.LoopRightTexPath);
+                paths.Add(edge.LoopSingleTexPath);
+                if (edge.LoopTexPaths != null)
                 {
-                    foreach (SectionLayer_TerrainEdges.EdgeType type in Enum.GetValues(typeof(SectionLayer_TerrainEdges.EdgeType)))
-                    {
-                        int variants = type == SectionLayer_TerrainEdges.EdgeType.Loop ? (edge.LoopTexPaths?.Count ?? 0) : 1;
-                        for (int i = 0; i < variants; i++)
-                        {
-                            Texture tex = edge.GetMaterial(def, type, i)?.mainTexture;
-                            if (tex != null && tex.wrapMode != TextureWrapMode.Clamp)
-                            {
-                                tex.wrapMode = TextureWrapMode.Clamp;
-                            }
-                        }
-                    }
+                    paths.UnionWith(edge.LoopTexPaths);
                 }
-                catch (Exception ex)
+            }
+
+            foreach (string path in paths)
+            {
+                if (path.NullOrEmpty())
                 {
-                    Log.Warning("[Fortified] Could not clamp space edge textures of " + def.defName + ": " + ex.Message);
+                    continue;
+                }
+                Texture2D tex = ContentFinder<Texture2D>.Get(path, reportFailure: false);
+                if (tex != null && tex.wrapMode != TextureWrapMode.Clamp)
+                {
+                    tex.wrapMode = TextureWrapMode.Clamp;
                 }
             }
         }

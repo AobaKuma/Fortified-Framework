@@ -39,7 +39,12 @@ namespace Fortified
         {
             try { HumanlikeMechApparelPatchHelper.GenerateApparelForHumanlikeMech(__result, request.KindDef, request.Faction); }
             catch (Exception e) { Log.Error($"[FFF] Patch_PawnGenerator_GeneratePawn_Request Error: {e}"); }
-            (__result as IHumanlikeMech)?.ApplyWorkTypeRestrictions();
+            if (__result is IHumanlikeMech mech)
+            {
+                // PostMake 時跳過的工作設置在這裡補上，尚未進入地圖的 pawn 才不會處於未初始化狀態
+                HumanlikeMechUtility.EnsureWorkSettings(__result);
+                mech.ApplyWorkTypeRestrictions();
+            }
         }
     }
 
