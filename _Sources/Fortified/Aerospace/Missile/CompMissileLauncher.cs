@@ -302,6 +302,7 @@ namespace Fortified
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra()) { yield return gizmo; }
             // 敵方／中立陣地的發射架（含被選取查看時）不給玩家發射鈕；佔領後才可用。
             if (parent.Faction != Faction.OfPlayer) { yield break; }
             Command_Action command = new Command_Action

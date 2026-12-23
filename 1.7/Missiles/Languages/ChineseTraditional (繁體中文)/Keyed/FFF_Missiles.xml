@@ -224,7 +224,7 @@
   <!-- EN: Incoming missiles: {0} ({1}) -->
   <FFF.BVR.World.IncomingLabel>來襲導彈：{0}（{1}）</FFF.BVR.World.IncomingLabel>
   <!-- EN: Left/right click to cycle between world missile tracks. -->
-  <FFF.BVR.World.ClickHint>左／右鍵循環檢視世界導彈航跡。</FFF.BVR.World.ClickHint>
+  <FFF.BVR.World.ClickHint>左／右鍵循環檢視空著的操作位與來襲導彈。</FFF.BVR.World.ClickHint>
   <!-- EN: Show air-defense coverage -->
   <FFF.BVR.World.ShowCoverage>顯示防空覆蓋</FFF.BVR.World.ShowCoverage>
   <!-- EN: Always display all player radar coverage circles on the world map. Selected sites always show their own coverage. Circles assume an unstealthed target of size 1. -->
@@ -274,6 +274,11 @@
   <FFF.BVR.World.Status.DecoyIdentified>已識破為誘餌</FFF.BVR.World.Status.DecoyIdentified>
   <!-- EN: Decoy recognition: {0} -->
   <FFF.BVR.FireControlDecoy>誘餌識別率：{0}</FFF.BVR.FireControlDecoy>
+  <FFF.BVR.Battery.Depleted>{0}：內置電池已耗盡。</FFF.BVR.Battery.Depleted>
+  <FFF.BVR.Battery.Inspect>內置電池：{0}（可用 {1} 小時）</FFF.BVR.Battery.Inspect>
+  <FFF.BVR.Battery.Charging>充電中</FFF.BVR.Battery.Charging>
+  <FFF.BVR.Battery.OnBattery>電池供電</FFF.BVR.Battery.OnBattery>
+  <FFF.BVR.Battery.Empty>已耗盡</FFF.BVR.Battery.Empty>
   <!-- EN: {0} warheads -->
   <FFF.Mirv.Short.Warheads>{0} 枚彈頭</FFF.Mirv.Short.Warheads>
   <!-- EN: warhead flies on -->
@@ -1394,4 +1399,69 @@
   <DMSE_MissileRackStored>已存放導彈：{0} / {1}</DMSE_MissileRackStored>
   <!-- EN: Aiming: {0} -->
   <FFF.MissileLauncher.Aiming>瞄準中：{0}</FFF.MissileLauncher.Aiming>
+  <!-- 研究內容提醒與防空教學 -->
+  <FFF.ResearchNotice.Start>開始研究</FFF.ResearchNotice.Start>
+  <FFF.ResearchNotice.NotNow>先不要</FFF.ResearchNotice.NotNow>
+  <FFF.BVR.Guide.Alert>防空系統：{0}/{1}</FFF.BVR.Guide.Alert>
+  <FFF.BVR.Guide.AlertHint>點擊打開防空進度，查看下一步怎麼做。</FFF.BVR.Guide.AlertHint>
+  <FFF.BVR.Guide.Title>防空進度：{0}/{1}</FFF.BVR.Guide.Title>
+  <FFF.BVR.Guide.Open>防空進度</FFF.BVR.Guide.Open>
+  <FFF.BVR.Guide.OpenDesc>查看這座殖民地的防空還缺哪些環節，以及怎麼補上。</FFF.BVR.Guide.OpenDesc>
+  <FFF.BVR.Guide.Intro>攔截導彈要靠一整條鏈：先偵測到，再由火控鎖定，發射架射出攔截彈，漏網的交給末端防線。少了任何一環，導彈就更可能落地。可以依任何順序完成。</FFF.BVR.Guide.Intro>
+  <FFF.BVR.Guide.Hide>這個存檔不再提示</FFF.BVR.Guide.Hide>
+  <FFF.BVR.Guide.Completed>第一套防空系統已就緒。之後哪一環斷掉，右側的 BVR 系統狀態會說明。</FFF.BVR.Guide.Completed>
+  <FFF.BVR.Guide.Terminal>末端防線</FFF.BVR.Guide.Terminal>
+  <FFF.BVR.Guide.TerminalDesc>最後一道防線，不需要雷達。只在導彈逼近時開火，機會很短，擋不住所有導彈。</FFF.BVR.Guide.TerminalDesc>
+  <FFF.BVR.Guide.Warning>預警</FFF.BVR.Guide.Warning>
+  <FFF.BVR.Guide.WarningDesc>搜索雷達負責發現來襲導彈。偵測得越早，攔截的時間越多；沒有預警就無法發射攔截彈。</FFF.BVR.Guide.WarningDesc>
+  <FFF.BVR.Guide.Interceptor>攔截彈</FFF.BVR.Guide.Interceptor>
+  <FFF.BVR.Guide.InterceptorDesc>每次攔截都會用掉實體的導彈，所以要保持庫存。導彈放在露天會損壞，請存進導彈儲存架或發射架。</FFF.BVR.Guide.InterceptorDesc>
+  <FFF.BVR.Guide.FireControl>火控</FFF.BVR.Guide.FireControl>
+  <FFF.BVR.Guide.FireControlDesc>搜索雷達只能看見目標，火控雷達才能鎖定。每鎖定一個目標會占用一條通道，通道數決定能同時應付幾枚導彈。</FFF.BVR.Guide.FireControlDesc>
+  <FFF.BVR.Guide.Launcher>發射架</FFF.BVR.Guide.Launcher>
+  <FFF.BVR.Guide.LauncherDesc>裝上攔截彈後由火控自動指派發射。裝了導彈的發射架受損可能殉爆，附近不要放怕炸的東西。</FFF.BVR.Guide.LauncherDesc>
+  <FFF.BVR.Guide.Crew>人員就位</FFF.BVR.Guide.Crew>
+  <FFF.BVR.Guide.CrewDesc>需要操作員的裝置沒有人就等於關機。平時不必站崗，但來襲警報響起時要立刻派人。讓所有位置同時有人一次，就完成這一步。</FFF.BVR.Guide.CrewDesc>
+  <FFF.BVR.Guide.NoAmmo>沒有彈藥</FFF.BVR.Guide.NoAmmo>
+  <FFF.BVR.Guide.NotLoaded>沒有裝攔截彈</FFF.BVR.Guide.NotLoaded>
+  <FFF.BVR.Guide.Broken>故障，需要修理</FFF.BVR.Guide.Broken>
+  <FFF.BVR.Guide.SwitchedOff>已關閉</FFF.BVR.Guide.SwitchedOff>
+  <FFF.BVR.Guide.NoPower>沒有電力</FFF.BVR.Guide.NoPower>
+  <FFF.BVR.Guide.Unmanned>沒有人操作</FFF.BVR.Guide.Unmanned>
+  <FFF.BVR.Guide.NotReady>{0}：{1}</FFF.BVR.Guide.NotReady>
+  <FFF.BVR.Guide.NotBuilt>尚未建造。</FFF.BVR.Guide.NotBuilt>
+  <FFF.BVR.Guide.CanBuild>可以建造{0}了。</FFF.BVR.Guide.CanBuild>
+  <FFF.BVR.Guide.NeedsResearch>建議：{0}。還需要研究：{1}（{2} 點）。</FFF.BVR.Guide.NeedsResearch>
+  <FFF.BVR.Guide.NoInterceptor>殖民地沒有可用的攔截彈。</FFF.BVR.Guide.NoInterceptor>
+  <FFF.BVR.Guide.MakeAt>製造{0}。工作台：{1}。</FFF.BVR.Guide.MakeAt>
+  <FFF.BVR.Guide.CrewNone>目前的裝置都不需要操作員。</FFF.BVR.Guide.CrewNone>
+  <FFF.BVR.Guide.CrewLater>先完成前面的步驟。</FFF.BVR.Guide.CrewLater>
+  <FFF.BVR.Guide.CrewAll>{0} 個位置都有人。</FFF.BVR.Guide.CrewAll>
+  <FFF.BVR.Guide.CrewVacant>共 {0} 個位置，沒有人的：{1}。選取殖民者後右鍵點擊裝置即可操作。</FFF.BVR.Guide.CrewVacant>
+  <FFF.BVR.Guide.NeedsCrew>需要派人操作：{0}</FFF.BVR.Guide.NeedsCrew>
+  <FFF.BVR.Guide.Show>選取</FFF.BVR.Guide.Show>
+  <FFF.BVR.Guide.GoResearch>前往研究</FFF.BVR.Guide.GoResearch>
+  <FFF.BVR.Guide.Build>建造{0}</FFF.BVR.Guide.Build>
+  <FFF.BVR.Guide.Kit>建議的第一套配置（已有／建議數量）</FFF.BVR.Guide.Kit>
+  <FFF.BVR.Guide.KitTotal>整套材料：{0}。\n用電 {1} W，需要 {2} 名操作員。彈藥與發電設備另計。</FFF.BVR.Guide.KitTotal>
+  <FFF.BVR.Guide.AnyStuff>任意{0} {1}</FFF.BVR.Guide.AnyStuff>
+  <FFF.BVR.Guide.LetterReady>{0}的防空系統裝備齊全。導彈來襲時，記得派人操作需要操作員的裝置。</FFF.BVR.Guide.LetterReady>
+  <FFF.BVR.Guide.LetterMissing>{0}的防空進度是 {1}/{2}，還缺：{3}。點擊右側的防空提示，或選取任何防空裝置，可以打開防空進度。</FFF.BVR.Guide.LetterMissing>
+  <FFF.BVR.Chain.Working>攔截鏈運作中。</FFF.BVR.Chain.Working>
+  <FFF.BVR.Chain.Broken>攔截鏈中斷：{0}。</FFF.BVR.Chain.Broken>
+  <FFF.BVR.Chain.Missing>沒有{0}</FFF.BVR.Chain.Missing>
+  <FFF.BVR.Chain.Warning>搜索雷達</FFF.BVR.Chain.Warning>
+  <FFF.BVR.Chain.FireControl>火控雷達</FFF.BVR.Chain.FireControl>
+  <FFF.BVR.Chain.Launcher>攔截彈發射架</FFF.BVR.Chain.Launcher>
+  <FFF.BVR.Chain.NoLauncher>沒有攔截彈發射架</FFF.BVR.Chain.NoLauncher>
+  <FFF.BVR.Chain.NoAmmo>發射架沒有攔截彈</FFF.BVR.Chain.NoAmmo>
+  <FFF.BVR.Chain.NoTerminal>沒有可用的末端防空。</FFF.BVR.Chain.NoTerminal>
+  <FFF.BVR.HitReview.Label>導彈命中</FFF.BVR.HitReview.Label>
+  <FFF.BVR.HitReview.Text>一枚敵方導彈擊中了{0}。命中時的防空狀態：\n\n{1}\n\n選取任何防空裝置，或點擊右側的防空提示，可以查看缺少的環節。</FFF.BVR.HitReview.Text>
+  <FFF.BVR.HitReview.Leaked>攔截鏈運作中，但沒有攔下這枚導彈。可能是沒命中、目標超過火控通道數，或導彈太快、太難偵測。</FFF.BVR.HitReview.Leaked>
+  <FFF.BVR.HitReview.TerminalMissed>末端防空可用，但沒有擊落它。</FFF.BVR.HitReview.TerminalMissed>
+  <FFF.Alert.BVRStatus.Launchers>攔截彈發射架：</FFF.Alert.BVRStatus.Launchers>
+  <FFF.Alert.BVRStatus.CIWS>末端防空：</FFF.Alert.BVRStatus.CIWS>
+  <FFF.BVR.Settings.Guide>防空教學提示</FFF.BVR.Settings.Guide>
+  <FFF.BVR.Settings.GuideDesc>完成早期預警研究後，在右側顯示第一套防空系統的進度。關閉後仍可從防空裝置打開進度面板。</FFF.BVR.Settings.GuideDesc>
 </LanguageData>

@@ -20,6 +20,16 @@ namespace Fortified
         public const string BallisticPlatforms = "FFF_BallisticPlatforms";
         public const string EnemyMissileBases = "FFF_EnemyMissileBases";
         public const string NPCAirDefenseCircles = "FFF_NPCAirDefenseCircles";
+        public const string FirstAirDefense = "FFF_FirstAirDefense";
+        public const string AirDefenseCrew = "FFF_AirDefenseCrew";
+        public const string InterceptorSupply = "FFF_InterceptorSupply";
+
+        /// <summary>玩家已經做到條目教的事：標為學會。</summary>
+        public static void Learned(string defName)
+        {
+            ConceptDef def = DefDatabase<ConceptDef>.GetNamedSilentFail(defName);
+            if (def != null && !PlayerKnowledgeDatabase.IsComplete(def)) { PlayerKnowledgeDatabase.KnowledgeDemonstrated(def, KnowledgeAmount.Total); }
+        }
 
         public static void Teach(string defName, OpportunityType type = OpportunityType.GoodToKnow)
         {

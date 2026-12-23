@@ -30,6 +30,12 @@ namespace Fortified
         /// <summary>玩家完成此研究後事件才會出現（野戰陣地：雷達網）；null = 不限。</summary>
         public ResearchProjectDef requiredResearch;
 
+        /// <summary>
+        /// <see cref="requiredResearch"/> 完成後的緩衝天數，期間事件不會出現，讓玩家先蓋防空。
+        /// 起始科技沒有完成時間，不受此限（仍受 IncidentDef.earliestDay 限制）。
+        /// </summary>
+        public float graceDaysAfterResearch;
+
         /// <summary>生成信函的翻譯鍵：{0} 派系、{1} 殖民地、{2} 方位、{3} 距離。</summary>
         public string spawnedLetterKey = "FFF.FieldLaunchSite.SpawnedLetter";
     }
@@ -62,7 +68,8 @@ namespace Fortified
         {
             FieldLaunchSiteIncidentExtension ext = Ext;
             if (ext?.worldObjectDef == null || ext.sitePartDef == null) return false;
-            if (ext.requiredResearch != null && !ext.requiredResearch.IsFinished) return false;
+            if (ext.requiredResearch != null && (!ext.requiredResearch.IsFinished
+                || GameComponent_AirDefenseGuide.DaysSinceFinished(ext.requiredResearch) < ext.graceDaysAfterResearch)) return false;
             if (!(parms.target is Map map) || !map.IsPlayerHome) return false;
             if (ActiveSiteCount(ext) >= ext.maxActiveSites) return false;
             if (!ConditionsMet(ext, parms, map)) return false;
@@ -92,6 +99,8 @@ namespace Fortified
             float distance = MissileWorldUtility.RangeDistance(map.Tile, tile);
             TaggedString text = ext.spawnedLetterKey.Translate(
                 faction.NameColored, map.Parent.LabelCap, direction, distance.ToString("0"));
+            string status = AirDefenseReadiness.LetterStatus(map);
+            if (status != null) text += "\n\n" + status;
             SendStandardLetter(def.letterLabel, text, def.letterDef ?? LetterDefOf.ThreatBig, parms, site);
             return true;
         }

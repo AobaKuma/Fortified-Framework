@@ -110,7 +110,7 @@
   <FFF.BVR.World.AbstractInspect>Air defense: {0}/{1} interceptors\nSearch radius: {2} tiles; fire-control channels: {3}</FFF.BVR.World.AbstractInspect>
   <FFF.BVR.World.IncomingAlert>Detected incoming missiles</FFF.BVR.World.IncomingAlert>
   <FFF.BVR.World.IncomingLabel>Incoming missiles: {0} ({1})</FFF.BVR.World.IncomingLabel>
-  <FFF.BVR.World.ClickHint>Left/right click to cycle between world missile tracks.</FFF.BVR.World.ClickHint>
+  <FFF.BVR.World.ClickHint>Left/right click to cycle through vacant posts and incoming missiles.</FFF.BVR.World.ClickHint>
   <FFF.BVR.World.ShowCoverage>Show air-defense coverage</FFF.BVR.World.ShowCoverage>
   <FFF.BVR.World.ShowCoverageDesc>Always display all player radar coverage circles on the world map. Selected sites always show their own coverage. Circles assume an unstealthed target of size 1.</FFF.BVR.World.ShowCoverageDesc>
   <FFF.BVR.World.ChannelBreakdown>Channels: artillery {0}, local {1}, world {2}, strike {3}; free {4}</FFF.BVR.World.ChannelBreakdown>
@@ -136,6 +136,11 @@
   <FFF.BVR.World.DecoyIdentified>Decoy identified: {0} is not a real warhead. Our air defense will ignore it.</FFF.BVR.World.DecoyIdentified>
   <FFF.BVR.World.Status.DecoyIdentified>Identified as a decoy</FFF.BVR.World.Status.DecoyIdentified>
   <FFF.BVR.FireControlDecoy>Decoy recognition: {0}</FFF.BVR.FireControlDecoy>
+  <FFF.BVR.Battery.Depleted>{0}: the built-in battery is empty.</FFF.BVR.Battery.Depleted>
+  <FFF.BVR.Battery.Inspect>Battery: {0} ({1} h of use)</FFF.BVR.Battery.Inspect>
+  <FFF.BVR.Battery.Charging>charging</FFF.BVR.Battery.Charging>
+  <FFF.BVR.Battery.OnBattery>on battery</FFF.BVR.Battery.OnBattery>
+  <FFF.BVR.Battery.Empty>empty</FFF.BVR.Battery.Empty>
   <FFF.Mirv.Short.Warheads>{0} warheads</FFF.Mirv.Short.Warheads>
   <FFF.Mirv.Short.Continues>warhead flies on</FFF.Mirv.Short.Continues>
   <FFF.Mirv.Short.WithDecoys>{0} + {1} decoys</FFF.Mirv.Short.WithDecoys>
@@ -722,4 +727,69 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <ScorerLaunchDesc>Launch the loaded tactical missile at a target beyond this map. The target map stays visible for 2 days to assess damage; launching again resets the timer.</ScorerLaunchDesc>
   <DMSE_MissileRackStored>Stored missiles: {0} / {1}</DMSE_MissileRackStored>
   <FFF.MissileLauncher.Aiming>Aiming: {0}</FFF.MissileLauncher.Aiming>
+  <!-- 研究內容提醒與防空教學 -->
+  <FFF.ResearchNotice.Start>Start research</FFF.ResearchNotice.Start>
+  <FFF.ResearchNotice.NotNow>Not now</FFF.ResearchNotice.NotNow>
+  <FFF.BVR.Guide.Alert>Air defense: {0}/{1}</FFF.BVR.Guide.Alert>
+  <FFF.BVR.Guide.AlertHint>Click to open the air defense guide and see what to do next.</FFF.BVR.Guide.AlertHint>
+  <FFF.BVR.Guide.Title>Air defense: {0}/{1}</FFF.BVR.Guide.Title>
+  <FFF.BVR.Guide.Open>Air defense guide</FFF.BVR.Guide.Open>
+  <FFF.BVR.Guide.OpenDesc>See which parts of this colony's air defense are missing and how to add them.</FFF.BVR.Guide.OpenDesc>
+  <FFF.BVR.Guide.Intro>Stopping a missile takes a whole chain: detect it, lock it with fire control, launch an interceptor, and let terminal defense deal with whatever leaks through. If any link is missing, missiles are more likely to land. The steps can be done in any order.</FFF.BVR.Guide.Intro>
+  <FFF.BVR.Guide.Hide>Stop reminding me in this save</FFF.BVR.Guide.Hide>
+  <FFF.BVR.Guide.Completed>Your first air defense system is ready. If a link breaks later, the BVR System alert on the right says which one.</FFF.BVR.Guide.Completed>
+  <FFF.BVR.Guide.Terminal>Terminal defense</FFF.BVR.Guide.Terminal>
+  <FFF.BVR.Guide.TerminalDesc>The last line of defense. It needs no radar, but it only fires as a missile closes in, so its window is short and some missiles will get through.</FFF.BVR.Guide.TerminalDesc>
+  <FFF.BVR.Guide.Warning>Early warning</FFF.BVR.Guide.Warning>
+  <FFF.BVR.Guide.WarningDesc>A search radar spots incoming missiles. The earlier it sees them, the more time there is to intercept. Without warning, no interceptor can be launched.</FFF.BVR.Guide.WarningDesc>
+  <FFF.BVR.Guide.Interceptor>Interceptors</FFF.BVR.Guide.Interceptor>
+  <FFF.BVR.Guide.InterceptorDesc>Every interception uses up a real missile, so keep some in stock. Missiles left in the open deteriorate; store them in a missile rack or launcher.</FFF.BVR.Guide.InterceptorDesc>
+  <FFF.BVR.Guide.FireControl>Fire control</FFF.BVR.Guide.FireControl>
+  <FFF.BVR.Guide.FireControlDesc>A search radar only sees targets; a fire control radar locks them. Each lock takes one channel, so the number of channels limits how many missiles you can handle at once.</FFF.BVR.Guide.FireControlDesc>
+  <FFF.BVR.Guide.Launcher>Launcher</FFF.BVR.Guide.Launcher>
+  <FFF.BVR.Guide.LauncherDesc>Once loaded with interceptors, it fires automatically on fire control's orders. A damaged launcher can cook off its missiles, so keep anything fragile away from it.</FFF.BVR.Guide.LauncherDesc>
+  <FFF.BVR.Guide.Crew>Crew</FFF.BVR.Guide.Crew>
+  <FFF.BVR.Guide.CrewDesc>A device that needs an operator does nothing without one. Nobody has to stand guard all day, but send crews as soon as the incoming alert sounds. Man every post at the same time once to complete this step.</FFF.BVR.Guide.CrewDesc>
+  <FFF.BVR.Guide.NoAmmo>out of ammunition</FFF.BVR.Guide.NoAmmo>
+  <FFF.BVR.Guide.NotLoaded>no interceptor loaded</FFF.BVR.Guide.NotLoaded>
+  <FFF.BVR.Guide.Broken>broken down</FFF.BVR.Guide.Broken>
+  <FFF.BVR.Guide.SwitchedOff>switched off</FFF.BVR.Guide.SwitchedOff>
+  <FFF.BVR.Guide.NoPower>no power</FFF.BVR.Guide.NoPower>
+  <FFF.BVR.Guide.Unmanned>nobody is operating it</FFF.BVR.Guide.Unmanned>
+  <FFF.BVR.Guide.NotReady>{0}: {1}</FFF.BVR.Guide.NotReady>
+  <FFF.BVR.Guide.NotBuilt>Not built yet.</FFF.BVR.Guide.NotBuilt>
+  <FFF.BVR.Guide.CanBuild>You can build this now: {0}.</FFF.BVR.Guide.CanBuild>
+  <FFF.BVR.Guide.NeedsResearch>Suggested: {0}. Research still needed: {1} ({2} points).</FFF.BVR.Guide.NeedsResearch>
+  <FFF.BVR.Guide.NoInterceptor>The colony has no usable interceptors.</FFF.BVR.Guide.NoInterceptor>
+  <FFF.BVR.Guide.MakeAt>Make this: {0}. Workbench: {1}.</FFF.BVR.Guide.MakeAt>
+  <FFF.BVR.Guide.CrewNone>None of your devices need an operator.</FFF.BVR.Guide.CrewNone>
+  <FFF.BVR.Guide.CrewLater>Finish the other steps first.</FFF.BVR.Guide.CrewLater>
+  <FFF.BVR.Guide.CrewAll>All posts are manned ({0}).</FFF.BVR.Guide.CrewAll>
+  <FFF.BVR.Guide.CrewVacant>Posts: {0}. Vacant: {1}. Select a colonist and right-click the device to man it.</FFF.BVR.Guide.CrewVacant>
+  <FFF.BVR.Guide.NeedsCrew>Needs an operator: {0}</FFF.BVR.Guide.NeedsCrew>
+  <FFF.BVR.Guide.Show>Show</FFF.BVR.Guide.Show>
+  <FFF.BVR.Guide.GoResearch>Go to research</FFF.BVR.Guide.GoResearch>
+  <FFF.BVR.Guide.Build>Build: {0}</FFF.BVR.Guide.Build>
+  <FFF.BVR.Guide.Kit>Suggested first setup (owned / suggested)</FFF.BVR.Guide.Kit>
+  <FFF.BVR.Guide.KitTotal>Materials for the whole setup: {0}.\nPower: {1} W. Operators: {2}. Ammunition and power generation not included.</FFF.BVR.Guide.KitTotal>
+  <FFF.BVR.Guide.AnyStuff>any {0} {1}</FFF.BVR.Guide.AnyStuff>
+  <FFF.BVR.Guide.LetterReady>Air defense at {0} is fully equipped. When missiles come in, remember to man the devices that need an operator.</FFF.BVR.Guide.LetterReady>
+  <FFF.BVR.Guide.LetterMissing>Air defense at {0} is at {1}/{2}. Still missing: {3}. Click the air defense alert on the right, or select any air defense device, to open the guide.</FFF.BVR.Guide.LetterMissing>
+  <FFF.BVR.Chain.Working>Interception chain: working.</FFF.BVR.Chain.Working>
+  <FFF.BVR.Chain.Broken>Interception chain broken: {0}.</FFF.BVR.Chain.Broken>
+  <FFF.BVR.Chain.Missing>no {0}</FFF.BVR.Chain.Missing>
+  <FFF.BVR.Chain.Warning>search radar</FFF.BVR.Chain.Warning>
+  <FFF.BVR.Chain.FireControl>fire control radar</FFF.BVR.Chain.FireControl>
+  <FFF.BVR.Chain.Launcher>interceptor launcher</FFF.BVR.Chain.Launcher>
+  <FFF.BVR.Chain.NoLauncher>no interceptor launcher</FFF.BVR.Chain.NoLauncher>
+  <FFF.BVR.Chain.NoAmmo>launchers have no interceptors</FFF.BVR.Chain.NoAmmo>
+  <FFF.BVR.Chain.NoTerminal>No working terminal defense.</FFF.BVR.Chain.NoTerminal>
+  <FFF.BVR.HitReview.Label>Missile hit</FFF.BVR.HitReview.Label>
+  <FFF.BVR.HitReview.Text>An enemy missile has hit {0}. Your air defense at the moment of impact:\n\n{1}\n\nSelect any air defense device, or click the air defense alert on the right, to see what is missing.</FFF.BVR.HitReview.Text>
+  <FFF.BVR.HitReview.Leaked>The interception chain was working but did not stop this one. The interceptors may have missed, there may have been more targets than channels, or the missile was too fast or too hard to detect.</FFF.BVR.HitReview.Leaked>
+  <FFF.BVR.HitReview.TerminalMissed>Terminal defense was available but did not shoot it down.</FFF.BVR.HitReview.TerminalMissed>
+  <FFF.Alert.BVRStatus.Launchers>Interceptor launchers:</FFF.Alert.BVRStatus.Launchers>
+  <FFF.Alert.BVRStatus.CIWS>Terminal defense:</FFF.Alert.BVRStatus.CIWS>
+  <FFF.BVR.Settings.Guide>Air defense guide alert</FFF.BVR.Settings.Guide>
+  <FFF.BVR.Settings.GuideDesc>Shows progress toward your first air defense system on the right once the first air defense research is done. With this off, the guide can still be opened from any air defense device.</FFF.BVR.Settings.GuideDesc>
 </LanguageData>

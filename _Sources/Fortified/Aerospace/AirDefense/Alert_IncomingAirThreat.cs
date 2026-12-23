@@ -91,6 +91,9 @@ namespace Fortified
                 sb.AppendLine("FFF.Alert.Pods.Target".Translate(label, statusKey.Translate()));
             }
 
+            string crew = AirDefenseReadiness.VacantWarning(map);
+            if (crew != null) { sb.AppendLine().AppendLine(crew); }
+
             return sb.ToString().TrimEnd();
         }
 

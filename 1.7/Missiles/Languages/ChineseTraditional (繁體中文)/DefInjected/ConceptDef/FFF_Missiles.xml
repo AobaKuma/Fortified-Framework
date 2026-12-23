@@ -11,9 +11,15 @@
   <FFF_MissileAssembly.label>導彈裝配</FFF_MissileAssembly.label>
   <FFF_MissileAssembly.helpText>一枚導彈由彈體加上部件組成。彈體決定尺寸級別、發射方式、燃料與插槽；部件決定射程、傷害、精度與反制能力。物品型導彈出廠時已附預設部件、材料也算在內；發射井與發射架是空的，每個部件都要另付。</FFF_MissileAssembly.helpText>
   <FFF_StrikePlanning.label>打擊規劃</FFF_StrikePlanning.label>
-  <FFF_StrikePlanning.helpText>打擊導彈以波次發射，不是一枚一枚按。每波大小受空閒火控通道限制；無線電指令、半主動火控與電視導引都會佔用通道，彈道導彈佔兩條，電視導引再多佔一條。自動分配會先送便宜彈，讓防禦方消耗攔截彈。</FFF_StrikePlanning.helpText>
+  <FFF_StrikePlanning.helpText>打擊導彈以波次發射，不是一枚一枚按。無線電指令、半主動火控與電視導引的導彈需要火控通道導引，自主尋標的不需要；彈道導彈佔兩條，電視導引再多佔一條。自動分配會先送便宜彈，讓防禦方消耗攔截彈。</FFF_StrikePlanning.helpText>
   <FFF_BallisticPlatforms.label>彈道發射平台</FFF_BallisticPlatforms.label>
   <FFF_BallisticPlatforms.helpText>彈道導彈直接在平台上裝配，不會以物品形式存在。封閉式發射井發射安全；開放式塔架會燒傷 3.5 格內的人、點燃可燃物，但不傷建築。兩者都接受相符的彈道彈體，更換彈體要重新付一次裝配費。</FFF_BallisticPlatforms.helpText>
   <FFF_EnemyMissileBases.label>敵方導彈陣地</FFF_EnemyMissileBases.label>
   <FFF_EnemyMissileBases.helpText>有些敵對據點是機動導彈陣地。它們會向你的殖民地發射導彈、以空投補給，並轉移位置。摧毀發射器與雷達才能結束陣地，只殺守軍不夠。</FFF_EnemyMissileBases.helpText>
+  <FFF_FirstAirDefense.label>第一套防空系統</FFF_FirstAirDefense.label>
+  <FFF_FirstAirDefense.helpText>敵方現在可能從遠處以導彈打擊你。防空由幾環組成：搜索雷達預警、火控雷達鎖定、發射架射出攔截彈，漏網的由末端防空處理。先蓋一座末端防空砲，它不需要雷達。右側的「防空系統」提示會列出還缺什麼，點擊即可打開進度面板。</FFF_FirstAirDefense.helpText>
+  <FFF_AirDefenseCrew.label>操作防空裝置</FFF_AirDefenseCrew.label>
+  <FFF_AirDefenseCrew.helpText>有些防空裝置需要操作員，沒有人操作就等於關機。選取一名殖民者，右鍵點擊裝置，選擇操作。平時不必站崗，來襲警報響起時再派人即可；警報說明會列出空著的位置。</FFF_AirDefenseCrew.helpText>
+  <FFF_InterceptorSupply.label>攔截彈補給</FFF_InterceptorSupply.label>
+  <FFF_InterceptorSupply.helpText>發射架要裝上攔截彈才有用。在能製造導彈的工作台製造攔截彈，搬運工會把它送進允許存放的發射架與儲存架。每次攔截都會用掉一枚；放在露天的導彈會逐漸損壞。</FFF_InterceptorSupply.helpText>
 </LanguageData>

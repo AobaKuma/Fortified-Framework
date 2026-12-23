@@ -21,13 +21,27 @@ namespace Fortified
                 : "FFF.BVR.World.IncomingLabel".Translate(targets.Count, targets[0].TicksToArrival.ToStringTicksToPeriod());
         }
         public override TaggedString GetExplanation() => string.Join("\n\n", Targets.Select(t => t.Self.Label + "\n" + t.Self.GetInspectString()))
-            + "\n\n" + "FFF.BVR.World.ClickHint".Translate();
+            + "\n\n" + CrewWarning + "FFF.BVR.World.ClickHint".Translate();
+
+        private static string CrewWarning
+        {
+            get
+            {
+                string crew = AirDefenseReadiness.VacantWarning(HomeMap);
+                return crew == null ? string.Empty : crew + "\n\n";
+            }
+        }
+
+        private static Map HomeMap => Find.CurrentMap != null && Find.CurrentMap.IsPlayerHome ? Find.CurrentMap : Find.AnyPlayerHomeMap;
         protected override void OnClick()
         {
             var targets = Targets;
             if (targets.Count == 0) return;
-            jumpIndex = GenMath.PositiveMod(jumpIndex + (Event.current.button == 1 ? -1 : 1), targets.Count);
-            CameraJumper.TryJump(new GlobalTargetInfo(targets[jumpIndex].Self));
+            // 先輪到空著的操作位，再輪到來襲導彈。
+            List<CompMannable> vacant = HomeMap == null ? new List<CompMannable>() : AirDefenseReadiness.For(HomeMap).VacantPosts;
+            jumpIndex = GenMath.PositiveMod(jumpIndex + (Event.current.button == 1 ? -1 : 1), vacant.Count + targets.Count);
+            if (jumpIndex < vacant.Count) { CameraJumper.TryJumpAndSelect(vacant[jumpIndex].parent); }
+            else { CameraJumper.TryJump(new GlobalTargetInfo(targets[jumpIndex - vacant.Count].Self)); }
         }
     }
 

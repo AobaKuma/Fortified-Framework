@@ -182,7 +182,7 @@ namespace Fortified
                 if (throttle != null && throttle.IsStandby) { return false; }
 
                 CompPowerTrader power = parent.GetComp<CompPowerTrader>();
-                if (power != null && !power.PowerOn) { return false; }
+                if (!CompBuiltInBattery.Powered(power, parent.GetComp<CompBuiltInBattery>())) { return false; }
 
                 CompStunnable stunnable = parent.GetComp<CompStunnable>();
                 if (stunnable != null && stunnable.StunHandler != null && stunnable.StunHandler.Stunned) { return false; }

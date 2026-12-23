@@ -259,6 +259,7 @@ namespace Fortified
             Map map = Map;
             IntVec3 position = Position;
             // 傷害歸因於發射建築；命中偏移已套用在落點上時不再偏移
+            GameComponent_AirDefenseGuide.Current?.Notify_HomeHit(config, map, position, attacker);
             LastImpactCell = MissileImpactUtility.Detonate(config, position, map, attacker, Instigator, approachHeading: HasEntryHeading ? EntryHeading : (float?)null, applyScatter: !scatterApplied);
 
             // 同 Skyfaller.Impact 的落地表現：揚塵、鏡頭震動、落地音效。

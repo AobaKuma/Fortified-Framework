@@ -115,6 +115,7 @@ namespace Fortified
                 strikeReported = true;
                 WorldComponent_StrikeReports.Report(strikeMissionId, strikeWave, StrikeOutcome.Hit);
             }
+            GameComponent_AirDefenseGuide.Current?.Notify_HomeHit(config, Map, Position, attacker);
             MissileImpactUtility.Detonate(config, Position, Map, attacker);
             base.Impact();
         }

@@ -11,9 +11,15 @@
   <FFF_MissileAssembly.label>导弹装配</FFF_MissileAssembly.label>
   <FFF_MissileAssembly.helpText>一枚导弹由弹体加上部件组成。弹体决定尺寸级别、发射方式、燃料与插槽；部件决定射程、伤害、精度与反制能力。物品型导弹出厂时已附带默认部件，材料也算在内；发射井与发射架是空的，每个部件都要另付。</FFF_MissileAssembly.helpText>
   <FFF_StrikePlanning.label>打击规划</FFF_StrikePlanning.label>
-  <FFF_StrikePlanning.helpText>打击导弹以波次发射，不是一枚一枚按。每波大小受空闲火控通道限制；无线电指令、半主动火控与电视制导都会占用通道，弹道导弹占两条，电视制导再多占一条。自动分配会先送便宜弹，让防御方消耗拦截弹。</FFF_StrikePlanning.helpText>
+  <FFF_StrikePlanning.helpText>打击导弹以波次发射，不是一枚一枚按。无线电指令、半主动火控与电视制导的导弹需要火控通道制导，自主寻的的不需要；弹道导弹占两条，电视制导再多占一条。自动分配会先送便宜弹，让防御方消耗拦截弹。</FFF_StrikePlanning.helpText>
   <FFF_BallisticPlatforms.label>弹道发射平台</FFF_BallisticPlatforms.label>
   <FFF_BallisticPlatforms.helpText>弹道导弹直接在平台上装配，不会以物品形式存在。封闭式发射井发射安全；开放式塔架会烧伤 3.5 格内的人、点燃可燃物，但不伤建筑。两者都接受相符的弹道弹体，更换弹体要重新付一次装配费。</FFF_BallisticPlatforms.helpText>
   <FFF_EnemyMissileBases.label>敌方导弹阵地</FFF_EnemyMissileBases.label>
   <FFF_EnemyMissileBases.helpText>有些敌对据点是机动导弹阵地。它们会向你的殖民地发射导弹、以空投补给，并转移位置。摧毁发射器与雷达才能结束阵地，只杀守军不够。</FFF_EnemyMissileBases.helpText>
+  <FFF_FirstAirDefense.label>第一套防空系统</FFF_FirstAirDefense.label>
+  <FFF_FirstAirDefense.helpText>敌方现在可能从远处以导弹打击你。防空由几环组成：搜索雷达预警、火控雷达锁定、发射架射出拦截弹，漏网的由末端防空处理。先造一座末端防空炮，它不需要雷达。右侧的“防空系统”提示会列出还缺什么，点击即可打开进度面板。</FFF_FirstAirDefense.helpText>
+  <FFF_AirDefenseCrew.label>操作防空装置</FFF_AirDefenseCrew.label>
+  <FFF_AirDefenseCrew.helpText>有些防空装置需要操作员，没有人操作就等于关机。选取一名殖民者，右键点击装置，选择操作。平时不必站岗，来袭警报响起时再派人即可；警报说明会列出空着的位置。</FFF_AirDefenseCrew.helpText>
+  <FFF_InterceptorSupply.label>拦截弹补给</FFF_InterceptorSupply.label>
+  <FFF_InterceptorSupply.helpText>发射架要装上拦截弹才有用。在能制造导弹的工作台制造拦截弹，搬运工会把它送进允许存放的发射架与储存架。每次拦截都会用掉一枚；放在露天的导弹会逐渐损坏。</FFF_InterceptorSupply.helpText>
 </LanguageData>

@@ -1,11 +1,13 @@
+using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Fortified
 {
     /// <summary>
     /// 超視距戰鬥系統所有裝置 Comp 的共用基類。
-    /// 統一可用性判定（未損壞、開關開啟、有電、未被擊暈、若可操作則需已有人操作、有燃料），並提供中央管理器存取。
+    /// 統一可用性判定（未損壞、開關開啟、有電（電網或內置電池）、未被擊暈、若可操作則需已有人操作、有燃料），並提供中央管理器存取。
     /// 各子類於 <see cref="ThingComp.PostSpawnSetup"/> / <see cref="ThingComp.PostDeSpawn"/> 自行向管理器註冊。
     /// 由於是 ThingComp，單一建築可同時掛多個此類 Comp（例如搜索雷達 + 火控雷達）達成複合功能。
     /// </summary>
@@ -37,6 +39,7 @@ namespace Fortified
         private CompFlickable cFlickable;
         private CompPowerThrottle cThrottle;
         private CompPowerTrader cPower;
+        private CompBuiltInBattery cBattery;
         private CompStunnable cStunnable;
         private CompMannable cMannable;
 
@@ -49,11 +52,12 @@ namespace Fortified
                 cFlickable = parent.GetComp<CompFlickable>();
                 cThrottle = parent.GetComp<CompPowerThrottle>();
                 cPower = parent.GetComp<CompPowerTrader>();
+                cBattery = parent.GetComp<CompBuiltInBattery>();
                 cStunnable = parent.GetComp<CompStunnable>();
                 cMannable = parent.GetComp<CompMannable>();
                 operationalCompsCached = true;
             }
-            return Evaluate(parent, cBreakdownable, cFlickable, cThrottle, cPower, cStunnable, cMannable, countPowerStarting);
+            return Evaluate(parent, cBreakdownable, cFlickable, cThrottle, cPower, cBattery, cStunnable, cMannable, countPowerStarting);
         }
 
         /// <summary>
@@ -63,11 +67,35 @@ namespace Fortified
         {
             if (parent == null) { return false; }
             return Evaluate(parent, parent.GetComp<CompBreakdownable>(), parent.GetComp<CompFlickable>(), parent.GetComp<CompPowerThrottle>(),
-                parent.GetComp<CompPowerTrader>(), parent.GetComp<CompStunnable>(), parent.GetComp<CompMannable>(), countPowerStarting);
+                parent.GetComp<CompPowerTrader>(), parent.GetComp<CompBuiltInBattery>(), parent.GetComp<CompStunnable>(), parent.GetComp<CompMannable>(), countPowerStarting);
+        }
+
+        /// <summary>裝置本身可用，不看有沒有人操作（教學與狀態提示：平時沒人站崗是正常的）。</summary>
+        public static bool IsReady(ThingWithComps parent)
+        {
+            if (parent == null) { return false; }
+            return Evaluate(parent, parent.GetComp<CompBreakdownable>(), parent.GetComp<CompFlickable>(), parent.GetComp<CompPowerThrottle>(),
+                parent.GetComp<CompPowerTrader>(), parent.GetComp<CompBuiltInBattery>(), parent.GetComp<CompStunnable>(), null, false);
+        }
+
+        /// <summary>教學完成前，每座防空裝置（一座建築只出現一次）都能打開防空進度面板。</summary>
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra()) { yield return gizmo; }
+            if (parent.Faction != Faction.OfPlayer || parent.GetComp<CompAirDefenseDevice>() != this) { yield break; }
+            GameComponent_AirDefenseGuide guide = GameComponent_AirDefenseGuide.Current;
+            if (guide == null || guide.Completed || AirDefenseGuideDef.Active == null) { yield break; }
+            yield return new Command_Action
+            {
+                defaultLabel = "FFF.BVR.Guide.Open".Translate(),
+                defaultDesc = "FFF.BVR.Guide.OpenDesc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("UI/Fortified/BVR/Coverage"),
+                action = () => Dialog_AirDefenseGuide.Open(parent.MapHeld),
+            };
         }
 
         private static bool Evaluate(ThingWithComps parent, CompBreakdownable breakdownable, CompFlickable flickable,
-            CompPowerThrottle throttle, CompPowerTrader power, CompStunnable stunnable, CompMannable mannable, bool countPowerStarting)
+            CompPowerThrottle throttle, CompPowerTrader power, CompBuiltInBattery battery, CompStunnable stunnable, CompMannable mannable, bool countPowerStarting)
         {
             if (parent == null || !parent.Spawned || parent.Destroyed)
             {
@@ -90,7 +118,7 @@ namespace Fortified
                 return false;
             }
 
-            if (power != null && !power.PowerOn && !(countPowerStarting && GuidanceType.PowerStarting(power)))
+            if (!CompBuiltInBattery.Powered(power, battery) && !(countPowerStarting && GuidanceType.PowerStarting(power)))
             {
                 return false;
             }

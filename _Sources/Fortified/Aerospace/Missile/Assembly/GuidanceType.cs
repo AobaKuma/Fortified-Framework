@@ -376,6 +376,8 @@ namespace Fortified
             CompPowerTrader power = b.TryGetComp<CompPowerTrader>();
             if (power == null) { return 0f; }
             if (power.PowerOn) { return power.PowerOutput < 0f ? -power.PowerOutput : 0f; }
+            float battery = b.TryGetComp<CompBuiltInBattery>()?.BatteryDraw ?? 0f;
+            if (battery > 0f) { return battery; }
             return PowerStarting(power) ? Mathf.Max(0f, power.Props.PowerConsumption) : 0f;
         }
 

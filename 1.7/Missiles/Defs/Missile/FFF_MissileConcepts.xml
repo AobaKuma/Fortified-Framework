@@ -46,7 +46,7 @@
     <label>Strike planning</label>
     <priority>15</priority>
     <needsOpportunity>true</needsOpportunity>
-    <helpText>Strike missiles are launched in waves, not one at a time. Wave size is limited by free fire-control channels; radio-command, semi-active fire-control and TV guidance reserve one, ballistic missiles reserve two, and TV adds one more. Auto-assign sends cheap missiles first to draw interceptors.</helpText>
+    <helpText>Strike missiles are launched in waves, not one at a time. Radio-command, semi-active and TV-guided missiles need a fire-control channel to guide them (ballistic missiles two, TV guidance one extra); autonomous seekers do not. Auto-assign sends cheap missiles first to draw interceptors.</helpText>
   </ConceptDef>
 
   <ConceptDef>
@@ -63,6 +63,30 @@
     <priority>17</priority>
     <needsOpportunity>true</needsOpportunity>
     <helpText>Some hostile sites are mobile missile bases. They fire at your colony, resupply by drop pod, and relocate. Destroy their launchers and radars to end the site; killing only the crew is not enough.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>FFF_FirstAirDefense</defName>
+    <label>First air defense system</label>
+    <priority>9</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Enemies may now strike you with missiles from far away. Air defense is a chain: search radar gives warning, fire control locks targets, launchers fire interceptors, and terminal defense handles whatever leaks through. Build a terminal defense gun first; it needs no radar. The Air defense alert on the right lists what is still missing. Click it to open the guide.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>FFF_AirDefenseCrew</defName>
+    <label>Manning air defense</label>
+    <priority>9</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Some air defense devices need an operator and do nothing without one. Select a colonist, right-click the device and choose to man it. Nobody has to stand guard all day: send crews when the incoming alert sounds. Its description lists the vacant posts.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>FFF_InterceptorSupply</defName>
+    <label>Interceptor supply</label>
+    <priority>9</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>A launcher is useless without interceptors. Make them at a workbench that can build missiles; haulers carry them to launchers and racks that allow them. Every interception uses one up, and missiles left in the open slowly deteriorate.</helpText>
   </ConceptDef>
 
 </Defs>

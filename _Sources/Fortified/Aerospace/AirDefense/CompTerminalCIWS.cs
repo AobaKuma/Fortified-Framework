@@ -89,6 +89,9 @@ namespace Fortified
             }
         }
 
+        /// <summary>還有彈藥可以開火（教學與狀態提示用）。</summary>
+        public bool HasAmmo => HasFuel;
+
         /// <summary>相容層彈匣每發扣幾發（fuelPerShot 取整，至少 1）。</summary>
         private int RoundsPerShot => System.Math.Max(1, (int)System.Math.Ceiling(Props.fuelPerShot));
 

@@ -22,6 +22,9 @@ namespace Fortified
         /// <summary>NPC 可發射分導彈頭與誘餌（只有準則允許的陣營）。預設關。</summary>
         public bool npcMirvEnabled;
 
+        /// <summary>防空教學的進度提示（關閉後仍可從防空裝置打開面板）。</summary>
+        public bool airDefenseGuide = true;
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -33,6 +36,7 @@ namespace Fortified
             Scribe_Values.Look(ref ciwsInterceptMultiplier, "ciwsInterceptMultiplier", 1f);
             Scribe_Values.Look(ref terminalImpactMarkerMode, "terminalImpactMarkerMode", 2);
             Scribe_Values.Look(ref npcMirvEnabled, "npcMirvEnabled", false);
+            Scribe_Values.Look(ref airDefenseGuide, "airDefenseGuide", true);
         }
     }
 
@@ -69,6 +73,7 @@ namespace Fortified
             }
             if (airDefense)
             {
+                listing.CheckboxLabeled("FFF.BVR.Settings.Guide".Translate(), ref Settings.airDefenseGuide, "FFF.BVR.Settings.GuideDesc".Translate());
                 listing.CheckboxLabeled("FFF.BVR.World.ShowCoverage".Translate(), ref Settings.showBVRWorldCoverage,
                     "FFF.BVR.World.ShowCoverageDesc".Translate());
             }
