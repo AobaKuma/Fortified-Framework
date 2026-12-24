@@ -717,7 +717,7 @@ namespace Fortified
                         target.lockUntil = -1;
                         continue;
                     }
-                    CompMissileLauncher_Interceptor launcher = SelectReadyLauncher(now, defender, target.domain);
+                    CompMissileLauncher_Interceptor launcher = SelectReadyLauncher(now, defender, target);
                     if (fcReady != null && launcher != null)
                     {
                         // 基礎命中率 × 攔截彈彈體係數（老式攔截彈較低、半主動彈較高）
@@ -832,13 +832,18 @@ namespace Fortified
             return best;
         }
 
-        private CompMissileLauncher_Interceptor SelectReadyLauncher(int now, Faction defender, CombatDomainDef domain = null)
+        /// <summary>
+        /// 挑一座能射這個目標的發射架。人工瞄準的發射架一次只追蹤一個目標：已在瞄準它的優先，
+        /// 正在瞄準別的目標的跳過，否則多個已鎖定的目標會輪流重置瞄準計時，永遠射不出去。
+        /// </summary>
+        private CompMissileLauncher_Interceptor SelectReadyLauncher(int now, Faction defender, AirDefenseTarget target)
         {
             CompMissileLauncher_Interceptor best = null;
             foreach (CompMissileLauncher_Interceptor l in launchers)
             {
-                if (l.parent.Faction == defender && l.ReadyToFire(now) && l.Engages(domain))
+                if (l.parent.Faction == defender && l.ReadyToFire(now) && l.Engages(target.domain) && l.FreeToAim(target))
                 {
+                    if (l.IsAimingAt(target)) { return l; }
                     // 偏好冷卻最早結束（最閒置）的發射裝置。
                     if (best == null || l.CooldownUntil < best.CooldownUntil) { best = l; }
                 }

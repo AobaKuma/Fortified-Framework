@@ -261,6 +261,13 @@ namespace Fortified
         private bool AimingAtOther(int key)
             => aimTargetId != key && Find.TickManager.TicksGame - aimLastTick <= aimGapTicks && MissileLauncherExtension.AimTicksOf(parent) > 0;
 
+        /// <summary>地圖層分配發射架用：這座是否能接這個目標（沒有正在瞄準別的目標）。</summary>
+        public bool FreeToAim(AirDefenseTarget target) => !AimingAtOther(target.id);
+
+        /// <summary>這座是否正在瞄準這個目標：分配時優先沿用，換一座就得重新瞄準。</summary>
+        public bool IsAimingAt(AirDefenseTarget target)
+            => aimTargetId == target.id && Find.TickManager.TicksGame - aimLastTick <= aimGapTicks && MissileLauncherExtension.AimTicksOf(parent) > 0;
+
         /// <summary>砲頭轉向方位並回報是否已對準；沒有砲頭或沒有水平方位時視為對準。</summary>
         private bool FaceHeading(float? heading, int holdTicks)
         {
@@ -275,18 +282,19 @@ namespace Fortified
         /// 人工瞄準（MissileLauncherExtension.aimTicks）：對準後還要持續追蹤同一個目標滿這段時間；
         /// 換目標或中斷追蹤超過 <paramref name="gap"/> 就重新計時。沒有瞄準時間的發射架一律回傳 true。
         /// </summary>
-        private bool TrackAim(int key, int now, int gap)
+        /// <param name="facing">砲頭是否已對準；還在轉向時只占住這座發射架，不累積瞄準時間。</param>
+        private bool TrackAim(int key, int now, int gap, bool facing = true)
         {
             int aim = MissileLauncherExtension.AimTicksOf(parent);
-            if (aim <= 0) { return true; }
-            if (key != aimTargetId || now - aimLastTick > gap)
+            if (aim <= 0) { return facing; }
+            if (!facing || key != aimTargetId || now - aimLastTick > gap)
             {
                 aimTargetId = key;
                 aimSinceTick = now;
             }
             aimLastTick = now;
             aimGapTicks = gap;
-            return now - aimSinceTick >= aim;
+            return facing && now - aimSinceTick >= aim;
         }
 
         // 接戰空檔（攔截彈結算到重新鎖定之間）也算還在接戰。
@@ -314,7 +322,7 @@ namespace Fortified
             roundsFired = 0;
             lastSpawnTick = now;
             float? heading = MissileProjectileMaker.IncomingBearing(target, parent.Position);
-            if (!FaceHeading(heading, 2) || !TrackAim(target.id, now, AimTrackGapTicks)) { return false; }
+            if (!TrackAim(target.id, now, AimTrackGapTicks, FaceHeading(heading, 2))) { return false; }
 
             roundsFired = FireInterceptorRounds(target, hitChance, now, heading, Props.interceptorSalvoSize, out lastSpawnTick);
             return roundsFired > 0;
