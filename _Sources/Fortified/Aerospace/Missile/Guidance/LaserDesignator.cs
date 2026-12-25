@@ -113,6 +113,10 @@ namespace Fortified
         /// <paramref name="markDef"/> 為 null 時用 <see cref="DefaultMarkDef"/>；<paramref name="lifespanTicks"/> ≤ 0 表示永不失效。
         /// </summary>
         public static LaserDesignatorMark PlaceMark(IntVec3 cell, Map map, Faction owner, ThingDef markDef, int lifespanTicks)
+            => PlaceMark(cell, map, owner, markDef, lifespanTicks, null);
+
+        /// <summary>同上，並記下標定的人 <paramref name="placer"/>（戰鬥相容層用來決定標記的陣營與準度）。</summary>
+        public static LaserDesignatorMark PlaceMark(IntVec3 cell, Map map, Faction owner, ThingDef markDef, int lifespanTicks, Thing placer)
         {
             if (map == null || !cell.InBounds(map)) { return null; }
 
@@ -126,6 +130,7 @@ namespace Fortified
             LaserDesignatorMark mark = (LaserDesignatorMark)ThingMaker.MakeThing(markDef);
             mark.Initialize(owner, lifespanTicks);
             GenSpawn.Spawn(mark, cell, map);
+            CombatCompat.Active?.Notify_LaserMarkPlaced(mark, placer);
 
             if (owner != null && owner.IsPlayer)
             {
@@ -182,7 +187,8 @@ namespace Fortified
         {
             Map map = Map;
             IntVec3 cell = Position;
-            Faction owner = Launcher?.Faction;
+            Thing placer = Launcher;
+            Faction owner = placer?.Faction;
             LaserDesignatorExtension ext = def.GetModExtension<LaserDesignatorExtension>();
 
             Destroy(DestroyMode.Vanish);
@@ -190,7 +196,7 @@ namespace Fortified
             if (!blockedByShield && map != null)
             {
                 LaserDesignatorUtility.PlaceMark(cell, map, owner, ext?.markDef,
-                    ext?.lifespanTicks ?? LaserDesignatorUtility.DefaultLifespanTicks);
+                    ext?.lifespanTicks ?? LaserDesignatorUtility.DefaultLifespanTicks, placer);
             }
         }
     }
@@ -223,7 +229,7 @@ namespace Fortified
             base.Apply(target, dest);
             Pawn pawn = parent.pawn;
             if (pawn?.Map == null) { return; }
-            LaserDesignatorUtility.PlaceMark(target.Cell, pawn.Map, pawn.Faction, Props.markDef, Props.lifespanTicks);
+            LaserDesignatorUtility.PlaceMark(target.Cell, pawn.Map, pawn.Faction, Props.markDef, Props.lifespanTicks, pawn);
         }
     }
 }

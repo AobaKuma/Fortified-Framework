@@ -276,7 +276,7 @@ namespace Fortified
             Scribe_Values.Look(ref armEnabled, "armEnabled");
             Scribe_Values.Look(ref armGroupKey, "armGroupKey", "");
             Scribe_Values.Look(ref armGroupLabel, "armGroupLabel");
-            if (Scribe.mode == LoadSaveMode.PostLoadInit) { armGroupKey ??= ""; }
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { armGroupKey = StrikeRoundUtility.CurrentGroupKey(armGroupKey) ?? ""; }
         }
 
         public bool CanLaunch(out string reason)

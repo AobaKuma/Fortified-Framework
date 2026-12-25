@@ -7,7 +7,7 @@ using Verse.AI;
 namespace Fortified
 {
     /// <summary>
-    /// 導引頭鎖定移動目標（DMSE docs/軍刀單兵發射_升空再入計畫.md §9）：導引頭選好落點後鎖定該格上的目標本身，
+    /// 導引頭鎖定移動目標（DMSE docs/輕型巡飛彈_單兵發射與再入.md §9）：導引頭選好落點後鎖定該格上的目標本身，
     /// BVR 窗口內與可見飛行中跟著目標移動，最後一段依目標目前的路徑預測提前量。
     /// 只有 <see cref="GuidanceType.LocksOnTarget"/> 的導引頭會鎖定。
     /// </summary>

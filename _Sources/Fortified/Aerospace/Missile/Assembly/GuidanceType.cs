@@ -70,7 +70,7 @@ namespace Fortified
         public virtual bool CanRetargetInTerminal => false;
 
         /// <summary>
-        /// 是否鎖定目標本身（DMSE docs/軍刀單兵發射_升空再入計畫.md §9）：true 時，選好落點後鎖定該格上的 pawn，
+        /// 是否鎖定目標本身（DMSE docs/輕型巡飛彈_單兵發射與再入.md §9）：true 時，選好落點後鎖定該格上的 pawn，
         /// BVR 窗口內與可見飛行中跟著它移動（<see cref="MissileTargetTracking"/>）。預設 false（只選格）。
         /// </summary>
         public virtual bool LocksOnTarget => false;
@@ -599,7 +599,7 @@ namespace Fortified
     // ============================================================
     //  雷射制導（Laser Guided）
     //  鎖定目標地圖上攻擊方自己的雷射引導標點（LaserDesignatorMark），多個時取最近放置的；
-    //  沒有標點則退化為慣性。
+    //  沒有標點時改用戰鬥相容層的砲兵標記（CE 望遠鏡標記）；兩者都沒有則退化為慣性。
     // ============================================================
     public class GuidanceType_Laser : GuidanceType
     {
@@ -608,7 +608,9 @@ namespace Fortified
         public override IntVec3 PickTarget(MissileSeekContext context)
         {
             LaserDesignatorMark mark = LaserDesignatorUtility.LatestMarkFor(context.Map, context.Attacker);
-            return mark != null && Strikable(context, mark.Position) ? mark.Position : IntVec3.Invalid;
+            if (mark != null && Strikable(context, mark.Position)) { return mark.Position; }
+            return CombatCompat.Active != null && CombatCompat.Active.TryGetArtilleryMark(context.Map, context.Attacker, out IntVec3 cell)
+                && Strikable(context, cell) ? cell : IntVec3.Invalid;
         }
     }
 

@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using CombatExtended;
 using CombatExtended.CombatExtended.Jobs.Utils;
 using CombatExtended.Compatibility;
+using CombatExtended.WorldObjects;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -154,7 +156,8 @@ namespace FortifiedCE
         private const float ArrivedShotHeight = 200f;
         private const float ArrivedShotSpeed = 55f;
 
-        public bool TryLaunchIncomingShell(ThingDef projectileDef, Map map, IntVec3 entry, IntVec3 target)
+        public bool TryLaunchIncomingShell(ThingDef projectileDef, Map map, IntVec3 entry, IntVec3 target,
+            Thing launcher, Faction attacker)
         {
             if (projectileDef == null || !typeof(ProjectileCE).IsAssignableFrom(projectileDef.thingClass)) { return false; }
             if (!(projectileDef.projectile is ProjectilePropertiesCE pprops)) { return false; }
@@ -170,12 +173,109 @@ namespace FortifiedCE
             projectile.canTargetSelf = false;
             projectile.Position = entry;
             projectile.SpawnSetup(map, false);
-            // CE 的 ProjectileCE.Launch 在 shotHeight ≥ 牆高（2）時會讀 launcher.Spawned／launcher.Map 判斷是否忽略屋頂，
-            // launcher 為 null 會 NRE（CE 自己的 TravelingShell 一定傳發射砲塔）。這裡沒有發射者（只帶攻擊方陣營），
-            // 先拿砲彈自己過這道檢查（已生成、在本圖），發射後再把 launcher 清回 null，傷害歸因維持「無發射者」。
+            // ProjectileCE.Launch 會用 launcher.Map 查「本圖進入格」的屋頂（Position.Roofed(launcher.Map)）。砲塔在別的地圖上，
+            // 直接傳它會查錯地圖，發射地圖較小時還會越界；launcher 為 null 則是 NRE。
+            // 所以先拿砲彈自己過這道檢查（已生成、在本圖），發射後再換成真正的發射者。
             projectile.Launch(projectile, new Vector2(source.x, source.z), shotAngle, shotRotation, ArrivedShotHeight, speed);
-            projectile.launcher = null;
+            projectile.launcher = ResolveLauncher(launcher, attacker);
             return true;
+        }
+
+        /// <summary>
+        /// 落彈的發射者：CE 近防砲與護盾用 launcher.HostileTo 判斷敵我，所以盡量不留 null。
+        /// 砲塔還在就用砲塔；不在了，NPC 人形陣營改用該陣營的世界 pawn（同 CE 的 HostilitySheller）。
+        /// 玩家與非人形陣營沒有合適的代替者，回 null：由 <see cref="Patch_CIWSProjectile_NullLauncher"/> 視為非敵對。
+        /// </summary>
+        private static Thing ResolveLauncher(Thing launcher, Faction attacker)
+        {
+            if (launcher != null && !launcher.Destroyed) { return launcher; }
+            if (attacker == null || attacker.IsPlayer || !attacker.def.humanlikeFaction
+                || attacker.def.pawnGroupMakers.NullOrEmpty()) { return null; }
+            return attacker.GetRandomWorldPawn();
+        }
+
+        // ── 世界砲擊沒有地圖的據點 ──
+
+        public WorldObject UnloadedStrikeTarget(PlanetTile tile, ThingDef shell)
+        {
+            // WorldObjectDamageWorker 直接讀 shellingProps，沒有的砲彈會拋例外
+            if (!tile.Valid || !((shell?.GetProjectile()?.projectile as ProjectilePropertiesCE)?.shellingProps != null)) { return null; }
+            foreach (WorldObject wo in Find.WorldObjects.ObjectsAt(tile))
+            {
+                if (wo.Destroyed || wo.Faction == Faction.OfPlayer) { continue; }
+                if (wo is MapParent mp && mp.HasMap) { return null; }
+                // 兩個元件缺一不可，同 CE 的 TravelingShell.TryShell
+                if (wo.GetComponent<HealthComp>() != null && wo.GetComponent<HostilityComp>() != null) { return wo; }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 照 CE 的 TravelingShell.TryShell：先好感與報復，再逐發扣據點血量。
+        /// 報復的來源只給世界格（同 CE）：帶上砲的座標，CE 的反砲擊會每發都落在同一格。
+        /// 扣血的來源帶地圖，CE 的任務結算要用。
+        /// </summary>
+        public bool TryStrikeUnloaded(PlanetTile tile, ThingDef shell, int count, Faction attacker, GlobalTargetInfo source)
+        {
+            if (attacker == null) { return false; }
+            WorldObject target = UnloadedStrikeTarget(tile, shell);
+            if (target == null) { return false; }
+
+            if (target.Faction != null)
+            {
+                target.GetComponent<HostilityComp>().TryHostilityResponse(attacker, new GlobalTargetInfo(source.Tile));
+            }
+            HealthComp health = target.GetComponent<HealthComp>();
+            for (int i = 0; i < count && !target.Destroyed; i++)
+            {
+                health.ApplyDamage(shell, attacker, source);
+            }
+            return true;
+        }
+
+        // ── 目標標記 ──
+
+        private static ThingDef MarkerDef => ThingDef.Named(ArtilleryMarker.MarkerDef);
+
+        public bool TryGetArtilleryMark(Map map, Faction faction, out IntVec3 cell)
+        {
+            cell = IntVec3.Invalid;
+            if (map == null || faction == null) { return false; }
+            ArtilleryMarker newest = null;
+            List<Thing> markers = map.listerThings.ThingsOfDef(MarkerDef);
+            for (int i = 0; i < markers.Count; i++)
+            {
+                // CE 的標記只記施放者，不記陣營；編號越大越新。
+                if (markers[i] is ArtilleryMarker m && !m.Destroyed && m.caster?.Faction == faction
+                    && (newest == null || m.thingIDNumber > newest.thingIDNumber)) { newest = m; }
+            }
+            if (newest == null) { return false; }
+            cell = newest.Position;
+            return cell.InBounds(map);
+        }
+
+        /// <summary>
+        /// CE 跨地圖射擊只檢查目標格上有沒有 ArtilleryMarker，所以放在同一格。準度取自標定的人與他手上的標定器，同 CE 的望遠鏡；
+        /// 雷射標定不受光線與天氣影響。標記照 CE 的時間（1800 ticks）自己消失。
+        /// </summary>
+        public void Notify_LaserMarkPlaced(LaserDesignatorMark mark, Thing placer)
+        {
+            if (mark == null || !mark.Spawned) { return; }
+            // 同一格重複標定：換成新的，時間重新起算（同 ArtilleryMarker.AttachTo）。
+            List<Thing> here = mark.Position.GetThingList(mark.Map);
+            for (int i = here.Count - 1; i >= 0; i--)
+            {
+                if (here[i] is ArtilleryMarker old && (old.caster == null || old.caster.Faction == mark.owner)) { old.Destroy(); }
+            }
+
+            var marker = (ArtilleryMarker)ThingMaker.MakeThing(MarkerDef);
+            if (placer is Pawn pawn)
+            {
+                marker.caster = pawn;
+                marker.aimingAccuracy = pawn.GetStatValue(CE_StatDefOf.AimingAccuracy);
+                marker.sightsEfficiency = Mathf.Max(1f, pawn.equipment?.Primary?.GetStatValue(CE_StatDefOf.SightsEfficiency) ?? 1f);
+            }
+            GenSpawn.Spawn(marker, mark.Position, mark.Map);
         }
 
         // ── NPC 陣地補給 ──

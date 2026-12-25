@@ -36,7 +36,7 @@ namespace Fortified
         public MissileConfig ToConfig()
         {
             unusableReason = null;
-            MissileBodyDef body = DefDatabase<MissileBodyDef>.GetNamedSilentFail(bodyDefName ?? string.Empty);
+            MissileBodyDef body = DefRenameUtility.GetNamed<MissileBodyDef>(bodyDefName);
             if (body == null)
             {
                 unusableReason = "FFF.Blueprint.MissingDef".Translate(bodyDefName ?? "?");
@@ -45,7 +45,7 @@ namespace Fortified
             MissileConfig cfg = new MissileConfig(body);
             foreach (string pn in partDefNames)
             {
-                MissilePartDef part = DefDatabase<MissilePartDef>.GetNamedSilentFail(pn ?? string.Empty);
+                MissilePartDef part = DefRenameUtility.GetNamed<MissilePartDef>(pn);
                 if (part == null)
                 {
                     unusableReason = "FFF.Blueprint.MissingDef".Translate(pn ?? "?");

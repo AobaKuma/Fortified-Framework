@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 刺針從 ROCA 與 DMSE 移入 FFF（2026-12）的改名對照。Make_* 是原版依 recipeMaker 自動產生的配方，存在工作清單裡。 -->
+<Defs>
+  <Fortified.DefRenameDef>
+    <defName>FFF_StingerRenames</defName>
+    <renames>
+      <li><defType>ThingDef</defType><oldDefName>ROCA_Apparel_StingerLauncher</oldDefName><newDefName>FFF_Apparel_StingerLauncher</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Apparel_SamLauncher</oldDefName><newDefName>FFF_Apparel_StingerLauncher</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>ROCA_Missile_Stinger</oldDefName><newDefName>FFF_Missile_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Missile_Stinger</oldDefName><newDefName>FFF_Missile_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>ROCA_Projectile_Stinger</oldDefName><newDefName>FFF_Projectile_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Projectile_Stinger</oldDefName><newDefName>FFF_Projectile_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>ROCA_Incoming_Stinger</oldDefName><newDefName>FFF_Incoming_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Incoming_Stinger</oldDefName><newDefName>FFF_Incoming_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>ROCA_Launch_Stinger</oldDefName><newDefName>FFF_Launch_Stinger</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Launch_Stinger</oldDefName><newDefName>FFF_Launch_Stinger</newDefName></li>
+      <li><defType>Fortified.MissileBodyDef</defType><oldDefName>ROCA_MissileBody_Stinger</oldDefName><newDefName>FFF_MissileBody_Stinger</newDefName></li>
+      <li><defType>Fortified.MissileBodyDef</defType><oldDefName>DMSE_MissileBody_Stinger</oldDefName><newDefName>FFF_MissileBody_Stinger</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>ROCA_Stinger_Warhead</oldDefName><newDefName>FFF_Light_Warhead_HE</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_Light_Warhead_HE</oldDefName><newDefName>FFF_Light_Warhead_HE</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>ROCA_Stinger_Guidance</oldDefName><newDefName>FFF_Light_Guidance_IR</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_Light_Guidance_IR</oldDefName><newDefName>FFF_Light_Guidance_IR</newDefName></li>
+      <li><defType>RecipeDef</defType><oldDefName>Make_ROCA_Apparel_StingerLauncher</oldDefName><newDefName>Make_FFF_Apparel_StingerLauncher</newDefName></li>
+      <li><defType>RecipeDef</defType><oldDefName>Make_DMSE_Apparel_SamLauncher</oldDefName><newDefName>Make_FFF_Apparel_StingerLauncher</newDefName></li>
+      <li><defType>RecipeDef</defType><oldDefName>Make_ROCA_Missile_Stinger</oldDefName><newDefName>Make_FFF_Missile_Stinger</newDefName></li>
+      <li><defType>RecipeDef</defType><oldDefName>Make_DMSE_Missile_Stinger</oldDefName><newDefName>Make_FFF_Missile_Stinger</newDefName></li>
+    </renames>
+  </Fortified.DefRenameDef>
+</Defs>

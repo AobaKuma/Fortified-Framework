@@ -63,6 +63,28 @@ public static class Patch_BackCompatibility_BackCompatibleDefName
 }
 
 /// <summary>
+/// 給自己以字串保存 defName 的資料用 (Config 的裝配藍圖、掛載方案的彈種鍵): 這些不經過 Scribe_Defs, 要自行查改名對照。
+/// </summary>
+public static class DefRenameUtility
+{
+    /// <summary>目前的 defName; 沒有改名或查不到時回傳原字串。</summary>
+    public static string CurrentName<T>(string defName) where T : Def
+    {
+        if (defName.NullOrEmpty() || DefDatabase<T>.GetNamedSilentFail(defName) != null)
+        {
+            return defName;
+        }
+        return BackCompatibility.BackCompatibleDefName(typeof(T), defName) ?? defName;
+    }
+
+    /// <summary>以目前或改名前的 defName 取 Def; 沒有為 null。</summary>
+    public static T GetNamed<T>(string defName) where T : Def
+    {
+        return DefDatabase<T>.GetNamedSilentFail(CurrentName<T>(defName) ?? string.Empty);
+    }
+}
+
+/// <summary>
 /// 依 DefRenameDef.typeRenames 把存檔中找不到的舊型別名稱轉成新型別。
 /// 只在原版找不到型別時查表, 所以不會蓋掉仍存在的型別; 平常讀檔只多一次 null 判斷。
 /// </summary>

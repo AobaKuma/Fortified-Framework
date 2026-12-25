@@ -92,8 +92,11 @@ namespace Fortified
             List<CompSearchRadar> search = Mine(comp.searchRadars);
             List<CompFireControlRadar> control = Mine(comp.fireControlRadars);
 
-            Device(guide, AirDefenseStep.Terminal, ciws.Select(c => c.parent), t => Problem(t)
-                ?? (t.GetComp<CompTerminalCIWS>().HasAmmo ? null : "FFF.BVR.Guide.NoAmmo".Translate().ToString()));
+            // 沒有能用的 CIWS 時，其他模組註冊的末端武器（例如 CE 的近防砲）也算。
+            Thing other = ciws.Any(c => c.CanEngage && c.HasAmmo) ? null : OtherTerminalWeapon();
+            if (other != null) { Add(AirDefenseStep.Terminal, true, other.LabelShortCap); }
+            else { Device(guide, AirDefenseStep.Terminal, ciws.Select(c => c.parent), t => Problem(t)
+                ?? (t.GetComp<CompTerminalCIWS>().HasAmmo ? null : "FFF.BVR.Guide.NoAmmo".Translate().ToString())); }
 
             // 感測器也可能不是建築（例如 FortifiedVF 的雷達車）。
             Thing sensor = AirSensors.ActiveOn(map, Faction.OfPlayer).FirstOrDefault()?.Source;
@@ -267,7 +270,12 @@ namespace Fortified
                 : "FFF.BVR.Guide.NotReady".Translate(first.LabelShortCap, Problem(first) ?? "FFF.BVR.Guide.Unmanned".Translate().ToString());
         }
 
-        private bool TerminalReady => Mine(comp.ciwsTurrets).Any(c => c.CanEngage && c.HasAmmo);
+        private bool TerminalReady => Mine(comp.ciwsTurrets).Any(c => c.CanEngage && c.HasAmmo) || OtherTerminalWeapon() != null;
+
+        /// <summary>玩家的、能參與末端防禦的註冊武器（<see cref="IMapAirEffector.TerminalWindowTicks"/> 大於 0）。</summary>
+        private Thing OtherTerminalWeapon()
+            => map.GetComponent<MapComponent_AirEffectors>()?.MapEffectors.FirstOrDefault(e => e.Source?.Spawned == true
+                && e.Source.Faction == Faction.OfPlayer && e.TerminalWindowTicks > 0 && e.Operational)?.Source;
 
         /// <summary>狀態提示開頭的一行結論。</summary>
         public string Conclusion()

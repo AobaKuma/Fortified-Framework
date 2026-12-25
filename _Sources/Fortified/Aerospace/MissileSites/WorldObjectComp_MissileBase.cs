@@ -83,6 +83,12 @@ namespace Fortified
         /// </summary>
         public bool refuelGenerators = false;
 
+        /// <summary>
+        /// 被世界砲擊時的導彈還擊（<see cref="WorldObjectComp_MissileBase.Notify_Bombarded"/>）；null = 不還擊。
+        /// 只有戰鬥相容層（CE）讓陣地能被遠程砲擊時才會觸發，沒有 CE 時不影響任何行為。
+        /// </summary>
+        public MissileBaseRetaliation retaliation = new MissileBaseRetaliation();
+
         // ── Inspect 字串鍵 ─────────────────────────────────────────────────────
 
         /// <summary>Inspect 字串：顯示下次發射冷卻倒計時。</summary>
@@ -123,6 +129,20 @@ namespace Fortified
 
         /// <summary>Inspect 字串：顯示再進入封鎖剩餘時間。</summary>
         public string reentryBlockedInspectKey = "FFF.MissileBase.ReentryBlockedIn";
+    }
+
+    /// <summary>
+    /// 導彈陣地被世界砲擊時的還擊（<see cref="WorldObjectCompProperties_MissileBase.retaliation"/>）。
+    /// 還擊只看導彈自己的射程，不受陣地平時的 <see cref="WorldObjectCompProperties_MissileBase.range"/> 限制：
+    /// 那個上限低於玩家火砲的射程，照用的話可以在射程外砲擊而不受還擊。
+    /// </summary>
+    public class MissileBaseRetaliation
+    {
+        /// <summary>被砲擊後多久還擊（小時）。</summary>
+        public FloatRange delayHours = new FloatRange(1f, 3f);
+
+        /// <summary>兩次還擊的最短間隔（天）；陣地地圖已生成時，也是一次砲擊讓發射架越過射程上限的時間。</summary>
+        public float cooldownDays = 1f;
     }
 
     /// <summary><see cref="WorldObjectCompProperties_MissileBase.partOptions"/> 的一項：一個部件類別與可選部件。</summary>
@@ -202,7 +222,24 @@ namespace Fortified
         /// </summary>
         private int reentryBlockedUntil = -1;
 
+        // ── 被砲擊後的還擊 ──
+
+        /// <summary>砲擊來源的世界格。</summary>
+        private PlanetTile retaliationTile = PlanetTile.Invalid;
+
+        /// <summary>預定還擊的 tick（只在沒有地圖時排程）；-1 = 沒有排程。</summary>
+        private int retaliationTick = -1;
+
+        /// <summary>這個 tick 之前不再排程下一次還擊。</summary>
+        private int retaliationReadyTick = -1;
+
+        /// <summary>地圖已生成時，發射架在這個 tick 之前可以越過射程上限打 <see cref="retaliationTile"/>。</summary>
+        private int retaliationWindowEnd = -1;
+
         public WorldObjectCompProperties_MissileBase Props => (WorldObjectCompProperties_MissileBase)props;
+
+        /// <summary>是否已排定還擊。</summary>
+        public bool RetaliationPending => retaliationTick > 0;
 
         private bool MapIsGenerated => parent is MapParent mp && mp.HasMap;
 
@@ -271,6 +308,12 @@ namespace Fortified
                 return;
             }
 
+            if (retaliationTick > 0 && now >= retaliationTick)
+            {
+                retaliationTick = -1;
+                FireRetaliation(now);
+            }
+
             // 補償時間加速：while 迴圈
             while (nextFireTick > 0 && now >= nextFireTick)
             {
@@ -291,6 +334,15 @@ namespace Fortified
             if (targets.NullOrEmpty()) return 0;
 
             MapParent target = MissileDoctrine.Choose(parent as MapParent, parent.Faction, cfg, targets);
+            return FireSalvo(target, cfg, Props.range);
+        }
+
+        /// <summary>
+        /// 對 <paramref name="target"/> 發射一波，枚數與彈種依 <see cref="WorldObjectCompProperties_MissileBase.adaptiveSalvo"/>；回傳發射數。
+        /// <paramref name="verified"/> 是已確認打得到目標的設定；<paramref name="maxRange"/> 是發射方的射程上限（0 = 只看導彈自己的射程）。
+        /// </summary>
+        private int FireSalvo(MapParent target, MissileConfig verified, int maxRange)
+        {
             AdaptiveSalvoProps adaptive = Props.adaptiveSalvo;
             AirDefenseAssessment defense = adaptive != null ? AirDefenseAssessment.Of(target) : AirDefenseAssessment.None;
             int baseCount = Mathf.Max(1, Props.missilesPerSalvo.RandomInRange);
@@ -301,11 +353,11 @@ namespace Fortified
             while (budget > 0)
             {
                 AdaptiveSalvoTier tier = adaptive?.PickTier(defense.Effective, Rand.Chance, t => !t.mirv || mirvAllowed);
-                MissileConfig config = BuildSalvoConfig(target, tier);
+                MissileConfig config = BuildSalvoConfig(target, tier, verified, maxRange);
                 int tracks = NpcMirvUtility.TrackCount(config);
                 if (tracks > budget)
                 {
-                    config = BuildFireConfig();
+                    config = BuildSalvoConfig(target, null, verified, maxRange);
                     tracks = 1;
                 }
                 IncomingMissileUtility.Launch(
@@ -315,7 +367,7 @@ namespace Fortified
                     parent.Faction,
                     worldObjectDef: Props.incomingWorldObjectDef,
                     target: target,
-                    maxRange: Props.range);
+                    maxRange: maxRange);
                 budget -= tracks;
                 count++;
             }
@@ -334,18 +386,83 @@ namespace Fortified
         /// <summary>
         /// 一枚齊射導彈的設定：有梯次時換用梯次的彈體／部件，但換完打不到目標（射程、跨圖層）就退回陣地基本設定。
         /// </summary>
-        private MissileConfig BuildSalvoConfig(MapParent target, AdaptiveSalvoTier tier)
+        private MissileConfig BuildSalvoConfig(MapParent target, AdaptiveSalvoTier tier, MissileConfig verified, int maxRange)
         {
             if (tier != null)
             {
                 MissileConfig upgraded = BuildFireConfig(tier.missileBody, tier.partOptions);
-                if (upgraded != null && MissileWorldUtility.CanEngage(upgraded, parent.Tile, target.Tile, Props.range, out _))
+                if (upgraded != null && MissileWorldUtility.CanEngage(upgraded, parent.Tile, target.Tile, maxRange, out _))
                 {
                     return upgraded;
                 }
             }
-            return BuildFireConfig();
+            // 部件是隨機挑的，這次抽到的組合可能打不到；退回已確認的那一組
+            MissileConfig basic = BuildFireConfig();
+            return basic != null && MissileWorldUtility.CanEngage(basic, parent.Tile, target.Tile, maxRange, out _)
+                ? basic : verified.Clone();
         }
+
+        // ──────────────── 被砲擊後的還擊 ────────────────
+
+        /// <summary>
+        /// 陣地被世界砲擊（由戰鬥相容層或 <see cref="WorldObject_ArtilleryStrike"/> 通知，可能每發都來一次）。<br/>
+        /// 沒有地圖：延遲後對砲擊來源齊射一波，之後冷卻；不影響平時的開火排程。<br/>
+        /// 地圖已生成：發射架本來就在開火，改為一段時間內可以越過射程上限打砲擊來源。
+        /// </summary>
+        public void Notify_Bombarded(Faction attacker, PlanetTile source)
+        {
+            MissileBaseRetaliation rule = Props.retaliation;
+            if (rule == null || parent.Destroyed || attacker == null || !source.Valid) return;
+            if (parent.Faction == null || !parent.Faction.HostileTo(attacker)) return;
+
+            int now = Find.TickManager.TicksGame;
+            int cooldown = Mathf.RoundToInt(rule.cooldownDays * GenDate.TicksPerDay);
+            if (MapIsGenerated)
+            {
+                retaliationTile = source;
+                retaliationWindowEnd = now + cooldown;
+                return;
+            }
+
+            if (RetaliationPending || now < retaliationReadyTick) return;
+            // 打不到（跨圖層沒有導引、超出導彈射程、來源沒有地圖）就不宣告還擊
+            if (!TryGetRetaliationTarget(source, out MapParent target, out _)) return;
+
+            retaliationTile = source;
+            retaliationTick = now + Mathf.Max(1, Mathf.RoundToInt(rule.delayHours.RandomInRange * GenDate.TicksPerHour));
+            if (target.Faction == Faction.OfPlayer)
+            {
+                Messages.Message("FFF.MissileBase.RetaliationPreparing".Translate(parent.LabelCap, target.LabelCap),
+                    new LookTargets(parent), MessageTypeDefOf.ThreatBig);
+            }
+        }
+
+        private void FireRetaliation(int now)
+        {
+            // 延遲期間來源地圖可能已經不在（轉移、放棄）：取消，不進入冷卻
+            if (!TryGetRetaliationTarget(retaliationTile, out MapParent target, out MissileConfig cfg)) return;
+            FireSalvo(target, cfg, 0);
+            retaliationReadyTick = now + Mathf.RoundToInt((Props.retaliation?.cooldownDays ?? 1f) * GenDate.TicksPerDay);
+        }
+
+        /// <summary>砲擊來源上仍有地圖、仍敵對，而且陣地的導彈打得到（只看導彈自己的射程）。</summary>
+        private bool TryGetRetaliationTarget(PlanetTile source, out MapParent target, out MissileConfig cfg)
+        {
+            cfg = null;
+            target = source.Valid ? Find.WorldObjects.MapParentAt(source) : null;
+            if (target == null || !target.HasMap || target.Faction == null || parent.Faction == null
+                || !target.Faction.HostileTo(parent.Faction)) return false;
+            cfg = BuildFireConfig();
+            return cfg != null && MissileWorldUtility.CanEngage(cfg, parent.Tile, target.Tile, 0f, out _);
+        }
+
+        /// <summary>
+        /// 地圖已生成時，發射架打 <paramref name="target"/> 的射程上限：還擊期間的砲擊來源不限（0），其餘照陣地設定。
+        /// </summary>
+        public int OnMapRangeLimit(MapParent target)
+            => target != null && retaliationTile.Valid && target.Tile == retaliationTile
+               && Find.TickManager.TicksGame < retaliationWindowEnd
+                ? 0 : Props.range;
 
         /// <summary>
         /// 找出這枚導彈打得到的玩家地圖：射程不超過陣地射程與導彈射程；
@@ -398,6 +515,7 @@ namespace Fortified
         public void Notify_SiteMapRemoved()
         {
             ScheduleRelocation();
+            retaliationTick = -1; // 地圖生成前排定、還沒打出去的還擊已經過期
             nextFireTick = Find.TickManager.TicksGame
                 + Mathf.RoundToInt(Props.missileFireIntervalDays.RandomInRange * GenDate.TicksPerDay);
         }
@@ -426,6 +544,10 @@ namespace Fortified
             if (fireLeft > 0)
                 sb.AppendLine(Props.nextFireInspectKey.Translate(fireLeft.ToStringTicksToPeriod()));
 
+            // 還擊倒計時
+            if (retaliationTick > now)
+                sb.AppendLine("FFF.MissileBase.RetaliationIn".Translate((retaliationTick - now).ToStringTicksToPeriod()));
+
             // 陣地轉移倒計時
             int relocLeft = relocationTick - now;
             if (relocLeft > 0)
@@ -442,6 +564,10 @@ namespace Fortified
             Scribe_Values.Look(ref nextFireTick, "nextFireTick", -1);
             Scribe_Values.Look(ref relocationTick, "relocationTick", -1);
             Scribe_Values.Look(ref reentryBlockedUntil, "reentryBlockedUntil", -1);
+            Scribe_Values.Look(ref retaliationTile, "retaliationTile", PlanetTile.Invalid);
+            Scribe_Values.Look(ref retaliationTick, "retaliationTick", -1);
+            Scribe_Values.Look(ref retaliationReadyTick, "retaliationReadyTick", -1);
+            Scribe_Values.Look(ref retaliationWindowEnd, "retaliationWindowEnd", -1);
         }
     }
 }

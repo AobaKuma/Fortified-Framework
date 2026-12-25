@@ -414,9 +414,16 @@ namespace Fortified
             Scribe_Deep.Look(ref designNameFor, "designNameFor");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                if (config == null) { config = new MissileConfig(); }
+                // 存檔裡沒有 config：物品存檔時還沒有這個 Comp（原本是固定構型），照新造的播種預設零件，否則會變成空彈體。
+                // 立刻播種，不等 PostSpawnSetup：收在架子、貨櫃或背包裡的不會生成到地圖上。
+                bool unsaved = config == null;
                 if (pending == null) { pending = new MissileConfig(); }
                 if (delivered == null) { delivered = new Dictionary<ThingDef, int>(); }
+                if (unsaved)
+                {
+                    defaultsSeeded = false;
+                    EnsureInit();
+                }
             }
         }
     }

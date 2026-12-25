@@ -196,6 +196,19 @@ namespace Fortified
                 config.parts.Where(p => p != null).Select(p => p.defName).OrderBy(n => n));
         }
 
+        /// <summary>
+        /// 存檔或 Config 裡的彈種鍵換成目前的 defName（<see cref="DefRenameDef"/>）。部件要重新排序：
+        /// <see cref="GroupKey"/> 依 defName 排，改名後順序可能不同。
+        /// </summary>
+        public static string CurrentGroupKey(string key)
+        {
+            if (key.NullOrEmpty()) { return key; }
+            string[] bits = key.Split('|');
+            if (bits.Length == 1) { return DefRenameUtility.CurrentName<ThingDef>(key); }
+            return DefRenameUtility.CurrentName<MissileBodyDef>(bits[0]) + "|" + string.Join("|",
+                bits.Skip(1).Select(DefRenameUtility.CurrentName<MissilePartDef>).OrderBy(n => n));
+        }
+
         /// <summary>例：「輕型導彈 · 慣性導引 · 高爆彈頭」。</summary>
         public static string GroupLabel(MissileConfig config, Thing round)
         {

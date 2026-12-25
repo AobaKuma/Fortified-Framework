@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_Light_Warhead_HE.label>轻型高爆弹头</FFF_Light_Warhead_HE.label>
+  <FFF_Light_Warhead_HE.description>一枚尺寸配合轻型导弹的小型高爆弹头。</FFF_Light_Warhead_HE.description>
+  <FFF_Light_Warhead_HE.designWord>高爆</FFF_Light_Warhead_HE.designWord>
+  <FFF_Light_Guidance_IR.label>热信号导引头</FFF_Light_Guidance_IR.label>
+  <FFF_Light_Guidance_IR.description>一种追踪热源的被动红外导引头。若有室内房间比室外热至少 15°C，会锁定其中最热的一间；没有任何有效目标时会按照惯性坠落。</FFF_Light_Guidance_IR.description>
+  <FFF_Light_Guidance_IR.designWord>红外</FFF_Light_Guidance_IR.designWord>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_Missile_LightLoiter.label>轻型巡飞弹</FFF_Missile_LightLoiter.label>
+  <FFF_Missile_LightLoiter.description>一种管射式折翼巡飞弹，配有图像识别导引头。可装入轻型导弹发射器发射：垂直升空后回到指定地点上空，搜索附近的敌人；没有发现目标时会短暂盘旋等待，时间到了就落在指定地点。</FFF_Missile_LightLoiter.description>
+  <FFF_Incoming_LightLoiter.label>轻型巡飞弹（来袭）</FFF_Incoming_LightLoiter.label>
+  <FFF_Launch_LightLoiter.label>轻型巡飞弹（升空）</FFF_Launch_LightLoiter.label>
+  <FFF_Projectile_LightLoiter.label>轻型巡飞弹</FFF_Projectile_LightLoiter.label>
+</LanguageData>

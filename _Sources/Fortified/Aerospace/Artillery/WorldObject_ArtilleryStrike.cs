@@ -12,8 +12,8 @@ namespace Fortified
     ///   1. <see cref="CompArtilleryStrike"/> 建立本物件，填入目標格、彈藥 def、齊射參數。
     ///   2. 由升空彈（<see cref="Projectile_MissileLaunch"/>）離場後帶入世界，並在世界地圖上做 Slerp 飛行。
     ///   3. 抵達目的地 tile 後呼叫 <see cref="Arrived"/>：
-    ///      a. 目標地圖必須已存在（砲擊不生成地圖；選靶時 <see cref="CompArtilleryStrike.CanTargetTile"/> 已擋，
-    ///         飛行途中地圖被移除則落空）。
+    ///      a. 砲擊不生成地圖。目標沒有地圖時交給戰鬥相容層結算（CE 的據點血量），
+    ///         相容層不處理（或沒有相容層）就落空。
     ///      b. 計算邊緣格，透過 <see cref="ArtilleryStrikeUtility.QueueSalvo"/> 排程齊射。
     ///      c. 自毀本物件。
     ///
@@ -35,6 +35,9 @@ namespace Fortified
 
         /// <summary>攻擊方陣營，用於傷害歸因。</summary>
         public Faction attackerFaction;
+
+        /// <summary>開火的砲塔（可能已被摧毀）；相容層的砲彈以它為發射者，供敵我判定與傷害歸因。</summary>
+        public Thing launcher;
 
         /// <summary>散佈半徑（格）。</summary>
         public float scatterRadius;
@@ -161,10 +164,16 @@ namespace Fortified
                 return;
             }
 
-            // 目標 tile 上沒有載入中的地圖 → 落空（不為砲擊生成地圖；目標地圖必須已 spawned）
+            // 目標 tile 上沒有載入中的地圖（不為砲擊生成地圖）→ 相容層能結算就結算，否則落空
             Map map = MissileWorldUtility.ResolveArrivalMap(destinationTile, null, allowGenerateMap: false);
             if (map == null)
             {
+                if (CombatCompat.Active != null && CombatCompat.Active.TryStrikeUnloaded(
+                        destinationTile, projectileDef, salvoCount, attackerFaction, SourceInfo))
+                {
+                    Destroy();
+                    return;
+                }
                 Messages.Message("FFF.Artillery.Missed".Translate(), new GlobalTargetInfo(destinationTile),
                     MessageTypeDefOf.NeutralEvent, historical: false);
                 Destroy();
@@ -181,10 +190,26 @@ namespace Fortified
             }
             GameComponent_StrikeMapTimers.Comp?.times?.SetOrAdd(map, Find.TickManager.TicksGame + GenDate.TicksPerDay * 2);
 
+            // 導彈陣地被砲擊會越過平時的射程上限還擊。沒有地圖時由相容層通知；沒有相容層（原版）時行為不變。
+            if (CombatCompat.Active != null)
+            {
+                map.Parent?.GetComponent<WorldObjectComp_MissileBase>()?.Notify_Bombarded(attackerFaction, initialTile);
+            }
+
             // 排程所有齊射
             ArtilleryStrikeUtility.QueueSalvo(map, this);
 
             Destroy();
+        }
+
+        /// <summary>開火的地圖（相容層的任務結算與反襲擊需要）；地圖已不在就只給世界格。</summary>
+        private GlobalTargetInfo SourceInfo
+        {
+            get
+            {
+                Map source = initialTile.Valid ? Current.Game.FindMap(initialTile) : null;
+                return source != null ? new GlobalTargetInfo(source.Center, source) : new GlobalTargetInfo(initialTile);
+            }
         }
 
         // =====================================================================
@@ -220,6 +245,8 @@ namespace Fortified
             Scribe_Values.Look(ref targetCell,         "targetCell",        default);
             Scribe_Defs.Look(ref projectileDef,        "projectileDef");
             Scribe_References.Look(ref attackerFaction, "attackerFaction");
+            if (Scribe.mode == LoadSaveMode.Saving && launcher != null && launcher.Destroyed) { launcher = null; }
+            Scribe_References.Look(ref launcher,       "launcher");
             Scribe_Values.Look(ref scatterRadius,      "scatterRadius",     0f);
             Scribe_Values.Look(ref salvoCount,         "salvoCount",        1);
             Scribe_Values.Look(ref salvoIntervalTicks, "salvoIntervalTicks", 60);

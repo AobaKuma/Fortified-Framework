@@ -94,7 +94,7 @@ namespace Fortified
                 Close();
             }
 
-            MissileBodyDef body = DefDatabase<MissileBodyDef>.GetNamedSilentFail(bp.bodyDefName ?? string.Empty);
+            MissileBodyDef body = DefRenameUtility.GetNamed<MissileBodyDef>(bp.bodyDefName);
             if (body != null) { MissileDesignUI.DrawBodyIcon(new Rect(4f, 4f, 32f, 32f), body); }
             Rect text = new Rect(44f, 0f, load.x - 44f - AerospaceUI.Gap, row.height);
             GUI.color = loadable ? Color.white : AerospaceUI.Muted;

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 輕型巡飛彈與盤旋飛控從 DMSE 移入 FFF（2026-12）的改名對照。Make_* 是原版依 recipeMaker 自動產生的配方，存在工作清單裡。 -->
+<Defs>
+  <Fortified.DefRenameDef>
+    <defName>FFF_LightLoiterRenames</defName>
+    <renames>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Missile_Sabre</oldDefName><newDefName>FFF_Missile_LightLoiter</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Projectile_Sabre</oldDefName><newDefName>FFF_Projectile_LightLoiter</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Incoming_Sabre</oldDefName><newDefName>FFF_Incoming_LightLoiter</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Launch_Sabre</oldDefName><newDefName>FFF_Launch_LightLoiter</newDefName></li>
+      <li><defType>Fortified.MissileBodyDef</defType><oldDefName>DMSE_MissileBody_Sabre</oldDefName><newDefName>FFF_MissileBody_LightLoiter</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_Sabre_Guidance_Imaging</oldDefName><newDefName>FFF_LightLoiter_Guidance_Imaging</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_Payload_Loiter</oldDefName><newDefName>FFF_Payload_Loiter</newDefName></li>
+      <li><defType>RecipeDef</defType><oldDefName>Make_DMSE_Missile_Sabre</oldDefName><newDefName>Make_FFF_Missile_LightLoiter</newDefName></li>
+    </renames>
+  </Fortified.DefRenameDef>
+</Defs>

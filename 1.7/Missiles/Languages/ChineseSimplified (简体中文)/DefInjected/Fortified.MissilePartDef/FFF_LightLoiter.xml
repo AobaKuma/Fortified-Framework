@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_LightLoiter_Guidance_Imaging.label>图像识别导引头</FFF_LightLoiter_Guidance_Imaging.label>
+  <FFF_LightLoiter_Guidance_Imaging.description>一种具弹上目标识别能力的小型摄影导引头。优先选择屋顶外最危险的敌方生物，其次是体型最大者，忽略屋顶下的目标。锁定后会追踪移动中的目标。找不到目标时回报没有目标，交给盘旋飞控在上空等待并持续搜索。</FFF_LightLoiter_Guidance_Imaging.description>
+  <FFF_Payload_Loiter.label>盘旋飞控</FFF_Payload_Loiter.label>
+  <FFF_Payload_Loiter.description>巡飞弹专用的飞控软件与额外燃料储备。抵达目标时若导引头找不到目标，无人机会在进入惯性导引前在目标上空盘旋一段时间，每几秒重新执行一次锁定；盘旋时间用尽后才以惯性落点俯冲。\n\n盘旋中的无人机仍留在拦截波次里：末端防御在整段等待期间都能把它打下来。</FFF_Payload_Loiter.description>
+  <FFF_Payload_Loiter.designWord>盘旋</FFF_Payload_Loiter.designWord>
+</LanguageData>

@@ -26,8 +26,11 @@ namespace Fortified
         /// <summary>要生成的 <see cref="Projectile"/> ThingDef（需繼承 <c>Projectile_Explosive</c>）。</summary>
         public ThingDef projectileDef;
 
-        /// <summary>攻擊方陣營，傳入 <c>Projectile.launcher</c> 用於傷害歸因。</summary>
+        /// <summary>攻擊方陣營：雷達導引選靶、登錄校射落點，以及砲塔已不存在時代替發射者。</summary>
         public Faction attackerFaction;
+
+        /// <summary>開火的砲塔（可能已被摧毀）；相容層的砲彈以它為發射者。</summary>
+        public Thing launcher;
 
         /// <summary>以目標格為圓心的散佈半徑（格數）。0 = 精準。</summary>
         public float scatterRadius;
@@ -48,6 +51,8 @@ namespace Fortified
             Scribe_Values.Look(ref entryEdgeCell, "entryEdgeCell", default);
             Scribe_Defs.Look(ref projectileDef,   "projectileDef");
             Scribe_References.Look(ref attackerFaction, "attackerFaction");
+            if (Scribe.mode == LoadSaveMode.Saving && launcher != null && launcher.Destroyed) { launcher = null; }
+            Scribe_References.Look(ref launcher,  "launcher");
             Scribe_Values.Look(ref scatterRadius, "scatterRadius", 0f);
             Scribe_Values.Look(ref guided,        "guided",        false);
             Scribe_Values.Look(ref fireForEffect, "fireForEffect", false);

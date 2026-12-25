@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    刺針防空飛彈與單兵發射具（2026-12 自 ROCA 與 DMSE 移入並合併成一份；舊 defName 見 FFF_StingerRenames.xml）。
+    The Stinger missile and its shoulder launcher, shared by every mod that uses them.
+    - 遊戲內名稱是「輕型防空飛彈」與「輕型飛彈發射器」；defName 與註解沿用 Stinger／刺針。
+    - 這裡只有共用的內容，單獨啟用 FFF 時不能製作、買賣或配發。使用的模組用 XML 補丁補上：
+      製作：recipeMaker/recipeUsers 加工作臺，recipeMaker 加 researchPrerequisite。
+      裝配介面：飛彈加 CompProperties_MissileConfig 與 ITab_MissileAssembly，彈體加 namer，零件的 compatibleBodies 加自己的彈體。
+      沒有補丁時飛彈是固定構型（MissileItemExtension）。
+    - 發射具在腰帶層，出廠裝滿兩枚；沒有 apparel tags，NPC 生成時不會帶。
+    - 有運作中的我方搜索雷達時才會先攔下敵方空投並列為目標；沒有雷達時只能接戰末端俯衝的飛彈。
+    - CE 數值見 1.7/CE/Patches/FFF_Stinger_CE.xml。
+  -->
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>FFF_Apparel_StingerLauncher</defName>
+    <label>light missile launcher</label>
+    <description>A shoulder-fired launcher for light anti-air missiles with a simple friend-or-foe antenna. Holds two missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. It can also be fired at targets on the ground.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FFF_Missile_Stinger</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_Stinger/Launcher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>6</Mass>
+      <EquipDelay>1</EquipDelay>
+      <MaxHitPoints>100</MaxHitPoints>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.25</MoveSpeed>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False" />
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <tickerType>Never</tickerType>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <ignoredByNonViolent>true</ignoredByNonViolent>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Weapon/FFF_Stinger/Worn</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <scale>0.9</scale>
+          <offset>(-0.01,0)</offset>
+          <hulk><offset>(-0.02,-0.08)</offset></hulk>
+          <fat><offset>(-0.02,-0.08)</offset></fat>
+        </north>
+        <south>
+          <scale>0.9</scale>
+          <offset>(0.16,0.15)</offset>
+          <hulk><offset>(0.12,0)</offset></hulk>
+          <fat><offset>(0.12,0)</offset></fat>
+        </south>
+        <east>
+          <offset>(-0.27,0)</offset>
+          <scale>0.9</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(-0.08,0)</offset></hulk>
+          <fat><offset>(-0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </east>
+        <west>
+          <offset>(0.27,0)</offset>
+          <scale>0.9</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(0.08,0)</offset></hulk>
+          <fat><offset>(0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </west>
+      </wornGraphicData>
+    </apparel>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <verbs>
+      <li Class="Fortified.VerbProperties_ManPortableMissile">
+        <ammoDef>FFF_Missile_Stinger</ammoDef>
+        <label>fire missile</label>
+        <commandIcon>Things/Weapon/FFF_Stinger/Launcher</commandIcon>
+        <verbClass>Fortified.Verb_LaunchManPortableMissile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>FFF_Projectile_Stinger</defaultProjectile>
+        <warmupTime>2.5</warmupTime>
+        <accuracyTouch>0.5</accuracyTouch>
+        <accuracyShort>0.7</accuracyShort>
+        <accuracyMedium>0.75</accuracyMedium>
+        <accuracyLong>0.7</accuracyLong>
+        <forcedMissRadius>1.5</forcedMissRadius>
+        <minRange>4.9</minRange>
+        <range>32.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <ai_IsWeapon>false</ai_IsWeapon>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPawns>true</canTargetPawns>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="Fortified.CompProperties_ManPortableSAM">
+        <maxCharges>2</maxCharges>
+        <ammoDef>FFF_Missile_Stinger</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>180</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>missile</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <interceptorSkyfaller>FFF_Launch_Stinger</interceptorSkyfaller>
+        <aimTicks>90</aimTicks>
+        <cooldownTicks>300</cooldownTicks>
+        <interceptorTravelTicks>180</interceptorTravelTicks>
+        <maxRangeCells>40</maxRangeCells>
+        <maxEtaTicks>2400</maxEtaTicks>
+        <terminalWindowTicks>600</terminalWindowTicks>
+        <uiIconPath>Things/Weapon/FFF_Stinger/Missile</uiIconPath>
+        <seeker>
+          <maxTargets>1</maxTargets>
+          <powerLevel>0</powerLevel>
+          <guidanceAccuracyTime>600</guidanceAccuracyTime>
+          <maxRangeTicks>2400</maxRangeTicks>
+          <minInterceptAltitude>30</minInterceptAltitude>
+          <maxInterceptAltitude>5000</maxInterceptAltitude>
+          <maxHitChance>0.6</maxHitChance>
+          <stealthMissFactor>0.5</stealthMissFactor>
+          <lockOnTicks>90</lockOnTicks>
+        </seeker>
+      </li>
+      <li Class="Fortified.CompProperties_AimingEquipmentGraphic">
+        <graphicData>
+          <texPath>Things/Weapon/FFF_Stinger/Launcher</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1.4</drawSize>
+        </graphicData>
+      </li>
+      <li Class="CompProperties_Styleable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>FFF_Projectile_Stinger</defName>
+    <label>light anti-air missile</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_Stinger/Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>45</damageAmountBase>
+      <explosionRadius>1.9</explosionRadius>
+      <speed>45</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>FFF_Missile_Stinger</defName>
+    <label>light anti-air missile</label>
+    <description>A slim heat-seeking anti-air missile, light enough to be fired from the shoulder. It has a short range and a small warhead, and struggles against fast targets.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FFF_Apparel_StingerLauncher</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_Stinger/Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.33,1.33)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>15</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Chemfuel>30</Chemfuel>
+      <Steel>35</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False" />
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Fortified.MissileItemExtension">
+        <body>FFF_MissileBody_Stinger</body>
+      </li>
+      <li Class="Fortified.MissileRoleExtension">
+        <role>Interceptor</role>
+      </li>
+      <li Class="Fortified.MissileTowExtension">
+        <disabled>true</disabled>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Fortified.MissileBodyDef>
+    <defName>FFF_MissileBody_Stinger</defName>
+    <label>light anti-air missile body</label>
+    <designWord>SAM</designWord>
+    <description>A slim, man-portable heat-seeking anti-air missile. It has a short range and a small warhead, and is a less accurate interceptor than a full-size missile.\n\nHas slots for a warhead and guidance.</description>
+    <sizeClass>Light</sizeClass>
+    <launchMode>Both</launchMode>
+    <customizeLocation>Item</customizeLocation>
+    <payloadCapacity>3</payloadCapacity>
+    <baseExplosionRadius>3</baseExplosionRadius>
+    <baseDamageDef>Bomb</baseDamageDef>
+    <baseDamageAmount>60</baseDamageAmount>
+    <baseScatter>2</baseScatter>
+    <baseWorldSpeedFactor>0.85</baseWorldSpeedFactor>
+    <baseRange>0</baseRange>
+    <terminalUpdates>1</terminalUpdates>
+    <baseFuel>70</baseFuel>
+    <baseSpecificImpulse>3</baseSpecificImpulse>
+    <rangePerFuelImpulse>0.0952</rangePerFuelImpulse>
+    <assembleWorkAmount>600</assembleWorkAmount>
+    <interceptHitFactor>0.85</interceptHitFactor>
+    <maxEngageTiles>3</maxEngageTiles>
+    <incomingSkyfaller>FFF_Incoming_Stinger</incomingSkyfaller>
+    <launchProjectile>FFF_Launch_Stinger</launchProjectile>
+    <slots>
+      <li>Warhead</li>
+      <li>Guidance</li>
+    </slots>
+    <defaultParts>
+      <li>FFF_Light_Warhead_HE</li>
+      <li>FFF_Light_Guidance_IR</li>
+    </defaultParts>
+  </Fortified.MissileBodyDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FFF_Light_Warhead_HE</defName>
+    <label>light HE warhead</label>
+    <designWord>HE</designWord>
+    <description>A compact high-explosive warhead sized for light missiles.</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>FFF_MissileBody_Stinger</li></compatibleBodies>
+    <explosionRadiusOffset>1</explosionRadiusOffset>
+    <damageAmountOffset>30</damageAmountOffset>
+    <damageDefOverride>Bomb</damageDefOverride>
+    <costList>
+      <Steel>20</Steel>
+      <Chemfuel>15</Chemfuel>
+    </costList>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FFF_Light_Guidance_IR</defName>
+    <label>heat-signature seeker</label>
+    <designWord>IR</designWord>
+    <description>A passive infrared seeker that homes on heat. It targets the hottest indoor room if it is at least 15°C warmer than outside, and falls on inertial guidance if there is no valid target.</description>
+    <category>Guidance</category>
+    <compatibleBodies><li>FFF_MissileBody_Stinger</li></compatibleBodies>
+    <guidanceType Class="Fortified.GuidanceType_HeatSource">
+      <minRoomTempAboveOutdoor>15</minRoomTempAboveOutdoor>
+    </guidanceType>
+    <airToAirEnvelope>
+      <climbAbove>3000</climbAbove>
+      <lookDown>3000</lookDown>
+      <minAltitude>30</minAltitude>
+    </airToAirEnvelope>
+    <scatterOffset>-1.5</scatterOffset>
+    <costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+  </Fortified.MissilePartDef>
+
+  <ThingDef ParentName="FFF_MissileIncomingProjectileBase">
+    <defName>FFF_Incoming_Stinger</defName>
+    <label>light anti-air missile (incoming)</label>
+    <thingClass>Fortified.Projectile_MissileIncoming</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_Stinger/Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.33</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadowSize>(1.5, 1.5)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <speed>1</speed>
+      </li>
+      <li Class="Fortified.AirTargetExtension">
+        <distanceLevel>1</distanceLevel>
+        <stealthLevel>0</stealthLevel>
+        <speed>26</speed>
+        <altitude>300</altitude>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_MissileLaunchProjectileBase">
+    <defName>FFF_Launch_Stinger</defName>
+    <label>light anti-air missile (launching)</label>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_Stinger/Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.33</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <movementType>Accelerate</movementType>
+        <reversed>true</reversed>
+        <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+        <shadowSize>(2, 2)</shadowSize>
+        <ticksToDiscardInReverse>300</ticksToDiscardInReverse>
+        <ticksToImpactRange>0</ticksToImpactRange>
+        <anticipationSound>DropPod_Leaving</anticipationSound>
+        <anticipationSoundTicks>-1</anticipationSoundTicks>
+        <speedCurve>
+          <points>
+            <li>(0,0.3)</li>
+            <li>(0.2,0.2)</li>
+            <li>(0.5,0.5)</li>
+            <li>(1,1)</li>
+          </points>
+        </speedCurve>
+        <rotationCurve>
+          <points>
+            <li>(0,-10)</li>
+            <li>(0.30,-25)</li>
+            <li>(0.6,-5)</li>
+            <li>(1,0)</li>
+          </points>
+        </rotationCurve>
+        <zPositionCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(0.05,2)</li>
+            <li>(0.3,1)</li>
+            <li>(1,10)</li>
+          </points>
+        </zPositionCurve>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_EffecterColdLaunch">
+        <delayTicks>8</delayTicks>
+        <!-- 噴口＝彈尾：貼圖中心到彈尾 0.6 格 -->
+        <offsetY>-0.55</offsetY>
+        <ignitionSound>Shot_IncendiaryLauncher</ignitionSound>
+        <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(0.1,6)</li>
+            <li>(0.5,4)</li>
+            <li>(0.9,2)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>Smoke</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,3)</li>
+            <li>(0.5,2)</li>
+            <li>(1,1)</li>
+          </points>
+        </SmokeCurve>
+        <launchEffectTrigger>FFF_LaunchDust_Recoilless</launchEffectTrigger>
+        <fxProfile>FFF_LaunchFx_Manpads</fxProfile>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <Fortified.LaunchFxProfileDef>
+    <defName>FFF_LaunchFx_Manpads</defName>
+    <coreLength>2.24</coreLength>
+    <plumeWidth>0.7</plumeWidth>
+    <smokeSize>0.7</smokeSize>
+    <smokeGrowth>2.2</smokeGrowth>
+    <smokeShade>0.4</smokeShade>
+    <smokeColor>(1, 0.97, 0.92, 0.38)</smokeColor>
+    <trailLifeTicks>360</trailLifeTicks>
+    <ejectionPuffs>4</ejectionPuffs>
+    <airIgnitionRing>5</airIgnitionRing>
+    <ignitionFlash>2.5</ignitionFlash>
+    <groundGlow>3</groundGlow>
+  </Fortified.LaunchFxProfileDef>
+
+</Defs>

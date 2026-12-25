@@ -514,6 +514,18 @@ namespace Fortified
         /// <summary>武器所在的 Thing；陣營由它決定，不可為 null。</summary>
         Thing Source { get; }
 
+        /// <summary>
+        /// 能參與防空（通電、有人操作、沒有停火），不看冷卻。為 false 時不算末端防禦方，也不提供末端窗口。不可有副作用。
+        /// </summary>
+        bool Operational => true;
+
+        /// <summary>
+        /// 世界層已結算、直接進入末端的導彈到達時，這具武器爭取的接戰時間（ticks，之後套上限並依來襲速度縮短）。
+        /// 0 = 不提供：地圖上沒有 CIWS 或其他武器提供窗口時，這種導彈會立刻落地。
+        /// 只影響上述導彈，不會讓雷達波次提早離開中過程。
+        /// </summary>
+        int TerminalWindowTicks => 0;
+
         /// <summary>這一刻能開火（電力、冷卻、彈藥）。</summary>
         bool CanFire(int now);
 

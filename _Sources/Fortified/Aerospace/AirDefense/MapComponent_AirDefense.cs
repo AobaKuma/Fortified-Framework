@@ -63,6 +63,29 @@ namespace Fortified
         }
 
         /// <summary>
+        /// 只走末端的導彈（世界層已結算）到達時的接戰窗口：CIWS 與單兵發射具的窗口，加上註冊武器提供的
+        /// <see cref="IMapAirEffector.TerminalWindowTicks"/>，取最大值。
+        /// 註冊武器不算進 <see cref="TerminalWindowTicks(Faction, float)"/>：雷達波次的中過程照常打到落地，不會因此提早結束。
+        /// </summary>
+        public int ArrivalWindowTicks(Faction defender, float speed)
+        {
+            int max = TerminalWindowTicks(defender, speed);
+            MapComponent_AirEffectors registry = map.GetComponent<MapComponent_AirEffectors>();
+            if (registry == null) { return max; }
+            for (int i = 0; i < registry.MapEffectors.Count; i++)
+            {
+                IMapAirEffector effector = registry.MapEffectors[i];
+                try
+                {
+                    if (effector.Source?.Spawned != true || effector.Source.Faction != defender || !effector.Operational) { continue; }
+                    max = Mathf.Max(max, TerminalTiming.CiwsWindow(effector.TerminalWindowTicks, speed));
+                }
+                catch (System.Exception e) { LogMapEffectorError(effector, e); }
+            }
+            return max;
+        }
+
+        /// <summary>
         /// 末端落點標記與末端重鎖共用的窗口：防禦方能接戰 CIWS 的窗口；沒有時用
         /// <see cref="AirDefenseTuningDef.terminalMarkerFallbackTicks"/>（docs/末端落點顯示與導引頭重新鎖定_實作計畫.md §3.1、§4.2）。
         /// </summary>
@@ -132,7 +155,7 @@ namespace Fortified
 
         public void RegisterTerminal(Thing faller, IntVec3 pos, Faction defender)
         {
-            AddIncoming(faller, pos, defender, TerminalWindowTicks(defender, AirTargetExtension.Of(faller).speed), true);
+            AddIncoming(faller, pos, defender, ArrivalWindowTicks(defender, AirTargetExtension.Of(faller).speed), true);
         }
 
         private void AddIncoming(Thing faller, IntVec3 pos, Faction defender, int window, bool terminalOnly)

@@ -505,6 +505,8 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
   <FFF.MissileBase.NextFireIn>Next missile strike in: {0}</FFF.MissileBase.NextFireIn>
   <FFF.MissileBase.LocalMonitoring>Position detected</FFF.MissileBase.LocalMonitoring>
   <FFF.MissileBase.RelocationIn>Position relocating in: {0}</FFF.MissileBase.RelocationIn>
+  <FFF.MissileBase.RetaliationPreparing>{0} has located your guns and is preparing a missile counterstrike on {1}.</FFF.MissileBase.RetaliationPreparing>
+  <FFF.MissileBase.RetaliationIn>Missile counterstrike in: {0}</FFF.MissileBase.RetaliationIn>
   <FFF.MissileBase.Relocated>Missile position relocated</FFF.MissileBase.Relocated>
   <FFF.MissileBase.RelocatedDesc>An enemy missile launch position has completed its strike mission and relocated to avoid counteraction.</FFF.MissileBase.RelocatedDesc>
   <FFF.MissileBase.Destroyed>Missile position destroyed</FFF.MissileBase.Destroyed>
@@ -649,6 +651,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Artillery.ModeEffect>Fire mode: Fire for effect</FFF.Artillery.ModeEffect>
   <FFF.Artillery.ModeDesc>Switch fire mode. Ranging: scatter around the centre of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter and radar guidance is not used.</FFF.Artillery.ModeDesc>
   <FFF.Artillery.EffectPoint>Impact point ({0}, {1}), next shot scatters {2} cells</FFF.Artillery.EffectPoint>
+  <FFF.Artillery.MarkPoint>Artillery mark ({0}, {1}), next shot scatters {2} cells</FFF.Artillery.MarkPoint>
   <FFF.Artillery.NoAmmo>No shell loaded: sustained fire halted.</FFF.Artillery.NoAmmo>
   <FFF.Artillery.CrossLayer>Artillery shells are unguided and cannot strike across orbital layers.</FFF.Artillery.CrossLayer>
   <FFF.Artillery.Missed>The artillery salvo found no target and was wasted.</FFF.Artillery.Missed>
@@ -656,6 +659,9 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Artillery.TargetIsHome>Cannot shell your own map tile.</FFF.Artillery.TargetIsHome>
   <FFF.Artillery.OutOfRange>Target is beyond gun range ({0} tiles).</FFF.Artillery.OutOfRange>
   <FFF.Artillery.MapNotSpawned>The target map is not loaded. Artillery can only shell a map that is currently active.</FFF.Artillery.MapNotSpawned>
+  <FFF.Artillery.NothingToShell>There is no site here that can be shelled.</FFF.Artillery.NothingToShell>
+  <FFF.Artillery.TargetGone>Target destroyed or gone: sustained fire halted.</FFF.Artillery.TargetGone>
+  <FFF.Artillery.ConfirmNonHostile>{0} belongs to {1}, which is not hostile to you. Shelling it will ruin relations and may provoke retaliation. Open fire anyway?</FFF.Artillery.ConfirmNonHostile>
   <FFF.Artillery.NoCrew>Needs a gunner: right-click the mortar and order a pawn to man it; the gunner loads shells automatically.</FFF.Artillery.NoCrew>
   <FFF.Artillery.NoLoadedShell>No shell loaded: have a gunner load a mortar shell before firing.</FFF.Artillery.NoLoadedShell>
   <FFF.Artillery.WaitingForShell>Waiting for the gunner to reload: the mission is paused.</FFF.Artillery.WaitingForShell>

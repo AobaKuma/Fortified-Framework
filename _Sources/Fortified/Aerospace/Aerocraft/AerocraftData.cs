@@ -405,6 +405,7 @@ namespace Fortified
             Scribe_Values.Look(ref groupKey, "groupKey");
             Scribe_Values.Look(ref groupLabel, "groupLabel");
             Scribe_Defs.Look(ref pod, "pod");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) { groupKey = StrikeRoundUtility.CurrentGroupKey(groupKey); }
         }
     }
 

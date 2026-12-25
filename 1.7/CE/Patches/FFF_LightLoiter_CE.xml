@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 肩射輕型巡飛彈（Switchblade 300／Hero-30 級）的 CE 數值：約 0.5 kg 戰鬥部。穿甲 48×√0.3=26→下限 62；彈片 20×√0.2≈9 -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="FFF_MissileBody_LightLoiter"]</xpath>
+    <value>
+      <li Class="FortifiedCE.ModExtension_CEExplosion">
+        <armorPenetration>62</armorPenetration>
+        <fragments>
+          <Fragment_Large>2</Fragment_Large>
+          <Fragment_Small>7</Fragment_Small>
+        </fragments>
+      </li>
+    </value>
+  </Operation>
+  <!-- 後備投射物用原版爆炸，穿甲換成 CE 刻度。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Projectile_LightLoiter"]/projectile</xpath>
+    <value><armorPenetrationBase>62</armorPenetrationBase></value>
+  </Operation>
+</Patch>

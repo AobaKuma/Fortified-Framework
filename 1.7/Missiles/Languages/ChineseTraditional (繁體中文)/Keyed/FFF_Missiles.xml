@@ -1000,6 +1000,8 @@
   <FFF.MissileBase.LocalMonitoring>陣地已被偵測</FFF.MissileBase.LocalMonitoring>
   <!-- EN: Position relocating in: {0} -->
   <FFF.MissileBase.RelocationIn>陣地轉移倒計時：{0}</FFF.MissileBase.RelocationIn>
+  <FFF.MissileBase.RetaliationPreparing>{0}已測得砲擊來源，正準備對{1}發動導彈反擊。</FFF.MissileBase.RetaliationPreparing>
+  <FFF.MissileBase.RetaliationIn>導彈反擊倒計時：{0}</FFF.MissileBase.RetaliationIn>
   <!-- EN: Missile position relocated -->
   <FFF.MissileBase.Relocated>導彈陣地轉移</FFF.MissileBase.Relocated>
   <!-- EN: An enemy missile launch position has completed its strike mission and relocated to avoid counteraction. -->
@@ -1283,6 +1285,8 @@
   <FFF.Artillery.ModeDesc>切換射擊模式。校射：以目標地圖中心為散佈中心，每個落點都會登錄成該地圖的效力射落點。效力射：以該地圖最後一次校射的落點為散佈中心，同陣營對同一地圖的砲共用這個落點；每發再收束基礎散佈的 25%，且不佔用雷達通道。</FFF.Artillery.ModeDesc>
   <!-- EN: Impact point ({0}, {1}), next shot scatters {2} cells -->
   <FFF.Artillery.EffectPoint>落點 ({0}, {1})，下一發散佈 {2} 格</FFF.Artillery.EffectPoint>
+  <!-- EN: Artillery mark ({0}, {1}), next shot scatters {2} cells -->
+  <FFF.Artillery.MarkPoint>砲兵標記 ({0}, {1})，下一發散佈 {2} 格</FFF.Artillery.MarkPoint>
   <!-- EN: No shell loaded: sustained fire halted. -->
   <FFF.Artillery.NoAmmo>未裝填砲彈，持續射擊已停止。</FFF.Artillery.NoAmmo>
   <!-- EN: Artillery shells are unguided and cannot strike across orbital layers. -->
@@ -1297,6 +1301,9 @@
   <FFF.Artillery.OutOfRange>目標超出射程（{0} 格）。</FFF.Artillery.OutOfRange>
   <!-- EN: The target map is not loaded. Artillery can only shell a map that is currently active. -->
   <FFF.Artillery.MapNotSpawned>目標地圖尚未載入，只能砲擊已生成的地圖。</FFF.Artillery.MapNotSpawned>
+  <FFF.Artillery.NothingToShell>這裡沒有可以砲擊的據點。</FFF.Artillery.NothingToShell>
+  <FFF.Artillery.TargetGone>目標已被摧毀或離開，持續射擊已停止。</FFF.Artillery.TargetGone>
+  <FFF.Artillery.ConfirmNonHostile>{0}屬於{1}，目前與你並非敵對。砲擊會嚴重破壞關係，並可能招致報復。仍要開火嗎？</FFF.Artillery.ConfirmNonHostile>
   <!-- EN: Needs a gunner: right-click the mortar and order a pawn to man it; the gunner loads shells automatically. -->
   <FFF.Artillery.NoCrew>需要砲手操作：右鍵選擇「操作」指派人員，砲手會自動裝填砲彈。</FFF.Artillery.NoCrew>
   <!-- EN: No shell loaded: have a gunner load a mortar shell before firing. -->

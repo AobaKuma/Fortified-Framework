@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_Apparel_StingerLauncher.label>轻型导弹发射器</FFF_Apparel_StingerLauncher.label>
+  <FFF_Apparel_StingerLauncher.description>肩射式的轻型防空导弹发射器，配有简易敌我识别天线，可装两枚导弹。\n\n本地图有运作中的我方搜索雷达时，敌方空投会在落地前被探测到，可以将其击落。没有雷达时，只能拦截正在末端俯冲的导弹。也能对地面目标射击。</FFF_Apparel_StingerLauncher.description>
+  <FFF_Apparel_StingerLauncher.verbs.fire_missile.label>发射导弹</FFF_Apparel_StingerLauncher.verbs.fire_missile.label>
+  <FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>导弹</FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>
+  <FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>冷却中</FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>
+  <FFF_Projectile_Stinger.label>轻型防空导弹</FFF_Projectile_Stinger.label>
+  <FFF_Missile_Stinger.label>轻型防空导弹</FFF_Missile_Stinger.label>
+  <FFF_Missile_Stinger.description>细长的红外制导防空导弹，单兵就能携带与发射。射程短、弹头小，对付高速目标较吃力。</FFF_Missile_Stinger.description>
+  <FFF_Incoming_Stinger.label>轻型防空导弹（来袭）</FFF_Incoming_Stinger.label>
+  <FFF_Launch_Stinger.label>轻型防空导弹（升空）</FFF_Launch_Stinger.label>
+</LanguageData>

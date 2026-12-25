@@ -49,7 +49,7 @@ namespace Fortified
         public string uiIconPath;
 
         /// <summary>
-        /// 除 <see cref="CompProperties_ApparelReloadable.ammoDef"/> 外也能裝填的彈藥（如軍刀巡飛彈）。
+        /// 除 <see cref="CompProperties_ApparelReloadable.ammoDef"/> 外也能裝填的彈藥（如輕型巡飛彈）。
         /// 原版自動裝填只找 ammoDef；這些彈藥經 <see cref="FloatMenuOptionProvider_ManPortableSAMReload"/> 手動裝入。
         /// </summary>
         public List<ThingDef> extraAmmoDefs = new List<ThingDef>();
@@ -473,7 +473,7 @@ namespace Fortified
     }
 
     /// <summary>
-    /// 單兵發射的巡飛彈（DMSE docs/軍刀單兵發射_升空再入計畫.md）：不直射投射物，改從射手位置垂直升空，
+    /// 單兵發射的巡飛彈（DMSE docs/輕型巡飛彈_單兵發射與再入.md）：不直射投射物，改從射手位置垂直升空，
     /// <see cref="VerbProperties_ManPortableMissile.reentryDelayTicks"/> 後在指定點附近落回本圖；
     /// 導引頭只在 <see cref="VerbProperties_ManPortableMissile.seekRadius"/> 內找目標，找到就進入 BVR 末端俯衝，
     /// 找不到就盤旋（盤旋飛控），盤旋用完落在指定點。

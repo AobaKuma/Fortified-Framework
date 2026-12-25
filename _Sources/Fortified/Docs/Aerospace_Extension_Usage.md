@@ -75,6 +75,8 @@ Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打�
 - `TryFire` 負責冷卻、彈藥與射擊效果；回傳 false 時框架不擲骰。
 - 中過程跳過已有攔截彈在飛的目標與已識破的誘餌；末端和 CIWS 一樣不識別誘餌。戰情終端的自動接戰開關與分類禁射同樣適用。
 - 波次要有人建立：同陣營在這張地圖要有感測器（搜索雷達或 `IAirSensor`）。世界層已結算、只走末端的導彈例外：有能接戰的 CIWS 或註冊的 `IMapAirEffector` 就會進入末端波次。
+- `Operational`（預設 true）：斷電、沒人操作或停火時回傳 false，就不算防禦方。
+- `TerminalWindowTicks`（預設 0）：末端波次的接戰時間取 CIWS、單兵發射具與各武器此值的最大值。只有你的武器時一定要給值，否則導彈一到就落地。雷達波次不受影響，中過程照常。
 - 有飛行時間的攔截彈不走這個介面，請用出貨的發射架。
 
 一個 Comp 同時實作 `IAirEffector`、`IMapAirEffector` 或 `IAirSensor` 時，直接呼叫 `Register(this)` 會因多載而不明確，改用 `RegisterAll(this)`／`DeregisterAll(this)`。

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_LightLoiter_Guidance_Imaging.label>圖像識別導引頭</FFF_LightLoiter_Guidance_Imaging.label>
+  <FFF_LightLoiter_Guidance_Imaging.description>一種具彈上目標識別能力的小型攝影導引頭。優先選擇屋頂外最危險的敵方生物，其次是體型最大者，忽略屋頂下的目標。鎖定後會追蹤移動中的目標。找不到目標時回報沒有目標，交給盤旋飛控在上空等待並持續搜索。</FFF_LightLoiter_Guidance_Imaging.description>
+  <FFF_Payload_Loiter.label>盤旋飛控</FFF_Payload_Loiter.label>
+  <FFF_Payload_Loiter.description>巡飛彈專用的飛控軟體與額外燃料儲備。抵達目標時若導引頭找不到目標，無人機會在進入慣性導引前在目標上空盤旋一段時間，每幾秒重新執行一次鎖定；盤旋時間用盡後才以慣性落點俯衝。\n\n盤旋中的無人機仍留在攔截波次裡：末端防禦在整段等待期間都能把它打下來。</FFF_Payload_Loiter.description>
+  <FFF_Payload_Loiter.designWord>盤旋</FFF_Payload_Loiter.designWord>
+</LanguageData>

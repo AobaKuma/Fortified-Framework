@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    輕型巡飛彈（2026-12 自 DMSE 移入；舊 defName 見 FFF_LightLoiterRenames.xml）與巡飛彈共用的盤旋飛控。
+    A tube-launched folding-wing loitering munition, plus the loiter flight control shared by every loitering airframe.
+    - 貼圖 Things/Weapon/FFF_LightLoiter：Folded＝收翼裝管，Flight＝展翼飛行。
+    - 固定構型（customizeLocation None）：以 MissileItemExtension 宣告彈體，無 CompMissileConfig／ITab，不可改造；槽位只用來掛預設零件。
+    - 這裡只有共用的內容，單獨啟用 FFF 時不能製作、買賣或發射。使用的模組用 XML 補丁補上：
+      製作：recipeMaker/recipeUsers 加工作臺，recipeMaker 加 researchPrerequisite。
+      單兵發射：發射具（CompProperties_ManPortableSAM）加 extraAmmoDefs，verbs 加一個 ammoDef 是本彈的 VerbProperties_ManPortableMissile，
+      verbClass 用 Fortified.Verb_LaunchManPortableLoiter（垂直升空 → 指定點附近找目標或盤旋 → 落回本圖）。
+      世界打擊：巡飛彈階（Loitering），加進發射架的儲存篩選。
+    - 用途為 Strike，不能拿來防空。
+    - CE 數值見 1.7/CE/Patches/FFF_LightLoiter_CE.xml。
+  -->
+  <Fortified.MissileBodyDef>
+    <defName>FFF_MissileBody_LightLoiter</defName>
+    <label>light loitering munition</label>
+    <description>A light loitering munition that can be fired from a shoulder launcher, fitted with an image-recognition seeker.\n\nThe seeker dives on hostile threats it can see. If it sees none, the munition holds over the target area and keeps searching.</description>
+    <sizeClass>Loitering</sizeClass>
+    <launchMode>Tilt</launchMode>
+    <customizeLocation>None</customizeLocation>
+    <baseExplosionRadius>2.4</baseExplosionRadius>
+    <baseDamageDef>Bomb</baseDamageDef>
+    <baseDamageAmount>50</baseDamageAmount>
+    <baseScatter>1.5</baseScatter>
+    <baseWorldSpeedFactor>0.4</baseWorldSpeedFactor>
+    <!-- 射程：40 * 2.5 * 0.25 = 25 格 -->
+    <baseRange>0</baseRange>
+    <terminalUpdates>1</terminalUpdates>
+    <baseFuel>40</baseFuel>
+    <baseSpecificImpulse>2.5</baseSpecificImpulse>
+    <rangePerFuelImpulse>0.25</rangePerFuelImpulse>
+    <incomingSkyfaller>FFF_Incoming_LightLoiter</incomingSkyfaller>
+    <launchProjectile>FFF_Launch_LightLoiter</launchProjectile>
+    <slots>
+      <li>Guidance</li>
+      <li>Payload</li>
+    </slots>
+    <defaultParts>
+      <li>FFF_LightLoiter_Guidance_Imaging</li>
+      <li>FFF_Payload_Loiter</li>
+    </defaultParts>
+  </Fortified.MissileBodyDef>
+
+  <Fortified.MissilePartDef>
+    <defName>FFF_LightLoiter_Guidance_Imaging</defName>
+    <label>image-recognition seeker</label>
+    <omitFromDesignName>true</omitFromDesignName>
+    <description>A compact camera seeker with onboard target recognition. It picks the most dangerous enemy creature in the open, then the largest, and ignores anyone under a roof. Once locked, it follows the target as it moves. If it finds no target it reports none, leaving a loiter flight control to hold and keep looking.</description>
+    <category>Guidance</category>
+    <compatibleBodies>
+      <li>FFF_MissileBody_LightLoiter</li>
+    </compatibleBodies>
+    <guidanceType Class="Fortified.GuidanceType_Imaging" />
+    <scatterOffset>-1</scatterOffset>
+  </Fortified.MissilePartDef>
+
+  <!-- 盤旋飛控：任何巡飛彈彈體都能裝（requiresLoiteringBody）。 -->
+  <Fortified.MissilePartDef>
+    <defName>FFF_Payload_Loiter</defName>
+    <label>loiter flight control</label>
+    <designWord>Loiter</designWord>
+    <description>Flight-control software and an extra fuel reserve for loitering munitions. When the seeker finds nothing on arrival, the drone does not fall back to inertial guidance: it holds over the target area for about an in-game hour, re-running its seeker every few seconds, and only dives on an inertial impact point once that time runs out.\n\nA loitering drone still sits in the interception wave: terminal defences can shoot it down the whole time it waits. Requires a loitering munition airframe.</description>
+    <category>Payload</category>
+    <requiresLoiteringBody>true</requiresLoiteringBody>
+    <loiterTicks>2500</loiterTicks>
+    <loiterRetryTicks>250</loiterRetryTicks>
+    <costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Chemfuel>15</Chemfuel>
+    </costList>
+  </Fortified.MissilePartDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>FFF_Missile_LightLoiter</defName>
+    <label>light loitering munition</label>
+    <description>A tube-launched loitering munition with folding wings and an image-recognition seeker. It can be fired from a light missile launcher: it climbs straight up, comes back down over the chosen spot and looks for enemies nearby. If it sees none, it loiters briefly until a target appears, then falls on the spot.</description>
+    <descriptionHyperlinks>
+      <ThingDef>FFF_Apparel_StingerLauncher</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_LightLoiter/Folded</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.33,1.33)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>10</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Chemfuel>20</Chemfuel>
+      <Steel>25</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False" />
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Fortified.MissileItemExtension">
+        <body>FFF_MissileBody_LightLoiter</body>
+      </li>
+      <li Class="Fortified.MissileRoleExtension">
+        <role>Strike</role>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 世界打擊抵達或單兵發射再入時的末端投射物：小、慢、低空、無隱身。 -->
+  <ThingDef ParentName="FFF_MissileIncomingProjectileBase">
+    <defName>FFF_Incoming_LightLoiter</defName>
+    <label>light loitering munition (incoming)</label>
+    <thingClass>Fortified.Projectile_MissileIncoming</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_LightLoiter/Flight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.33</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadowSize>(1.5, 1.5)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <speed>1</speed>
+      </li>
+      <li Class="Fortified.AirTargetExtension">
+        <distanceLevel>0.6</distanceLevel>
+        <stealthLevel>0</stealthLevel>
+        <speed>9</speed>
+        <altitude>200</altitude>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 升空：冷發射，出管後點火。 -->
+  <ThingDef ParentName="FFF_MissileLaunchProjectileBase">
+    <defName>FFF_Launch_LightLoiter</defName>
+    <label>light loitering munition (launching)</label>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_LightLoiter/Flight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.33</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <movementType>Accelerate</movementType>
+        <reversed>true</reversed>
+        <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+        <shadowSize>(1.5, 1.5)</shadowSize>
+        <ticksToDiscardInReverse>300</ticksToDiscardInReverse>
+        <ticksToImpactRange>0</ticksToImpactRange>
+        <anticipationSound>DropPod_Leaving</anticipationSound>
+        <anticipationSoundTicks>-1</anticipationSoundTicks>
+        <speedCurve>
+          <points>
+            <li>(0,0.3)</li>
+            <li>(0.2,0.2)</li>
+            <li>(0.5,0.5)</li>
+            <li>(1,1)</li>
+          </points>
+        </speedCurve>
+        <rotationCurve>
+          <points>
+            <li>(0,-10)</li>
+            <li>(0.30,-25)</li>
+            <li>(0.6,-5)</li>
+            <li>(1,0)</li>
+          </points>
+        </rotationCurve>
+        <zPositionCurve>
+          <points>
+            <li>(0,0)</li>
+            <li>(0.05,2)</li>
+            <li>(0.3,1)</li>
+            <li>(1,10)</li>
+          </points>
+        </zPositionCurve>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_EffecterColdLaunch">
+        <delayTicks>6</delayTicks>
+        <ignitionSound>Shot_IncendiaryLauncher</ignitionSound>
+        <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(0.1,5)</li>
+            <li>(0.5,3)</li>
+            <li>(0.9,2)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>Smoke</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,3)</li>
+            <li>(0.5,2)</li>
+            <li>(1,1)</li>
+          </points>
+        </SmokeCurve>
+        <launchEffectTrigger>FFF_LaunchDust_Recoilless</launchEffectTrigger>
+        <fxProfile>FFF_LaunchFx_Manpads</fxProfile>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 單兵發射動詞的 defaultProjectile（射程顯示與後備射擊用）：從上方俯衝（flyOverhead），厚岩頂會擋下。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>FFF_Projectile_LightLoiter</defName>
+    <label>light loitering munition</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/FFF_LightLoiter/Flight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>55</damageAmountBase>
+      <explosionRadius>2.4</explosionRadius>
+      <speed>24</speed>
+      <flyOverhead>true</flyOverhead>
+    </projectile>
+  </ThingDef>
+
+</Defs>

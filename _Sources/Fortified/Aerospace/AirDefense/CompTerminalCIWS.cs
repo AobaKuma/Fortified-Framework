@@ -269,6 +269,12 @@ namespace Fortified
         /// </summary>
         /// <param name="loitering">盤旋中的導彈滯留在落點上空：不做迫近與提前量，直接對著落點掃射。</param>
         public IntVec3 CalculateAimCell(AirDefenseTarget target, IntVec3 origin, IntVec3 mapSize, float approach, int shotIndex, bool loitering = false)
+            => AimCell(target, origin, mapSize, approach, shotIndex, Props.shotsPerBurst, Props.aimHeightFar, Props.aimHeightNear,
+                Props.aimLeadCells, Props.aimSweepCells, loitering);
+
+        /// <summary>同上，參數直接給定；沒有這個 Comp 的點防禦武器（例如 CE 的近防砲）用它取得相同的掃射。</summary>
+        public static IntVec3 AimCell(AirDefenseTarget target, IntVec3 origin, IntVec3 mapSize, float approach, int shotIndex, int shots,
+            float heightFar, float heightNear, int leadCells, int sweepCells, bool loitering = false)
         {
             Vector3 landing = target.position.ToVector3Shifted();
             float heading = InterceptGeometry.IncomingHeading(target.Payload, landing, origin.ToVector3Shifted(), out _);
@@ -277,14 +283,14 @@ namespace Fortified
             Vector3 edge = MissileMapEntryUtility.EdgePoint(mapSize, landing, heading);
             float fraction = loitering
                 ? 0f
-                : Mathf.Clamp01(Mathf.Lerp(Props.aimHeightFar, Props.aimHeightNear, Mathf.Clamp01(approach)));
+                : Mathf.Clamp01(Mathf.Lerp(heightFar, heightNear, Mathf.Clamp01(approach)));
             Vector3 aim = landing + (edge - landing) * fraction;
             // 提前量沿導彈飛向落點的方向；掃射沿航線的橫向，不固定在世界 X 軸。
-            float lead = loitering ? 0f : Mathf.Min(Mathf.Max(0, Props.aimLeadCells), (aim - landing).magnitude);
+            float lead = loitering ? 0f : Mathf.Min(Mathf.Max(0, leadCells), (aim - landing).magnitude);
             aim -= direction * lead;
-            int total = Mathf.Max(1, Props.shotsPerBurst);
+            int total = Mathf.Max(1, shots);
             float sweepT = total > 1 ? (float)Mathf.Clamp(shotIndex, 0, total - 1) / (total - 1) : 0.5f;
-            float sweep = Mathf.Lerp(-Props.aimSweepCells, Props.aimSweepCells, sweepT);
+            float sweep = Mathf.Lerp(-sweepCells, sweepCells, sweepT);
             aim += new Vector3(direction.z, 0f, -direction.x) * sweep;
             return new IntVec3(Mathf.Clamp(Mathf.FloorToInt(aim.x), 0, mapSize.x - 1), 0,
                 Mathf.Clamp(Mathf.FloorToInt(aim.z), 0, mapSize.z - 1));

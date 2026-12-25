@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 刺針的 CE 數值。發射具自帶裝填，不使用 CE 彈藥。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/statBases</xpath>
+    <value>
+      <Bulk>9</Bulk>
+      <WornBulk>3.5</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_Stinger"]/statBases</xpath>
+    <value><Bulk>8</Bulk></value>
+  </Operation>
+  <!-- 對地直射的投射物用原版爆炸，穿甲換成 CE 刻度。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Projectile_Stinger"]/projectile</xpath>
+    <value><armorPenetrationBase>62</armorPenetrationBase></value>
+  </Operation>
+  <!-- FIM-92 Stinger：3 kg 環形爆破破片戰鬥部，炸藥約 1 kg。穿甲 48×√1=48→下限 62；彈片 20×√2≈28 -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="FFF_MissileBody_Stinger"]</xpath>
+    <value>
+      <li Class="FortifiedCE.ModExtension_CEExplosion">
+        <armorPenetration>62</armorPenetration>
+        <fragments>
+          <Fragment_Large>7</Fragment_Large>
+          <Fragment_Small>21</Fragment_Small>
+        </fragments>
+      </li>
+    </value>
+  </Operation>
+  <!--
+    CE 把 ShootingAccuracyPawn 改成「武器操控」（一般約 2～2.8，原版約 0.9～1），而攔截命中率直接乘上它，
+    不調整會讓命中率到頂。0.6 ÷ 2.5 = 0.24，結果與原版接近。CompManPortableSAM.HitChance 若日後自行換算，要移除這一段。
+  -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FFF_Apparel_StingerLauncher"]/comps/li[@Class="Fortified.CompProperties_ManPortableSAM"]/seeker/maxHitChance</xpath>
+    <value><maxHitChance>0.24</maxHitChance></value>
+  </Operation>
+</Patch>

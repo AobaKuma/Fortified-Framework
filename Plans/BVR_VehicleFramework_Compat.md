@@ -361,7 +361,7 @@ AI 突襲與 lord（2026-12-10 查證）：VF 不會讓帶 lord 的載具降落�
 
 **FortifiedVF `Platforms/CompVehicleMissileLauncher.cs`**：繼承發射軌（核心型別，不違反「不繼承 VF 型別」）。容器改成載具貨艙；`missiles`（與彈架儲存篩選同格式的 `ThingFilter`）決定哪些貨物算導彈，沒設時帶導彈設定（`CompMissileConfig` 或 `MissileItemExtension`）的物品才算；`Active` 再加上「已部署」。選靶、打擊規劃、波次、導引通道、升空與世界航跡全部沿用。
 
-**自動測試**（`FFFVFTest_TelTruck`；發射、飛行與彈體 def 在執行時從內容 mod 的發射軌複製，沒有 DMSE 時 SKIP；這次用到 `DMSE_Launch_Loiter` / `DMSE_WorldObject_Loiter` 與 `DMSE_Missile_Sabre`）：貨艙裡只有導彈算彈藥、鋼鐵不算；打擊規劃列為發射源；有發射設定；收起時不能發射；部署後對鄰格發射成功、導彈用掉、鋼鐵不動、進入冷卻；導彈升空進入世界。
+**自動測試**（`FFFVFTest_TelTruck`；發射、飛行與彈體 def 在執行時從內容 mod 的發射軌複製，沒有 DMSE 時 SKIP；這次用到 `DMSE_Launch_Loiter` / `DMSE_WorldObject_Loiter` 與 `FFF_Missile_LightLoiter`）：貨艙裡只有導彈算彈藥、鋼鐵不算；打擊規劃列為發射源；有發射設定；收起時不能發射；部署後對鄰格發射成功、導彈用掉、鋼鐵不動、進入冷卻；導彈升空進入世界。
 
 **小問題（未改）**：收起時發射失敗的原因沿用核心的「裝置不可用（無電力、損壞或已關閉）」，對載具不夠準確；要改需要核心讓 `Active` 失敗時能帶原因。
 

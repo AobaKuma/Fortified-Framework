@@ -177,7 +177,7 @@ namespace Fortified
             {
                 AerocraftWeaponPodDef pod = e.podDefName.NullOrEmpty() ? null : DefDatabase<AerocraftWeaponPodDef>.GetNamedSilentFail(e.podDefName);
                 if (e.kind == AerocraftSlotOrderKind.Pod && pod == null) { list.Add(null); continue; }
-                list.Add(new AerocraftLoadoutSlot { slot = e.slot, kind = e.kind, groupKey = e.groupKey, groupLabel = e.groupLabel, pod = pod });
+                list.Add(new AerocraftLoadoutSlot { slot = e.slot, kind = e.kind, groupKey = StrikeRoundUtility.CurrentGroupKey(e.groupKey), groupLabel = e.groupLabel, pod = pod });
             }
             return list;
         }

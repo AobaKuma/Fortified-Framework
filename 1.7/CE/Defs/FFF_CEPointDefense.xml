@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- CE 近防砲攔截 FFF 導彈時的曳光彈：只是畫面，以 ProjectileHitFlags.None 朝天空射出，不造成傷害。
+	     要換外觀或調整攔截率，在砲塔的 ThingDef 加 FortifiedCE.ModExtension_CEPointDefense。 -->
+	<ThingDef ParentName="BaseBullet">
+		<defName>FFF_Bullet_CEPointDefense</defName>
+		<label>point defense tracer</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Big</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>1</damageAmountBase>
+			<speed>150</speed>
+		</projectile>
+	</ThingDef>
+
+</Defs>

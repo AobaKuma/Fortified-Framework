@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_Apparel_StingerLauncher.label>輕型飛彈發射器</FFF_Apparel_StingerLauncher.label>
+  <FFF_Apparel_StingerLauncher.description>肩射式的輕型防空飛彈發射器，配有簡易敵我識別天線，可裝兩枚飛彈。\n\n本地圖有運作中的我方搜索雷達時，敵方空投會在落地前被偵測到，可以將其擊落。沒有雷達時，只能接戰正在末端俯衝的飛彈。也能對地面目標射擊。</FFF_Apparel_StingerLauncher.description>
+  <FFF_Apparel_StingerLauncher.verbs.fire_missile.label>發射飛彈</FFF_Apparel_StingerLauncher.verbs.fire_missile.label>
+  <FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>飛彈</FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>
+  <FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>冷卻中</FFF_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>
+  <FFF_Projectile_Stinger.label>輕型防空飛彈</FFF_Projectile_Stinger.label>
+  <FFF_Missile_Stinger.label>輕型防空飛彈</FFF_Missile_Stinger.label>
+  <FFF_Missile_Stinger.description>細長的紅外導引防空飛彈，單兵就能攜帶與發射。射程短、彈頭小，對付高速目標較吃力。</FFF_Missile_Stinger.description>
+  <FFF_Incoming_Stinger.label>輕型防空飛彈（來襲）</FFF_Incoming_Stinger.label>
+  <FFF_Launch_Stinger.label>輕型防空飛彈（升空）</FFF_Launch_Stinger.label>
+</LanguageData>

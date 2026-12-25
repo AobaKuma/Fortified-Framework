@@ -110,6 +110,7 @@ namespace Fortified
             wo.targetCell         = artilleryTargetCell;
             wo.projectileDef      = artilleryProjectileDef;
             wo.attackerFaction    = artilleryAttackerFaction;
+            wo.launcher           = launcher;
             wo.scatterRadius      = artilleryScatterRadius;
             wo.salvoCount         = artillerySalvoCount;
             wo.salvoIntervalTicks = artillerySalvoIntervalTicks;

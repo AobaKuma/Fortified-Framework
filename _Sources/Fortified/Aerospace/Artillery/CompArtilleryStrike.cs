@@ -186,7 +186,7 @@ namespace Fortified
             if (fireForEffect == value) { return; }
             fireForEffect    = value;
             effectShotsFired = 0;
-            if (value && IsSustainedFiring && !TryGetRegisteredImpact(targetTile, out _))
+            if (value && IsSustainedFiring && !HasEffectPoint(targetTile) && StrikesUnloaded(targetTile) == null)
             {
                 Messages.Message("FFF.Artillery.NoRegistration".Translate(),
                     parent, MessageTypeDefOf.RejectInput, historical: false);
@@ -200,6 +200,45 @@ namespace Fortified
             Map map = Current.Game.FindMap(tile);
             MapComponent_ArtilleryStrikes comp = map?.GetComponent<MapComponent_ArtilleryStrikes>();
             return comp != null && comp.TryGetRegisteredImpact(parent.Faction, out cell, out _);
+        }
+
+        /// <summary>有砲兵標記時，散佈半徑乘上這個比例（同 CE 的標記效果）。</summary>
+        public const float MarkScatterFactor = 0.5f;
+
+        /// <summary>目標地圖上本陣營的砲兵標記（戰鬥相容層提供；沒有相容層時一律 false）。</summary>
+        private bool TryGetMark(PlanetTile tile, out IntVec3 cell)
+        {
+            cell = IntVec3.Invalid;
+            if (CombatCompat.Active == null) { return false; }
+            Map map = Current.Game.FindMap(tile);
+            return map != null && CombatCompat.Active.TryGetArtilleryMark(map, parent.Faction, out cell);
+        }
+
+        /// <summary>效力射有沒有瞄準點：砲兵標記，或本陣營的校射落點。</summary>
+        private bool HasEffectPoint(PlanetTile tile) => TryGetMark(tile, out _) || TryGetRegisteredImpact(tile, out _);
+
+        /// <summary>
+        /// 目標沒有地圖、但戰鬥相容層能以目前裝填的砲彈直接結算的據點（CE 的據點血量）；否則 null。
+        /// 這種目標沒有落點，校射、效力射與雷達導引都不適用。
+        /// </summary>
+        private WorldObject StrikesUnloaded(PlanetTile tile)
+        {
+            if (CombatCompat.Active == null || Current.Game.FindMap(tile) != null) { return null; }
+            ThingDef shell = ResolveProjectileDef();
+            return shell != null ? CombatCompat.Active.UnloadedStrikeTarget(tile, shell) : null;
+        }
+
+        /// <summary>
+        /// 沒有地圖的目標已經打不到了（被摧毀、離開，或換成不能結算的砲彈）：停止任務並告知。
+        /// 只在有相容層時檢查；原版維持「砲彈落空」。
+        /// </summary>
+        private bool StopIfTargetGone()
+        {
+            if (CombatCompat.Active == null || Current.Game.FindMap(targetTile) != null || StrikesUnloaded(targetTile) != null) { return false; }
+            Messages.Message("FFF.Artillery.TargetGone".Translate(),
+                parent, MessageTypeDefOf.NeutralEvent, historical: false);
+            StopSustainedFire();
+            return true;
         }
 
         // ---- 火力通道 ----
@@ -351,8 +390,11 @@ namespace Fortified
                 return;
             }
 
-            // 效力射需要目標地圖上已有校射落點（選靶時已擋；這裡是「射擊中切到效力射」的保險）
-            if (fireForEffect && !TryGetRegisteredImpact(targetTile, out _))
+            // 目標據點已被摧毀就停火；只在開始瞄準與開火當下檢查
+            if ((warmupEndTick < 0 || now >= warmupEndTick) && StopIfTargetGone()) { return; }
+
+            // 效力射需要目標地圖上已有校射落點或標記（選靶時已擋；這裡是「射擊中切到效力射」的保險）
+            if (fireForEffect && !HasEffectPoint(targetTile) && StrikesUnloaded(targetTile) == null)
             {
                 warmupEndTick = -1;
                 return;
@@ -418,6 +460,13 @@ namespace Fortified
 
         private string CompInspectStringBody()
         {
+            if (IsSustainedFiring && TryGetMark(targetTile, out IntVec3 mark))
+            {
+                float spread = fireForEffect ? CurrentEffectScatterRadius
+                    : RadarGuidanceAvailable ? Props.guidedScatterRadius : Props.scatterRadius;
+                return (fireForEffect ? "FFF.Artillery.ModeEffect" : "FFF.Artillery.ModeRanging").Translate() + "\n"
+                    + "FFF.Artillery.MarkPoint".Translate(mark.x, mark.z, (spread * MarkScatterFactor).ToString("0.#"));
+            }
             if (fireForEffect)
             {
                 string line = "FFF.Artillery.ModeEffect".Translate();
@@ -677,17 +726,25 @@ namespace Fortified
         /// <summary>選靶游標旁的說明：目標地圖未載入、效力射缺校射落點，或與本砲的距離／射程。</summary>
         private string TargetLabel(PlanetTile tile)
         {
-            // 沒有載入中的地圖 = 打不了（抵達時不生成地圖），游標先告訴玩家原因
-            if (Current.Game.FindMap(tile) == null) { return "FFF.Artillery.MapNotSpawned".Translate(); }
+            // 沒有載入中的地圖 = 打不了（抵達時不生成地圖），游標先告訴玩家原因；相容層能結算的據點除外
+            bool unloaded = StrikesUnloaded(tile) != null;
+            if (!unloaded && Current.Game.FindMap(tile) == null) { return NoMapReason; }
             // 效力射要有校射落點，否則先告訴玩家去校射
-            if (fireForEffect && !TryGetRegisteredImpact(tile, out _)) { return "FFF.Artillery.NoRegistration".Translate(); }
+            if (fireForEffect && !unloaded && !HasEffectPoint(tile)) { return "FFF.Artillery.NoRegistration".Translate(); }
             PlanetTile origin = parent.Map?.Tile ?? PlanetTile.Invalid;
             if (Props.maxRangeTiles <= 0f || !origin.Valid) { return null; }
             return "FFF.MissileLauncher.RangeLabel".Translate(
                 MissileWorldUtility.RangeDistance(origin, tile).ToString("0.#"), Props.maxRangeTiles.ToString("0.#"));
         }
 
-        /// <summary>世界目標是否可射擊（同一圖層、不是本地圖、射程內、目標地圖已生成、效力射需先校射）；不可時給出原因。供選靶與測試共用。</summary>
+        /// <summary>目標沒有地圖時的拒絕理由：有相容層時沒有地圖的據點也能打，所以說法不同。</summary>
+        private static string NoMapReason =>
+            (CombatCompat.Active != null ? "FFF.Artillery.NothingToShell" : "FFF.Artillery.MapNotSpawned").Translate();
+
+        /// <summary>
+        /// 世界目標是否可射擊（同一圖層、不是本地圖、射程內、目標地圖已生成或相容層能直接結算、效力射需先校射）；
+        /// 不可時給出原因。供選靶與測試共用。
+        /// </summary>
         public bool CanTargetTile(PlanetTile tile, out string reason)
         {
             reason = null;
@@ -716,15 +773,17 @@ namespace Fortified
                 reason = "FFF.Artillery.OutOfRange".Translate(Props.maxRangeTiles.ToString("0.#"));
                 return false;
             }
+            // 相容層能直接結算的據點：不需要地圖，也沒有校射落點可言
+            if (StrikesUnloaded(tile) != null) { return true; }
             // 目標地圖必須已存在（spawned）：砲彈不會為了一個 tile 生成整張地圖，
             // 抵達時會用同一條規則再確認（WorldObject_ArtilleryStrike.Arrived，allowGenerateMap: false）。
             if (Current.Game.FindMap(tile) == null)
             {
-                reason = "FFF.Artillery.MapNotSpawned".Translate();
+                reason = NoMapReason;
                 return false;
             }
-            // 效力射需要目標地圖上已有校射落點（同陣營）；沒有就先打一發校射觀測落點
-            if (fireForEffect && !TryGetRegisteredImpact(tile, out _))
+            // 效力射需要目標地圖上已有校射落點或標記（同陣營）；沒有就先打一發校射觀測落點
+            if (fireForEffect && !HasEffectPoint(tile))
             {
                 reason = "FFF.Artillery.NoRegistration".Translate();
                 return false;
@@ -736,6 +795,34 @@ namespace Fortified
         /// 把選定的目標交給每一門可射擊的砲；一門都不行就拒絕並維持選靶，部分可以就開火並提示其餘的原因。
         /// </summary>
         private static bool ChooseWorldTarget(List<CompArtilleryStrike> guns, GlobalTargetInfo target)
+        {
+            // 沒有地圖的非敵對據點：先確認再開火（同 CE 自己的世界砲擊），避免點錯格子就和友好陣營開戰。
+            if (target.IsValid && NonHostileUnloadedTarget(guns, target.Tile) is WorldObject friendly)
+            {
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "FFF.Artillery.ConfirmNonHostile".Translate(friendly.LabelCap, friendly.Faction.NameColored),
+                    () =>
+                    {
+                        if (AssignWorldTarget(guns, target)) { Find.WorldTargeter.StopTargeting(); }
+                    },
+                    destructive: true));
+                return false;
+            }
+            return AssignWorldTarget(guns, target);
+        }
+
+        private static WorldObject NonHostileUnloadedTarget(List<CompArtilleryStrike> guns, PlanetTile tile)
+        {
+            for (int i = 0; i < guns.Count; i++)
+            {
+                if (!guns[i].parent.Spawned || !guns[i].CanTargetTile(tile, out _)) { continue; }
+                WorldObject wo = guns[i].StrikesUnloaded(tile);
+                if (wo?.Faction != null && !wo.Faction.Hidden && !wo.Faction.HostileTo(guns[i].parent.Faction)) { return wo; }
+            }
+            return null;
+        }
+
+        private static bool AssignWorldTarget(List<CompArtilleryStrike> guns, GlobalTargetInfo target)
         {
             int fired = 0;
             string blocked = null;
@@ -884,9 +971,10 @@ namespace Fortified
 
             // 雷達導引：開火瞬間有空閒通道才算數（requiresFireControlChannel 時狀態機已確認有通道）
             // 效力射優先：效力射不找導引、不佔通道，一律打已登錄的校射落點。
-            CompFireControlRadar radar = Props.requiresFireControlChannel || (Props.SupportsRadarGuidance && !fireForEffect)
-                ? FindAvailableRadar() : null;
-            bool guided = radar != null && Props.SupportsRadarGuidance && !fireForEffect;
+            // 目標沒有地圖時導引沒有意義，同樣不佔通道。
+            bool canGuide = Props.SupportsRadarGuidance && !fireForEffect && Current.Game.FindMap(destTile) != null;
+            CompFireControlRadar radar = Props.requiresFireControlChannel || canGuide ? FindAvailableRadar() : null;
+            bool guided = radar != null && canGuide;
 
             // 瞄準格與散佈：校射＝目標地圖中心（現行行為）；效力射＝已登錄落點，且每一發再收束
             IntVec3 aimCell = GetMapCenterCell(destTile);
@@ -895,6 +983,16 @@ namespace Fortified
             {
                 if (TryGetRegisteredImpact(destTile, out IntVec3 registered)) { aimCell = registered; }
                 scatter = CurrentEffectScatterRadius;
+            }
+
+            // 有砲兵標記：打標記，散佈減半。雷達導引只保留較小的散佈，不再自己挑目標。
+            // 標記的格子登錄成校射落點，標記過期後效力射接著打同一點。
+            bool marked = TryGetMark(destTile, out IntVec3 markCell);
+            if (marked)
+            {
+                aimCell = markCell;
+                scatter *= MarkScatterFactor;
+                Current.Game.FindMap(destTile).GetComponent<MapComponent_ArtilleryStrikes>()?.RegisterImpact(parent.Faction, markCell);
             }
 
             // 生成離場投射物，朝對應方位邊緣格飛去
@@ -909,8 +1007,8 @@ namespace Fortified
             departure.artilleryProjectileDef      = projDef;
             departure.artilleryAttackerFaction    = parent.Faction;
             departure.artilleryScatterRadius      = scatter;
-            departure.artilleryGuided             = guided;
-            departure.artilleryFireForEffect      = fireForEffect;
+            departure.artilleryGuided             = guided && !marked;
+            departure.artilleryFireForEffect      = fireForEffect || marked;   // 打標記的砲彈不回寫落點
             departure.artillerySalvoCount         = Props.salvoCount;
             departure.artillerySalvoIntervalTicks = Props.salvoIntervalTicks;
             departure.artilleryWorldObjectDef     = Props.worldObjectDef;

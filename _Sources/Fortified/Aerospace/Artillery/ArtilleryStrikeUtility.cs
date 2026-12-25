@@ -126,6 +126,7 @@ namespace Fortified
                     entryEdgeCell   = entryEdgeCell,
                     projectileDef   = src.projectileDef,
                     attackerFaction = src.attackerFaction,
+                    launcher        = src.launcher,
                     scatterRadius   = src.scatterRadius,
                     guided          = src.guided,
                     fireForEffect   = src.fireForEffect,
@@ -230,7 +231,8 @@ namespace Fortified
             }
 
             // 相容層的投射物（CE 的 ProjectileCE）由相容層發射；它不是原版 Projectile，不能走下面的轉型
-            if (CombatCompat.Active != null && CombatCompat.Active.TryLaunchIncomingShell(req.projectileDef, map, entry, finalTarget))
+            if (CombatCompat.Active != null && CombatCompat.Active.TryLaunchIncomingShell(
+                    req.projectileDef, map, entry, finalTarget, req.launcher, req.attackerFaction))
             {
                 return;
             }

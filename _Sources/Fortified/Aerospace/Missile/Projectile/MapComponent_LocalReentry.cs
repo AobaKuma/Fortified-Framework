@@ -6,7 +6,7 @@ using Verse;
 namespace Fortified
 {
     /// <summary>
-    /// 本圖再入（DMSE docs/軍刀單兵發射_升空再入計畫.md §3.2）：從地圖上垂直升空的導彈，經過一段爬升／巡航後
+    /// 本圖再入（DMSE docs/輕型巡飛彈_單兵發射與再入.md §3.2）：從地圖上垂直升空的導彈，經過一段爬升／巡航後
     /// 在射手指定點 <see cref="aimCell"/> 附近重新進入同一張地圖。導引頭只在 <see cref="seekRadius"/> 內找目標；
     /// 找到就交給 BVR 末端，找不到而有盤旋飛控就盤旋，盤旋用完落在指定點。
     /// </summary>

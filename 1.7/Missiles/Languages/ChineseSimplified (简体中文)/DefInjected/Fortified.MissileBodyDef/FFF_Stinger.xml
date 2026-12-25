@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_MissileBody_Stinger.label>轻型防空导弹弹体</FFF_MissileBody_Stinger.label>
+  <FFF_MissileBody_Stinger.description>一种细长的便携式红外制导防空导弹。射程短、弹头小，拦截命中率不如全尺寸导弹。\n\n可装配弹头与制导。</FFF_MissileBody_Stinger.description>
+  <FFF_MissileBody_Stinger.designWord>防空</FFF_MissileBody_Stinger.designWord>
+</LanguageData>

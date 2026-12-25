@@ -821,7 +821,7 @@ namespace Fortified
                     source.Faction,
                     worldObjectDef: wc?.Props.incomingWorldObjectDef,
                     target: target,
-                    maxRange: range);
+                    maxRange: RangeLimit(wc, range, target));
 
                 if (wo != null)
                 {
@@ -897,7 +897,7 @@ namespace Fortified
                 if (launchDef == null) continue;
                 MapParent target = MissileDoctrine.Choose(source, source.Faction, cfg, targets);
                 WorldObject_IncomingMissile wo = IncomingMissileUtility.Make(source.Tile, target.Tile, cfg, source.Faction,
-                    worldObjectDef: wc?.Props.incomingWorldObjectDef, target: target, maxRange: range);
+                    worldObjectDef: wc?.Props.incomingWorldObjectDef, target: target, maxRange: RangeLimit(wc, range, target));
                 if (wo == null) continue;
                 silo.NpcUnload();
                 silo.Notify_LaunchedExternally(now);
@@ -1025,7 +1025,12 @@ namespace Fortified
         /// 射程不超過陣地射程與導彈射程，跨圖層需導彈具備導引能力。
         /// </summary>
         private List<MapParent> FindPlayerTargetsInRange(MapParent source, int range, MissileConfig cfg)
-            => MissileDoctrine.Targets(source, source.Faction, cfg, mp => MissileWorldUtility.CanEngage(cfg, source.Tile, mp.Tile, range, out _));
+            => MissileDoctrine.Targets(source, source.Faction, cfg,
+                mp => MissileWorldUtility.CanEngage(cfg, source.Tile, mp.Tile, RangeLimit(WorldComp, range, mp), out _));
+
+        /// <summary>對某個目標的射程上限：陣地被砲擊後，砲擊來源暫時不受陣地射程限制（<see cref="WorldObjectComp_MissileBase.OnMapRangeLimit"/>）。</summary>
+        private static int RangeLimit(WorldObjectComp_MissileBase wc, int range, MapParent target)
+            => wc != null ? wc.OnMapRangeLimit(target) : range;
 
         // ──────────────── Crew LordJob ────────────────
 

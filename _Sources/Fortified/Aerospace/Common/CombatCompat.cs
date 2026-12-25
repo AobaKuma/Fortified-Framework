@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Verse.AI;
 
@@ -47,8 +48,38 @@ namespace Fortified
         /// <summary>
         /// 在地圖上由 <paramref name="entry"/> 朝 <paramref name="target"/> 發射一發從地圖外飛來的砲彈
         /// （世界砲擊落彈）。<paramref name="projectileDef"/> 不是相容層的投射物時回 false。
+        /// <paramref name="launcher"/> 是開火的砲塔（通常在別的地圖上，可能是 null 或已被摧毀）；
+        /// 不能用時由相容層改以 <paramref name="attacker"/> 陣營的人代替。
         /// </summary>
-        bool TryLaunchIncomingShell(ThingDef projectileDef, Map map, IntVec3 entry, IntVec3 target);
+        bool TryLaunchIncomingShell(ThingDef projectileDef, Map map, IntVec3 entry, IntVec3 target,
+            Thing launcher, Faction attacker);
+
+        // ── 世界砲擊沒有地圖的據點 ──
+
+        /// <summary>
+        /// <paramref name="tile"/> 上沒有地圖、但相容層能直接結算 <paramref name="shell"/> 砲擊的據點（CE：有據點血量）；沒有就回 null。
+        /// 玩家自己的據點與已有地圖的據點一律回 null。
+        /// </summary>
+        WorldObject UnloadedStrikeTarget(PlanetTile tile, ThingDef shell);
+
+        /// <summary>
+        /// 結算落在沒有地圖的據點上的 <paramref name="count"/> 發砲彈（好感、報復、扣血、摧毀都由相容層處理）。
+        /// 沒有可結算的據點時回 false。<paramref name="source"/> 是開火的地圖（盡量帶地圖，不然只有世界格）。
+        /// </summary>
+        bool TryStrikeUnloaded(PlanetTile tile, ThingDef shell, int count, Faction attacker, GlobalTargetInfo source);
+
+        // ── 目標標記 ──
+
+        /// <summary>
+        /// <paramref name="map"/> 上由 <paramref name="faction"/> 的人放的、最新的砲兵標記（CE：望遠鏡標記）。沒有就回 false。
+        /// 雷射導引在沒有自己的標點時用它；火砲以它為瞄準中心。
+        /// </summary>
+        bool TryGetArtilleryMark(Map map, Faction faction, out IntVec3 cell);
+
+        /// <summary>
+        /// 剛放下一個雷射標點：相容層在同一格放自己的標記，讓它的武器也認得。<paramref name="placer"/> 是標定的人（可能是 null）。
+        /// </summary>
+        void Notify_LaserMarkPlaced(LaserDesignatorMark mark, Thing placer);
 
         // ── NPC 陣地補給 ──
 
