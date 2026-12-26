@@ -66,6 +66,12 @@ namespace Fortified
         /// </summary>
         bool Persistent => false;
 
+        /// <summary>
+        /// 砲彈：防空只負責看見與預警。NPC 照常記錄情報，但不因此提高防空警戒（否則一輪砲擊就會引來空域封鎖）；
+        /// 玩家的通知與警示用砲擊的文字，同一輪砲擊只通知一次。通常同時讓 <see cref="MayBeEngagedBy"/> 回傳 false。
+        /// </summary>
+        bool IsShell => false;
+
         /// <summary>裝配；非飛彈為 null。</summary>
         IMissileLoadout Loadout => null;
 
@@ -1004,6 +1010,9 @@ namespace Fortified
             cachedProvidedWorld = world;
             return cachedProvided;
         }
+
+        /// <summary>來源的物件剛變動：同一 tick 內再問時重新收集。</summary>
+        internal static void InvalidateProvided() => cachedProvidedTick = -1;
 
         private static void Collect(List<IAirTrack> into)
         {

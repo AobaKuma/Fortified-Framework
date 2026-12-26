@@ -4,10 +4,10 @@
   <Loitering.description>一種速度慢但雷達截面積小而更難被發現的超視距武器。</Loitering.description>
 
   <Light.label>輕型導彈</Light.label>
-  <Light.description>一種長度在4公尺內，多用於中短程防空或對地打擊的制導飛彈彈體，能透過多種類型的發射平台發射。</Light.description>
+  <Light.description>一種長度在4公尺內，多用於中短程防空或對地打擊的導彈彈體，能透過多種類型的發射平台發射。</Light.description>
 
   <Medium.label>中型導彈</Medium.label>
-  <Medium.description>一種長度在10公尺內，承擔超音速巡航或反彈道任務的大尺寸飛彈彈體，能夠裝配載荷來承擔多樣的打擊任務。</Medium.description>
+  <Medium.description>一種長度在10公尺內，承擔超音速巡航或反彈道任務的大尺寸導彈彈體，能夠裝配載荷來承擔多樣的打擊任務。</Medium.description>
 
   <Ballistic.label>彈道導彈</Ballistic.label>
   <Ballistic.description>一種用於長程打擊並在飛行過程中會穿過大氣層邊緣的重型導彈，只能夠透過垂直發射井或塔架來發射、建造與裝配。</Ballistic.description>

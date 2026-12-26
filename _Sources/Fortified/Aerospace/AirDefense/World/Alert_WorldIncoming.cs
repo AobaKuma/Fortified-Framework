@@ -17,11 +17,28 @@ namespace Fortified
         public override string GetLabel()
         {
             var targets = Targets;
-            return targets.Count == 0 ? "FFF.BVR.World.IncomingAlert".Translate()
-                : "FFF.BVR.World.IncomingLabel".Translate(targets.Count, targets[0].TicksToArrival.ToStringTicksToPeriod());
+            if (targets.Count == 0) { return "FFF.BVR.World.IncomingAlert".Translate(); }
+            var lines = new List<string>();
+            // 依抵達時間排序：每一種的第一筆就是最早抵達的。
+            var missiles = targets.Where(t => !t.IsShell).ToList();
+            var shells = targets.Where(t => t.IsShell).ToList();
+            if (missiles.Count > 0) { lines.Add("FFF.BVR.World.IncomingLabel".Translate(missiles.Count, missiles[0].TicksToArrival.ToStringTicksToPeriod())); }
+            if (shells.Count > 0) { lines.Add("FFF.BVR.World.IncomingShellLabel".Translate(shells.Count, shells[0].TicksToArrival.ToStringTicksToPeriod())); }
+            return string.Join("\n", lines);
         }
-        public override TaggedString GetExplanation() => string.Join("\n\n", Targets.Select(t => t.Self.Label + "\n" + t.Self.GetInspectString()))
-            + "\n\n" + CrewWarning + "FFF.BVR.World.ClickHint".Translate();
+        public override TaggedString GetExplanation()
+        {
+            var targets = Targets;
+            string text = string.Join("\n\n", targets.Select(Describe)) + "\n\n";
+            // 砲彈不能攔截：只有砲彈時不提操作位。
+            return targets.All(t => t.IsShell) ? text + "FFF.BVR.World.ShellClickHint".Translate()
+                : text + CrewWarning + "FFF.BVR.World.ClickHint".Translate();
+        }
+
+        private static string Describe(IAirDefenseTrack t) => t.IsShell
+            ? "FFF.BVR.World.ShellEntry".Translate(t.Self.LabelCap, WorldComponent_FactionAirDefenseAlert.TargetSite(t)?.LabelCap ?? "?",
+                t.TicksToArrival.ToStringTicksToPeriod()).ToString()
+            : t.Self.Label + "\n" + t.Self.GetInspectString();
 
         private static string CrewWarning
         {
@@ -38,7 +55,7 @@ namespace Fortified
             var targets = Targets;
             if (targets.Count == 0) return;
             // 先輪到空著的操作位，再輪到來襲導彈。
-            List<CompMannable> vacant = HomeMap == null ? new List<CompMannable>() : AirDefenseReadiness.For(HomeMap).VacantPosts;
+            List<CompMannable> vacant = HomeMap == null || targets.All(t => t.IsShell) ? new List<CompMannable>() : AirDefenseReadiness.For(HomeMap).VacantPosts;
             jumpIndex = GenMath.PositiveMod(jumpIndex + (Event.current.button == 1 ? -1 : 1), vacant.Count + targets.Count);
             if (jumpIndex < vacant.Count) { CameraJumper.TryJumpAndSelect(vacant[jumpIndex].parent); }
             else { CameraJumper.TryJump(new GlobalTargetInfo(targets[jumpIndex - vacant.Count].Self)); }

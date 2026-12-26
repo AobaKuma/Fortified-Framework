@@ -25,6 +25,6 @@
   <!-- EN: Extraction rate -->
   <FFF_Occultech_ExtractorStatLabel>提取速率</FFF_Occultech_ExtractorStatLabel>
   <!-- EN: Research points extracted per day while running. The data is filed into the {0} category, overflowing into later categories in research tab order. -->
-  <FFF_Occultech_ExtractorStatDesc>运作时每日提取的研究点数。数据会归档进“{0}”类别，满溢后依研究分页顺序流向后续类别。</FFF_Occultech_ExtractorStatDesc>
+  <FFF_Occultech_ExtractorStatDesc>运作时每日提取的研究点数。数据会归档进“{0}”类别，满溢后依研究标签页顺序流向后续类别。</FFF_Occultech_ExtractorStatDesc>
 
 </LanguageData>

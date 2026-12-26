@@ -5,7 +5,7 @@
   <!-- EN: Hibernate -->
   <FFF.DeactivateMech>休眠</FFF.DeactivateMech>
   <!-- EN: Put this mech into hibernation. It becomes a dormant structure that no longer uses bandwidth and can be reactivated by a mechanitor. -->
-  <FFF.DeactivateMechDesc>使機械體進入休眠模式。它會變成一個休眠建築並不再佔用帶寬，並可以由機械師重新啟動。</FFF.DeactivateMechDesc>
+  <FFF.DeactivateMechDesc>使機械體進入休眠模式。它會變成一個休眠建築並不再佔用帶寬，並可以由御機使重新啟動。</FFF.DeactivateMechDesc>
   <!-- EN: {0} has entered hibernation mode. -->
   <FFF.MechDeactivated>{0}已進入休眠模式。</FFF.MechDeactivated>
   <!-- EN: {0} has been activated and is now under {1}'s control. -->
@@ -29,7 +29,7 @@
   <!-- EN: Research work disabled -->
   <FFF.Reason.WorkTypeDisabled>研究工作已禁用</FFF.Reason.WorkTypeDisabled>
   <!-- EN: Not a mechanitor -->
-  <FFF.Reason.NotMechanitor>不是機械師</FFF.Reason.NotMechanitor>
+  <FFF.Reason.NotMechanitor>不是御機使</FFF.Reason.NotMechanitor>
   <!-- EN: Need {0} bandwidth -->
   <FFF.Reason.NeedBandwidth>需要{0}帶寬</FFF.Reason.NeedBandwidth>
 

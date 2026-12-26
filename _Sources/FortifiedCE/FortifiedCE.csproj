@@ -4,7 +4,8 @@
     同一份原始碼同時建置兩個遊戲版本（與 Fortified.csproj 相同）：
       net472   → RimWorld 1.6（.NET Framework / Unity / Harmony 2）→ 1.6/CE/Assemblies
       net10.0  → RimWorld 1.7（.NET 10 / Waylith / Harmony 3）    → 1.7/CE/Assemblies，並定義 RW_1_7
-    CE 目前只有 1.6 版（.NET Framework），兩個目標都參考 ../CombatExtended.dll；1.7 下由遊戲的相容層載入。
+    CE：net472 參考 ../CombatExtended.dll（1.6 版）；net10.0 直接參考 Steam 工作坊的 CE（1.7 版，17.8 以上），
+    CE 更新後重新建置即可。CE 裝在別處時以 -p:CombatExtendedDll=<路徑> 覆寫。
     1.7 沒有參考組件套件，直接參考遊戲本體的 DLL；預設假設本模組位於 <RimWorld>/Mods/<模組>/，
     遊戲裝在別處時以 -p:RimWorldDir=<遊戲目錄>\ 覆寫。
   -->
@@ -21,6 +22,8 @@
     <LangVersion>10.0</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <CombatExtendedDll Condition="'$(CombatExtendedDll)' == '' And '$(TargetFramework)' == 'net10.0'">$(RimWorldDir)..\..\workshop\content\294100\2890901044\Assemblies\CombatExtended.dll</CombatExtendedDll>
+    <CombatExtendedDll Condition="'$(CombatExtendedDll)' == ''">..\CombatExtended.dll</CombatExtendedDll>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">
@@ -76,16 +79,11 @@
       <HintPath>..\..\1.7\Assemblies\Fortified.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <!--
-      CE 的 API 用到的 Unity 型別記在 UnityEngine.CoreModule 名下，編譯時由這個轉送組件對應到 UnityStubs（見該專案的說明）。
-      只供編譯使用，不會複製到輸出資料夾。
-    -->
-    <ProjectReference Include="..\UnityCoreModuleFacade\UnityCoreModuleFacade.csproj" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="CombatExtended">
-      <HintPath>..\CombatExtended.dll</HintPath>
+      <HintPath>$(CombatExtendedDll)</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>

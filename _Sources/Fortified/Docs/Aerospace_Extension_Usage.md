@@ -99,7 +99,9 @@ Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打�
 - **抵達時**（移除物件之前）呼叫 `WorldComponent_AirDefenseNetwork.ReportArrival(this)`：發出 `TrackArrived` 事件並通報 NPC 防空警戒。飛彈和空投幽靈航跡自己會處理。
 - 想被識別成誘餌就再實作 `IDecoyTrack`。
 - 想讓戰情終端的分類禁射管到它，覆寫 `HoldFireClass` 回傳一個 `HoldFireClassDef`。
-- 某些陣營不該對它開火（例如中立過境）時，覆寫 `MayBeEngagedBy(陣營)` 回傳 false：照常偵測，但不鎖定、不發射、空爆不波及。封鎖攔截對應的是 `IBlockadeTargetHandler.MayBeEngagedBy`。
+- 某些陣營不該對它開火（例如中立過境）時，覆寫 `MayBeEngagedBy(陣營)` 回傳 false：照常偵測，但不鎖定、不發射、空爆不波及。封鎖攔截對應的是 `IBlockadeTargetHandler.MayBeEngagedBy`。無人機空對空也遵守它。
+- 砲彈一類只預警的航跡覆寫 `IsShell` 回傳 true（通常也讓 `MayBeEngagedBy` 回傳 false）：NPC 只記情報、不升防空警戒；玩家收到砲擊的文字，同一輪只發一封信，警示分開計數。
+- 由 `AirTrackProvider` 提供的物件加入世界時，自己呼叫 `WorldComponent_AirDefenseNetwork.NotifyTrackChanged(物件)`，否則最多要等一次長週期檢查（2000 ticks）才被看見。
 
 ## 分類 Def
 

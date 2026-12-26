@@ -45,17 +45,17 @@
 
   <FFF.EnvironmentExemption.Cleanliness>cleanliness</FFF.EnvironmentExemption.Cleanliness>
   <FFF.EnvironmentExemption.Temperature>temperature</FFF.EnvironmentExemption.Temperature>
-  <FFF.EnvironmentExemption.Lightness>brightness</FFF.EnvironmentExemption.Lightness>
-  <FFF.EnvironmentExemption.Darkness>darkness</FFF.EnvironmentExemption.Darkness>
+  <FFF.EnvironmentExemption.Lightness>minimum light</FFF.EnvironmentExemption.Lightness>
+  <FFF.EnvironmentExemption.Darkness>maximum light</FFF.EnvironmentExemption.Darkness>
   <FFF.EnvironmentExemption.Pressure>pressure</FFF.EnvironmentExemption.Pressure>
   <FFF.EnvironmentExemption.Vacuum>vacuum</FFF.EnvironmentExemption.Vacuum>
   <FFF.EnvironmentExemption.MicroGravity>microgravity</FFF.EnvironmentExemption.MicroGravity>
 
   <FFF.EnvironmentExemption.CleanlinessOffset>cleanliness -{0}</FFF.EnvironmentExemption.CleanlinessOffset>
   <FFF.EnvironmentExemption.TemperatureOffset>temperature ±{0}</FFF.EnvironmentExemption.TemperatureOffset>
-  <FFF.EnvironmentExemption.LightnessOffset>brightness -{0}</FFF.EnvironmentExemption.LightnessOffset>
-  <FFF.EnvironmentExemption.DarknessOffset>darkness +{0}</FFF.EnvironmentExemption.DarknessOffset>
-  <FFF.EnvironmentExemption.PressureOffset>pressure +{0}</FFF.EnvironmentExemption.PressureOffset>
-  <FFF.EnvironmentExemption.VacuumOffset>vacuum -{0}</FFF.EnvironmentExemption.VacuumOffset>
+  <FFF.EnvironmentExemption.LightnessOffset>minimum light -{0}</FFF.EnvironmentExemption.LightnessOffset>
+  <FFF.EnvironmentExemption.DarknessOffset>maximum light +{0}</FFF.EnvironmentExemption.DarknessOffset>
+  <FFF.EnvironmentExemption.PressureOffset>maximum vacuum +{0}</FFF.EnvironmentExemption.PressureOffset>
+  <FFF.EnvironmentExemption.VacuumOffset>minimum vacuum -{0}</FFF.EnvironmentExemption.VacuumOffset>
 
 </LanguageData>

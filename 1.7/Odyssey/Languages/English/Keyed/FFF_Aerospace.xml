@@ -24,7 +24,7 @@
   <FFF.Impact.Planetkiller.Ending.Outro>This was heavenly fire, a cataclysm visited upon this planet by a power far beyond the gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years.</FFF.Impact.Planetkiller.Ending.Outro>
   <FFF.Impact.Planetkiller.Ending.Aboard>No one could survive a cataclysm of this scale.</FFF.Impact.Planetkiller.Ending.Aboard>
   <FFF.Platform.Remove>Remove platform</FFF.Platform.Remove>
-  <FFF.Platform.RemoveDesc>Remove space platforms or vacstone ground, leaving open space and recovering some materials.</FFF.Platform.RemoveDesc>
+  <FFF.Platform.RemoveDesc>Remove space platforms or vacstone ground and recover some of the materials.</FFF.Platform.RemoveDesc>
   <FFF.Platform.FloorOnTop>Remove the floor first.</FFF.Platform.FloorOnTop>
   <FFF.Platform.Blocked>{0} is built here.</FFF.Platform.Blocked>
   <FFF.Platform.Settings.SpaceTraversal>Allow walking on open space (restart required)</FFF.Platform.Settings.SpaceTraversal>
@@ -80,7 +80,7 @@
   <FFF.Transfer.Console.ShipSummary>Ship: {0} piles, {1} working engines, TWR {2}, fuel {3}</FFF.Transfer.Console.ShipSummary>
   <FFF.Transfer.Console.PlanSummary>Planned transfer to tile {0} ({1} tiles)</FFF.Transfer.Console.PlanSummary>
   <FFF.Transfer.Console.Launch>Begin launch</FFF.Transfer.Console.Launch>
-  <FFF.Transfer.Console.LaunchDesc>Begin the launch sequence. Once a colonist operates this console, the ship counts down and departs.</FFF.Transfer.Console.LaunchDesc>
+  <FFF.Transfer.Console.LaunchDesc>Begin the launch sequence. Once a colonist completes the final launch procedure at the navigation console, the ship counts down and departs.</FFF.Transfer.Console.LaunchDesc>
   <FFF.Transfer.Console.AwaitingOperatorMsg>Launch sequence started. Waiting for an operator.</FFF.Transfer.Console.AwaitingOperatorMsg>
   <FFF.Transfer.Console.StateAwaitingOperator>Waiting for an operator.</FFF.Transfer.Console.StateAwaitingOperator>
   <FFF.Transfer.Console.StateCountdown>Departure in {0}.</FFF.Transfer.Console.StateCountdown>
@@ -281,5 +281,5 @@
   <FFF.Transfer.Land.LandedText>{0} has landed at {1}.</FFF.Transfer.Land.LandedText>
   <FFF.Transfer.Land.Moved>The chosen spot was blocked, so it landed at the nearest open spot.</FFF.Transfer.Land.Moved>
   <!-- 2026-11-27 自 DMSE 移入（FFF 程式使用的字串） -->
-  <DMSE_ShipWarmUpCountdown>Launching procedure in {0}</DMSE_ShipWarmUpCountdown>
+  <DMSE_ShipWarmUpCountdown>Thruster ignition in: {0}</DMSE_ShipWarmUpCountdown>
 </LanguageData>

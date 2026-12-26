@@ -9,17 +9,17 @@
   <!-- EN: facility interior wall -->
   <FFF_Wall_A.label>設施內牆</FFF_Wall_A.label>
   <!-- EN: A reinforced concrete structural wall with a composite coating, commonly found in underground facilities. It was built to carry the structure around it, and is effectively indestructible. -->
-  <FFF_Wall_A.description>常見於地下設施具有複合塗層的鋼筋混凝土結構牆，為了支撐內部結構而被建造的無堅不摧。</FFF_Wall_A.description>
+  <FFF_Wall_A.description>常見於地下設施具有複合塗層的鋼筋混凝土結構牆，為了支撐內部結構而建造，堅不可摧。</FFF_Wall_A.description>
   
   <!-- EN: facility interior wall -->
   <FFF_Wall_B.label>設施內牆</FFF_Wall_B.label>
   <!-- EN: A reinforced concrete structural wall with a composite coating, commonly found in underground facilities. It was built to carry the structure around it, and is effectively indestructible. -->
-  <FFF_Wall_B.description>常見於地下設施具有複合塗層的鋼筋混凝土結構牆，為了支撐內部結構而被建造的無堅不摧。</FFF_Wall_B.description>
+  <FFF_Wall_B.description>常見於地下設施具有複合塗層的鋼筋混凝土結構牆，為了支撐內部結構而建造，堅不可摧。</FFF_Wall_B.description>
   
   <!-- EN: facility interior wall -->
   <FFF_Wall_C.label>設施內牆</FFF_Wall_C.label>
   <!-- EN: A reinforced concrete structural wall with a composite coating, commonly found in underground facilities. It was built to carry the structure around it, and is effectively indestructible. -->
-  <FFF_Wall_C.description>常見於地下設施具有複合塗層的鋼筋混凝土結構牆，為了支撐內部結構而被建造的無堅不摧。</FFF_Wall_C.description>
+  <FFF_Wall_C.description>常見於地下設施具有複合塗層的鋼筋混凝土結構牆，為了支撐內部結構而建造，堅不可摧。</FFF_Wall_C.description>
   
   <!-- EN: hull wall -->
   <FFF_Wall_Hull.label>船體牆</FFF_Wall_Hull.label>

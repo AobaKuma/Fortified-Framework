@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using System.Reflection;
 using CombatExtended;
 using CombatExtended.CombatExtended.Jobs.Utils;
 using CombatExtended.Compatibility;
 using CombatExtended.WorldObjects;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -20,6 +22,7 @@ namespace FortifiedCE
         static CECompatBootstrap()
         {
             CombatCompat.Active = new CECombatCompat();
+            AirDefenseExtensions.AddProvider(new ShellTrackProvider());
             Log.Message("[Fortified] Combat Extended compatibility active.");
         }
     }
@@ -161,10 +164,19 @@ namespace FortifiedCE
         {
             if (projectileDef == null || !typeof(ProjectileCE).IsAssignableFrom(projectileDef.thingClass)) { return false; }
             if (!(projectileDef.projectile is ProjectilePropertiesCE pprops)) { return false; }
+            LaunchIncoming(projectileDef, map, entry, target, ArrivedShotHeight, pprops.isInstant ? pprops.speed : ArrivedShotSpeed, launcher, attacker);
+            return true;
+        }
 
-            Vector3 source = new Vector3(entry.x, ArrivedShotHeight, entry.z);
+        private static readonly FieldInfo LauncherFactionField = AccessTools.Field(typeof(ProjectileCE), "savedLauncherFaction");
+
+        /// <summary>從地圖外的高處射向目標格（同 CE 的 TravelingShell.LaunchProjectile），發射者可以在別的地圖上，也可以是 null。</summary>
+        internal static void LaunchIncoming(ThingDef projectileDef, Map map, IntVec3 entry, IntVec3 target,
+            float height, float speed, Thing launcher, Faction attacker)
+        {
+            var pprops = (ProjectilePropertiesCE)projectileDef.projectile;
+            Vector3 source = new Vector3(entry.x, height, entry.z);
             Vector3 targetPos = target.ToVector3Shifted();
-            float speed = pprops.isInstant ? pprops.speed : ArrivedShotSpeed;
 
             ProjectileCE projectile = (ProjectileCE)ThingMaker.MakeThing(projectileDef);
             float shotRotation = pprops.TrajectoryWorker.ShotRotation(pprops, source, targetPos);
@@ -176,15 +188,16 @@ namespace FortifiedCE
             // ProjectileCE.Launch 會用 launcher.Map 查「本圖進入格」的屋頂（Position.Roofed(launcher.Map)）。砲塔在別的地圖上，
             // 直接傳它會查錯地圖，發射地圖較小時還會越界；launcher 為 null 則是 NRE。
             // 所以先拿砲彈自己過這道檢查（已生成、在本圖），發射後再換成真正的發射者。
-            projectile.Launch(projectile, new Vector2(source.x, source.z), shotAngle, shotRotation, ArrivedShotHeight, speed);
+            projectile.Launch(projectile, new Vector2(source.x, source.z), shotAngle, shotRotation, height, speed);
             projectile.launcher = ResolveLauncher(launcher, attacker);
-            return true;
+            // 沒有發射者時，CE 改看砲彈記住的派系（LauncherFaction）判斷敵我。
+            if (projectile.launcher == null) { LauncherFactionField?.SetValue(projectile, attacker); }
         }
 
         /// <summary>
         /// 落彈的發射者：CE 近防砲與護盾用 launcher.HostileTo 判斷敵我，所以盡量不留 null。
         /// 砲塔還在就用砲塔；不在了，NPC 人形陣營改用該陣營的世界 pawn（同 CE 的 HostilitySheller）。
-        /// 玩家與非人形陣營沒有合適的代替者，回 null：由 <see cref="Patch_CIWSProjectile_NullLauncher"/> 視為非敵對。
+        /// 玩家與非人形陣營沒有合適的代替者，回 null：敵我改由砲彈記住的派系判斷。
         /// </summary>
         private static Thing ResolveLauncher(Thing launcher, Faction attacker)
         {

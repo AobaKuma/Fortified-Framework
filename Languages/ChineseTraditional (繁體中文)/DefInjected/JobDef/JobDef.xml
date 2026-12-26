@@ -4,7 +4,7 @@
   <!-- EN: taking control of TargetA. -->
   <FFF_ControlMech_Overseer.reportString>正在接管TargetA。</FFF_ControlMech_Overseer.reportString>
   
-  <!-- EN: working. -->
+  <!-- EN: working at autonomous machine. -->
   <FFF_DoAutonomousBill.reportString>處理生產</FFF_DoAutonomousBill.reportString>
   
   <!-- EN: disabling mech -->
@@ -19,7 +19,7 @@
   <!-- EN: equipping turret -->
   <FFF_EquipTurret.reportString>裝備砲塔</FFF_EquipTurret.reportString>
   
-  <!-- EN: working. -->
+  <!-- EN: finishing production. -->
   <FFF_FinishAutonomousBill.reportString>完成生產</FFF_FinishAutonomousBill.reportString>
   
   <!-- EN: consuming TargetA. -->
@@ -58,7 +58,7 @@
   <!-- EN: returning to platform -->
   <FFF_ReturnToDronePlatform.reportString>返回平台</FFF_ReturnToDronePlatform.reportString>
   
-  <!-- EN: Switching ammo -->
+  <!-- EN: switching ammo. -->
   <FFF_SwitchAmmo.reportString>切換彈藥</FFF_SwitchAmmo.reportString>
   
   <!-- EN: activating TargetA. -->

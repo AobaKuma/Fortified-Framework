@@ -9,12 +9,12 @@
   <!-- EN: command relay -->
   <FFF_Info_CommandRelay.label>指令中繼</FFF_Info_CommandRelay.label>
   <!-- EN: A command unit. It ignores its mechanitor's control range entirely, and other mechanoids near it are treated as within range as well. On expeditions away from the mechanitor the relay radius shrinks with distance on the world map, down to a minimum once too far away. While drafted it shows its current coverage on the map. -->
-  <FFF_Info_CommandRelay.description>不受機械師控制範圍限制的中控機體，其中繼範圍內能夠使其他機械體同樣受控。遠征時若與機械師分處不同地圖，中繼半徑會隨世界地圖距離衰減，超出距離後降至最小值。徵召時會在地圖上顯示目前的覆蓋範圍。</FFF_Info_CommandRelay.description>
+  <FFF_Info_CommandRelay.description>不受御機使控制範圍限制的中控機體，其中繼範圍內能夠使其他機械體同樣受控。遠征時若與御機使分處不同地圖，中繼半徑會隨世界地圖距離衰減，超出距離後降至最小值。徵召時會在地圖上顯示目前的覆蓋範圍。</FFF_Info_CommandRelay.description>
   
   <!-- EN: deactivated mechanoid -->
   <FFF_Info_DeactivatedMech.label>封存機械體</FFF_Info_DeactivatedMech.label>
   <!-- EN: A deactivated mechanoid in storage. A mechanitor with enough free bandwidth can take control of it directly; hostile or unowned units can instead be hacked by a colonist with research work enabled. A failed hack wakes the mech up hostile. It can also be scrapped. -->
-  <FFF_Info_DeactivatedMech.description>處於封存狀態的機械體。具備足夠空閒帶寬的機械師可直接接管它；敵對或無主的單位則可由開啟研究工作的殖民者嘗試駭入。駭入失敗會讓機甲以敵對狀態甦醒。也可以將其拆解。</FFF_Info_DeactivatedMech.description>
+  <FFF_Info_DeactivatedMech.description>處於封存狀態的機械體。具備足夠空閒帶寬的御機使可直接接管它；敵對或無主的單位則可由開啟研究工作的殖民者嘗試駭入。駭入失敗會讓機甲以敵對狀態甦醒。也可以將其拆解。</FFF_Info_DeactivatedMech.description>
   
   <!-- EN: dead man's switch -->
   <FFF_Info_DeadManSwitch.label>失能開關</FFF_Info_DeadManSwitch.label>
@@ -23,7 +23,7 @@
   
   <!-- EN: drone -->
   <FFF_Info_Drone.label>無人機</FFF_Info_Drone.label>
-  <!-- EN: A remotely operated unit bound to its deployment platform. \n\nDrone can only be controlled while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed. -->
+  <!-- EN: A remotely operated unit bound to its deployment platform.\n\nIt can only be drafted while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed. -->
   <FFF_Info_Drone.description>綁定於部署平台的遙控單位。只有在平台供電且受你控制時才能徵召——若是穿戴式平台，則需穿戴者在同一地圖上處於徵召狀態。它靠內建電池運作，電量不足時會自動返回平台；使用返回指令可提前召回並退還所耗材料。由你部署的無人機被摧毀時會掉落裝備。</FFF_Info_Drone.description>
   
   <!-- EN: drone pack -->
@@ -49,7 +49,7 @@
   <!-- EN: signal attenuation -->
   <FFF_Info_MechanitorRange.label>訊號衰減</FFF_Info_MechanitorRange.label>
   <!-- EN: While drafted, this mechanoid's performance depends on how far it is from its mechanitor. Close by it suffers little; the further away, the heavier the penalty, reaching its worst when the mechanitor is on another map. The penalty clears as soon as the mech is undrafted. -->
-  <FFF_Info_MechanitorRange.description>徵召期間，此機械體的表現取決於它與機械師的距離。靠近時影響輕微；距離越遠懲罰越重，機械師在其他地圖時達到最差。解除徵召後懲罰立即消失。</FFF_Info_MechanitorRange.description>
+  <FFF_Info_MechanitorRange.description>徵召期間，此機械體的表現取決於它與御機使的距離。靠近時影響輕微；距離越遠懲罰越重，御機使在其他地圖時達到最差。解除徵召後懲罰立即消失。</FFF_Info_MechanitorRange.description>
   
   <!-- EN: apparel support -->
   <FFF_Info_MechApparel.label>服裝支援</FFF_Info_MechApparel.label>
@@ -59,12 +59,12 @@
   <!-- EN: hibernatable mechanoid -->
   <FFF_Info_MechCapsule.label>休眠機械體</FFF_Info_MechCapsule.label>
   <!-- EN: A mechanoid in temporary hibernation. Hibernating mechs use no control bandwidth and can be restarted by a mechanitor with enough bandwidth; if it belongs to someone else, it can be hacked by a colonist. Mothballed mechs found in the wild may sometimes still be holding their weapon. -->
-  <FFF_Info_MechCapsule.description>一架臨時休眠的機械體。休眠的機械體不佔用控制帶寬，並能夠由具備足夠帶寬的機械師重啟；若屬於他人，則可由殖民者駭入。野外發現的封存機械體可能有時仍持有武器。</FFF_Info_MechCapsule.description>
+  <FFF_Info_MechCapsule.description>一架臨時休眠的機械體。休眠的機械體不佔用控制帶寬，並能夠由具備足夠帶寬的御機使重啟；若屬於他人，則可由殖民者駭入。野外發現的封存機械體可能有時仍持有武器。</FFF_Info_MechCapsule.description>
   
   <!-- EN: self-repair -->
   <FFF_Info_MechHeal.label>自我修復</FFF_Info_MechHeal.label>
   <!-- EN: While this condition is present the mechanoid slowly repairs its own damage over time without a mechanitor. -->
-  <FFF_Info_MechHeal.description>此狀態存在期間，機械體會隨時間緩慢修復自身損傷，不需要機械師。</FFF_Info_MechHeal.description>
+  <FFF_Info_MechHeal.description>此狀態存在期間，機械體會隨時間緩慢修復自身損傷，不需要御機使。</FFF_Info_MechHeal.description>
   
   <!-- EN: mech modification -->
   <FFF_Info_MechModification.label>機械體改裝件</FFF_Info_MechModification.label>
@@ -74,7 +74,7 @@
   <!-- EN: hibernation -->
   <FFF_Info_MechMothball.label>休眠</FFF_Info_MechMothball.label>
   <!-- EN: Colony mechanoids of this model can be put into hibernation. The mech becomes a dormant structure that no longer uses bandwidth and can later be reactivated by a mechanitor with enough free bandwidth. It cannot hibernate while drafted or downed. -->
-  <FFF_Info_MechMothball.description>此型號的殖民地機械體可進入休眠。它會變成不再佔用帶寬的休眠結構，之後可由具備足夠空閒帶寬的機械師重新啟動。徵召中或倒地時無法休眠。</FFF_Info_MechMothball.description>
+  <FFF_Info_MechMothball.description>此型號的殖民地機械體可進入休眠。它會變成不再佔用帶寬的休眠結構，之後可由具備足夠空閒帶寬的御機使重新啟動。徵召中或倒地時無法休眠。</FFF_Info_MechMothball.description>
   
   <!-- EN: weapon systems -->
   <FFF_Info_MechWeaponUsable.label>武器系統</FFF_Info_MechWeaponUsable.label>
@@ -84,12 +84,12 @@
   <!-- EN: overseer core -->
   <FFF_Info_OverseerBuilding.label>機控核心</FFF_Info_OverseerBuilding.label>
   <!-- EN: A stationary command structure with its own bandwidth and control groups. Mechanoids assigned to it obey it as they would a mechanitor within its command range. Linked facilities extend its capabilities. -->
-  <FFF_Info_OverseerBuilding.description>固定式的指揮結構，擁有自己的帶寬與控制組。指派給它的機械體在其指揮範圍內會如同服從機械師一般服從它。連結設施可擴充其能力。</FFF_Info_OverseerBuilding.description>
+  <FFF_Info_OverseerBuilding.description>固定式的指揮結構，擁有自己的帶寬與控制組。指派給它的機械體在其指揮範圍內會如同服從御機使一般服從它。連結設施可擴充其能力。</FFF_Info_OverseerBuilding.description>
   
   <!-- EN: overseer unit -->
   <FFF_Info_OverseerMech.label>機控單位</FFF_Info_OverseerMech.label>
   <!-- EN: A mechanoid that commands other mechanoids on its own, with its own bandwidth and control groups, and needs no mechanitor. Mechanoids placed under its control obey it as they would a mechanitor and follow it in the field. It can restart mothballed mechanoids and repair the mechs it oversees. -->
-  <FFF_Info_OverseerMech.description>能夠自行指揮其他機械體的機械體，擁有自己的帶寬與控制組，不需要機械師。置於其控制下的機械體會如同服從機械師一般服從它，並在戰場上跟隨它行動。它可以重啟封存機械體，並維修受監督的機械體。</FFF_Info_OverseerMech.description>
+  <FFF_Info_OverseerMech.description>能夠自行指揮其他機械體的機械體，擁有自己的帶寬與控制組，不需要御機使。置於其控制下的機械體會如同服從御機使一般服從它，並在戰場上跟隨它行動。它可以重啟封存機械體，並維修受監督的機械體。</FFF_Info_OverseerMech.description>
   
   <!-- EN: ceramic plating -->
   <FFF_Info_ProtectiveShield.label>陶瓷護板</FFF_Info_ProtectiveShield.label>
@@ -104,7 +104,7 @@
   <!-- EN: control relay -->
   <FFF_Info_SubRelay.label>控制中繼</FFF_Info_SubRelay.label>
   <!-- EN: Extends mechanoid control range around it, and is not limited to a single mechanitor. As a building it must be powered, in working order and owned by your colony; as apparel it must be worn by one of your pawns. Some relays cover the whole map. The coverage area is shown while a drafted mech is selected. -->
-  <FFF_Info_SubRelay.description>延伸其周圍的機械體控制範圍，不限於單一機械師。作為建築時需供電、運作正常且屬於殖民地所有；作為服裝時需由你的單位穿戴。部分中繼可覆蓋整張地圖。選取徵召中的機甲時會顯示覆蓋範圍。</FFF_Info_SubRelay.description>
+  <FFF_Info_SubRelay.description>延伸其周圍的機械體控制範圍，不限於單一御機使。作為建築時需供電、運作正常且屬於殖民地所有；作為服裝時需由你的單位穿戴。部分中繼可覆蓋整張地圖。選取徵召中的機甲時會顯示覆蓋範圍。</FFF_Info_SubRelay.description>
   
   <!-- EN: turret operation -->
   <FFF_Info_TurretMannable.label>砲塔操作</FFF_Info_TurretMannable.label>

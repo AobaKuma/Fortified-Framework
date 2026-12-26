@@ -45,6 +45,7 @@ namespace Fortified
             if (!known) { reason = "FFF.Aerocraft.AirToAir.NotDetected".Translate(); return false; }
             Faction attacker = track.Attacker;
             if (attacker == Faction || (attacker != null && AirDefenseAlertPolicy.IsFriendly(Faction, attacker))) { reason = "FFF.Aerocraft.AirToAir.Friendly".Translate(); return false; }
+            if (!track.MayBeEngagedBy(Faction)) { reason = "FFF.Aerocraft.AirToAir.NoTarget".Translate(); return false; }
             if (track.State.DecoyIdentifiedBy(Faction)) { reason = "FFF.Aerocraft.AirToAir.Decoy".Translate(); return false; }
             return true;
         }

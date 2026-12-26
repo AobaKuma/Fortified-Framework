@@ -94,6 +94,15 @@ namespace Fortified
         //  抵達邊緣格
         // =====================================================================
 
+        /// <summary>
+        /// 邊緣格只是離場點，砲彈並沒有落在那裡：略過原版的屋頂與命中判定，
+        /// 否則邊緣是厚岩頂時砲彈會被直接銷毀，薄屋頂則會被砸塌。
+        /// </summary>
+        protected override void ImpactSomething()
+        {
+            Impact(null);
+        }
+
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             // 驗證必要資料

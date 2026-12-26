@@ -3,7 +3,7 @@
 
   <ConceptDef>
     <defName>FFF_NPCAirDefenseCircles</defName>
-    <label>Radar detection and air-defence radius</label>
+    <label>NPC radar detection and air-defense ranges</label>
     <priority>10</priority>
     <needsOpportunity>true</needsOpportunity>
     <helpText>Once the radar detection network is complete, hostile factions can detect long-range strikes, raise their alert level, and intercept missiles from sites with air defenses. Detection, interception, alert, and blockade circles are now shown on the world map. This research does not change air-defense behavior on local maps.</helpText>
@@ -11,7 +11,7 @@
 
   <ConceptDef>
     <defName>FFF_BVRChain</defName>
-    <label>Air-defence chain</label>
+    <label>Air-defense chain</label>
     <priority>11</priority>
     <needsOpportunity>true</needsOpportunity>
     <helpText>Search radars detect incoming waves and set the warning time. Fire-control radars lock targets, one channel per lock, and SAM launchers fire real interceptor missiles. CIWS is the last line, and artillery borrows the same channels. If any link is missing, the wave lands.</helpText>

@@ -62,7 +62,7 @@
     <defName>FFF_Payload_Loiter</defName>
     <label>loiter flight control</label>
     <designWord>Loiter</designWord>
-    <description>Flight-control software and an extra fuel reserve for loitering munitions. When the seeker finds nothing on arrival, the drone does not fall back to inertial guidance: it holds over the target area for about an in-game hour, re-running its seeker every few seconds, and only dives on an inertial impact point once that time runs out.\n\nA loitering drone still sits in the interception wave: terminal defences can shoot it down the whole time it waits. Requires a loitering munition airframe.</description>
+    <description>Flight-control software and an extra fuel reserve for loitering munitions. If the seeker finds nothing on arrival, the drone loiters over the target for a while before falling back to inertial guidance, re-running its seeker every few seconds. Only when the loiter time runs out does it dive on an inertial impact point.\n\nA loitering drone stays in the interception wave: terminal defenses can shoot it down the whole time it waits.</description>
     <category>Payload</category>
     <requiresLoiteringBody>true</requiresLoiteringBody>
     <loiterTicks>2500</loiterTicks>
@@ -76,7 +76,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>FFF_Missile_LightLoiter</defName>
     <label>light loitering munition</label>
-    <description>A tube-launched loitering munition with folding wings and an image-recognition seeker. It can be fired from a light missile launcher: it climbs straight up, comes back down over the chosen spot and looks for enemies nearby. If it sees none, it loiters briefly until a target appears, then falls on the spot.</description>
+    <description>A tube-launched loitering munition with folding wings and an image-recognition seeker. It can be fired from a light missile launcher: it climbs straight up, comes back down over the chosen spot and looks for enemies nearby. If it sees none, it loiters briefly, then falls on the chosen spot when its time runs out.</description>
     <descriptionHyperlinks>
       <ThingDef>FFF_Apparel_StingerLauncher</ThingDef>
     </descriptionHyperlinks>

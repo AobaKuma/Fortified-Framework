@@ -9,7 +9,7 @@
 
   <FFF.Autofacturer.CurrentRecipe>current bill: {0}</FFF.Autofacturer.CurrentRecipe>
 <FFF.Autofacturer.WorkerFinished>All processes are complete; a colonist is needed to work here</FFF.Autofacturer.WorkerFinished>
-<FFF.Autofacturer.Information>Remaining work amount: {0}\nRemaining stages: {1}</FFF.Autofacturer.Information>
+<FFF.Autofacturer.Information>Work time left in current stage: {0}\nRemaining stages: {1}</FFF.Autofacturer.Information>
 <FFF.Autofacturer.Prepared>Completed; a colonist is needed to work here</FFF.Autofacturer.Prepared>
 
 </LanguageData>

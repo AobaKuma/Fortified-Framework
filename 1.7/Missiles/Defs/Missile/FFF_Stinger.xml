@@ -192,7 +192,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>FFF_Missile_Stinger</defName>
     <label>light anti-air missile</label>
-    <description>A slim heat-seeking anti-air missile, light enough to be fired from the shoulder. It has a short range and a small warhead, and struggles against fast targets.</description>
+    <description>A slim heat-seeking anti-air missile that one person can carry and fire. It has a short range and a small warhead, and struggles against fast targets.</description>
     <descriptionHyperlinks>
       <ThingDef>FFF_Apparel_StingerLauncher</ThingDef>
     </descriptionHyperlinks>

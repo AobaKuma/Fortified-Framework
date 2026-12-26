@@ -29,7 +29,7 @@
   <!-- EN: scanning alarm -->
   <FFF_Info_AlertScanner.label>掃描式警報器</FFF_Info_AlertScanner.label>
   <!-- EN: Raises an alarm when a hostile target is within its field of view, causing other devices listening for that signal to react. Each detection raises the map's security alert level; disable or destroy the scanner to avoid triggering it. -->
-  <FFF_Info_AlertScanner.description>在視野內範圍內具有敵對目標時發出警報使監聽該訊號的其他裝置做出反應。每次偵測都會提升地圖的安全警戒等級；停用或摧毀掃描器能夠避免觸發。</FFF_Info_AlertScanner.description>
+  <FFF_Info_AlertScanner.description>在視野範圍內具有敵對目標時發出警報使監聽該訊號的其他裝置做出反應。每次偵測都會提升地圖的安全警戒等級；停用或摧毀掃描器能夠避免觸發。</FFF_Info_AlertScanner.description>
   
   <!-- EN: obscurant smoke -->
   <FFF_Info_AntiBlasterSmoke.label>遮蔽煙幕</FFF_Info_AntiBlasterSmoke.label>

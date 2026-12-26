@@ -2,7 +2,7 @@
 <LanguageData>
   
   <!-- EN: environmental recipe -->
-  <FFF_EnvironmentalBill.label>special environment bill</FFF_EnvironmentalBill.label>
+  <FFF_EnvironmentalBill.label>special environment recipe</FFF_EnvironmentalBill.label>
   <!-- EN: Some recipes require a production building to be in a vacuum, clean, or microgravity environment. This means that the production building must be in a specific environment to use these recipes.
 
 You can view the special environment requirements of a recipe in the infocard. -->

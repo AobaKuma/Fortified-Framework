@@ -34,11 +34,11 @@
   <!-- EN: Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn the entire ship and the body it carries into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed? -->
   <FFF.Flight.Impact.Confirm>即使航路主機顯示著鮮紅的警告，但它仍然顯示了一條可行的加速方案。\n\n透過啟動終結巡航協議，聚變核心將在超載功率下輸出完整的動力，使得核熱引擎能夠以最大功率推動向著這顆星球加速並撞擊地表。\n\n這將使得整艘船以及推動的天體成為有效且威力十足的質量武器，並對星球造成無法復原的破壞。\n\n\n\n你確定要這麼做嗎?</FFF.Flight.Impact.Confirm>
   <!-- EN: The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact. -->
-  <FFF.Impact.Ending.Intro>逆重船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中煙飛灰滅。</FFF.Impact.Ending.Intro>
+  <FFF.Impact.Ending.Intro>逆重船拖著長長的軌跡劃過天際，攜帶著巨大的質量沒入大地，地平線上的一切都變成了光，隨之而來的是劇烈的衝擊波化作風暴與地震席捲了整顆星球的地表，在短時間內無數的生靈與景觀在這場驚天動地的碰撞之中灰飛煙滅。</FFF.Impact.Ending.Intro>
   <!-- EN: Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world. -->
-  <FFF.Impact.Ending.Outro>所幸這並不是核熱引擎所能發揮得最大功率，在災害平息後地表上的大部分人類都得以倖存。無論其背後的目的如何，這顆星球的歷史都將永遠記住這一場撞擊。</FFF.Impact.Ending.Outro>
+  <FFF.Impact.Ending.Outro>所幸這並不是核熱引擎所能發揮的最大功率，在災害平息後地表上的大部分人類都得以倖存。無論其背後的目的如何，這顆星球的歷史都將永遠記住這一場撞擊。</FFF.Impact.Ending.Outro>
   <!-- EN: We may never know whether the crew aboard the gravship escaped at the last moment, or vanished entirely in the impact. -->
-  <FFF.Impact.Ending.Aboard>我們無法得知逆重船上的船員們是否在最後一刻逃出生天，又或者徹底地隨著撞擊煙飛灰滅。</FFF.Impact.Ending.Aboard>
+  <FFF.Impact.Ending.Aboard>我們無法得知逆重船上的船員們是否在最後一刻逃出生天，又或者徹底地隨著撞擊灰飛煙滅。</FFF.Impact.Ending.Aboard>
   <!-- EN: The gravship cut across the sky, every nuclear-thermal engine roaring with overwhelming thrust, before driving its colossal mass into the ground. A wall of rising crust surged along the horizon, and the following superheated shockwave became a sea of fire that swept across the planet's surface. -->
   <FFF.Impact.Planetkiller.Ending.Intro>逆重船拖著長長的軌跡劃過天際，每一具熱核引擎都在噴湧著蓬勃的推力，攜帶著巨大的質量沒入大地，在地平線上升起了一面由地殼升起的牆，隨之而來的是劇烈的高溫衝擊波化作火海席捲了整顆星球的地表。</FFF.Impact.Planetkiller.Ending.Intro>
   <!-- EN: This was heavenly fire, a cataclysm visited upon this planet by a power far beyond the gods.\n\nWhatever the purpose behind it, this world may not recover life for a hundred years. -->
@@ -47,7 +47,7 @@
   <FFF.Impact.Planetkiller.Ending.Aboard>沒有人能夠在這樣的天災下保全性命。</FFF.Impact.Planetkiller.Ending.Aboard>
   <!-- EN: Remove platform -->
   <FFF.Platform.Remove>拆除平台</FFF.Platform.Remove>
-  <!-- EN: Remove space platforms or vacstone ground, leaving open space and recovering some materials. -->
+  <!-- EN: Remove space platforms or vacstone ground and recover some of the materials. -->
   <FFF.Platform.RemoveDesc>拆除太空平台或真空岩地面並回收部分材料。</FFF.Platform.RemoveDesc>
   <!-- EN: Remove the floor first. -->
   <FFF.Platform.FloorOnTop>請先拆除地板。</FFF.Platform.FloorOnTop>
@@ -94,7 +94,7 @@
   <!-- EN: Already linked or ordered. -->
   <FFF.Pile.Link.AlreadyLinked>已經相連或連接中。</FFF.Pile.Link.AlreadyLinked>
   <!-- EN: {0} has reached its beam limit ({1}). -->
-  <FFF.Pile.Link.MaxLinks>{0} 已達鋼樑上限（{1})</FFF.Pile.Link.MaxLinks>
+  <FFF.Pile.Link.MaxLinks>{0} 已達鋼樑上限（{1}）。</FFF.Pile.Link.MaxLinks>
   <!-- EN: Beam: {0} cells · {1} · work {2} -->
   <FFF.Pile.Link.CostLabel>鋼樑：長 {0} 格・{1}・工作量 {2}</FFF.Pile.Link.CostLabel>
   <!-- EN: Beams cannot be changed during the countdown. -->
@@ -159,7 +159,7 @@
   <FFF.Transfer.Console.PlanSummary>已制定轉移計畫：前往 {0}（{1} 格）</FFF.Transfer.Console.PlanSummary>
   <!-- EN: Begin launch -->
   <FFF.Transfer.Console.Launch>啟動起飛程序</FFF.Transfer.Console.Launch>
-  <!-- EN: Begin the launch sequence. Once a colonist operates this console, the ship counts down and departs. -->
+  <!-- EN: Begin the launch sequence. Once a colonist completes the final launch procedure at the navigation console, the ship counts down and departs. -->
   <FFF.Transfer.Console.LaunchDesc>開始起飛程序。殖民者在航路控制台進行最終起飛程序後會倒數並起飛。</FFF.Transfer.Console.LaunchDesc>
   <!-- EN: Launch sequence started. Waiting for an operator. -->
   <FFF.Transfer.Console.AwaitingOperatorMsg>已開始起飛程序，等待操作員。</FFF.Transfer.Console.AwaitingOperatorMsg>
@@ -527,6 +527,6 @@
   <!-- EN: The chosen spot was blocked, so it landed at the nearest open spot. -->
   <FFF.Transfer.Land.Moved>選定位置受阻，已改降落在最近的空位。</FFF.Transfer.Land.Moved>
   <!-- 2026-11-27 自 DMSE 移入（FFF 程式使用的字串） -->
-  <!-- EN: Launching procedure in {0} -->
+  <!-- EN: Thruster ignition in: {0} -->
   <DMSE_ShipWarmUpCountdown>推進器點火倒數: {0}</DMSE_ShipWarmUpCountdown>
 </LanguageData>

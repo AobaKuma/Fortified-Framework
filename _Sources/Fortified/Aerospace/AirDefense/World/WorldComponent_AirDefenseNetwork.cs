@@ -61,7 +61,9 @@ namespace Fortified
         /// <summary>這條航跡剛加入世界或改了目的地：下一個掃描 tick 啟動它航線上的節點。</summary>
         public void NotifyTrackChanged(WorldObject track)
         {
-            if (track != null && !pendingTracks.Contains(track)) { pendingTracks.Add(track); }
+            if (track == null) { return; }
+            if (!(track is IAirTrack)) { AirDefenseExtensions.InvalidateProvided(); }
+            if (!pendingTracks.Contains(track)) { pendingTracks.Add(track); }
         }
 
         /// <summary>節點的來源（階段、關係、設備）變了：下一次讀 <see cref="Nodes"/> 時重建。</summary>
@@ -185,7 +187,7 @@ namespace Fortified
             IAirDefenseTrack wrapped = track as IAirDefenseTrack ?? network?.TrackOf(track.Self);
             if (wrapped == null) { return null; }
             MapParent site = WorldComponent_FactionAirDefenseAlert.TargetSite(wrapped);
-            WorldComponent_FactionAirDefenseAlert.Current?.ReportHit(wrapped, site);
+            if (!wrapped.IsShell) { WorldComponent_FactionAirDefenseAlert.Current?.ReportHit(wrapped, site); }
             AirDefenseHooks.WorldEvent(AirCombatEventKind.TrackArrived, wrapped, site?.Faction, site);
             return site;
         }
@@ -360,7 +362,7 @@ namespace Fortified
                 observation.lastPosition = track.PositionAt(0);
                 observation.knownDestination = track.Destination;
                 observation.knownTargetFaction = targetSite?.Faction;
-                if (n.UsesAlertRules) { alert?.ReportObservation(n, track, observation, now); }
+                if (n.UsesAlertRules && !track.IsShell) { alert?.ReportObservation(n, track, observation, now); }
                 if (firstSight) { AirDefenseHooks.WorldEvent(AirCombatEventKind.TrackDetected, track, n.faction, n.parent, n.local?.map); }
                 float distance = MissileWorldUtility.SurfaceTilesBetween(n.Center, track.PositionAt(0));
                 // 代表探測者：玩家優先，其次是被瞄準的陣營（NPC 也會觀測中立過境，避免由旁觀者代表），再取最近。
@@ -790,8 +792,9 @@ namespace Fortified
             if (seenBy.IsPlayer && !state.playerNotified)
             {
                 state.playerNotified = true;
+                if (track.IsShell) { NotifyShelling(track); }
                 // 一小時內的後續偵測改用訊息，不再每發一封信件並暫停遊戲。
-                MissileAlertThrottle.Notify("Detected", "FFF.BVR.World.DetectedLetter".Translate(),
+                else MissileAlertThrottle.Notify("Detected", "FFF.BVR.World.DetectedLetter".Translate(),
                     "FFF.BVR.World.DetectedLetterText".Translate(track.Self.Label, eye != null ? eye.Label : detector.parent.Label,
                         track.TicksToArrival.ToStringTicksToPeriod()), LetterDefOf.ThreatBig,
                     new GlobalTargetInfo(track.Self));
@@ -884,6 +887,17 @@ namespace Fortified
             state.ClearLock();
             state.interceptor = interceptor;
             state.interceptAttempts++;
+        }
+
+        /// <summary>看見飛向玩家據點的砲彈：每個據點、每一輪砲擊一封信（<see cref="MissileAlertThrottle.NotifyOnce"/>）。</summary>
+        private static void NotifyShelling(IAirDefenseTrack track)
+        {
+            MapParent target = WorldComponent_FactionAirDefenseAlert.TargetSite(track);
+            if (target == null || !target.Faction.IsPlayerSafe()) { return; }
+            string source = Find.WorldObjects.MapParentAt(track.Origin)?.LabelCap ?? track.Attacker?.Name ?? "?";
+            MissileAlertThrottle.NotifyOnce("Shelling" + target.ID, "FFF.BVR.World.ShellLetter".Translate(),
+                "FFF.BVR.World.ShellLetterText".Translate(target.LabelCap, source, track.Self.Label, track.TicksToArrival.ToStringTicksToPeriod()),
+                LetterDefOf.ThreatBig, new GlobalTargetInfo(track.Self));
         }
 
         /// <summary>

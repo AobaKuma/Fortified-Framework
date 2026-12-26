@@ -94,25 +94,25 @@
   <!-- 掛點與世界打擊 -->
   <FFF.Missile.LaunchedBy>發射者：{0}</FFF.Missile.LaunchedBy>
   <FFF.Aerocraft.Arm.Label>掛彈：{0}</FFF.Aerocraft.Arm.Label>
-  <FFF.Aerocraft.Arm.Desc>選擇架上無人機要掛哪一種飛彈。</FFF.Aerocraft.Arm.Desc>
+  <FFF.Aerocraft.Arm.Desc>選擇架上無人機要掛哪一種導彈。</FFF.Aerocraft.Arm.Desc>
   <FFF.Aerocraft.Arm.Inspect>掛彈：{0}</FFF.Aerocraft.Arm.Inspect>
   <FFF.Aerocraft.Arm.Off>不掛彈</FFF.Aerocraft.Arm.Off>
   <FFF.Aerocraft.Arm.Any>任何相容的對地彈</FFF.Aerocraft.Arm.Any>
   <FFF.Aerocraft.Arm.Unload>卸下掛彈</FFF.Aerocraft.Arm.Unload>
-  <FFF.Aerocraft.Arm.UnloadDesc>卸下掛點上的所有飛彈，並停止掛彈。</FFF.Aerocraft.Arm.UnloadDesc>
+  <FFF.Aerocraft.Arm.UnloadDesc>卸下掛點上的所有導彈，並停止掛彈。</FFF.Aerocraft.Arm.UnloadDesc>
   <FFF.Aerocraft.Arm.NoSlot>沒有這個掛點</FFF.Aerocraft.Arm.NoSlot>
-  <FFF.Aerocraft.Arm.SlotTaken>掛點已有飛彈</FFF.Aerocraft.Arm.SlotTaken>
+  <FFF.Aerocraft.Arm.SlotTaken>掛點已有導彈</FFF.Aerocraft.Arm.SlotTaken>
   <FFF.Aerocraft.Arm.NotAirLaunchable>{0} 不能空射</FFF.Aerocraft.Arm.NotAirLaunchable>
   <FFF.Aerocraft.Arm.WrongSize>掛點不接受{0}</FFF.Aerocraft.Arm.WrongSize>
   <FFF.Aerocraft.Arm.Failed>掛不上去</FFF.Aerocraft.Arm.Failed>
   <FFF.Aerocraft.Arm.NeedsResearch>需要研究：{0}</FFF.Aerocraft.Arm.NeedsResearch>
   <FFF.Aerocraft.Arm.NoMissile>沒有可掛的指定彈種</FFF.Aerocraft.Arm.NoMissile>
-  <FFF.Aerocraft.Strike.Fire>發射飛彈…</FFF.Aerocraft.Strike.Fire>
-  <FFF.Aerocraft.Strike.FireDesc>從無人機目前的位置發射對地飛彈，打擊射程內的世界目標。
+  <FFF.Aerocraft.Strike.Fire>發射導彈…</FFF.Aerocraft.Strike.Fire>
+  <FFF.Aerocraft.Strike.FireDesc>從無人機目前的位置發射對地導彈，打擊射程內的世界目標。
 
 導引通道：{0} / {1}</FFF.Aerocraft.Strike.FireDesc>
   <FFF.Aerocraft.Strike.NotAirborne>無人機不在空中</FFF.Aerocraft.Strike.NotAirborne>
-  <FFF.Aerocraft.Strike.NoMissile>掛點上沒有對地飛彈</FFF.Aerocraft.Strike.NoMissile>
+  <FFF.Aerocraft.Strike.NoMissile>掛點上沒有對地導彈</FFF.Aerocraft.Strike.NoMissile>
   <FFF.Aerocraft.Strike.NotStrike>{0} 不能打地面目標</FFF.Aerocraft.Strike.NotStrike>
   <FFF.Aerocraft.Strike.NoGuidanceChannel>導引通道已滿</FFF.Aerocraft.Strike.NoGuidanceChannel>
   <FFF.Aerocraft.Strike.OwnSite>不能打自己的基地</FFF.Aerocraft.Strike.OwnSite>
@@ -125,9 +125,9 @@
   <FFF.Aerocraft.Plan.SectionLoadout>掛載</FFF.Aerocraft.Plan.SectionLoadout>
   <FFF.Aerocraft.Plan.SectionMission>任務</FFF.Aerocraft.Plan.SectionMission>
   <FFF.Aerocraft.Plan.PointAway>距母基地 {0} 格</FFF.Aerocraft.Plan.PointAway>
-  <FFF.Aerocraft.Plan.PointInfo>距目標 {0} 格，飛彈射程 {1} 格</FFF.Aerocraft.Plan.PointInfo>
-  <FFF.Aerocraft.Plan.PointTooFar>目標超出飛彈射程：距離 {0} 格，射程 {1} 格</FFF.Aerocraft.Plan.PointTooFar>
-  <FFF.Aerocraft.Plan.PointNoMissile>距目標 {0} 格，掛點上沒有對地飛彈</FFF.Aerocraft.Plan.PointNoMissile>
+  <FFF.Aerocraft.Plan.PointInfo>距目標 {0} 格，導彈射程 {1} 格</FFF.Aerocraft.Plan.PointInfo>
+  <FFF.Aerocraft.Plan.PointTooFar>目標超出導彈射程：距離 {0} 格，射程 {1} 格</FFF.Aerocraft.Plan.PointTooFar>
+  <FFF.Aerocraft.Plan.PointNoMissile>距目標 {0} 格，掛點上沒有對地導彈</FFF.Aerocraft.Plan.PointNoMissile>
   <FFF.Aerocraft.Plan.Gate>起飛位置</FFF.Aerocraft.Plan.Gate>
   <FFF.Aerocraft.Plan.NoGate>沒有可用的起飛位置</FFF.Aerocraft.Plan.NoGate>
   <FFF.Aerocraft.Plan.GateBusy>起飛位置上有別的東西</FFF.Aerocraft.Plan.GateBusy>
@@ -174,7 +174,7 @@
   <FFF.Aerocraft.Plan.NeedResearch>掛點要先完成研究「{0}」</FFF.Aerocraft.Plan.NeedResearch>
   <FFF.Aerocraft.Plan.RoundForbidden>{0} 被禁用</FFF.Aerocraft.Plan.RoundForbidden>
   <FFF.Aerocraft.Plan.AirframeForbidden>UAV 被禁用</FFF.Aerocraft.Plan.AirframeForbidden>
-  <FFF.Aerocraft.Strike.Reserved>這枚飛彈保留給打擊任務</FFF.Aerocraft.Strike.Reserved>
+  <FFF.Aerocraft.Strike.Reserved>這枚導彈保留給打擊任務</FFF.Aerocraft.Strike.Reserved>
   <FFF.Aerocraft.Strike.MissionLabel>{0} 空射{1}</FFF.Aerocraft.Strike.MissionLabel>
   <FFF.Aerocraft.Strike.OnboardLock>機載鎖定：目標在無人機感測器範圍內</FFF.Aerocraft.Strike.OnboardLock>
   <!-- 空對空 -->
@@ -210,9 +210,9 @@
   <FFF.Aerocraft.Site.Retreat>{0} 受損嚴重，離開站點上空。</FFF.Aerocraft.Site.Retreat>
   <FFF.Aerocraft.Site.NotOver>不在站點上空</FFF.Aerocraft.Site.NotOver>
   <FFF.Aerocraft.Site.NoTarget>目標不在站點地圖上</FFF.Aerocraft.Site.NoTarget>
-  <FFF.Aerocraft.Site.FireDesc>在站點地圖上選一個位置，發射一枚掛點飛彈。</FFF.Aerocraft.Site.FireDesc>
+  <FFF.Aerocraft.Site.FireDesc>在站點地圖上選一個位置，發射一枚掛點導彈。</FFF.Aerocraft.Site.FireDesc>
   <FFF.Aerocraft.Site.FreeAttack>自由攻擊</FFF.Aerocraft.Site.FreeAttack>
-  <FFF.Aerocraft.Site.FreeAttackDesc>無人機會自己找目標，發射掛點飛彈或用砲莢掃射。</FFF.Aerocraft.Site.FreeAttackDesc>
+  <FFF.Aerocraft.Site.FreeAttackDesc>無人機會自己找目標，發射掛點導彈或用砲莢掃射。</FFF.Aerocraft.Site.FreeAttackDesc>
   <FFF.Aerocraft.Site.FreeAttackOn>自由攻擊：開啟</FFF.Aerocraft.Site.FreeAttackOn>
   <FFF.Aerocraft.Site.FreeAttackNoTarget>找不到可以攻擊的目標</FFF.Aerocraft.Site.FreeAttackNoTarget>
   <FFF.Aerocraft.Pod.Queued>排隊中的掃射：{0} 趟</FFF.Aerocraft.Pod.Queued>
@@ -236,7 +236,7 @@
   <FFF.Aerocraft.Recovery.Approach>{0}正在進場，準備撞{1}回收。</FFF.Aerocraft.Recovery.Approach>
   <FFF.Aerocraft.Recovery.Caught>{1}接住了{0}。</FFF.Aerocraft.Recovery.Caught>
   <FFF.Aerocraft.World.Crashed>{0}墜毀在{1}。</FFF.Aerocraft.World.Crashed>
-  <FFF.Aerocraft.World.CrashedCookOff>{0}墜毀在{1}，掛載的飛彈跟著殉爆。</FFF.Aerocraft.World.CrashedCookOff>
+  <FFF.Aerocraft.World.CrashedCookOff>{0}墜毀在{1}，掛載的導彈跟著殉爆。</FFF.Aerocraft.World.CrashedCookOff>
   <!-- 跑道 -->
   <FFF.Aerocraft.Runway.NoAircraft>跑道頭上沒有飛機</FFF.Aerocraft.Runway.NoAircraft>
   <FFF.Aerocraft.Runway.WrongFacing>飛機機頭沒有朝跑道方向</FFF.Aerocraft.Runway.WrongFacing>

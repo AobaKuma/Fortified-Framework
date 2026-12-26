@@ -25,17 +25,17 @@
   <FFF.AirAlert.BlockadeLifted>{0} lifted the blockade at {1}.</FFF.AirAlert.BlockadeLifted>
   <FFF.AirAlert.EngagingPlayer>{1} is intercepting your missile.</FFF.AirAlert.EngagingPlayer>
   <FFF.AirAlert.NeutralInterceptLabel>Neutral air defense</FFF.AirAlert.NeutralInterceptLabel>
-  <FFF.AirAlert.NeutralInterceptText>{1} ({0}) will intercept non-allied missiles in its airspace, including yours.</FFF.AirAlert.NeutralInterceptText>
+  <FFF.AirAlert.NeutralInterceptText>{1} ({0}) will intercept non-allied missiles in its airspace.</FFF.AirAlert.NeutralInterceptText>
   <FFF.AirAlert.InterceptorSafed>Interceptor disarmed: {0} is allied.</FFF.AirAlert.InterceptorSafed>
   <FFF.Airspace.Blocked>Route crosses {0}'s blockade ({1}, {2} tiles); its air defense will fire on you.</FFF.Airspace.Blocked>
   <FFF.Missile.DesignNameLabel>{0} "{1}"</FFF.Missile.DesignNameLabel>
   <FFF.Bench.Open>Configure assembly</FFF.Bench.Open>
-  <FFF.Bench.OpenDesc>Choose a missile body and its parts, name the design and place an order. Colonists bring the materials and assemble the missiles here.</FFF.Bench.OpenDesc>
+  <FFF.Bench.OpenDesc>Choose a missile body and its parts, and name the design. Colonists haul the materials and assemble the missiles.</FFF.Bench.OpenDesc>
   <FFF.Bench.CancelOrder>Cancel order</FFF.Bench.CancelOrder>
-  <FFF.Bench.CancelOrderDesc>Cancel the current order. Materials already delivered are returned next to the bench.</FFF.Bench.CancelOrderDesc>
-  <FFF.Bench.CancelOrderConfirm>Cancel this order? Materials already delivered will be returned next to the bench.</FFF.Bench.CancelOrderConfirm>
+  <FFF.Bench.CancelOrderDesc>Cancel the current order. Materials already delivered are returned in full.</FFF.Bench.CancelOrderDesc>
+  <FFF.Bench.CancelOrderConfirm>Cancel this order? Materials already delivered will be returned in full.</FFF.Bench.CancelOrderConfirm>
   <FFF.Bench.OrderDone>Missile order finished: {0}.</FFF.Bench.OrderDone>
-  <FFF.Bench.OutputFull>Output rack full: move finished missiles off the bench.</FFF.Bench.OutputFull>
+  <FFF.Bench.OutputFull>Output storage full: move the finished missiles off the bench first.</FFF.Bench.OutputFull>
   <FFF.Bench.InspectOrder>Order: {0} ({1} left)</FFF.Bench.InspectOrder>
   <FFF.Bench.InspectProgress>Assembly progress: {0}</FFF.Bench.InspectProgress>
   <FFF.Bench.NotProducible>This missile body cannot be built at an assembly bench.</FFF.Bench.NotProducible>
@@ -100,7 +100,7 @@
   <FFF.BVR.World.EffectiveRanges>Effective radius: {0} tiles</FFF.BVR.World.EffectiveRanges>
   <FFF.BVR.World.EffectiveRangeEntry>{0} {1}</FFF.BVR.World.EffectiveRangeEntry>
   <FFF.BVR.World.DetectedLetter>Incoming missile detected</FFF.BVR.World.DetectedLetter>
-  <FFF.BVR.World.DetectedLetterText>Radar has detected {0} approaching {1}.\n\nEstimated arrival: {2}. World air defense is attempting to engage; any surviving missile will face local terminal defenses.</FFF.BVR.World.DetectedLetterText>
+  <FFF.BVR.World.DetectedLetterText>Radar has detected {0} approaching {1}.\n\nEstimated arrival: {2}. Medium- and long-range air defense is attempting to engage; any surviving missile will face local terminal defenses.</FFF.BVR.World.DetectedLetterText>
   <FFF.BVR.World.Intercepted>{0} was intercepted by {1}.</FFF.BVR.World.Intercepted>
   <FFF.BVR.World.Missed>An interceptor missed {0}.</FFF.BVR.World.Missed>
   <FFF.BVR.World.Evaded>{0} changed course and evaded the interceptor.</FFF.BVR.World.Evaded>
@@ -108,9 +108,14 @@
   <FFF.BVR.World.AbstractStrike>{0} hit the air-defense node at {1}: stocks damaged, radar suppressed.</FFF.BVR.World.AbstractStrike>
   <FFF.BVR.World.InterceptorInspect>Target: {0}\nTime to intercept: {1}</FFF.BVR.World.InterceptorInspect>
   <FFF.BVR.World.AbstractInspect>Air defense: {0}/{1} interceptors\nSearch radius: {2} tiles; fire-control channels: {3}</FFF.BVR.World.AbstractInspect>
-  <FFF.BVR.World.IncomingAlert>Detected incoming missiles</FFF.BVR.World.IncomingAlert>
+  <FFF.BVR.World.IncomingAlert>Incoming missiles detected</FFF.BVR.World.IncomingAlert>
   <FFF.BVR.World.IncomingLabel>Incoming missiles: {0} ({1})</FFF.BVR.World.IncomingLabel>
   <FFF.BVR.World.ClickHint>Left/right click to cycle through vacant posts and incoming missiles.</FFF.BVR.World.ClickHint>
+  <FFF.BVR.World.ShellLetter>Incoming artillery detected</FFF.BVR.World.ShellLetter>
+  <FFF.BVR.World.ShellLetterText>Radar shows {0} under artillery fire. The shells ({2}) come from {1}.\n\nThe first one lands in {3}. Medium-range air-defense systems cannot intercept shells.</FFF.BVR.World.ShellLetterText>
+  <FFF.BVR.World.IncomingShellLabel>Incoming shells: {0} ({1})</FFF.BVR.World.IncomingShellLabel>
+  <FFF.BVR.World.ShellEntry>{0} → {1}\nLands in: {2}</FFF.BVR.World.ShellEntry>
+  <FFF.BVR.World.ShellClickHint>Left/right click to cycle through incoming shells.</FFF.BVR.World.ShellClickHint>
   <FFF.BVR.World.ShowCoverage>Show air-defense coverage</FFF.BVR.World.ShowCoverage>
   <FFF.BVR.World.ShowCoverageDesc>Always display all player radar coverage circles on the world map. Selected sites always show their own coverage. Circles assume an unstealthed target of size 1.</FFF.BVR.World.ShowCoverageDesc>
   <FFF.BVR.World.ChannelBreakdown>Channels: artillery {0}, local {1}, world {2}, strike {3}; free {4}</FFF.BVR.World.ChannelBreakdown>
@@ -133,7 +138,7 @@
   <FFF.Mirv.Role.Decoy>MIRV decoy (group #{0})</FFF.Mirv.Role.Decoy>
   <FFF.Mirv.WillRelease>Releases {0} warheads and {1} decoys in {2}</FFF.Mirv.WillRelease>
   <FFF.Mirv.Releasing>Releasing: {0}/{1}</FFF.Mirv.Releasing>
-  <FFF.BVR.World.DecoyIdentified>Decoy identified: {0} is not a real warhead. Our air defense will ignore it.</FFF.BVR.World.DecoyIdentified>
+  <FFF.BVR.World.DecoyIdentified>Decoy identified: {0} is a decoy warhead and is now ignored.</FFF.BVR.World.DecoyIdentified>
   <FFF.BVR.World.Status.DecoyIdentified>Identified as a decoy</FFF.BVR.World.Status.DecoyIdentified>
   <FFF.BVR.FireControlDecoy>Decoy recognition: {0}</FFF.BVR.FireControlDecoy>
   <FFF.BVR.Battery.Depleted>{0}: the built-in battery is empty.</FFF.BVR.Battery.Depleted>
@@ -153,7 +158,7 @@
   <FFF.Mirv.Detail.DecoySurvives>({0} chance to survive re-entry)</FFF.Mirv.Detail.DecoySurvives>
   <FFF.Mirv.Detail.BusRetires>The bus is gone once everything is released; shooting it down earlier destroys all warheads at once.</FFF.Mirv.Detail.BusRetires>
   <FFF.Mirv.Detail.BusContinues>The missile itself keeps flying as the real warhead.</FFF.Mirv.Detail.BusContinues>
-  <FFF.Mirv.Detail.SameTarget>All warheads strike the same target. Decoys look like the warhead on radar until a fire control radar recognises them.</FFF.Mirv.Detail.SameTarget>
+  <FFF.Mirv.Detail.SameTarget>All warheads strike the same target. Until a fire-control radar identifies them, decoys have a radar signature very similar to a real warhead's.</FFF.Mirv.Detail.SameTarget>
   <FFF.Mirv.AlertLine>MIRV group #{0}: {1} tracks ({2} warheads, {3} decoys), arriving in {4}–{5}</FFF.Mirv.AlertLine>
   <FFF.EW.Tab>War room</FFF.EW.Tab>
   <FFF.EW.Throttle.Standby>Standby</FFF.EW.Throttle.Standby>
@@ -246,7 +251,7 @@
   <FFF.Card.LaunchMode.Tilt>Tilt launch</FFF.Card.LaunchMode.Tilt>
   <FFF.Card.LaunchMode.Vertical>Vertical launch</FFF.Card.LaunchMode.Vertical>
   <FFF.Card.LaunchMode.Both>Tilt or vertical</FFF.Card.LaunchMode.Both>
-  <FFF.Card.LaunchModeDesc>Determines which launch platforms can load this missile. Tilt launchers can rotate and can be built on gravships. Vertical launchers have one facing and cannot be built on gravships. Launch mode does not change flight stats.</FFF.Card.LaunchModeDesc>
+  <FFF.Card.LaunchModeDesc>Determines which launch platforms can load this missile. Launch mode does not affect flight performance.</FFF.Card.LaunchModeDesc>
   <FFF.Card.Platforms>Launch platforms</FFF.Card.Platforms>
   <FFF.Card.PlatformsDesc>Launch platforms that can load this missile. Click the links below to view them.</FFF.Card.PlatformsDesc>
   <FFF.Card.Customize>Configured on</FFF.Card.Customize>
@@ -405,9 +410,9 @@
   <FFF.Strike.Msg.Skipped>{0}: {1} skipped ({2}).</FFF.Strike.Msg.Skipped>
   <FFF.Strike.Msg.Deferred>{0}: {1} could not launch yet and stays in wave {2}.</FFF.Strike.Msg.Deferred>
   <FFF.Strike.Msg.Completed>{0} complete: {1} launched, {2} skipped.</FFF.Strike.Msg.Completed>
-  <FFF.Strike.Msg.Cancelled>{0} cancelled; missiles not yet launched are released.</FFF.Strike.Msg.Cancelled>
-  <FFF.Strike.Msg.TargetLost>{0} cancelled: the target is gone.</FFF.Strike.Msg.TargetLost>
-  <FFF.Strike.Msg.ConsoleLost>{0} cancelled: its strike command center was removed.</FFF.Strike.Msg.ConsoleLost>
+  <FFF.Strike.Msg.Cancelled>{0} canceled; missiles not yet launched are released.</FFF.Strike.Msg.Cancelled>
+  <FFF.Strike.Msg.TargetLost>{0} canceled: the target is gone.</FFF.Strike.Msg.TargetLost>
+  <FFF.Strike.Msg.ConsoleLost>{0} canceled: its strike command center was removed.</FFF.Strike.Msg.ConsoleLost>
   <FFF.Strike.Plan.Title>Wave strike plan: {0}</FFF.Strike.Plan.Title>
   <FFF.Strike.Plan.Target>Target: {0} ({1} tiles)</FFF.Strike.Plan.Target>
   <FFF.Strike.Plan.Channels>Guidance channels: {0} (free {1}) · guidance period {2}</FFF.Strike.Plan.Channels>
@@ -520,11 +525,11 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
 If you withdraw while a fire-control radar still stands, the enemy regroups: the position stays on the world map and keeps firing, your return is blocked for a while, and it is fully rebuilt on your next visit.
 
 Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDesc>
-  <FFF.MissileBase.ArrivedLetter>Your pawns have arrived at a missile launch position. The enemy has deployed fire control radars and launch vehicles here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.MissileBase.ArrivedLetter>
+  <FFF.MissileBase.ArrivedLetter>Your pawns have arrived at a missile launch position. The enemy has deployed fire-control radars and missile launchers here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.MissileBase.ArrivedLetter>
   <FFF.MissileBase.SupplyDrop>Enemy supply drop: {0} ×{1}</FFF.MissileBase.SupplyDrop>
   <FFF.MissileBase.RackResupply>Enemy missile airdrop: {1} missiles</FFF.MissileBase.RackResupply>
   <FFF.MissileBase.TurretAmmoDrop>Enemy ammo airdrop: {1} ×{0}</FFF.MissileBase.TurretAmmoDrop>
-  <FFF.FieldLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy field launch position. A search radar sits at its centre, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.FieldLaunchSite.ArrivedLetter>
+  <FFF.FieldLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy field launch position. A search radar sits at its center, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.FieldLaunchSite.ArrivedLetter>
   <FFF.FieldLaunchSite.SpawnedLetter>{0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it; knocking out all its radars also cuts off its supplies.</FFF.FieldLaunchSite.SpawnedLetter>
   <FFF.EarlyLaunchSite.ArrivedLetter>Your pawns have arrived at a legacy enemy missile position. Acoustic mirrors listen for targets while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar also stops if its crew or its wood-fired generators are lost. If you retreat while a radar still stands, the enemy regroups and you cannot return for a while.</FFF.EarlyLaunchSite.ArrivedLetter>
   <FFF.Alert.Pods>{0} incoming threats, interception window: {1} left</FFF.Alert.Pods>
@@ -540,7 +545,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Alert.BVRStatus.Label>BVR System</FFF.Alert.BVRStatus.Label>
   <FFF.Alert.BVRStatus.SearchRadars>Search radars:</FFF.Alert.BVRStatus.SearchRadars>
   <FFF.Alert.BVRStatus.SearchRadar.Line>  · {0}  range {1}, anti-stealth {2}, power {3}  [{4}]</FFF.Alert.BVRStatus.SearchRadar.Line>
-  <FFF.Alert.BVRStatus.FireControlRadars>Fire control radars:</FFF.Alert.BVRStatus.FireControlRadars>
+  <FFF.Alert.BVRStatus.FireControlRadars>Fire-control radars:</FFF.Alert.BVRStatus.FireControlRadars>
   <FFF.Alert.BVRStatus.FireControl.Line>  · {0}  {1} ch, power {2}  [{3}]</FFF.Alert.BVRStatus.FireControl.Line>
   <FFF.Alert.BVRStatus.FireControl.Occupied>  Channels occupied: {0} / {1}</FFF.Alert.BVRStatus.FireControl.Occupied>
   <FFF.Alert.BVRStatus.None>  (none installed)</FFF.Alert.BVRStatus.None>
@@ -602,7 +607,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Missile.Missed>Our missile found no target and was wasted.</FFF.Missile.Missed>
   <FFF.Missile.IncomingMissed>A missile launched by {0} lost its target and missed.</FFF.Missile.IncomingMissed>
   <FFF.Missile.SeekerLocked>{0} locked onto a target. The missile is coming down.</FFF.Missile.SeekerLocked>
-  <FFF.Missile.Loitering>The seeker found no target: the missile is loitering overhead and will wait {0} before falling back to inertial guidance.</FFF.Missile.Loitering>
+  <FFF.Missile.Loitering>The seeker found no target: the missile is loitering overhead and will wait up to {0} before falling back to inertial guidance.</FFF.Missile.Loitering>
   <FFF.Guidance.Inertial>inertial guidance</FFF.Guidance.Inertial>
   <FFF.Guidance.RadioCommand>radio-command guidance</FFF.Guidance.RadioCommand>
   <FFF.Guidance.ManualTarget>{0}: you choose the impact point on arrival</FFF.Guidance.ManualTarget>
@@ -642,14 +647,14 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.MissileLauncher.Ballistic.Loaded>Ballistic missile: assembled and ready</FFF.MissileLauncher.Ballistic.Loaded>
   <FFF.MissileLauncher.Ballistic.LoadedWith>Ballistic missile loaded: {0}</FFF.MissileLauncher.Ballistic.LoadedWith>
   <FFF.MissileLauncher.Ballistic.AwaitingAssembly>Ballistic missile: awaiting assembly by colonists</FFF.MissileLauncher.Ballistic.AwaitingAssembly>
-  <FFF.MissileLauncher.Ballistic.Unloaded>Ballistic missile silo: unloaded, configure in Assembly tab</FFF.MissileLauncher.Ballistic.Unloaded>
+  <FFF.MissileLauncher.Ballistic.Unloaded>Ballistic missile silo: no missile assembled</FFF.MissileLauncher.Ballistic.Unloaded>
   <FFF.Artillery.Fire>Fire Artillery</FFF.Artillery.Fire>
   <FFF.Artillery.FireDesc>Select a target on the world map. Keeps firing until stopped.</FFF.Artillery.FireDesc>
   <FFF.Artillery.Stop>Stop Firing</FFF.Artillery.Stop>
   <FFF.Artillery.StopDesc>Halt sustained fire. Current status: {0}</FFF.Artillery.StopDesc>
   <FFF.Artillery.ModeRanging>Fire mode: Ranging</FFF.Artillery.ModeRanging>
   <FFF.Artillery.ModeEffect>Fire mode: Fire for effect</FFF.Artillery.ModeEffect>
-  <FFF.Artillery.ModeDesc>Switch fire mode. Ranging: scatter around the centre of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter and radar guidance is not used.</FFF.Artillery.ModeDesc>
+  <FFF.Artillery.ModeDesc>Switch fire mode. Ranging: scatter around the center of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter and no radar channel is used.</FFF.Artillery.ModeDesc>
   <FFF.Artillery.EffectPoint>Impact point ({0}, {1}), next shot scatters {2} cells</FFF.Artillery.EffectPoint>
   <FFF.Artillery.MarkPoint>Artillery mark ({0}, {1}), next shot scatters {2} cells</FFF.Artillery.MarkPoint>
   <FFF.Artillery.NoAmmo>No shell loaded: sustained fire halted.</FFF.Artillery.NoAmmo>
@@ -669,14 +674,14 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Artillery.NoLoadedShellAutoloader>No shell loaded: stock mortar shells on a linked shell autoloader before firing.</FFF.Artillery.NoLoadedShellAutoloader>
   <FFF.Artillery.WaitingForBarrel>Barrel worn out: waiting for a new reinforced barrel. The mission is paused.</FFF.Artillery.WaitingForBarrel>
   <FFF.Artillery.HoldFirePaused>Hold fire: the world fire mission is paused and resumes when hold fire is lifted.</FFF.Artillery.HoldFirePaused>
-  <FFF.Artillery.NoRegistration>No ranging impact has been logged on this map: fire a ranging shot first.</FFF.Artillery.NoRegistration>
+  <FFF.Artillery.NoRegistration>No ranging impact has been logged on this map, so fire for effect is unavailable: fire a ranging shot first.</FFF.Artillery.NoRegistration>
   <FFF.Artillery.GroupPartial>{0} of {1} selected guns can fire at this target. Others: {2}</FFF.Artillery.GroupPartial>
   <FFF.BVR.DeviceInactive>Device is inactive.</FFF.BVR.DeviceInactive>
   <FFF.Artillery.StateCooldown>reloading, {0} remaining</FFF.Artillery.StateCooldown>
   <FFF.Artillery.StateAiming>aiming ({0}%)</FFF.Artillery.StateAiming>
   <FFF.Artillery.StateReady>ready to fire</FFF.Artillery.StateReady>
   <FFF.Artillery.GuidanceOnline>Radar guidance: available (scatter {0} cells)</FFF.Artillery.GuidanceOnline>
-  <FFF.Artillery.GuidanceOffline>Radar guidance: no free fire-control channel (unguided, scatter {0} cells)</FFF.Artillery.GuidanceOffline>
+  <FFF.Artillery.GuidanceOffline>Radar guidance: unavailable (scatter {0} cells)</FFF.Artillery.GuidanceOffline>
   <FFF.Missile.PreviousMissile>Previous missile in rack</FFF.Missile.PreviousMissile>
   <FFF.Missile.NextMissile>Next missile in rack</FFF.Missile.NextMissile>
   <FFF.Missile.SaveDesignTip>Save the configuration being edited as a design. Designs are shared with the assembly bench and kept across saves.</FFF.Missile.SaveDesignTip>
@@ -751,7 +756,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.BVR.Guide.Interceptor>Interceptors</FFF.BVR.Guide.Interceptor>
   <FFF.BVR.Guide.InterceptorDesc>Every interception uses up a real missile, so keep some in stock. Missiles left in the open deteriorate; store them in a missile rack or launcher.</FFF.BVR.Guide.InterceptorDesc>
   <FFF.BVR.Guide.FireControl>Fire control</FFF.BVR.Guide.FireControl>
-  <FFF.BVR.Guide.FireControlDesc>A search radar only sees targets; a fire control radar locks them. Each lock takes one channel, so the number of channels limits how many missiles you can handle at once.</FFF.BVR.Guide.FireControlDesc>
+  <FFF.BVR.Guide.FireControlDesc>A search radar only sees targets; a fire-control radar locks them. Each lock takes one channel, so the number of channels limits how many missiles you can handle at once.</FFF.BVR.Guide.FireControlDesc>
   <FFF.BVR.Guide.Launcher>Launcher</FFF.BVR.Guide.Launcher>
   <FFF.BVR.Guide.LauncherDesc>Once loaded with interceptors, it fires automatically on fire control's orders. A damaged launcher can cook off its missiles, so keep anything fragile away from it.</FFF.BVR.Guide.LauncherDesc>
   <FFF.BVR.Guide.Crew>Crew</FFF.BVR.Guide.Crew>
@@ -785,7 +790,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.BVR.Chain.Broken>Interception chain broken: {0}.</FFF.BVR.Chain.Broken>
   <FFF.BVR.Chain.Missing>no {0}</FFF.BVR.Chain.Missing>
   <FFF.BVR.Chain.Warning>search radar</FFF.BVR.Chain.Warning>
-  <FFF.BVR.Chain.FireControl>fire control radar</FFF.BVR.Chain.FireControl>
+  <FFF.BVR.Chain.FireControl>fire-control radar</FFF.BVR.Chain.FireControl>
   <FFF.BVR.Chain.Launcher>interceptor launcher</FFF.BVR.Chain.Launcher>
   <FFF.BVR.Chain.NoLauncher>no interceptor launcher</FFF.BVR.Chain.NoLauncher>
   <FFF.BVR.Chain.NoAmmo>launchers have no interceptors</FFF.BVR.Chain.NoAmmo>
@@ -797,5 +802,5 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Alert.BVRStatus.Launchers>Interceptor launchers:</FFF.Alert.BVRStatus.Launchers>
   <FFF.Alert.BVRStatus.CIWS>Terminal defense:</FFF.Alert.BVRStatus.CIWS>
   <FFF.BVR.Settings.Guide>Air defense guide alert</FFF.BVR.Settings.Guide>
-  <FFF.BVR.Settings.GuideDesc>Shows progress toward your first air defense system on the right once the first air defense research is done. With this off, the guide can still be opened from any air defense device.</FFF.BVR.Settings.GuideDesc>
+  <FFF.BVR.Settings.GuideDesc>Shows progress toward your first air defense system on the right once early-warning research is complete. With this off, the guide can still be opened from any air defense device.</FFF.BVR.Settings.GuideDesc>
 </LanguageData>

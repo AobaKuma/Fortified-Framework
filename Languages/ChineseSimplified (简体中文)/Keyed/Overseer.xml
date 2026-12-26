@@ -3,7 +3,7 @@
 
   <!-- EN: Control mech -->
   <FFF_SelectMechToControlLabel>控制机兵</FFF_SelectMechToControlLabel>
-  <!-- EN: Select a mechanoid, or a mothballed mech in a storage cradle, to place under this overseer's control. -->
+  <!-- EN: Select a mechanoid or a mothballed mech to place under this overseer's control. -->
   <FFF_SelectMechToControlDesc>选择一具机兵或封存中的机兵，将其纳入此控制者的掌握之下。</FFF_SelectMechToControlDesc>
 
   <!-- EN: Rations: {COUNT} / {MAX} -->

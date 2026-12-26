@@ -167,6 +167,17 @@ FFF 只提供基底，不附拖車成品。完整範例是 DMSE 的 `1.7/Defs/Ae
 </draw>
 ```
 
+### 4.1 載著的建築保持直立
+
+載著的建築預設把北面貼圖整張旋轉，適合俯視的貼圖（飛機）。貼圖有立面的建築（雕像、貨箱）會看起來倒下，往南走時上下顛倒；
+這種建築的 `graphicData` 改用 `Fortified.Graphic_MultiUpright`，搬運時會換成該方向的貼圖，不旋轉：
+
+```xml
+<graphicClass>Fortified.Graphic_MultiUpright</graphicClass>
+```
+
+它只有四個方向。非 1×1 的建築把 `towDirections` 設成 4，車才不會在斜走時轉 45 度而和建築對不齊。
+
 拖行的畫面不檢查碰撞，大型建築轉彎時會掃過牆壁。
 
 ## 5. C# 接口

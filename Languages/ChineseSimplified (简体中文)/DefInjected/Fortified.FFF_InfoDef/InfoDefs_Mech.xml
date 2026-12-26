@@ -23,7 +23,7 @@
   
   <!-- EN: drone -->
   <FFF_Info_Drone.label>无人机</FFF_Info_Drone.label>
-  <!-- EN: A remotely operated unit bound to its deployment platform. \n\nDrone can only be controlled while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed. -->
+  <!-- EN: A remotely operated unit bound to its deployment platform.\n\nIt can only be drafted while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed. -->
   <FFF_Info_Drone.description>绑定于部署平台的遥控单位。只有在平台供电且受你控制时才能征召——若是穿戴式平台，则需穿戴者在同一地图上处于征召状态。它靠内置电池运作，电量不足时会自动返回平台；使用返回指令可提前召回并退还所耗材料。由你部署的无人机被摧毁时会掉落装备。</FFF_Info_Drone.description>
   
   <!-- EN: drone pack -->
@@ -44,7 +44,7 @@
   <!-- EN: humanlike mechanoid -->
   <FFF_Info_HumanlikeMech.label>人形机械体</FFF_Info_HumanlikeMech.label>
   <!-- EN: A mechanoid built on an ergonomic humanlike frame. It can wear apparel and benefits from its effects, while still counting as a mechanoid for control, repair and bandwidth. -->
-  <FFF_Info_HumanlikeMech.description>以人体工学构造设计的机械体。它可穿戴服装并使用服装的效果，同时在控制、维修与带宽方面仍视为机械体。</FFF_Info_HumanlikeMech.description>
+  <FFF_Info_HumanlikeMech.description>以人体工学构造设计的机械体。它可穿戴衣物并使用衣物的效果，同时在控制、维修与带宽方面仍视为机械体。</FFF_Info_HumanlikeMech.description>
   
   <!-- EN: signal attenuation -->
   <FFF_Info_MechanitorRange.label>信号衰减</FFF_Info_MechanitorRange.label>
@@ -52,9 +52,9 @@
   <FFF_Info_MechanitorRange.description>征召期间，此机械体的表现取决于它与机械师的距离。靠近时影响轻微；距离越远惩罚越重，机械师在其他地图时达到最差。解除征召后惩罚立即消失。</FFF_Info_MechanitorRange.description>
   
   <!-- EN: apparel support -->
-  <FFF_Info_MechApparel.label>服装支持</FFF_Info_MechApparel.label>
+  <FFF_Info_MechApparel.label>衣物支持</FFF_Info_MechApparel.label>
   <!-- EN: This mechanoid can wear apparel. Some apparel layers are blocked by its frame and cannot be equipped. -->
-  <FFF_Info_MechApparel.description>此机械体可穿戴服装。部分服装层级受骨架限制而无法装备。</FFF_Info_MechApparel.description>
+  <FFF_Info_MechApparel.description>此机械体可穿戴衣物。部分衣物层级受骨架限制而无法装备。</FFF_Info_MechApparel.description>
   
   <!-- EN: hibernatable mechanoid -->
   <FFF_Info_MechCapsule.label>休眠机械体</FFF_Info_MechCapsule.label>

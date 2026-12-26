@@ -39,6 +39,7 @@ namespace Fortified
         public HoldFireClassDef HoldFireClass => Inner.HoldFireClass;
         public float AltitudeAt(int ticksAhead) => Inner.AltitudeAt(ticksAhead);
         public bool MayBeEngagedBy(Faction defender) => Inner.MayBeEngagedBy(defender);
+        public bool IsShell => Inner.IsShell;
         public bool ModifiesDefense => Inner.ModifiesDefense;
         public UnityEngine.Vector3 PositionAt(int ticksAhead) => Inner.PositionAt(ticksAhead);
         public void ModifyDefense(AirDefenseQuery query, ref float value) => Inner.ModifyDefense(query, ref value);

@@ -6,7 +6,7 @@
   <FFF_ArmAerocraft.label>整補飛行器掛點</FFF_ArmAerocraft.label>
   <FFF_ArmAerocraft.verb>掛彈</FFF_ArmAerocraft.verb>
   <FFF_ArmAerocraft.gerund>掛彈</FFF_ArmAerocraft.gerund>
-  <FFF_RepairAerocraft.label>修理飛行器</FFF_RepairAerocraft.label>
+  <FFF_RepairAerocraft.label>修理與大修飛行器</FFF_RepairAerocraft.label>
   <FFF_RepairAerocraft.verb>修理</FFF_RepairAerocraft.verb>
   <FFF_RepairAerocraft.gerund>修理</FFF_RepairAerocraft.gerund>
 </LanguageData>

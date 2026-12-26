@@ -22,7 +22,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_Drone</defName>
     <label>drone</label>
-    <description>A remotely operated unit bound to its deployment platform. \n\nDrone can only be controlled while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed.</description>
+    <description>A remotely operated unit bound to its deployment platform.\n\nIt can only be drafted while the platform is powered and under your control, or for a wearable platform, while the wearer is drafted on the same map. It runs on an internal battery and automatically returns to the platform when the charge runs low; use the return command to recall it early and recover the material it cost. Drones deployed by you drop their equipment when destroyed.</description>
     <displayPriority>895</displayPriority>
     <autoAttachTo>
       <li>Fortified.CompProperties_Drone</li>

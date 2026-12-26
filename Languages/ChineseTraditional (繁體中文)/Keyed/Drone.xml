@@ -13,7 +13,7 @@
   <!-- EN: platform not controlled -->
   <FFF.Drone.ControllerNotInControl>主控不受控制</FFF.Drone.ControllerNotInControl>
   <!-- EN: platform not drafted -->
-  <FFF.Drone.ControllerNotDrafted>主控未受徵招</FFF.Drone.ControllerNotDrafted>
+  <FFF.Drone.ControllerNotDrafted>主控未受徵召</FFF.Drone.ControllerNotDrafted>
   <!-- EN: platform is not on this map -->
   <FFF.Drone.ControllerNotInMap>主控不存在於地圖內</FFF.Drone.ControllerNotInMap>
 

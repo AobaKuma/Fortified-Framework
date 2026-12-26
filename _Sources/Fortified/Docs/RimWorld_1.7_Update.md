@@ -45,13 +45,8 @@ Fortified Features Framework 已同時支援 RimWorld 1.6 與 1.7，兩個版本
 | `net10.0` | 1.7 | `1.7/Assemblies/Fortified.dll` | 遊戲本體 DLL（`Assembly-CSharp`、`UnityStubs`、`Waylith`）、`Lib.Harmony 3.0.0-rc.2`、`1.7/Assemblies/0MultiplayerAPI.dll` |
 
 `_Sources/FortifiedCE/FortifiedCE.csproj` 同樣改為多目標建置：`net472` → `1.6/CE/Assemblies`、`net10.0` → `1.7/CE/Assemblies`。
-CE 目前只有 1.6 版（.NET Framework），兩個目標都參考 `_Sources/CombatExtended.dll`；1.7 下 CE 由遊戲的相容層載入。
-
-- CE 的 API 用到的 Unity 型別（`Vector3`、`Color`…）記在 `UnityEngine.CoreModule` 名下，而 1.7 的這些型別在 `UnityStubs`。
-  遊戲執行時會把 `UnityEngine.*` 重導到 `UnityStubs`，編譯器卻不會，直接以 `net10.0` 參考 CE 會出現 27 個 CS0012。
-- 解法是只供編譯使用的轉送組件 `_Sources/UnityCoreModuleFacade`：組件名稱為 `UnityEngine.CoreModule`，
-  把 CE 用到的 32 個型別轉送（`TypeForwardedTo`）到 `UnityStubs`。FortifiedCE 的 `net10.0` 目標以 `ProjectReference`（`Private="false"`）參考它，
-  不會複製到輸出資料夾；編出的 `FortifiedCE.dll` 直接參考 `UnityStubs`，不參考 `UnityEngine.CoreModule`。
+`net472` 參考 `_Sources/CombatExtended.dll`（CE 1.6）；`net10.0` 直接參考 Steam 工作坊的 CE（1.7 版，17.8 以上），
+路徑以 `-p:CombatExtendedDll=<路徑>` 覆寫。CE 的 1.7 版是 .NET 10 組件，Unity 型別直接來自 `UnityStubs`，不需要轉送組件。
 
 - 1.7 建置會額外定義 `RW_1_7`，需要分版本的程式碼請用 `#if RW_1_7`。
 - `dotnet build` 或 `build.bat` 一次產出兩個 DLL；`_Tools/BuildDLL/build_dlls.py` 已能辨識多目標專案的兩個輸出（相依排序、檔案鎖定檢查、建置報告都涵蓋兩者）。
@@ -138,8 +133,6 @@ LoadFolders.xml
 
 ## 4. 已知限制
 
-- **Combat Extended 尚無 1.7 版**：1.7 的 FortifiedCE 是對 CE 1.6 的 DLL 建置，靠遊戲的相容層執行，尚未在遊戲內實測。
-  CE 釋出 1.7 版（.NET 10）後，把 FortifiedCE 的 `net10.0` 目標改參考 CE 1.7 的 DLL 重新建置；屆時 CE 不再參考 `UnityEngine.CoreModule`，`UnityCoreModuleFacade` 可以移除。
 - **Multiplayer**：沿用 `0MultiplayerAPI.dll` 0.6.0（.NET Framework 版，1.7 可正常載入）；Multiplayer 模組本身尚未支援 1.7。
 - **塗裝著色器**仰賴 Unity bundle 的 Vulkan 轉換，尚未在遊戲內目視確認。
 
@@ -172,8 +165,7 @@ LoadFolders.xml
 - 只在 1.7 需要不同的 XML 時，把檔案放到 `1.7/` 下**相同的相對路徑**（例如 `1.7/Defs/StatDef.xml`）即可覆寫 1.6 的版本。
 - 1.6 專屬內容放在 `1.6/` 的子資料夾，並只在 `v1.6` 的載入清單列出。
 - CE 相容內容放在 `1.6/CE`，`v1.6` 與 `v1.7` 都會載入；`1.7/CE` 只放 .NET 10 版的 `FortifiedCE.dll`。
-- 更新 `_Sources/CombatExtended.dll` 後，若 1.7 編譯出現「類型 'X' 定義在未參考的組件中 'UnityEngine.CoreModule'」（CS0012），
-  在 `_Sources/UnityCoreModuleFacade/TypeForwards.cs` 補上 `X` 即可。
+- CE 更新後重新建置 FortifiedCE 的 `net10.0` 目標，並在遊戲內測試。
 
 ### 著色器
 

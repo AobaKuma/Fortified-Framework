@@ -155,7 +155,7 @@ Guidance channels: {0} / {1}</FFF.Aerocraft.Strike.FireDesc>
   <FFF.Aerocraft.Plan.SortieInvalid>Sortie {0}: {1}</FFF.Aerocraft.Plan.SortieInvalid>
   <FFF.Aerocraft.Plan.HeldBy>Reserved for strike mission {0}</FFF.Aerocraft.Plan.HeldBy>
   <FFF.Aerocraft.Plan.LaunchNow>Take off: {0}</FFF.Aerocraft.Plan.LaunchNow>
-  <FFF.Aerocraft.Plan.LaunchNowDesc>Send this UAV to its launch point.</FFF.Aerocraft.Plan.LaunchNowDesc>
+  <FFF.Aerocraft.Plan.LaunchNowDesc>Have this UAV take off, fly to its launch point and wait there.</FFF.Aerocraft.Plan.LaunchNowDesc>
   <FFF.Aerocraft.Plan.Status.Positioning>Waiting to be moved to the take-off spot</FFF.Aerocraft.Plan.Status.Positioning>
   <FFF.Aerocraft.Plan.Status.Arming>Arming {0}/{1}</FFF.Aerocraft.Plan.Status.Arming>
   <FFF.Aerocraft.Plan.Status.Fuel>Fuel {0}/{1}</FFF.Aerocraft.Plan.Status.Fuel>
@@ -170,7 +170,7 @@ Guidance channels: {0} / {1}</FFF.Aerocraft.Strike.FireDesc>
   <FFF.Aerocraft.Plan.Msg.Ready>{0} is ready ({1})</FFF.Aerocraft.Plan.Msg.Ready>
   <FFF.Aerocraft.Plan.Msg.Launched>{0} took off for its launch point ({1})</FFF.Aerocraft.Plan.Msg.Launched>
   <FFF.Aerocraft.Plan.Msg.OnStation>{0} is on station ({1})</FFF.Aerocraft.Plan.Msg.OnStation>
-  <FFF.Aerocraft.Plan.Msg.Lost>{0} was lost; its sortie is cancelled ({1})</FFF.Aerocraft.Plan.Msg.Lost>
+  <FFF.Aerocraft.Plan.Msg.Lost>{0} was lost; its sortie is canceled ({1})</FFF.Aerocraft.Plan.Msg.Lost>
   <FFF.Aerocraft.Plan.NeedResearch>Hardpoints need the research {0}</FFF.Aerocraft.Plan.NeedResearch>
   <FFF.Aerocraft.Plan.RoundForbidden>{0} is forbidden</FFF.Aerocraft.Plan.RoundForbidden>
   <FFF.Aerocraft.Plan.AirframeForbidden>The UAV is forbidden</FFF.Aerocraft.Plan.AirframeForbidden>

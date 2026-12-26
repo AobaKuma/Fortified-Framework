@@ -14,7 +14,7 @@
   <FFF.Autofacturer.CurrentRecipe>當前進行中: {0}</FFF.Autofacturer.CurrentRecipe>
 <!-- EN: All processes are complete; a colonist is needed to work here -->
   <FFF.Autofacturer.WorkerFinished>所有工序已完成，需要殖民者進行工作</FFF.Autofacturer.WorkerFinished>
-<!-- EN: Remaining work amount: {0}\nRemaining stages: {1} -->
+<!-- EN: Work time left in current stage: {0}\nRemaining stages: {1} -->
   <FFF.Autofacturer.Information>當前階段剩餘工作時間：{0}\n剩餘階段：{1}</FFF.Autofacturer.Information>
 <!-- EN: Completed; a colonist is needed to work here -->
   <FFF.Autofacturer.Prepared>已完成，需要殖民者進行工作</FFF.Autofacturer.Prepared>

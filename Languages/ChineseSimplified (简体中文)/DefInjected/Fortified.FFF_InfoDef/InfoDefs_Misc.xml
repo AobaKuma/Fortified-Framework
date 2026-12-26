@@ -49,7 +49,7 @@
   <!-- EN: armor plates -->
   <FFF_Info_BulletproofPlate.label>装甲板</FFF_Info_BulletproofPlate.label>
   <!-- EN: Fitted with replaceable armor plates that add protection to the body parts they cover. Plates lose durability when hit and stop protecting once worn out; replenish them with the matching plate material. Higher quality apparel gets more out of its plates. -->
-  <FFF_Info_BulletproofPlate.description>装有可更换的装甲板，为覆盖部位提供额外防护。装甲板受击时会损耗耐久，耗尽后停止防护；使用对应的板材补充。品质越高的服装从装甲板获得的效益越大。</FFF_Info_BulletproofPlate.description>
+  <FFF_Info_BulletproofPlate.description>装有可更换的装甲板，为覆盖部位提供额外防护。装甲板受击时会损耗耐久，耗尽后停止防护；使用对应的板材补充。品质越高的衣物从装甲板获得的效益越大。</FFF_Info_BulletproofPlate.description>
   
   <!-- EN: camouflage -->
   <FFF_Info_Camouflage.label>伪装</FFF_Info_Camouflage.label>

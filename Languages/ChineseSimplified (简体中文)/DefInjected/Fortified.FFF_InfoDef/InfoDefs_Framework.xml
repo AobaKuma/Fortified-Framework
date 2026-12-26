@@ -29,7 +29,7 @@
   <!-- EN: heavy equipment -->
   <FFF_Info_HeavyEquippable.label>重型装备</FFF_Info_HeavyEquippable.label>
   <!-- EN: Only pawns that meet a body size requirement, or belong to the listed races, wear the listed apparel, or carry the listed implants or genes can equip this. Others cannot pick it up as a weapon. -->
-  <FFF_Info_HeavyEquippable.description>只有体型达到需求、或属于指定种族、穿戴指定服装、拥有指定植入物或基因的单位才能装备。其他单位无法将其作为武器拾取。</FFF_Info_HeavyEquippable.description>
+  <FFF_Info_HeavyEquippable.description>只有体型达到需求、或属于指定种族、穿戴指定衣物、拥有指定植入物或基因的单位才能装备。其他单位无法将其作为武器拾取。</FFF_Info_HeavyEquippable.description>
   
   <!-- EN: internal battery -->
   <FFF_Info_InternalBattery.label>内置电池</FFF_Info_InternalBattery.label>

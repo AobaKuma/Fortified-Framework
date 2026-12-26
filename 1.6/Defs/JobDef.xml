@@ -23,7 +23,7 @@
   <JobDef>
     <defName>FFF_FinishAutonomousBill</defName>
     <driverClass>Fortified.JobDriver_FinishAutonomousBill</driverClass>
-    <reportString>working.</reportString>
+    <reportString>finishing production.</reportString>
   </JobDef>
 
   <JobDef>
@@ -105,7 +105,7 @@
   <JobDef>
     <defName>FFF_SwitchAmmo</defName>
     <driverClass>Fortified.JobDriver_SwitchAmmo</driverClass>
-    <reportString>Switching ammo</reportString>
+    <reportString>switching ammo.</reportString>
   </JobDef>
 
   <JobDef>

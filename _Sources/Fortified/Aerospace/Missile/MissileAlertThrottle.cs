@@ -28,5 +28,17 @@ namespace Fortified
             lastLetterTick[key] = now;
             Find.LetterStack.ReceiveLetter(label, text, letterDef, lookTargets);
         }
+
+        /// <summary>
+        /// 一輪只送一封信，之後不再出聲（連訊息都不發）；中斷超過 <see cref="CooldownTicks"/> 才算新的一輪。
+        /// 給會連續發生很多次的事件用（砲擊）。
+        /// </summary>
+        public static void NotifyOnce(string key, TaggedString label, TaggedString text, LetterDef letterDef, LookTargets lookTargets)
+        {
+            int now = Find.TickManager.TicksGame;
+            bool ongoing = lastLetterTick.TryGetValue(key, out int last) && now >= last && now - last < CooldownTicks;
+            lastLetterTick[key] = now;
+            if (!ongoing) { Find.LetterStack.ReceiveLetter(label, text, letterDef, lookTargets); }
+        }
     }
 }

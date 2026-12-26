@@ -15,7 +15,7 @@
 
   <!-- CompUseEffect_ActivateContinuousDamager — rejection reasons -->
   <!-- EN: No continuous damager component found on this building. -->
-  <FFF_NoContinuousDamagerComp>此建筑上未找到持续伤害元件。</FFF_NoContinuousDamagerComp>
+  <FFF_NoContinuousDamagerComp>此建筑上未找到持续伤害组件。</FFF_NoContinuousDamagerComp>
   <!-- EN: Device is already active. -->
   <FFF_ContinuousDamagerAlreadyActive>装置已启动</FFF_ContinuousDamagerAlreadyActive>
 

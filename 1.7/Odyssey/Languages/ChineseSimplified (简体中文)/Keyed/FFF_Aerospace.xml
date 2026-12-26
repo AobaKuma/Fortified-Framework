@@ -47,7 +47,7 @@
   <FFF.Impact.Planetkiller.Ending.Aboard>没有人能够在这样的天灾下保全性命。</FFF.Impact.Planetkiller.Ending.Aboard>
   <!-- EN: Remove platform -->
   <FFF.Platform.Remove>拆除平台</FFF.Platform.Remove>
-  <!-- EN: Remove space platforms or vacstone ground, leaving open space and recovering some materials. -->
+  <!-- EN: Remove space platforms or vacstone ground and recover some of the materials. -->
   <FFF.Platform.RemoveDesc>拆除太空平台或真空岩地面并回收部分材料。</FFF.Platform.RemoveDesc>
   <!-- EN: Remove the floor first. -->
   <FFF.Platform.FloorOnTop>请先拆除地板。</FFF.Platform.FloorOnTop>
@@ -159,7 +159,7 @@
   <FFF.Transfer.Console.PlanSummary>已制定转移计划：前往 {0}（{1} 格）</FFF.Transfer.Console.PlanSummary>
   <!-- EN: Begin launch -->
   <FFF.Transfer.Console.Launch>启动起飞程序</FFF.Transfer.Console.Launch>
-  <!-- EN: Begin the launch sequence. Once a colonist operates this console, the ship counts down and departs. -->
+  <!-- EN: Begin the launch sequence. Once a colonist completes the final launch procedure at the navigation console, the ship counts down and departs. -->
   <FFF.Transfer.Console.LaunchDesc>开始起飞程序。殖民者在航路控制台完成最终起飞程序后，会倒计时并起飞。</FFF.Transfer.Console.LaunchDesc>
   <!-- EN: Launch sequence started. Waiting for an operator. -->
   <FFF.Transfer.Console.AwaitingOperatorMsg>已开始起飞程序，等待操作员。</FFF.Transfer.Console.AwaitingOperatorMsg>
@@ -527,6 +527,6 @@
   <!-- EN: The chosen spot was blocked, so it landed at the nearest open spot. -->
   <FFF.Transfer.Land.Moved>选定位置受阻，已改降落在最近的空位。</FFF.Transfer.Land.Moved>
   <!-- 2026-11-27 自 DMSE 移入（FFF 程序使用的字符串） -->
-  <!-- EN: Launching procedure in {0} -->
+  <!-- EN: Thruster ignition in: {0} -->
   <DMSE_ShipWarmUpCountdown>推进器点火倒计时: {0}</DMSE_ShipWarmUpCountdown>
 </LanguageData>

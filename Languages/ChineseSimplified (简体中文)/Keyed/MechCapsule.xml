@@ -40,7 +40,7 @@
   <FFF.HackFailedDesc>{0}骇入机兵失败。机兵已苏醒并变为敌对状态！</FFF.HackFailedDesc>
 
 
-  <!-- 原地封存技能（CompAbilityEffect_DeactivateToCapsule） -->
+  <!-- 原地封存技能（CompAbilityEffect_DeactivateToCapsule）-->
   <!-- EN: Not deployed -->
   <FFF.Mothball.Reason.NotSpawned>未展开</FFF.Mothball.Reason.NotSpawned>
   <!-- EN: Not a mechanoid -->

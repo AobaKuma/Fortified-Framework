@@ -196,6 +196,7 @@ Patch/整合：相關 Patch 補入 turret / pawn equipment 的 gizmo，使 UI �
   - MapComponent_RelocationTransit / RelocationEntry — 拖車、停放點、命令的登記，以及途中建築與拖車的保管、落地、歸位與繪製。
   - JobDriver_Relocate / WorkGiver_Relocate — 取車 → 裝上 → 拖運 → 放下 → 接下一單 → 停車；JobDriver_ReturnTowCart / WorkGiver_ReturnTowCart 送回中途放下的空車。
   - TowCartRenderer / TowCartDrawProps — 車身、拖桿、握把的繪製，與導彈拖車（MissileTowUtility）共用。
+  - Graphic_MultiUpright — 搬運時換方向貼圖而不旋轉的 Graphic_Multi，給雕像、貨箱等有立面的建築用。
   - IRelocationBlocker — 建築或元件作業中時禁止搬移。
 - 跑道淨空規則：Aerospace/Aerocraft/Gates/AirGateKeepClear.cs。
 - Def：1.7/Defs/Relocatable/FFF_Relocatable.xml（JobDef / WorkGiverDef / 基底 `FFF_TowCartBase`、`FFF_TowCartSpotBase`）。

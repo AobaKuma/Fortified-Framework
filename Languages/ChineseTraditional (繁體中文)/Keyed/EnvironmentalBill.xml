@@ -74,9 +74,9 @@
   <FFF.EnvironmentExemption.Cleanliness>清潔度</FFF.EnvironmentExemption.Cleanliness>
   <!-- EN: temperature -->
   <FFF.EnvironmentExemption.Temperature>溫度</FFF.EnvironmentExemption.Temperature>
-  <!-- EN: brightness -->
+  <!-- EN: minimum light -->
   <FFF.EnvironmentExemption.Lightness>光照下限</FFF.EnvironmentExemption.Lightness>
-  <!-- EN: darkness -->
+  <!-- EN: maximum light -->
   <FFF.EnvironmentExemption.Darkness>光照上限</FFF.EnvironmentExemption.Darkness>
   <!-- EN: pressure -->
   <FFF.EnvironmentExemption.Pressure>氣壓</FFF.EnvironmentExemption.Pressure>
@@ -89,13 +89,13 @@
   <FFF.EnvironmentExemption.CleanlinessOffset>清潔度需求 -{0}</FFF.EnvironmentExemption.CleanlinessOffset>
   <!-- EN: temperature ±{0} -->
   <FFF.EnvironmentExemption.TemperatureOffset>溫度範圍 ±{0}</FFF.EnvironmentExemption.TemperatureOffset>
-  <!-- EN: brightness -{0} -->
+  <!-- EN: minimum light -{0} -->
   <FFF.EnvironmentExemption.LightnessOffset>光照下限 -{0}</FFF.EnvironmentExemption.LightnessOffset>
-  <!-- EN: darkness +{0} -->
+  <!-- EN: maximum light +{0} -->
   <FFF.EnvironmentExemption.DarknessOffset>光照上限 +{0}</FFF.EnvironmentExemption.DarknessOffset>
-  <!-- EN: pressure +{0} -->
+  <!-- EN: maximum vacuum +{0} -->
   <FFF.EnvironmentExemption.PressureOffset>真空上限 +{0}</FFF.EnvironmentExemption.PressureOffset>
-  <!-- EN: vacuum -{0} -->
+  <!-- EN: minimum vacuum -{0} -->
   <FFF.EnvironmentExemption.VacuumOffset>真空下限 -{0}</FFF.EnvironmentExemption.VacuumOffset>
 
 </LanguageData>

@@ -112,6 +112,12 @@ namespace Fortified
         //  移動速度
         // =====================================================================
 
+        /// <summary>已飛完的比例（0–1）。</summary>
+        public float TraveledPct => traveledPct;
+
+        /// <summary>每 tick 前進的比例。</summary>
+        public float TraveledPctPerTick => TraveledPctStepPerTick;
+
         private float TraveledPctStepPerTick
         {
             get

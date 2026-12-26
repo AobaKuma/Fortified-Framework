@@ -11,7 +11,7 @@
   <FFF.MessageDeviceReady>{0}完成了冷却并且已重新开始运作</FFF.MessageDeviceReady>
 
   <!-- EN: Shielding device intercepted: {0} -->
-  <FFF.DeviceIntercepted>一座隐身装置成功屏蔽了{0}</FFF.DeviceIntercepted>
+  <FFF.DeviceIntercepted>一座屏蔽装置成功屏蔽了{0}</FFF.DeviceIntercepted>
   
   <!-- EN: Shielded -->
   <FFF.Shielded>屏蔽成功</FFF.Shielded>

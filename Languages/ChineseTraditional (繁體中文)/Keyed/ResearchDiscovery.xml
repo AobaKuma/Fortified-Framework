@@ -21,6 +21,6 @@
   <!-- EN: The decrypted data holds no technical material worth having, but {PAWN} still gained {XP} {SKILL} experience from it. -->
   <FFF_Research_UnsealNothingMessage>解密的數據中並沒有什麼有價值的技術資料，但{PAWN}仍從中獲得了{XP}點{SKILL}經驗。</FFF_Research_UnsealNothingMessage>
   <!-- EN: The decrypted data holds nothing worth having, and nobody could learn anything from it. -->
-  <FFF_Research_UnsealNothingNoGainMessage>破譯的數據中沒有甚麼有價值的資料，也沒有人能從中學到什麼。</FFF_Research_UnsealNothingNoGainMessage>
+  <FFF_Research_UnsealNothingNoGainMessage>破譯的數據中沒有什麼有價值的資料，也沒有人能從中學到什麼。</FFF_Research_UnsealNothingNoGainMessage>
 
 </LanguageData>

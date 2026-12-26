@@ -11,7 +11,7 @@
   <FFF_EnterBunkerFacility.reportString>entering facility</FFF_EnterBunkerFacility.reportString>
   
   <!-- EN: do. -->
-  <FFF_FinishAutonomousBill.reportString>finishing proccess</FFF_FinishAutonomousBill.reportString>
+  <FFF_FinishAutonomousBill.reportString>finishing production.</FFF_FinishAutonomousBill.reportString>
   
   <!-- EN: hacking mech -->
   <FFF_HackDeactivatedMech.reportString>hacking mech</FFF_HackDeactivatedMech.reportString>

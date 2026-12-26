@@ -1,6 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- 飛彈、防空、電子戰、砲兵、導彈陣地、海上平台（2026-11 從 DMSE 移入，鍵名由 DMSE.* 改成 FFF.*） -->
   <!-- EN: no detection -->
   <FFF.AirAlert.Stage1>無探測</FFF.AirAlert.Stage1>
   <!-- EN: early warning -->
@@ -49,8 +48,8 @@
   <FFF.AirAlert.EngagingPlayer>{1}正在攔截你的導彈。</FFF.AirAlert.EngagingPlayer>
   <!-- EN: Neutral air defense -->
   <FFF.AirAlert.NeutralInterceptLabel>中立防空攔截</FFF.AirAlert.NeutralInterceptLabel>
-  <!-- EN: {1} ({0}) will intercept non-allied missiles in its airspace, including yours. -->
-  <FFF.AirAlert.NeutralInterceptText>{0}的{1}會攔截飛越其空域的非盟友導彈，包括你的。</FFF.AirAlert.NeutralInterceptText>
+  <!-- EN: {1} ({0}) will intercept non-allied missiles in its airspace. -->
+  <FFF.AirAlert.NeutralInterceptText>{0}的{1}會攔截飛越其空域的非盟友導彈。</FFF.AirAlert.NeutralInterceptText>
   <!-- EN: Interceptor disarmed: {0} is allied. -->
   <FFF.AirAlert.InterceptorSafed>攔截彈已解除：{0}屬於盟友。</FFF.AirAlert.InterceptorSafed>
   <!-- EN: Route crosses {0}'s blockade ({1}, {2} tiles); its air defense will fire on you. -->
@@ -59,18 +58,18 @@
   <FFF.Missile.DesignNameLabel>{0}「{1}」</FFF.Missile.DesignNameLabel>
   <!-- EN: Configure assembly -->
   <FFF.Bench.Open>裝配設定</FFF.Bench.Open>
-  <!-- EN: Choose a missile body and its parts, name the design and place an order. Colonists bring the materials and assemble the missiles here. -->
-  <FFF.Bench.OpenDesc>選擇彈體與部件、命名設計並下單。小人會把材料搬來，在這裡組裝導彈。</FFF.Bench.OpenDesc>
+  <!-- EN: Choose a missile body and its parts, and name the design. Colonists haul the materials and assemble the missiles. -->
+  <FFF.Bench.OpenDesc>選擇彈體與部件並命名設計。殖民者會搬運材料組裝導彈。</FFF.Bench.OpenDesc>
   <!-- EN: Cancel order -->
   <FFF.Bench.CancelOrder>取消訂單</FFF.Bench.CancelOrder>
-  <!-- EN: Cancel the current order. Materials already delivered are returned next to the bench. -->
-  <FFF.Bench.CancelOrderDesc>取消目前的訂單。已送達的材料會全數退回台旁。</FFF.Bench.CancelOrderDesc>
-  <!-- EN: Cancel this order? Materials already delivered will be returned next to the bench. -->
-  <FFF.Bench.CancelOrderConfirm>確定取消這張訂單？已送達的材料會全數退回台旁。</FFF.Bench.CancelOrderConfirm>
+  <!-- EN: Cancel the current order. Materials already delivered are returned in full. -->
+  <FFF.Bench.CancelOrderDesc>取消目前的訂單。已送達的材料會全數退回。</FFF.Bench.CancelOrderDesc>
+  <!-- EN: Cancel this order? Materials already delivered will be returned in full. -->
+  <FFF.Bench.CancelOrderConfirm>確定取消這張訂單？已送達的材料會全數退回。</FFF.Bench.CancelOrderConfirm>
   <!-- EN: Missile order finished: {0}. -->
   <FFF.Bench.OrderDone>導彈訂單完成：{0}。</FFF.Bench.OrderDone>
-  <!-- EN: Output rack full: move finished missiles off the bench. -->
-  <FFF.Bench.OutputFull>出廠暫存已滿：請先搬走台上的成品。</FFF.Bench.OutputFull>
+  <!-- EN: Output storage full: move the finished missiles off the bench first. -->
+  <FFF.Bench.OutputFull>出廠庫存已滿：請先搬走台上的完成品。</FFF.Bench.OutputFull>
   <!-- EN: Order: {0} ({1} left) -->
   <FFF.Bench.InspectOrder>訂單：{0}（剩 {1} 枚）</FFF.Bench.InspectOrder>
   <!-- EN: Assembly progress: {0} -->
@@ -150,7 +149,7 @@
   <!-- EN: The design name contains unsupported characters. -->
   <FFF.Bench.Block.BadName>設計名稱含有不支援的字元。</FFF.Bench.Block.BadName>
   <!-- EN: Not enough {0} yet (short {1}); colonists will wait for it. -->
-  <FFF.Bench.Warn.Short>{0} 目前不足（缺 {1}），小人會等到有料再做。</FFF.Bench.Warn.Short>
+  <FFF.Bench.Warn.Short>{0} 目前不足（缺 {1}），殖民者會等到有料再做。</FFF.Bench.Warn.Short>
   <!-- EN: No launcher on this map accepts this missile yet. -->
   <FFF.Bench.Warn.NoLauncher>這張地圖上還沒有接受此導彈的發射平台。</FFF.Bench.Warn.NoLauncher>
   <!-- EN: {0} missile(s), about {1} h of work -->
@@ -165,10 +164,6 @@
   <FFF.Bench.MaterialTip>每枚：{0}\n本次訂單：{1}\n倉庫現有：{2}</FFF.Bench.MaterialTip>
   <!-- EN: About {0} h with your fastest available crafter (work speed {1}). -->
   <FFF.Bench.WorkTimeTip>以目前最快可用的殖民者估算約 {0} 小時（工作速度 {1}）。</FFF.Bench.WorkTimeTip>
-  <!-- EN: Missile designs -->
-  <!-- EN: Missile designs -->
-  <!-- EN: Missile designs -->
-  <!-- EN: Missile designs -->
   <!-- EN: Missile designs -->
   <FFF.Blueprint.Title>裝配方案</FFF.Blueprint.Title>
   <!-- EN: No saved designs yet. Use "Save design" at an assembly bench. -->
@@ -203,8 +198,8 @@
   <FFF.BVR.World.EffectiveRangeEntry>{0} {1}</FFF.BVR.World.EffectiveRangeEntry>
   <!-- EN: Incoming missile detected -->
   <FFF.BVR.World.DetectedLetter>偵測到來襲導彈</FFF.BVR.World.DetectedLetter>
-  <!-- EN: Radar has detected {0} approaching {1}.\n\nEstimated arrival: {2}. World air defense is attempting to engage; any surviving missile will face local terminal defenses. -->
-  <FFF.BVR.World.DetectedLetterText>雷達偵測到 {0} 正接近 {1}。\n\n預計於 {2} 後抵達。世界層防空正嘗試接戰，漏網導彈抵達後將交由當地末端防禦處理。</FFF.BVR.World.DetectedLetterText>
+  <!-- EN: Radar has detected {0} approaching {1}.\n\nEstimated arrival: {2}. Medium- and long-range air defense is attempting to engage; any surviving missile will face local terminal defenses. -->
+  <FFF.BVR.World.DetectedLetterText>雷達偵測到 {0} 正接近 {1}。\n\n預計於 {2} 後抵達。中遠程防空正在嘗試接戰，漏網導彈抵達後將交由當地末端防禦處理。</FFF.BVR.World.DetectedLetterText>
   <!-- EN: {0} was intercepted by {1}. -->
   <FFF.BVR.World.Intercepted>{0} 已被 {1} 攔截。</FFF.BVR.World.Intercepted>
   <!-- EN: An interceptor missed {0}. -->
@@ -219,12 +214,22 @@
   <FFF.BVR.World.InterceptorInspect>目標：{0}\n預計會合：{1}</FFF.BVR.World.InterceptorInspect>
   <!-- EN: Air defense: {0}/{1} interceptors\nSearch radius: {2} tiles; fire-control channels: {3} -->
   <FFF.BVR.World.AbstractInspect>防空庫存：{0}/{1} 枚攔截彈\n搜索半徑：{2} 格；火控通道：{3}</FFF.BVR.World.AbstractInspect>
-  <!-- EN: Detected incoming missiles -->
+  <!-- EN: Incoming missiles detected -->
   <FFF.BVR.World.IncomingAlert>已偵測來襲導彈</FFF.BVR.World.IncomingAlert>
   <!-- EN: Incoming missiles: {0} ({1}) -->
   <FFF.BVR.World.IncomingLabel>來襲導彈：{0}（{1}）</FFF.BVR.World.IncomingLabel>
-  <!-- EN: Left/right click to cycle between world missile tracks. -->
+  <!-- EN: Left/right click to cycle through vacant posts and incoming missiles. -->
   <FFF.BVR.World.ClickHint>左／右鍵循環檢視空著的操作位與來襲導彈。</FFF.BVR.World.ClickHint>
+  <!-- EN: Incoming artillery detected -->
+  <FFF.BVR.World.ShellLetter>偵測到來襲砲彈</FFF.BVR.World.ShellLetter>
+  <!-- EN: Radar shows {0} under artillery fire. The shells ({2}) come from {1}.\n\nThe first one lands in {3}. Medium-range air-defense systems cannot intercept shells. -->
+  <FFF.BVR.World.ShellLetterText>雷達偵測到 {0} 正遭到砲擊，砲彈（{2}）來自 {1}。\n\n第一發預計於 {3} 後落地。中程防空系統無法攔截砲彈。</FFF.BVR.World.ShellLetterText>
+  <!-- EN: Incoming shells: {0} ({1}) -->
+  <FFF.BVR.World.IncomingShellLabel>來襲砲彈：{0}（{1}）</FFF.BVR.World.IncomingShellLabel>
+  <!-- EN: {0} → {1}\nLands in: {2} -->
+  <FFF.BVR.World.ShellEntry>{0} → {1}\n預計落地：{2}</FFF.BVR.World.ShellEntry>
+  <!-- EN: Left/right click to cycle through incoming shells. -->
+  <FFF.BVR.World.ShellClickHint>左／右鍵循環檢視來襲砲彈。</FFF.BVR.World.ShellClickHint>
   <!-- EN: Show air-defense coverage -->
   <FFF.BVR.World.ShowCoverage>顯示防空覆蓋</FFF.BVR.World.ShowCoverage>
   <!-- EN: Always display all player radar coverage circles on the world map. Selected sites always show their own coverage. Circles assume an unstealthed target of size 1. -->
@@ -268,8 +273,8 @@
   <FFF.Mirv.WillRelease>將於 {2} 後釋放 {0} 枚彈頭、{1} 枚誘餌</FFF.Mirv.WillRelease>
   <!-- EN: Releasing: {0}/{1} -->
   <FFF.Mirv.Releasing>釋放中：{0}/{1}</FFF.Mirv.Releasing>
-  <!-- EN: Decoy identified: {0} is not a real warhead. Our air defense will ignore it. -->
-  <FFF.BVR.World.DecoyIdentified>識破誘餌：{0} 不是真彈頭，我方防空將不再理會它。</FFF.BVR.World.DecoyIdentified>
+  <!-- EN: Decoy identified: {0} is a decoy warhead and is now ignored. -->
+  <FFF.BVR.World.DecoyIdentified>識破誘餌：{0} 是誘餌彈頭，已忽略。</FFF.BVR.World.DecoyIdentified>
   <!-- EN: Identified as a decoy -->
   <FFF.BVR.World.Status.DecoyIdentified>已識破為誘餌</FFF.BVR.World.Status.DecoyIdentified>
   <!-- EN: Decoy recognition: {0} -->
@@ -303,8 +308,8 @@
   <FFF.Mirv.Detail.BusRetires>全部放完後匯流排消失；在那之前被擊落，所有彈頭一次全毀。</FFF.Mirv.Detail.BusRetires>
   <!-- EN: The missile itself keeps flying as the real warhead. -->
   <FFF.Mirv.Detail.BusContinues>導彈本身繼續飛行，是真正的彈頭。</FFF.Mirv.Detail.BusContinues>
-  <!-- EN: All warheads strike the same target. Decoys look like the warhead on radar until a fire control radar recognises them. -->
-  <FFF.Mirv.Detail.SameTarget>所有彈頭打擊同一目標。在被火控雷達識破之前，誘餌在雷達上和彈頭一模一樣。</FFF.Mirv.Detail.SameTarget>
+  <!-- EN: All warheads strike the same target. Until a fire-control radar identifies them, decoys have a radar signature very similar to a real warhead's. -->
+  <FFF.Mirv.Detail.SameTarget>所有彈頭打擊同一目標。在被火控雷達識破之前，誘餌在雷達上的雷達特徵與真彈頭非常相似。</FFF.Mirv.Detail.SameTarget>
   <!-- EN: MIRV group #{0}: {1} tracks ({2} warheads, {3} decoys), arriving in {4}–{5} -->
   <FFF.Mirv.AlertLine>分導群組 #{0}：{1} 條航跡（彈頭 {2}、誘餌 {3}），{4}–{5} 後抵達</FFF.Mirv.AlertLine>
   <!-- EN: War room -->
@@ -394,9 +399,6 @@
   <!-- EN: No limit -->
   <FFF.EW.Roe.CapUnlimited>不限</FFF.EW.Roe.CapUnlimited>
   <!-- EN: Air defense -->
-  <!-- EN: Air defense -->
-  <!-- EN: Air defense -->
-  <!-- EN: Air defense -->
   <FFF.EW.Tab.StateLabel>防空狀態</FFF.EW.Tab.StateLabel>
   <!-- EN: Auto, self-defense -->
   <FFF.EW.Tab.StateSelfDefense>自動接戰・僅自衛</FFF.EW.Tab.StateSelfDefense>
@@ -480,11 +482,7 @@
   <!-- EN: Size class -->
   <FFF.Card.SizeClass>量級</FFF.Card.SizeClass>
   <FFF.Card.AirLaunchable>可空射</FFF.Card.AirLaunchable>
-  <FFF.Card.AirLaunchableDesc>這枚飛彈能不能掛在飛行器掛點上、從空中發射。掛點本身也要收這種飛彈。</FFF.Card.AirLaunchableDesc>
-  <!-- EN: Launch mode -->
-  <!-- EN: Launch mode -->
-  <!-- EN: Launch mode -->
-  <!-- EN: Launch mode -->
+  <FFF.Card.AirLaunchableDesc>這枚導彈能不能掛在飛行器掛點上、從空中發射。掛點本身也要收這種導彈。</FFF.Card.AirLaunchableDesc>
   <!-- EN: Launch mode -->
   <FFF.Card.LaunchMode>發射方式</FFF.Card.LaunchMode>
   <!-- EN: Tilt launch -->
@@ -493,8 +491,8 @@
   <FFF.Card.LaunchMode.Vertical>垂直發射</FFF.Card.LaunchMode.Vertical>
   <!-- EN: Tilt or vertical -->
   <FFF.Card.LaunchMode.Both>傾斜或垂直</FFF.Card.LaunchMode.Both>
-  <!-- EN: Determines which launch platforms can load this missile. Tilt launchers can rotate and can be built on gravships. Vertical launchers have one facing and cannot be built on gravships. Launch mode does not change flight stats. -->
-  <FFF.Card.LaunchModeDesc>決定可裝填此彈的發射平台。傾斜發射架可旋轉、可建於逆重船上；垂直發射架只有單一朝向，不可建於逆重船上。發射方式不影響彈道數值。</FFF.Card.LaunchModeDesc>
+  <!-- EN: Determines which launch platforms can load this missile. Launch mode does not affect flight performance. -->
+  <FFF.Card.LaunchModeDesc>決定可裝填此彈的發射平台。發射方式不影響彈道性能。</FFF.Card.LaunchModeDesc>
   <!-- EN: Launch platforms -->
   <FFF.Card.Platforms>可用發射平台</FFF.Card.Platforms>
   <!-- EN: Launch platforms that can load this missile. Click the links below to view them. -->
@@ -512,7 +510,7 @@
   <!-- EN: Fixed configuration. Parts cannot be changed. -->
   <FFF.Card.CustomizeDesc.None>構型固定，無法更換部件。</FFF.Card.CustomizeDesc.None>
   <!-- EN: Select the missile item and change parts in its Assembly tab. After you confirm, colonists bring the materials and do the work. You can also order it built to spec at a missile assembly bench. -->
-  <FFF.Card.CustomizeDesc.Item>選取導彈物品，在「裝配」分頁更換部件；確認後小人會搬來材料並施工。也可在導彈組裝台直接訂製。</FFF.Card.CustomizeDesc.Item>
+  <FFF.Card.CustomizeDesc.Item>選取導彈物品，在「裝配」分頁更換部件；確認後殖民者會搬來材料並施工。也可在導彈組裝台直接訂製。</FFF.Card.CustomizeDesc.Item>
   <!-- EN: Parts are changed on a dedicated storage building, consuming resources. -->
   <FFF.Card.CustomizeDesc.StorageBuilding>在專屬儲存建築上消耗資源調整部件。</FFF.Card.CustomizeDesc.StorageBuilding>
   <!-- EN: No item form: choose the body and configure parts directly on the launch platform. -->
@@ -712,7 +710,7 @@
   <!-- EN: Refit work -->
   <FFF.Card.AssembleWork>改裝工作量</FFF.Card.AssembleWork>
   <!-- EN: Work needed to apply one configuration change. Affected by the working colonist's work speed. -->
-  <FFF.Card.AssembleWorkDesc>套用一次裝配變更所需的工作量，受施工小人的工作速度影響。</FFF.Card.AssembleWorkDesc>
+  <FFF.Card.AssembleWorkDesc>套用一次裝配變更所需的工作量，受施工殖民者的工作速度影響。</FFF.Card.AssembleWorkDesc>
   <!-- EN: Removal refund -->
   <FFF.Card.Refund>拆除退還</FFF.Card.Refund>
   <!-- EN: Share of a part's materials returned when it is removed or replaced. -->
@@ -807,11 +805,11 @@
   <FFF.Strike.Msg.Deferred>{0}：{1} 暫時無法發射，留在第 {2} 波。</FFF.Strike.Msg.Deferred>
   <!-- EN: {0} complete: {1} launched, {2} skipped. -->
   <FFF.Strike.Msg.Completed>{0} 結束：發射 {1} 枚，略過 {2} 枚。</FFF.Strike.Msg.Completed>
-  <!-- EN: {0} cancelled; missiles not yet launched are released. -->
+  <!-- EN: {0} canceled; missiles not yet launched are released. -->
   <FFF.Strike.Msg.Cancelled>{0} 已取消，尚未發射的導彈已釋放。</FFF.Strike.Msg.Cancelled>
-  <!-- EN: {0} cancelled: the target is gone. -->
+  <!-- EN: {0} canceled: the target is gone. -->
   <FFF.Strike.Msg.TargetLost>{0} 已取消：目標已不存在。</FFF.Strike.Msg.TargetLost>
-  <!-- EN: {0} cancelled: its strike command center was removed. -->
+  <!-- EN: {0} canceled: its strike command center was removed. -->
   <FFF.Strike.Msg.ConsoleLost>{0} 已取消：打擊指揮中心已被移除。</FFF.Strike.Msg.ConsoleLost>
   <!-- EN: Wave strike plan: {0} -->
   <FFF.Strike.Plan.Title>波次打擊規劃：{0}</FFF.Strike.Plan.Title>
@@ -1019,7 +1017,7 @@
   <!-- EN: Missile position: {0} fire-control radars left -->
   <FFF.MissileBase.ObjectivesAlert>導彈陣地：剩餘火控雷達 {0}</FFF.MissileBase.ObjectivesAlert>
   <FFF.MissileBase.ObjectivesAlertDesc>摧毀所有火控雷達即可瓦解此陣地（剩餘 {0}），發射架與搜索雷達不必摧毀。\n\n若在火控雷達尚存時撤退，敵方將重新整備：陣地留在世界地圖上繼續發射，一段時間內無法再次進入，下次進入時陣地完整重建。\n\n點擊依序檢視剩餘目標。</FFF.MissileBase.ObjectivesAlertDesc>
-  <!-- EN: Your pawns have arrived at a missile launch position. The enemy has deployed fire control radars and launch vehicles here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while. -->
+  <!-- EN: Your pawns have arrived at a missile launch position. The enemy has deployed fire-control radars and missile launchers here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while. -->
   <FFF.MissileBase.ArrivedLetter>你們抵達了一處導彈陣地。敵方已在此部署火控雷達與導彈發射架，不斷向周圍殖民地發射打擊。摧毀所有火控雷達即可瓦解此陣地；若在火控雷達尚存時撤退，敵方將重新整備防線，一段時間內無法再次進入。</FFF.MissileBase.ArrivedLetter>
   <!-- EN: Enemy supply drop: {0} ×{1} -->
   <FFF.MissileBase.SupplyDrop>敵方補給空投：{0} ×{1}</FFF.MissileBase.SupplyDrop>
@@ -1027,7 +1025,7 @@
   <FFF.MissileBase.RackResupply>敵方空投導彈：{1} 枚</FFF.MissileBase.RackResupply>
   <!-- EN: Enemy ammo airdrop: {1} ×{0} -->
   <FFF.MissileBase.TurretAmmoDrop>敵方空投彈藥：{1} ×{0}</FFF.MissileBase.TurretAmmoDrop>
-  <!-- EN: Your pawns have arrived at an enemy field launch position. A search radar sits at its centre, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while. -->
+  <!-- EN: Your pawns have arrived at an enemy field launch position. A search radar sits at its center, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while. -->
   <FFF.FieldLaunchSite.ArrivedLetter>你們抵達了一處敵方野戰發射陣地。陣地以搜索雷達為中心，四周散布發射陣位、彈藥車與人員休息區。只要仍有雷達運作，敵方就會定時空投生存食品包維持守軍。摧毀所有火控雷達即可瓦解此陣地；若在火控雷達尚存時撤退，敵方將重新整備防線，一段時間內無法再次進入。</FFF.FieldLaunchSite.ArrivedLetter>
   <!-- EN: {0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it; knocking out all its radars also cuts off its supplies. -->
   <FFF.FieldLaunchSite.SpawnedLetter>{0}在{1}的{2}方 {3} 格處部署了一處野戰導彈發射陣地。其發射架能打擊你的殖民地；只要雷達仍在運作，補給艙就會持續為守軍送來食物。\n\n摧毀所有火控雷達即可瓦解此陣地；癱瘓所有雷達也能切斷其補給。</FFF.FieldLaunchSite.SpawnedLetter>
@@ -1036,7 +1034,7 @@
   <!-- EN: {0} incoming threats, interception window: {1} left -->
   <FFF.Alert.Pods>{0} 個來襲目標，攔截窗口剩餘 {1}</FFF.Alert.Pods>
   <!-- EN: {0} missiles loitering overhead, {1} before they dive -->
-  <FFF.Alert.Pods.Loitering>{0} 枚飛彈在上空盤旋，剩餘盤旋 {1}</FFF.Alert.Pods.Loitering>
+  <FFF.Alert.Pods.Loitering>{0} 枚導彈在上空盤旋，剩餘盤旋 {1}</FFF.Alert.Pods.Loitering>
   <!-- EN: Midcourse intercept window: {0} -->
   <FFF.Alert.Pods.Window.Midcourse>中過程攔截窗口：{0}</FFF.Alert.Pods.Window.Midcourse>
   <!-- EN: Terminal window: {0} -->
@@ -1059,7 +1057,7 @@
   <FFF.Alert.BVRStatus.SearchRadars>搜索雷達：</FFF.Alert.BVRStatus.SearchRadars>
   <!-- EN:   · {0}  range {1}, anti-stealth {2}, power {3}  [{4}] -->
   <FFF.Alert.BVRStatus.SearchRadar.Line>  · {0}  搜索距離 {1}，反隱身 {2}，功率 {3}  [{4}]</FFF.Alert.BVRStatus.SearchRadar.Line>
-  <!-- EN: Fire control radars: -->
+  <!-- EN: Fire-control radars: -->
   <FFF.Alert.BVRStatus.FireControlRadars>火控雷達：</FFF.Alert.BVRStatus.FireControlRadars>
   <!-- EN:   · {0}  {1} ch, power {2}  [{3}] -->
   <FFF.Alert.BVRStatus.FireControl.Line>  · {0}  {1} 條通道，功率 {2}  [{3}]</FFF.Alert.BVRStatus.FireControl.Line>
@@ -1187,8 +1185,8 @@
   <FFF.Missile.IncomingMissed>{0} 發射的導彈失去目標，已落空。</FFF.Missile.IncomingMissed>
   <!-- EN: {0} locked onto a target. The missile is coming down. -->
   <FFF.Missile.SeekerLocked>{0}已鎖定目標，導彈正在落下。</FFF.Missile.SeekerLocked>
-  <!-- EN: The seeker found no target: the missile is loitering overhead and will wait {0} before falling back to inertial guidance. -->
-  <FFF.Missile.Loitering>導引頭沒有找到目標：飛彈在上空盤旋等待，最多 {0} 後才回退慣性導引。</FFF.Missile.Loitering>
+  <!-- EN: The seeker found no target: the missile is loitering overhead and will wait up to {0} before falling back to inertial guidance. -->
+  <FFF.Missile.Loitering>導引頭沒有找到目標：導彈在上空盤旋等待，最多 {0} 後才回退慣性導引。</FFF.Missile.Loitering>
   <!-- EN: inertial guidance -->
   <FFF.Guidance.Inertial>慣性導引</FFF.Guidance.Inertial>
   <!-- EN: radio-command guidance -->
@@ -1267,7 +1265,7 @@
   <FFF.MissileLauncher.Ballistic.LoadedWith>彈道導彈已裝填：{0}</FFF.MissileLauncher.Ballistic.LoadedWith>
   <!-- EN: Ballistic missile: awaiting assembly by colonists -->
   <FFF.MissileLauncher.Ballistic.AwaitingAssembly>彈道導彈：等待殖民者完成裝配</FFF.MissileLauncher.Ballistic.AwaitingAssembly>
-  <!-- EN: Ballistic missile silo: unloaded, configure in Assembly tab -->
+  <!-- EN: Ballistic missile silo: no missile assembled -->
   <FFF.MissileLauncher.Ballistic.Unloaded>彈道發射井：未裝配</FFF.MissileLauncher.Ballistic.Unloaded>
   <!-- EN: Fire Artillery -->
   <FFF.Artillery.Fire>火砲射擊</FFF.Artillery.Fire>
@@ -1281,12 +1279,12 @@
   <FFF.Artillery.ModeRanging>射擊模式：校射</FFF.Artillery.ModeRanging>
   <!-- EN: Fire mode: Fire for effect -->
   <FFF.Artillery.ModeEffect>射擊模式：效力射</FFF.Artillery.ModeEffect>
-  <!-- EN: Switch fire mode. Ranging: scatter around the centre of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter and radar guidance is not used. -->
-  <FFF.Artillery.ModeDesc>切換射擊模式。校射：以目標地圖中心為散佈中心，每個落點都會登錄成該地圖的效力射落點。效力射：以該地圖最後一次校射的落點為散佈中心，同陣營對同一地圖的砲共用這個落點；每發再收束基礎散佈的 25%，且不佔用雷達通道。</FFF.Artillery.ModeDesc>
+  <!-- EN: Switch fire mode. Ranging: scatter around the center of the target map; every impact is logged as that map's fire-for-effect point. Fire for effect: scatter around the last logged ranging impact on that map, shared by every gun of the same faction shelling it; each shot tightens the scatter by a quarter of the base scatter and no radar channel is used. -->
+  <FFF.Artillery.ModeDesc>切換射擊模式。校射：以目標地圖中心為散布中心，每個落點都會登錄成該地圖的效力射落點。效力射：以該地圖最後一次校射的落點為散布中心，同陣營對同一地圖的砲共用這個落點；每發再收束基礎散布的 25%，且不佔用雷達通道。</FFF.Artillery.ModeDesc>
   <!-- EN: Impact point ({0}, {1}), next shot scatters {2} cells -->
-  <FFF.Artillery.EffectPoint>落點 ({0}, {1})，下一發散佈 {2} 格</FFF.Artillery.EffectPoint>
+  <FFF.Artillery.EffectPoint>落點 ({0}, {1})，下一發散布 {2} 格</FFF.Artillery.EffectPoint>
   <!-- EN: Artillery mark ({0}, {1}), next shot scatters {2} cells -->
-  <FFF.Artillery.MarkPoint>砲兵標記 ({0}, {1})，下一發散佈 {2} 格</FFF.Artillery.MarkPoint>
+  <FFF.Artillery.MarkPoint>砲兵標記 ({0}, {1})，下一發散布 {2} 格</FFF.Artillery.MarkPoint>
   <!-- EN: No shell loaded: sustained fire halted. -->
   <FFF.Artillery.NoAmmo>未裝填砲彈，持續射擊已停止。</FFF.Artillery.NoAmmo>
   <!-- EN: Artillery shells are unguided and cannot strike across orbital layers. -->
@@ -1314,7 +1312,7 @@
   <FFF.Artillery.NoLoadedShellAutoloader>尚未裝填砲彈：先在連結的自動裝填架上存放迫擊砲彈再開火。</FFF.Artillery.NoLoadedShellAutoloader>
   <FFF.Artillery.WaitingForBarrel>砲管已耗損，等待更換強化砲管，射擊任務暫停中。</FFF.Artillery.WaitingForBarrel>
   <FFF.Artillery.HoldFirePaused>停火中：世界砲擊任務暫停，解除停火後繼續。</FFF.Artillery.HoldFirePaused>
-  <!-- EN: No ranging impact has been logged on this map: fire a ranging shot first. -->
+  <!-- EN: No ranging impact has been logged on this map, so fire for effect is unavailable: fire a ranging shot first. -->
   <FFF.Artillery.NoRegistration>這張地圖還沒有校射落點，無法效力射；請先以校射模式打一發。</FFF.Artillery.NoRegistration>
   <FFF.Artillery.GroupPartial>選取的 {1} 門砲中，{0} 門可以射擊此目標；其餘：{2}</FFF.Artillery.GroupPartial>
   <!-- EN: Device is inactive. -->
@@ -1326,14 +1324,14 @@
   <!-- EN: ready to fire -->
   <FFF.Artillery.StateReady>可發射</FFF.Artillery.StateReady>
   <!-- EN: Radar guidance: available (scatter {0} cells) -->
-  <FFF.Artillery.GuidanceOnline>雷達導引：可用（散佈 {0} 格）</FFF.Artillery.GuidanceOnline>
-  <!-- EN: Radar guidance: no free fire-control channel (unguided, scatter {0} cells) -->
-  <FFF.Artillery.GuidanceOffline>雷達導引：無導引（散佈 {0} 格）</FFF.Artillery.GuidanceOffline>
+  <FFF.Artillery.GuidanceOnline>雷達導引：可用（散布 {0} 格）</FFF.Artillery.GuidanceOnline>
+  <!-- EN: Radar guidance: unavailable (scatter {0} cells) -->
+  <FFF.Artillery.GuidanceOffline>雷達導引：無導引（散布 {0} 格）</FFF.Artillery.GuidanceOffline>
   <!-- 裝配分頁：切換導彈、方案載入／保存；彈道發射井井蓋 -->
   <FFF.Missile.PreviousMissile>架上上一枚</FFF.Missile.PreviousMissile>
   <FFF.Missile.NextMissile>架上下一枚</FFF.Missile.NextMissile>
   <FFF.Missile.SaveDesignTip>把正在編輯的構型存成裝配方案。方案與組裝台共用，跨存檔保留。</FFF.Missile.SaveDesignTip>
-  <FFF.Missile.LoadDesignTip>把已存的方案載入這枚導彈。只能載入相同彈體的方案；部件仍需小人裝配。</FFF.Missile.LoadDesignTip>
+  <FFF.Missile.LoadDesignTip>把已存的方案載入這枚導彈。只能載入相同彈體的方案；部件仍需殖民者裝配。</FFF.Missile.LoadDesignTip>
   <FFF.Missile.DesignBodyMismatch>彈體不同：{0}</FFF.Missile.DesignBodyMismatch>
   <FFF.Missile.ApplyDesignThis>套用到這一枚</FFF.Missile.ApplyDesignThis>
   <FFF.Missile.ApplyDesignAll>套用到架上全部 {0} 枚同型導彈</FFF.Missile.ApplyDesignAll>
@@ -1393,7 +1391,7 @@
   <!-- EN: Let NPC sites fire strategic missiles with MIRV or decoy payloads at strong air defenses: ballistic launch sites of any faction, and missile bases of factions whose doctrine allows it. Each one splits into several tracks in flight. -->
   <FFF.BVR.Settings.NpcMirvDesc>讓 NPC 站點面對強大防空時發射帶分導或誘餌載荷的戰略導彈：任何陣營的彈道發射場，以及準則允許的陣營的導彈陣地。每枚會在飛行途中分成數條航跡。</FFF.BVR.Settings.NpcMirvDesc>
   <!-- EN: Fortified - missiles and air defense -->
-  <FFF.Aerospace.Settings.Category>Fortified - 飛彈與防空</FFF.Aerospace.Settings.Category>
+  <FFF.Aerospace.Settings.Category>Fortified - 導彈與防空</FFF.Aerospace.Settings.Category>
   <FFF.BVR.EngagementVetoed>這次接戰被其他模組的規則擋下。</FFF.BVR.EngagementVetoed>
   <FFF.Aerospace.Settings.MultiplayerWarning>已啟用 Multiplayer。導彈、防空與轉移船沒有做聯機同步，在聯機遊戲中使用會不同步；本頁影響戰鬥的設定，每位玩家都必須相同。</FFF.Aerospace.Settings.MultiplayerWarning>
   <FFF.Alert.Exist.Label>地圖可見計時：{0}</FFF.Alert.Exist.Label>
