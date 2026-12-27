@@ -8,16 +8,17 @@ namespace Fortified
 {
     // 末端落點標記（docs/末端落點顯示與導引頭重新鎖定_實作計畫.md §3）：
     // 被 BVR 收起的導彈本體看不見，在末端窗口內於地面落點畫鎖定圖示（Effect_LockOn）與標籤（敵方紅、我方青、盤旋琥珀）。
-    // 純資料視圖：只讀 MapComponent_AirDefense.Waves，不影響任何判定，也不存檔。
+    // 戰鬥相容層（CE）的來襲砲彈不進 BVR 波次，由 ICombatCompat.CollectShellImpacts 提供落點，用同一套標記。
+    // 純資料視圖：只讀 MapComponent_AirDefense.Waves 與相容層的砲彈，不影響任何判定，也不存檔。
 
     public enum ImpactMarkerSide { Friendly, Hostile, Neutral }
 
-    /// <summary>一個落點群組：同一陣營、落點相近的導彈合併成一個標記。</summary>
+    /// <summary>一個落點群組：同一陣營、落點相近的導彈（或砲彈）合併成一個標記。</summary>
     public struct ImpactMarker
     {
         public IntVec3 cell;
         public ImpactMarkerSide side;
-        /// <summary>這個群組有幾枚導彈。</summary>
+        /// <summary>這個群組有幾枚導彈或砲彈。</summary>
         public int count;
         /// <summary>群組內最早的剩餘 ticks。</summary>
         public int ticksToImpact;
@@ -112,21 +113,60 @@ namespace Fortified
         }
 
         private static readonly List<Group> groups = new List<Group>();
+        private static readonly List<ShellImpact> shells = new List<ShellImpact>();
 
         /// <summary>
         /// 收集地圖上應顯示的落點群組（已排序：ETA 升冪、枚數降冪；最多 <see cref="MaxRings"/> 個）。
-        /// 只看導彈（空投艙不畫），落點須在地圖內。
+        /// 只看導彈與相容層的砲彈（空投艙不畫），落點須在地圖內。
         /// </summary>
         public static void Collect(Map map, int mode, List<ImpactMarker> into)
         {
             into.Clear();
             if (mode <= 0 || map == null) { return; }
-            MapComponent_AirDefense bvr = map.GetComponent<MapComponent_AirDefense>();
-            if (bvr == null || bvr.Waves.Count == 0) { return; }
-
-            int now = Find.TickManager.TicksGame;
             float merge = AirDefenseTuningDef.Current.terminalMarkerMergeCells;
             groups.Clear();
+            MapComponent_AirDefense bvr = map.GetComponent<MapComponent_AirDefense>();
+            if (bvr != null && bvr.Waves.Count > 0) { AddMissiles(map, bvr, mode, merge); }
+            AddShells(map, mode, merge);
+            if (groups.Count == 0) { return; }
+
+            for (int i = 0; i < groups.Count; i++)
+            {
+                Group g = groups[i];
+                IntVec3 center = new IntVec3(Mathf.RoundToInt((float)g.sumX / g.count), 0, Mathf.RoundToInt((float)g.sumZ / g.count));
+                into.Add(new ImpactMarker
+                {
+                    cell = center.InBounds(map) ? center : g.anchor,
+                    side = g.side,
+                    count = g.count,
+                    ticksToImpact = g.eta,
+                    loitering = g.loitering,
+                });
+            }
+            groups.Clear();
+            into.Sort((a, b) => a.ticksToImpact != b.ticksToImpact ? a.ticksToImpact.CompareTo(b.ticksToImpact) : b.count.CompareTo(a.count));
+            if (into.Count > MaxRings) { into.RemoveRange(MaxRings, into.Count - MaxRings); }
+        }
+
+        private static void AddShells(Map map, int mode, float merge)
+        {
+            if (CombatCompat.Active == null) { return; }
+            shells.Clear();
+            CombatCompat.Active.CollectShellImpacts(map, shells);
+            for (int i = 0; i < shells.Count; i++)
+            {
+                ShellImpact shell = shells[i];
+                if (!shell.cell.IsValid || !shell.cell.InBounds(map)) { continue; }
+                ImpactMarkerSide side = SideOf(shell.attacker, map.ParentFaction, map);
+                if (!ShowSide(side, mode)) { continue; }
+                Add(shell.cell, side, Mathf.Max(0, shell.ticksToImpact), false, merge);
+            }
+            shells.Clear();
+        }
+
+        private static void AddMissiles(Map map, MapComponent_AirDefense bvr, int mode, float merge)
+        {
+            int now = Find.TickManager.TicksGame;
             foreach (AirDefenseWave wave in bvr.Waves)
             {
                 int timeLeft = wave.tickToImpact - now;
@@ -148,23 +188,6 @@ namespace Fortified
                     Add(target.position, side, Mathf.Max(0, timeLeft), loitering, merge);
                 }
             }
-
-            for (int i = 0; i < groups.Count; i++)
-            {
-                Group g = groups[i];
-                IntVec3 center = new IntVec3(Mathf.RoundToInt((float)g.sumX / g.count), 0, Mathf.RoundToInt((float)g.sumZ / g.count));
-                into.Add(new ImpactMarker
-                {
-                    cell = center.InBounds(map) ? center : g.anchor,
-                    side = g.side,
-                    count = g.count,
-                    ticksToImpact = g.eta,
-                    loitering = g.loitering,
-                });
-            }
-            groups.Clear();
-            into.Sort((a, b) => a.ticksToImpact != b.ticksToImpact ? a.ticksToImpact.CompareTo(b.ticksToImpact) : b.count.CompareTo(a.count));
-            if (into.Count > MaxRings) { into.RemoveRange(MaxRings, into.Count - MaxRings); }
         }
 
         /// <summary>同一陣營、離群組第一枚落點不超過 <paramref name="merge"/> 格就併入；否則開新群組。</summary>

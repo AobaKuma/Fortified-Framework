@@ -7,7 +7,7 @@ using System.Collections.Generic;
 namespace Fortified
 {
     /// <summary>
-    /// 把背包與裝備欄中實作 <see cref="IGizmoGiver"/> 的物件的 Gizmo 注入 pawn 的指令列。
+    /// 把背包與裝備欄中實作 <see cref="IGizmoGiver"/> 的物件（或其 ThingComp）的 Gizmo 注入 pawn 的指令列。
     /// 資格判定改走 <see cref="DeployUtility.CanOperateDeployable"/>，
     /// 讓 <see cref="IWeaponUsable"/> 機械體不受 ToolUser 智力門檻限制。
     /// </summary>
@@ -31,8 +31,7 @@ namespace Fortified
             {
                 foreach (Thing thing in __instance.innerContainer)
                 {
-                    Gizmo gizmo = TryGetGizmo(thing, pawn);
-                    if (gizmo != null) yield return gizmo;
+                    foreach (Gizmo gizmo in GizmosOf(thing, pawn)) yield return gizmo;
                 }
             }
 
@@ -40,7 +39,23 @@ namespace Fortified
 
             foreach (Thing thing in pawn.equipment.AllEquipmentListForReading)
             {
-                Gizmo gizmo = TryGetGizmo(thing, pawn);
+                foreach (Gizmo gizmo in GizmosOf(thing, pawn)) yield return gizmo;
+            }
+        }
+
+        private static IEnumerable<Gizmo> GizmosOf(Thing thing, Pawn pawn)
+        {
+            if (thing is IGizmoGiver giver)
+            {
+                Gizmo gizmo = TryGetGizmo(giver, thing, pawn);
+                if (gizmo != null) yield return gizmo;
+            }
+            if (thing is not ThingWithComps withComps) yield break;
+            List<ThingComp> comps = withComps.AllComps;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                if (comps[i] is not IGizmoGiver compGiver) continue;
+                Gizmo gizmo = TryGetGizmo(compGiver, thing, pawn);
                 if (gizmo != null) yield return gizmo;
             }
         }
@@ -49,19 +64,15 @@ namespace Fortified
         /// 單一物件的 Gizmo 取得。第三方實作丟出例外時只記錄一次並跳過，
         /// 不讓整條指令列的迭代中斷。
         /// </summary>
-        private static Gizmo TryGetGizmo(Thing thing, Pawn pawn)
+        private static Gizmo TryGetGizmo(IGizmoGiver giver, Thing thing, Pawn pawn)
         {
-            if (thing is not IGizmoGiver giver)
-            {
-                return null;
-            }
             try
             {
                 return giver.GetGizmoForPawn(pawn);
             }
             catch (Exception ex)
             {
-                Log.ErrorOnce($"[FFF] {thing.ToStringSafe()} 的 GetGizmoForPawn 發生例外：{ex}", thing.GetType().GetHashCode() ^ 0x0FF10002);
+                Log.ErrorOnce($"[FFF] {thing.ToStringSafe()} 的 GetGizmoForPawn 發生例外：{ex}", giver.GetType().GetHashCode() ^ 0x0FF10002);
                 return null;
             }
         }

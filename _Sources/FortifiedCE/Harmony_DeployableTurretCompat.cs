@@ -56,6 +56,40 @@ namespace FortifiedCE
     }
 
     /// <summary>
+    /// 一般槍械（CompDeployableGun）⇄ 陣地：架設與拾起時搬移 CE 設定。
+    /// </summary>
+    [HarmonyPatch(typeof(CompEmplacedGun), nameof(CompEmplacedGun.CompatHook))]
+    internal static class Harmony_EmplacedGunCompat
+    {
+        [HarmonyPostfix]
+        public static void PostFix(ThingWithComps gun, Building turret, bool setUp)
+        {
+            if (gun == null || turret is not Building_TurretGunCE turretCE)
+            {
+                return;
+            }
+
+            CompAmmoUser gunAmmo = gun.TryGetComp<CompAmmoUser>();
+            CompFireModes gunModes = gun.TryGetComp<CompFireModes>();
+            // 在非玩家基地的地圖上，CE 會把首次生成的砲塔裝滿彈匣；只有槍裡原有的彈藥才算數。
+            CompAmmoUser target = setUp ? turretCE.CompAmmo : gunAmmo;
+            if (target != null)
+            {
+                target.CurMagCount = 0;
+            }
+
+            if (setUp)
+            {
+                DeployableCESync.Sync(gunAmmo, turretCE.CompAmmo, gunModes, turretCE.CompFireModes);
+            }
+            else
+            {
+                DeployableCESync.Sync(turretCE.CompAmmo, gunAmmo, turretCE.CompFireModes, gunModes);
+            }
+        }
+    }
+
+    /// <summary>
     /// 可部署物在「砲塔建築」與「迷你化武器」兩種型態之間的 CE 設定同步。
     ///
     /// 兩種型態是兩個各自獨立的 Thing，各自帶一份 CompAmmoUser / CompFireModes，

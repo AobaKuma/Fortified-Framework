@@ -69,7 +69,7 @@ namespace Fortified
         /// 把 <paramref name="thing"/>（建築或已迷你化物件）收到 <paramref name="usedBy"/> 身上。
         /// 回傳是否真的進了裝備欄。
         /// </summary>
-        private static bool MinifyInto(Pawn usedBy, Thing thing, bool replacePrimary)
+        protected static bool MinifyInto(Pawn usedBy, Thing thing, bool replacePrimary)
         {
             if (usedBy == null || usedBy.Destroyed)
             {

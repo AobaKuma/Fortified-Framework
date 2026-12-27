@@ -48,7 +48,7 @@
     <workType>Hauling</workType>
     <verb>push</verb>
     <gerund>pushing</gerund>
-    <priorityInType>60</priorityInType>
+    <priorityInType>115</priorityInType>
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>

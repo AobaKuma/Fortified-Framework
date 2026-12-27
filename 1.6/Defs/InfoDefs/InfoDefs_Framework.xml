@@ -64,7 +64,7 @@
     </autoAttachTo>
   </Fortified.FFF_InfoDef>
 
-  <!-- 宣告式：thingClass 為 MinifiedThingDeployable 的物品自動顯示 -->
+  <!-- 宣告式：thingClass 為 MinifiedThingDeployable、或帶 CompProperties_DeployableGun 的物品自動顯示 -->
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_Deployable</defName>
     <label>deployable</label>
@@ -72,6 +72,7 @@
     <displayPriority>940</displayPriority>
     <autoAttachTo>
       <li>Fortified.MinifiedThingDeployable</li>
+      <li>Fortified.CompProperties_DeployableGun</li>
     </autoAttachTo>
   </Fortified.FFF_InfoDef>
 

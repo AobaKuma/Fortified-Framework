@@ -1,4 +1,5 @@
 using RimWorld;
+using System;
 using Verse;
 using Verse.AI;
 using Multiplayer.API;
@@ -6,7 +7,7 @@ using Multiplayer.API;
 namespace Fortified
 {
     /// <summary>
-    /// 可為 pawn 提供額外 Gizmo 的物件（由 <see cref="Patch_Pawn_GetGizmos"/> 掃描背包與裝備欄）。
+    /// 可為 pawn 提供額外 Gizmo 的物件或其 ThingComp（由 <see cref="Patch_Pawn_GetGizmos"/> 掃描背包與裝備欄）。
     /// </summary>
     public interface IGizmoGiver
     {
@@ -97,6 +98,73 @@ namespace Fortified
             }
             return true;
         }
+
+        /// <summary>
+        /// 共用的部署流程：檢查佔位、清出格子、設定派系、生成，最後視資格讓執行者操作。
+        /// <paramref name="beforeSpawn"/> 在通過檢查之後、生成之前呼叫。失敗時回 false，<paramref name="createdThing"/> 維持未生成。
+        /// </summary>
+        public static bool TryPlace(Thing createdThing, IntVec3 cell, Pawn workerPawn, Action beforeSpawn = null)
+        {
+            Map map = workerPawn?.Map;
+            if (createdThing == null || map == null || workerPawn.Destroyed)
+            {
+                return false;
+            }
+
+            if (!cell.IsValid || !cell.InBounds(map))
+            {
+                Messages.Message("FFF.MinifiedDeployable.SelectedAreaBlocked".Translate(), workerPawn, MessageTypeDefOf.RejectInput, historical: false);
+                return false;
+            }
+
+            workerPawn.rotationTracker?.Face(cell.ToVector3Shifted());
+
+            CellRect occupied = GenAdj.OccupiedRect(cell, workerPawn.Rotation, createdThing.def.size);
+            if (!occupied.InBounds(map))
+            {
+                Messages.Message("FFF.MinifiedDeployable.SelectedAreaBlocked".Translate(), workerPawn, MessageTypeDefOf.RejectInput, historical: false);
+                return false;
+            }
+            foreach (IntVec3 item in occupied)
+            {
+                if (item.GetEdifice(map) != null)
+                {
+                    Messages.Message("FFF.MinifiedDeployable.SelectedAreaBlocked".Translate(), workerPawn, MessageTypeDefOf.RejectInput, historical: false);
+                    return false;
+                }
+            }
+
+            GenSpawn.WipeExistingThings(cell, workerPawn.Rotation, createdThing.def, map, DestroyMode.Deconstruct);
+
+            beforeSpawn?.Invoke();
+
+            if (createdThing.def.CanHaveFaction)
+            {
+                createdThing.SetFactionDirect(workerPawn.Faction);
+                createdThing.stackCount = 1;
+            }
+
+            Thing thing = GenSpawn.Spawn(createdThing, cell, map, workerPawn.Rotation, WipeMode.VanishOrMoveAside);
+            // 呼叫端在失敗時不得銷毀來源物件，否則砲塔會連同外殼一起消失。
+            if (thing == null || !thing.Spawned)
+            {
+                Log.Warning($"[FFF] {createdThing.ToStringSafe()} 於 {cell} 生成失敗，取消部署。");
+                return false;
+            }
+
+            if (CanAutoManTurret(workerPawn, thing))
+            {
+                // 只在本地實際選中該 pawn 時才改動選取狀態，避免多人模式下影響其他玩家的介面。
+                if (Current.ProgramState == ProgramState.Playing && Find.Selector.IsSelected(workerPawn))
+                {
+                    Find.Selector.Deselect(workerPawn);
+                    Find.Selector.Select(thing, playSound: false, forceDesignatorDeselect: false);
+                }
+                Job job = JobMaker.MakeJob(RimWorld.JobDefOf.ManTurret, thing);
+                workerPawn.jobs.TryTakeOrderedJob(job, 0, true);
+            }
+            return true;
+        }
     }
 
     public class MinifiedThingDeployable : MinifiedThing, IGizmoGiver
@@ -176,8 +244,7 @@ namespace Fortified
             {
                 return false;
             }
-            Map map = workerPawn.Map;
-            if (map == null)
+            if (workerPawn.Map == null)
             {
                 return false;
             }
@@ -193,61 +260,18 @@ namespace Fortified
                 return false;
             }
 
-            if (!cell.IsValid || !cell.InBounds(map))
+            bool placed = DeployUtility.TryPlace(createdThing, cell, workerPawn, delegate
             {
-                Messages.Message("FFF.MinifiedDeployable.SelectedAreaBlocked".Translate(), workerPawn, MessageTypeDefOf.RejectInput, historical: false);
-                return false;
-            }
-
-            workerPawn.rotationTracker?.Face(cell.ToVector3Shifted());
-
-            CellRect occupied = GenAdj.OccupiedRect(cell, workerPawn.Rotation, createdThing.def.size);
-            if (!occupied.InBounds(map))
-            {
-                Messages.Message("FFF.MinifiedDeployable.SelectedAreaBlocked".Translate(), workerPawn, MessageTypeDefOf.RejectInput, historical: false);
-                return false;
-            }
-            foreach (IntVec3 item in occupied)
-            {
-                if (item.GetEdifice(map) != null)
+                // 掛上執行者 context，讓 CE 之類的兼容層知道轉換過程的溢出物該交給誰。
+                using (DeployContext.Push(workerPawn))
                 {
-                    Messages.Message("FFF.MinifiedDeployable.SelectedAreaBlocked".Translate(), workerPawn, MessageTypeDefOf.RejectInput, historical: false);
-                    return false;
+                    DeployCECompatHook(this, createdThing);
                 }
-            }
-
-            GenSpawn.WipeExistingThings(cell, workerPawn.Rotation, createdThing.def, map, DestroyMode.Deconstruct);
-
-            // 掛上執行者 context，讓 CE 之類的兼容層知道轉換過程的溢出物該交給誰。
-            using (DeployContext.Push(workerPawn))
+            });
+            // 失敗時 InnerThing 仍留在容器內，此時絕不能 Destroy 自己，否則砲塔會連同外殼一起消失。
+            if (!placed)
             {
-                DeployCECompatHook(this, createdThing);
-            }
-
-            if (createdThing.def.CanHaveFaction)
-            {
-                createdThing.SetFactionDirect(workerPawn.Faction);
-                createdThing.stackCount = 1;
-            }
-
-            Thing thing = GenSpawn.Spawn(createdThing, cell, map, workerPawn.Rotation, WipeMode.VanishOrMoveAside);
-            // 生成失敗時 InnerThing 仍留在容器內，此時絕不能 Destroy 自己，否則砲塔會連同外殼一起消失。
-            if (thing == null || !thing.Spawned)
-            {
-                Log.Warning($"[FFF] {createdThing.ToStringSafe()} 於 {cell} 生成失敗，取消部署。");
                 return false;
-            }
-
-            if (DeployUtility.CanAutoManTurret(workerPawn, thing))
-            {
-                // 只在本地實際選中該 pawn 時才改動選取狀態，避免多人模式下影響其他玩家的介面。
-                if (Current.ProgramState == ProgramState.Playing && Find.Selector.IsSelected(workerPawn))
-                {
-                    Find.Selector.Deselect(workerPawn);
-                    Find.Selector.Select(thing, playSound: false, forceDesignatorDeselect: false);
-                }
-                Job job = JobMaker.MakeJob(RimWorld.JobDefOf.ManTurret, thing);
-                workerPawn.jobs.TryTakeOrderedJob(job, 0, true);
             }
 
             if (!Destroyed)

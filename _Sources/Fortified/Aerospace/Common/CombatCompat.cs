@@ -54,6 +54,12 @@ namespace Fortified
         bool TryLaunchIncomingShell(ThingDef projectileDef, Map map, IntVec3 entry, IntVec3 target,
             Thing launcher, Faction attacker);
 
+        /// <summary>
+        /// 收集會落在 <paramref name="map"/> 上的相容層砲彈（末端落點標記用）：已進入地圖的，以及玩家已偵測到、還在世界上飛的。
+        /// 每幀呼叫，不得改變遊戲狀態或使用亂數。
+        /// </summary>
+        void CollectShellImpacts(Map map, System.Collections.Generic.List<ShellImpact> into) { }
+
         // ── 世界砲擊沒有地圖的據點 ──
 
         /// <summary>
@@ -111,6 +117,14 @@ namespace Fortified
 
         /// <summary>導彈效果直接造成傷害（不經爆炸）時使用的穿甲值；<paramref name="vanillaPen"/> 是原版刻度的設定值。</summary>
         float MissileDirectArmorPenetration(float vanillaPen, DamageDef damageDef, System.Collections.Generic.IReadOnlyList<Def> sources);
+    }
+
+    /// <summary>一發來襲砲彈的預計落點（<see cref="ICombatCompat.CollectShellImpacts"/>）。</summary>
+    public struct ShellImpact
+    {
+        public IntVec3 cell;
+        public Faction attacker;
+        public int ticksToImpact;
     }
 
     /// <summary>一次導彈爆炸的參數（<see cref="MissileExplosion.Do"/> 傳給相容層）。</summary>

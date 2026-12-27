@@ -207,6 +207,8 @@ namespace FortifiedCE
             return attacker.GetRandomWorldPawn();
         }
 
+        public void CollectShellImpacts(Map map, List<ShellImpact> into) => CEShellImpacts.Collect(map, into);
+
         // ── 世界砲擊沒有地圖的據點 ──
 
         public WorldObject UnloadedStrikeTarget(PlanetTile tile, ThingDef shell)

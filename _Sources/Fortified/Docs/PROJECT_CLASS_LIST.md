@@ -289,6 +289,9 @@ Patch/整合：相關 Patch 補入 turret / pawn equipment 的 gizmo，使 UI �
     - Deploy() 流程：檢查佔位與地圖邊界、擦除現存物件(GenSpawn.WipeExistingThings)、調用 DeployCECompatHook 以支援兼容性，設置派系（若可），然後 GenSpawn.Spawn 實體；生成失敗時直接中止而不銷毀外殼，避免內容物遺失。
     - Deploy 由 [SyncMethod] SyncedDeploy 包裝以支援多人模式；選取狀態變更僅在本地實際選中該 pawn 時執行。
     - MinifiedThingDeployable 提供 IGizmoGiver 接口，可為 pawn 返回可放置的 Gizmo（GetGizmoForPawn），並包含 MinifiedThingDeployableGraphicExt 以在未放置時自定義顯示資源。
+  - CompDeployableGun / CompEmplacedGun (Thing/DeployableItem/CompDeployableGun.cs)
+    - 給一般槍械用的架設能力：槍維持普通武器（可由 NPC 持有、有品質），架設時由陣地上的 CompEmplacedGun 保管原槍，拾起或拆除時原樣交還。用法見 DeployableGun_Usage.md。
+    - 放置走 DeployUtility.TryPlace（與 MinifiedThingDeployable.Deploy 共用）；CompEmplacedGun.CompatHook 供 FortifiedCE 搬移彈匣與射擊模式。
   - Patch_CompUsable_CanBeUsedBy (Thing/DeployableItem/Patch_CompUsable_CanBeUsedBy.cs)
     - Transpiler：vanilla 的 CompUsable.CanBeUsedBy 以 RaceProps.IsFlesh 擋掉所有非血肉 pawn。此修補替換該次呼叫，僅對「IWeaponUsable + 目標掛有 CompMinifyToInventory」放行，不影響其他 CompUsable 物品。
     - 找不到目標 IL 時會 Log.Warning 並原封退回，不產生壞 IL。

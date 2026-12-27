@@ -22,4 +22,10 @@
   <!-- EN: not owned by your faction -->
   <FFF.MinifiedDeployable.NotOwned>不属于你的派系</FFF.MinifiedDeployable.NotOwned>
 
+  <!-- EN: Set up {0} -->
+  <FFF.DeployableGun.SetUp>架设{0}</FFF.DeployableGun.SetUp>
+
+  <!-- EN: Set it up on an adjacent cell and man it. -->
+  <FFF.DeployableGun.SetUpDesc>架设在相邻的格子并开始操作。</FFF.DeployableGun.SetUpDesc>
+
 </LanguageData>

@@ -17,4 +17,10 @@
   <!-- EN: not owned by your faction -->
   <FFF.MinifiedDeployable.NotOwned>not owned by your faction</FFF.MinifiedDeployable.NotOwned>
 
+  <!-- EN: Set up {0} -->
+  <FFF.DeployableGun.SetUp>Set up {0}</FFF.DeployableGun.SetUp>
+
+  <!-- EN: Set it up on an adjacent cell and man it. -->
+  <FFF.DeployableGun.SetUpDesc>Set it up on an adjacent cell and man it.</FFF.DeployableGun.SetUpDesc>
+
 </LanguageData>

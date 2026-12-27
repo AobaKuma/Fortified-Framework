@@ -1369,7 +1369,7 @@
   <!-- EN: Show an alert when a strike mission can fire its next wave. -->
   <FFF.Strike.Settings.WaveReadyAlertDesc>打擊任務的下一波可以發射時顯示警報。</FFF.Strike.Settings.WaveReadyAlertDesc>
   <FFF.BVR.Settings.TerminalImpactMarkers>末端落點標記</FFF.BVR.Settings.TerminalImpactMarkers>
-  <FFF.BVR.Settings.TerminalImpactMarkersDesc>在 BVR 末端窗口內，導彈本體看不見時，於敵我雙方導彈的預測落點畫標記。</FFF.BVR.Settings.TerminalImpactMarkersDesc>
+  <FFF.BVR.Settings.TerminalImpactMarkersDesc>在 BVR 末端窗口內，導彈本體看不見時，於敵我雙方導彈的預測落點畫標記。使用 Combat Extended 時，也標記從地圖外飛來的砲彈。</FFF.BVR.Settings.TerminalImpactMarkersDesc>
   <!-- EN: God mode: instant missile assembly -->
   <FFF.Missile.Settings.GodModeInstantAssembly>上帝模式：導彈即時裝配</FFF.Missile.Settings.GodModeInstantAssembly>
   <!-- EN: While god mode is on, missile and ballistic silo refits finish immediately: no confirmation, hauling or assembly work, and no resources are used. Parts are available without research. Removed parts are not refunded. -->
