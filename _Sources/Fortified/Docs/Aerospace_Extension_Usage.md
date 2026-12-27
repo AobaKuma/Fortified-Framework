@@ -31,6 +31,7 @@ Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打�
 | 新感測器（紅外線、被動、聲學） | Comp 實作 `IAirSensor`，生成時 `MapComponent_AirEffectors.Register` | `CompInfraredSensor` |
 | 新防空武器，世界層（雷射、電磁砲） | Comp 實作 `IAirEffector`，同樣向 `MapComponent_AirEffectors` 註冊 | `CompLaserPointDefense` |
 | 新防空武器，地圖層（打落到這張地圖的空投與導彈） | Comp 實作 `IMapAirEffector`，`RegisterMapEffector` | `CompLaserPointDefense` |
+| 手持防空武器（機械體、無人機、殖民者、NPC） | 只要 XML：武器掛 `CompProperties_EquippedAirDefense` | 見下 |
 | 讓防空追蹤新的飛行物 | 世界物件實作 `IAirTrack`；改不了的物件用 `AirTrackProvider` 包裝 | `WorldObject_ReconAircraft` |
 | 新導引頭 | 繼承 `GuidanceType`，在 `MissilePartDef.guidanceType` 用 `Class=` 指定 | `GuidanceType_PowerPlant` |
 | 新飛行行為 | 繼承 `MissileBehaviorProps`／`MissileBehavior`，寫在彈體或部件的 `behaviors` | — |
@@ -81,6 +82,28 @@ Vehicle Framework 載具（飛行載具成為航跡、防空載具、導彈打�
 
 一個 Comp 同時實作 `IAirEffector`、`IMapAirEffector` 或 `IAirSensor` 時，直接呼叫 `Register(this)` 會因多載而不明確，改用 `RegisterAll(this)`／`DeregisterAll(this)`。
 
+### 手持防空武器 `CompProperties_EquippedAirDefense`
+
+掛在武器上，任何持有它的 pawn 都會自動對落點在射程內的來襲目標開火，不用寫程式。它就是一個 `IMapAirEffector`，所以上一節的規則都適用：雷達波次要有同陣營的搜索雷達，世界層已結算的末端導彈不用。
+
+```xml
+<li Class="Fortified.CompProperties_EquippedAirDefense">
+  <interceptChance>0.25</interceptChance>        <!-- 打滿一輪的基礎攔截率 -->
+  <useShooterAccuracy>true</useShooterAccuracy>  <!-- 再乘持有者射擊精度 -->
+  <rangeCells>-1</rangeCells>                    <!-- 不大於 0 = 武器主要動詞的射程 -->
+  <terminalWindowTicks>900</terminalWindowTicks>
+  <cooldownTicks>120</cooldownTicks>
+  <shotsPerBurst>5</shotsPerBurst>
+  <ticksBetweenShots>6</ticksBetweenShots>
+  <projectile>Bullet_AssaultRifle</projectile>   <!-- 選填：朝天空的曳光彈，只是畫面 -->
+</li>
+```
+
+- 其他欄位：`domains`（空 = 只有空中）、`fireSound`（空 = 主要動詞的音效）。
+- 地面射擊優先；徵召中關掉自由開火就停火。倒下、暈眩、睡著或在厚岩頂下時不參與。
+- 彈藥：CE 彈匣逐發扣，打空後自動換彈；有充能 Comp（例如 `CompProperties_WeaponReloadable`）時每輪扣一次；都沒有就不限。
+- CE 下武器要有 `weaponTags`，否則 CE 換彈時會報錯。
+
 ### 否決 `AirCombatVeto`
 
 事件處理者只看得到已經發生的事。要在動作**之前**擋下，用否決者：`Allows(AirCombatEvent e)` 回傳 false 就不做。
@@ -123,6 +146,6 @@ C# 用 `MissilePartCategoryDefOf`、`MissileSizeClassDefOf`、`HoldFireClassDefO
 ## 還不支援
 
 - **Multiplayer**：沒有做同步。玩家操作（Gizmo、戰情終端、打擊規劃、裝配台）沒有註冊成同步動作，聯機會不同步；Multiplayer 啟用時 FFF 會在 Log 與航太設定頁提醒。模擬本身已盡量確定：裝置註冊表依 thingIDNumber 排序（`OrderedCompSet`），特效亂數用獨立狀態，會落地的主殘骸數量不受顯示設定影響。自己的擴充請照同樣規則：遊戲狀態不要依賴 `HashSet` 走訪順序、玩家看哪張地圖、即時時間或每位玩家各自的設定；只影響畫面的亂數用 `Rand.PushState`／`PopState` 包起來。
-- **地圖層武器**：第三方只能加瞬間命中的點防禦（`IMapAirEffector`）。出貨的攔截彈發射架、肩射與 CIWS 仍各走自己的流程，沒有改成這個介面。
+- **地圖層武器**：第三方只能加瞬間命中的點防禦（`IMapAirEffector`，或手持的 `CompProperties_EquippedAirDefense`）。出貨的攔截彈發射架、肩射與 CIWS 仍各走自己的流程，沒有改成這個介面。
 - **封鎖攔截**：已併入一般接戰（封鎖據點的所有武器都會用，含點防禦式）。但封鎖只針對 `BlockadeHitUtility.InFlight` 認得的載具（運輸艙、重力船、註冊的 `IBlockadeTargetHandler`），一般 `IAirTrack` 照原本的規則由各節點接戰，不另外受封鎖圈限制。
 - **CE**：Combat Extended 啟用時由 `FortifiedCE.dll` 接手爆炸與砲兵；`IAirEffector`、`IAirSensor` 不受影響。

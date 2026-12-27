@@ -16,6 +16,7 @@
       <li>Fortified.CompProperties_SearchRadar</li>
       <li>Fortified.CompProperties_FireControlRadar</li>
       <li>Fortified.CompProperties_TerminalCIWS</li>
+      <li>Fortified.CompProperties_EquippedAirDefense</li>
       <li>Fortified.CompProperties_ArtilleryStrike</li>
       <li>Fortified.WorldObjectCompProperties_MissileBase</li>
       <li>Fortified.WorldObjectCompProperties_AirDefense</li>

@@ -4,6 +4,7 @@ Fortified Features Framework 已同時支援 RimWorld 1.6 與 1.7，兩個版本
 本文整理 1.7 帶來的變化、框架為此做的調整，以及之後維護與發佈時需要注意的事項。
 
 > 針對版本：RimWorld 1.7.4976 rev1043（Assembly-CSharp 1.7.9781.31297）
+> 內容更新：2026-12-28（遊戲內驗證結果、CE 1.7、載入資料夾）
 
 ---
 
@@ -77,7 +78,8 @@ Fortified Features Framework 已同時支援 RimWorld 1.6 與 1.7，兩個版本
 ```
 LoadFolders.xml
   v1.6 → /, 1.6, (CE 啟用時) 1.6/CE
-  v1.7 → /, 1.6, (CE 啟用時) 1.6/CE, 1.7, (CE 啟用時) 1.7/CE
+  v1.7 → /, 1.6, (CE 啟用時) 1.6/CE, 1.7, (CE 啟用時) 1.7/CE,
+         1.7/Missiles, (Odyssey 啟用時) 1.7/Odyssey, (Vehicle Framework 啟用時) 1.7/VF
 ```
 
 - 1.7 **直接沿用 1.6 的 Defs 與 Patches**。
@@ -108,6 +110,8 @@ LoadFolders.xml
 
 ## 3. 驗證結果
 
+下表是移植當時（2026-10）的靜態檢查。
+
 | 項目 | 結果 |
 |---|---|
 | 1.6 / 1.7 編譯 | 皆 0 錯誤（1 個既有警告：`FacilityEntrance.cs` CS8073） |
@@ -119,7 +123,12 @@ LoadFolders.xml
 | FortifiedCE 1.6 / 1.7 編譯 | 皆 0 錯誤 0 警告；兩個版本的型別清單與發佈中的 1.6 版完全相同 |
 | FortifiedCE Harmony 補丁（靜態檢查） | 9 個補丁類別的目標在 1.7 本體、工作坊版 CE（2026-07-04）、本框架中皆存在，`__instance` 型別與宣告類別一致；無 Transpiler |
 
-**尚未在遊戲內實測**：實際載入 XML、`StaticConstructorOnStartup` 初始化、著色器在 Vulkan 下的轉換結果，仍需開遊戲確認。
+**遊戲內驗證（之後補做）**：
+
+- 載入與初始化：2026-12-28 以 FFF＋DMS＋Biotech 開新遊戲並跑自動檢查，有無 CE 各一次，記錄檔沒有錯誤。
+- 塗裝著色器：2026-12-15 在 1.7.5028 確認武器、服裝與機體塗裝正常（見 `Plans/Equipment_Paint_Rendering.md`）。
+- Vehicle Framework 相容層：2026-12-18 自動測試 164 項通過（見 `Plans/BVR_VehicleFramework_Compat.md` §6.14）。
+- 1.6 版近期的改動只確認編譯通過，沒有進遊戲測。
 
 建議的冒煙測試（不影響平常的存檔與模組設定）：
 
@@ -134,7 +143,7 @@ LoadFolders.xml
 ## 4. 已知限制
 
 - **Multiplayer**：沿用 `0MultiplayerAPI.dll` 0.6.0（.NET Framework 版，1.7 可正常載入）；Multiplayer 模組本身尚未支援 1.7。
-- **塗裝著色器**仰賴 Unity bundle 的 Vulkan 轉換，尚未在遊戲內目視確認。
+- **塗裝著色器**仰賴 Unity bundle 的 Vulkan 轉換；1.7 遊戲內已確認可用。
 
 ---
 
@@ -164,7 +173,7 @@ LoadFolders.xml
 - **1.6/Assemblies 若新增 DLL，1.7/Assemblies 必須有同名的 1.7 版本**，否則 1.7 會載入 .NET Framework 版的 DLL。
 - 只在 1.7 需要不同的 XML 時，把檔案放到 `1.7/` 下**相同的相對路徑**（例如 `1.7/Defs/StatDef.xml`）即可覆寫 1.6 的版本。
 - 1.6 專屬內容放在 `1.6/` 的子資料夾，並只在 `v1.6` 的載入清單列出。
-- CE 相容內容放在 `1.6/CE`，`v1.6` 與 `v1.7` 都會載入；`1.7/CE` 只放 .NET 10 版的 `FortifiedCE.dll`。
+- CE 相容內容放在 `1.6/CE`，`v1.6` 與 `v1.7` 都會載入；`1.7/CE` 放 .NET 10 版的 `FortifiedCE.dll`，以及只有 1.7 需要的 CE Def 與補丁（近防砲、舊型別對照、刺針與輕型巡飛彈）。
 - CE 更新後重新建置 FortifiedCE 的 `net10.0` 目標，並在遊戲內測試。
 
 ### 著色器
@@ -219,4 +228,4 @@ LoadFolders.xml
 | `LoadFolders.xml` | `v1.7` 在 CE 啟用時載入 `1.6/CE`、`1.7/CE` |
 | `1.7/CE/Assemblies/` | 1.7 版 `FortifiedCE.dll` |
 | `_Sources/FortifiedCE/FortifiedCE.csproj` | 多目標建置 |
-| `_Sources/UnityCoreModuleFacade/` | 只供編譯的 `UnityEngine.CoreModule` 轉送組件 |
+| `_Sources/UnityCoreModuleFacade/` | 只供編譯的 `UnityEngine.CoreModule` 轉送組件；FortifiedCE 改對 CE 1.7 編譯後已不再使用 |

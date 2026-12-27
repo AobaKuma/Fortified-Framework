@@ -9,7 +9,7 @@ namespace Fortified
     [HarmonyPatch(typeof(MainTabWindow_Architect), "CacheDesPanels")]
     public static class Patch_MainTabWindow_Architect_CacheDesPanels
     {
-        private const string TargetCategoryDefName = "FFF_DevCategory";
+        internal const string TargetCategoryDefName = "FFF_DevCategory";
         // AccessTools：高效 FieldRef（避免每次 FieldInfo.GetValue）
         private static readonly AccessTools.FieldRef<MainTabWindow_Architect, List<ArchitectCategoryTab>> DesPanelsCachedRef =
             AccessTools.FieldRefAccess<MainTabWindow_Architect, List<ArchitectCategoryTab>>("desPanelsCached");

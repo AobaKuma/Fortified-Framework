@@ -92,6 +92,11 @@ namespace FortifiedCE
                 // 打空了：照 CE 砲塔的規則叫人／自動裝彈機補彈
                 ce.TryOrderReload();
             }
+            else if (ammo.CurMagCount == 0 && ammo.IsEquippedGun)
+            {
+                // 手持武器（CompEquippedAirDefense）打空了：持有者照 CE 的規則換彈
+                ammo.TryStartReload();
+            }
             return true;
         }
 

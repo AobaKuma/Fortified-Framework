@@ -554,6 +554,9 @@ namespace Fortified
 
         protected override bool Multiselect => false;
 
+        // 人形機兵也能穿發射具；沒穿的機械體在 GetOptionsFor 就會略過。
+        protected override bool MechanoidCanDo => true;
+
         public override IEnumerable<FloatMenuOption> GetOptionsFor(Thing clickedThing, FloatMenuContext context)
         {
             Pawn pawn = context.FirstSelectedPawn;

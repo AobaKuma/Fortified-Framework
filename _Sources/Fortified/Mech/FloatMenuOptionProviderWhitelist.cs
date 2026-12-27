@@ -24,6 +24,12 @@ namespace Fortified
                 __result = true;
                 return false;
             }
+            // 人形機兵能穿可裝填的裝備，原版的裝填選單卻排除所有機械體。徵召與否都能裝填，不必再走原版檢查。
+            if (pawn is IHumanlikeMech && FloatMenuMakerMap.currentProvider is FloatMenuOptionProvider_Reload)
+            {
+                __result = true;
+                return false;
+            }
             return true;
         }
     }
