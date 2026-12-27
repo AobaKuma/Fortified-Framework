@@ -1,28 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    <Fortified.HeavyEquippableDef> <!-- this type of weapon is only for mech that have support of it. -->
+	<Fortified.HeavyEquippableDef> <!-- this type of weapon is only for mech that have support of it. -->
 		<defName>MountedWeapon</defName>
 		<EquippableBaseBodySize>-1</EquippableBaseBodySize>
-		<EquippableByRace/>
-		<EquippableWithHediff/>
-		<EquippableWithApparel/>
+		<EquippableByRace />
+		<EquippableWithHediff />
+		<EquippableWithApparel />
 	</Fortified.HeavyEquippableDef>
 
 	<Fortified.HeavyEquippableDef>
 		<defName>AverageHumanCanUse</defName><!-- for non-adult and gene-caused smaller xeno pawn. -->
 		<EquippableBaseBodySize>1</EquippableBaseBodySize>
-		<EquippableByRace/>
+		<EquippableByRace />
+		<EquippableWithGene>
+			<li MayRequire="ludeon.rimworld.biotech">Robust</li>
+		</EquippableWithGene>
 		<EquippableWithHediff>
-            <li>BionicArm</li>
-            <li>ArchotechArm</li>
-            <li MayRequire="aoba.deadmanswitch.core">DMS_SyntheticArm</li>
-            <li MayRequire="aoba.deadmanswitch.core">DMS_ProstheticArm</li>
-        </EquippableWithHediff>
+			<li>BionicArm</li>
+			<li>ArchotechArm</li>
+			<li MayRequire="aoba.deadmanswitch.core">DMS_SyntheticArm</li>
+			<li MayRequire="aoba.deadmanswitch.core">DMS_ProstheticArm</li>
+		</EquippableWithHediff>
 		<EquippableWithApparel>
 			<li MayRequire="aoba.deadmanswitch.core">DMS_Apparel_BionicSuit</li>
 			<li MayRequire="aoba.deadmanswitch.core">DMS_Apparel_PowerSkeleton</li>
 			<li MayRequire="ludeon.rimworld.biotech">Apparel_MechlordSuit</li>
-            <li>Apparel_PowerArmor</li>
+			<li>Apparel_PowerArmor</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorMarinePrestige</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorMarineGrenadier</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorCataphract</li>
@@ -31,24 +34,24 @@
 			<li MayRequire="Aoba.DeadManSwitch.Expedition">DMSE_Apparel_HeavyPowerSkeleton</li>
 		</EquippableWithApparel>
 	</Fortified.HeavyEquippableDef>
-    
+
 	<Fortified.HeavyEquippableDef>
 		<defName>LightAutomatroid</defName>
 		<EquippableBaseBodySize>1.1</EquippableBaseBodySize>
-		<EquippableByRace/>
+		<EquippableByRace />
 		<EquippableWithGene>
 			<li MayRequire="ludeon.rimworld.biotech">Robust</li>
 			<li MayRequire="sarg.alphagenes">AG_ToughSinews</li>
 		</EquippableWithGene>
 		<EquippableWithHediff>
-            <li>ArchotechArm</li>
-            <li MayRequire="aoba.deadmanswitch.core">DMS_SyntheticArm</li>
-        </EquippableWithHediff>
+			<li>ArchotechArm</li>
+			<li MayRequire="aoba.deadmanswitch.core">DMS_SyntheticArm</li>
+		</EquippableWithHediff>
 		<EquippableWithApparel>
 			<li MayRequire="aoba.deadmanswitch.core">DMS_Apparel_BionicSuit</li>
 			<li MayRequire="aoba.deadmanswitch.core">DMS_Apparel_PowerSkeleton</li>
 			<li MayRequire="ludeon.rimworld.biotech">Apparel_MechlordSuit</li>
-            <li>Apparel_PowerArmor</li>
+			<li>Apparel_PowerArmor</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorMarinePrestige</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorMarineGrenadier</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorCataphract</li>
@@ -61,19 +64,19 @@
 	<Fortified.HeavyEquippableDef>
 		<defName>StandardAutomatroid</defName>
 		<EquippableBaseBodySize>1.4</EquippableBaseBodySize>
-		<EquippableByRace/>
+		<EquippableByRace />
 		<EquippableWithGene>
 			<li MayRequire="ludeon.rimworld.biotech">Robust</li>
 			<li MayRequire="sarg.alphagenes">AG_ToughSinews</li>
 		</EquippableWithGene>
 		<EquippableWithHediff>
-            <li MayRequire="aoba.deadmanswitch.core">DMS_SyntheticArm</li>
-            <li>ArchotechArm</li>
-        </EquippableWithHediff>
+			<li MayRequire="aoba.deadmanswitch.core">DMS_SyntheticArm</li>
+			<li>ArchotechArm</li>
+		</EquippableWithHediff>
 		<EquippableWithApparel>
 			<li MayRequire="aoba.deadmanswitch.core">DMS_Apparel_PowerSkeleton</li>
 			<li MayRequire="ludeon.rimworld.biotech">Apparel_MechlordSuit</li>
-            <li>Apparel_PowerArmor</li>
+			<li>Apparel_PowerArmor</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorMarinePrestige</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorMarineGrenadier</li>
 			<li MayRequire="ludeon.rimworld.royalty">Apparel_ArmorCataphract</li>
@@ -86,7 +89,7 @@
 	<Fortified.HeavyEquippableDef>
 		<defName>BulkyAutomatroid</defName>
 		<EquippableBaseBodySize>1.7</EquippableBaseBodySize>
-		<EquippableByRace/>
+		<EquippableByRace />
 		<EquippableWithGene>
 			<li MayRequire="sarg.alphagenes">AG_ToughSinews</li>
 		</EquippableWithGene>
@@ -102,28 +105,30 @@
 	<Fortified.HeavyEquippableDef>
 		<defName>TransHeavyAutomatroid</defName>
 		<EquippableBaseBodySize>2</EquippableBaseBodySize>
-		<EquippableByRace/>
-		<EquippableWithHediff/>
+		<EquippableByRace />
+		<EquippableWithGene />
+		<EquippableWithHediff />
 		<EquippableWithApparel>
 			<li MayRequire="Aoba.DeadManSwitch.Expedition">DMSE_Apparel_HeavyPowerSkeleton</li>
 		</EquippableWithApparel>
 	</Fortified.HeavyEquippableDef>
-    
+
 	<Fortified.HeavyEquippableDef>
 		<defName>HeavyAutomatroid</defName>
 		<EquippableBaseBodySize>2.5</EquippableBaseBodySize>
-		<EquippableByRace/>
-		<EquippableWithHediff/>
-		<EquippableWithApparel/>
+		<EquippableByRace />
+		<EquippableWithHediff />
+		<EquippableWithApparel />
 	</Fortified.HeavyEquippableDef>
 
 	<Fortified.HeavyEquippableDef>
 		<defName>UltraHeavyAutomatroid</defName>
 		<EquippableBaseBodySize>3</EquippableBaseBodySize>
-		<EquippableByRace/>
+		<EquippableByRace />
+		<EquippableWithGene />
 		<EquippableWithHediff>
 			<li MayRequire="aoba.deadmanswitch.core">DMS_TB_HeavyHydraulicFrame</li>
 		</EquippableWithHediff>
-		<EquippableWithApparel/>
+		<EquippableWithApparel />
 	</Fortified.HeavyEquippableDef>
 </Defs>
