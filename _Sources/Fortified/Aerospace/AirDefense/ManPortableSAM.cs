@@ -148,6 +148,12 @@ namespace Fortified
         }
 
         /// <summary>
+        /// 玩家能對它下令：殖民者，以及被當成玩家控制的亞人處理的非人形單位（例如 Exosuit Framework 的無人機體，它不是殖民者）。
+        /// </summary>
+        private static bool PlayerControlled(Pawn pawn)
+            => pawn.IsColonistPlayerControlled || pawn.IsColonySubhumanPlayerControlled;
+
+        /// <summary>
         /// 能擔任末端防禦方：裝備者是玩家控制、在地圖上、沒倒下，且下一發能防空（冷卻中也算）。
         /// 只算玩家：NPC 不會使用發射具，算進去只會讓來襲導彈晚一點落地。
         /// </summary>
@@ -156,7 +162,7 @@ namespace Fortified
             get
             {
                 Pawn pawn = Wearer;
-                return pawn != null && pawn.Spawned && !pawn.Downed && pawn.IsColonistPlayerControlled
+                return pawn != null && pawn.Spawned && !pawn.Downed && PlayerControlled(pawn)
                     && Props.interceptorSkyfaller != null && RemainingCharges > 0
                     && MissileRoleExtension.RoleOf(NextAmmoDef) != MissileRole.Strike;
             }
@@ -166,7 +172,8 @@ namespace Fortified
         public static IEnumerable<CompManPortableSAM> TerminalDefendersOn(Map map)
         {
             if (map == null) { yield break; }
-            IReadOnlyList<Pawn> pawns = map.mapPawns.FreeColonistsSpawned;
+            // 不只看殖民者名單：無人機體不在裡面。
+            IReadOnlyList<Pawn> pawns = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
             for (int i = 0; i < pawns.Count; i++)
             {
                 CompManPortableSAM comp = WornBy(pawns[i]);
@@ -247,7 +254,7 @@ namespace Fortified
                 yield return g;
             }
             Pawn pawn = Wearer;
-            if (pawn == null || !pawn.IsColonistPlayerControlled) { yield break; }
+            if (pawn == null || !PlayerControlled(pawn)) { yield break; }
 
             Command_Action command = new Command_Action
             {
