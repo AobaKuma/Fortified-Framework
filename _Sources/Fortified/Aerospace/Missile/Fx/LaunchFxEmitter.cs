@@ -957,7 +957,7 @@ namespace Fortified
         // ====================================================================
 
         /// <summary>
-        /// 畫尾焰與地面光暈（§4.1、§4.5）。<paramref name="alpha"/> = <see cref="TickInterpolation.Alpha"/>：在上一 tick 與這一 tick 的姿態間內插。
+        /// 畫尾焰與地面光暈（§4.1、§4.5）。<paramref name="alpha"/> = <see cref="TickInterpolation.Alpha"/>：推力與光暈在上一 tick 與這一 tick 間內插；噴口位置跟著彈體，不內插。
         /// </summary>
         public void Draw(DrawBatch batch, float alpha)
         {
@@ -977,9 +977,11 @@ namespace Fortified
             }
 
             if (thrust < 0.02f && podAge < 0 && turnJetStrength <= 0f && bloomAge < 0) { return; }
-            Vector3 pos = Vector3.Lerp(prevNozzle, curNozzle, alpha);
-            float rot = Mathf.LerpAngle(prevRot, curRot, alpha);
+            // 火焰接在彈體這一幀實際畫的位置：comp 先於彈體推進 tick，curNozzle 會慢一步，再內插就慢到兩步，小而快的導彈會與火焰脫離。
+            float rot = flight.LaunchRotation;
             Vector3 f = Forward(rot);
+            Vector3 pos = flight.LaunchDrawPos - f * NozzleOffset;
+            pos.y = 0f;
             float main = Mathf.Lerp(0f, mainBlend, alpha);
 
             // 轉向 RCS（§3.6）：機頭與機尾各一盞，方向由力矩決定；煞停時換另一側（反推）。

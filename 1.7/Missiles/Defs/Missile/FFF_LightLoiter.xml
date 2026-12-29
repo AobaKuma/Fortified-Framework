@@ -198,6 +198,8 @@
     <comps>
       <li Class="Fortified.CompProperties_EffecterColdLaunch">
         <delayTicks>6</delayTicks>
+        <!-- 噴口＝彈尾：貼圖中心到彈尾約 0.35 格（預設 -1.5 是大型導彈的尺寸，火焰會離開彈體） -->
+        <offsetY>-0.33</offsetY>
         <ignitionSound>Shot_IncendiaryLauncher</ignitionSound>
         <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
         <ExhaustCurve>
