@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FFF_Hellfire_Guidance_Inertial.label>慣性導引</FFF_Hellfire_Guidance_Inertial.label>
+  <FFF_Hellfire_Guidance_Inertial.description>沒有目標辨識、也沒有末端導引的慣性導引。落點散布在目標地圖中央附近，不會鎖定建築或生物。</FFF_Hellfire_Guidance_Inertial.description>
+  <FFF_Hellfire_Guidance_Laser.label>雷射導引頭</FFF_Hellfire_Guidance_Laser.label>
+  <FFF_Hellfire_Guidance_Laser.description>一種半主動雷射尋標器。會鎖定目標地圖上以雷射標定器標記的位置；沒有任何有效目標時會按照慣性墜落。</FFF_Hellfire_Guidance_Laser.description>
+  <FFF_Hellfire_Payload_None.label>無酬載</FFF_Hellfire_Payload_None.label>
+  <FFF_Hellfire_Payload_None.description>沒有二次裝藥，全靠彈頭本身。</FFF_Hellfire_Payload_None.description>
+  <FFF_Hellfire_Warhead_HEAT.label>串聯成型裝藥彈頭</FFF_Hellfire_Warhead_HEAT.label>
+  <FFF_Hellfire_Warhead_HEAT.description>一枚串聯聚能彈頭。前置的小裝藥先破除反應裝甲，主裝藥再把傷害送進目標內部。爆炸範圍小，但傷害集中。</FFF_Hellfire_Warhead_HEAT.description>
+  <FFF_Hellfire_Warhead_BlastFrag.label>破片殺傷彈頭</FFF_Hellfire_Warhead_BlastFrag.label>
+  <FFF_Hellfire_Warhead_BlastFrag.description>一枚外殼厚重、預製破片的爆破殺傷彈頭。犧牲穿透力，換取對步兵更有效的殺傷範圍。</FFF_Hellfire_Warhead_BlastFrag.description>
+  <FFF_Hellfire_Warhead_Thermobaric.label>溫壓彈頭</FFF_Hellfire_Warhead_Thermobaric.label>
+  <FFF_Hellfire_Warhead_Thermobaric.description>一枚以燃燒取代破片的溫壓彈頭。爆炸範圍小，但能有效對室內及掩體內的敵人造成殺傷。</FFF_Hellfire_Warhead_Thermobaric.description>
+  <FFF_Hellfire_Warhead_Kinetic.label>動能刀刃彈頭</FFF_Hellfire_Warhead_Kinetic.label>
+  <FFF_Hellfire_Warhead_Kinetic.description>一枚幾乎不含炸藥、會彈出刀片的惰性彈頭。具有優秀的對人員殺傷能力。</FFF_Hellfire_Warhead_Kinetic.description>
+  <FFF_Hellfire_Guidance_Imaging.label>自動影像尋標器</FFF_Hellfire_Guidance_Imaging.label>
+  <FFF_Hellfire_Guidance_Imaging.description>一種自動影像尋標器，會鎖定露天的敵方生物，優先選擇威脅最大者，其次是體型最大者。會忽略屋頂下的目標；找不到目標時改用慣性導引。</FFF_Hellfire_Guidance_Imaging.description>
+  <FFF_Hellfire_Guidance_IIR.label>影像紅外線導引頭</FFF_Hellfire_Guidance_IIR.label>
+  <FFF_Hellfire_Guidance_IIR.description>一種紅外線成像尋標器。若有封閉房間比室外熱至少 15°C，會鎖定其中最熱的一間；否則鎖定目標地圖上體型最大的生物。射後不理，不需要操作員、視線或雷射。</FFF_Hellfire_Guidance_IIR.description>
+  <FFF_Hellfire_Guidance_MMW.label>毫米波雷達導引頭</FFF_Hellfire_Guidance_MMW.label>
+  <FFF_Hellfire_Guidance_MMW.description>一種射後不理的毫米波雷達尋標器。會鎖定佔地最大的敵方建築；沒有建築時鎖定體型最大的敵方生物。不需要標定器、操作員，也不怕壞天氣。</FFF_Hellfire_Guidance_MMW.description>
+  <FFF_Hellfire_Payload_HE.label>次級高爆裝藥</FFF_Hellfire_Payload_HE.label>
+  <FFF_Hellfire_Payload_HE.description>在彈頭之後引爆的小型第二道裝藥，能稍微擴大傷害半徑。</FFF_Hellfire_Payload_HE.description>
+  <FFF_Hellfire_Payload_FragSleeve.label>破片套筒</FFF_Hellfire_Payload_FragSleeve.label>
+  <FFF_Hellfire_Payload_FragSleeve.description>一圈包在彈頭外的預製破片套筒。會在落點灑出密集破片，重創暴露在外的步兵，但重量會讓導彈射程少四分之一。</FFF_Hellfire_Payload_FragSleeve.description>
+  <FFF_Hellfire_Payload_Chaff.label>箔條投放器</FFF_Hellfire_Payload_Chaff.label>
+  <FFF_Hellfire_Payload_Chaff.description>一具箔條與雷達吸收絲帶撒布器。每一束都能擺脫一次敵方火控鎖定，但數量有限。</FFF_Hellfire_Payload_Chaff.description>
+  <FFF_Hellfire_Warhead_HEAT.designWord>串聯破甲</FFF_Hellfire_Warhead_HEAT.designWord>
+  <FFF_Hellfire_Warhead_BlastFrag.designWord>破片</FFF_Hellfire_Warhead_BlastFrag.designWord>
+  <FFF_Hellfire_Warhead_Thermobaric.designWord>溫壓</FFF_Hellfire_Warhead_Thermobaric.designWord>
+  <FFF_Hellfire_Warhead_Kinetic.designWord>動能刃</FFF_Hellfire_Warhead_Kinetic.designWord>
+  <FFF_Hellfire_Guidance_Laser.designWord>雷射</FFF_Hellfire_Guidance_Laser.designWord>
+  <FFF_Hellfire_Guidance_Imaging.designWord>影像</FFF_Hellfire_Guidance_Imaging.designWord>
+  <FFF_Hellfire_Guidance_IIR.designWord>紅外成像</FFF_Hellfire_Guidance_IIR.designWord>
+  <FFF_Hellfire_Guidance_MMW.designWord>毫米波</FFF_Hellfire_Guidance_MMW.designWord>
+  <FFF_Hellfire_Payload_HE.designWord>加強爆破</FFF_Hellfire_Payload_HE.designWord>
+  <FFF_Hellfire_Payload_FragSleeve.designWord>破片套</FFF_Hellfire_Payload_FragSleeve.designWord>
+  <FFF_Hellfire_Payload_Chaff.designWord>干擾</FFF_Hellfire_Payload_Chaff.designWord>
+</LanguageData>

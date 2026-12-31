@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 地獄火導彈與專用零件從 DMSE 移入 FFF（2026-12）的改名對照。Make_* 是原版依 recipeMaker 自動產生的配方，存在工作清單裡。 -->
+<Defs>
+  <Fortified.DefRenameDef>
+    <defName>FFF_HellfireRenames</defName>
+    <renames>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Missile_AdvancedLight</oldDefName><newDefName>FFF_Missile_Hellfire</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Incoming_AdvancedLightMissile</oldDefName><newDefName>FFF_Incoming_Hellfire</newDefName></li>
+      <li><defType>ThingDef</defType><oldDefName>DMSE_Launch_AdvancedLight</oldDefName><newDefName>FFF_Launch_Hellfire</newDefName></li>
+      <li><defType>Fortified.MissileBodyDef</defType><oldDefName>DMSE_MissileBody_AdvancedLight</oldDefName><newDefName>FFF_MissileBody_Hellfire</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Warhead_HEAT</oldDefName><newDefName>FFF_Hellfire_Warhead_HEAT</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Warhead_BlastFrag</oldDefName><newDefName>FFF_Hellfire_Warhead_BlastFrag</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Warhead_Thermobaric</oldDefName><newDefName>FFF_Hellfire_Warhead_Thermobaric</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Warhead_Kinetic</oldDefName><newDefName>FFF_Hellfire_Warhead_Kinetic</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Guidance_Inertial</oldDefName><newDefName>FFF_Hellfire_Guidance_Inertial</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Guidance_Imaging</oldDefName><newDefName>FFF_Hellfire_Guidance_Imaging</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Guidance_IIR</oldDefName><newDefName>FFF_Hellfire_Guidance_IIR</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Guidance_Laser</oldDefName><newDefName>FFF_Hellfire_Guidance_Laser</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Guidance_MMW</oldDefName><newDefName>FFF_Hellfire_Guidance_MMW</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Payload_None</oldDefName><newDefName>FFF_Hellfire_Payload_None</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Payload_HE</oldDefName><newDefName>FFF_Hellfire_Payload_HE</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Payload_FragSleeve</oldDefName><newDefName>FFF_Hellfire_Payload_FragSleeve</newDefName></li>
+      <li><defType>Fortified.MissilePartDef</defType><oldDefName>DMSE_AdvLight_Payload_Chaff</oldDefName><newDefName>FFF_Hellfire_Payload_Chaff</newDefName></li>
+      <li><defType>RecipeDef</defType><oldDefName>Make_DMSE_Missile_AdvancedLight</oldDefName><newDefName>Make_FFF_Missile_Hellfire</newDefName></li>
+    </renames>
+  </Fortified.DefRenameDef>
+</Defs>
