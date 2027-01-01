@@ -80,7 +80,7 @@
   <ThingDef ParentName="FFF_WallStructureBase">
     <defName>FFF_WallStructure_Corner</defName>
     <label>beveled wall corner</label>
-    <description>A beveled block that fills the corner where two walls meet, softening the right angle into a clean diagonal. Impassable, like the walls it joins.</description>
+    <description>A beveled block that fills the corner where two walls meet, softening the right angle into a clean diagonal.</description>
     <graphicData>
       <texPath>Things/Building/WallStructures/Corner</texPath>
       <drawSize>(1.5,1.5)</drawSize>
@@ -95,7 +95,7 @@
   <ThingDef ParentName="FFF_WallStructureBase">
     <defName>FFF_WallStructure_CurveCornerL</defName>
     <label>curved wall corner (left)</label>
-    <description>A sweeping curved block that rounds off a wall corner, turning to the left. Impassable, like the walls it joins.</description>
+    <description>A sweeping curved block that rounds off a wall corner, turning to the left.</description>
     <graphicData>
       <texPath>Things/Building/WallStructures/curveCorner_L</texPath>
       <drawSize>(2.5,1.5)</drawSize>
@@ -116,7 +116,7 @@
   <ThingDef ParentName="FFF_WallStructureBase">
     <defName>FFF_WallStructure_CurveCornerR</defName>
     <label>curved wall corner (right)</label>
-    <description>A sweeping curved block that rounds off a wall corner, turning to the right. Impassable, like the walls it joins.</description>
+    <description>A sweeping curved block that rounds off a wall corner, turning to the right.</description>
     <graphicData>
       <texPath>Things/Building/WallStructures/curveCorner_R</texPath>
       <drawSize>(2.5,1.5)</drawSize>
@@ -139,7 +139,7 @@
   <ThingDef ParentName="FFF_WallStructureBase">
     <defName>FFF_WallStructure_OctaEnd</defName>
     <label>octagonal wall end</label>
-    <description>A broad, chamfered cap that finishes the end of a wall with an octagonal profile. Impassable, like the walls it joins.</description>
+    <description>A broad, chamfered cap that finishes the end of a wall with an octagonal profile.</description>
     <graphicData>
       <texPath>Things/Building/WallStructures/OctaEnd</texPath>
       <drawSize>(3,1.5)</drawSize>
@@ -160,7 +160,7 @@
   <ThingDef ParentName="FFF_WallStructureBase">
     <defName>FFF_WallStructure_SpikeEnd</defName>
     <label>tapered wall end</label>
-    <description>A tapered cap that finishes the end of a wall with a narrowing point. Impassable, like the walls it joins.</description>
+    <description>A tapered cap that finishes the end of a wall with a narrowing point.</description>
     <graphicData>
       <texPath>Things/Building/WallStructures/spikeEnd</texPath>
       <drawSize>(1,1.5)</drawSize>
@@ -175,7 +175,7 @@
   <ThingDef ParentName="FFF_WallStructureBase">
     <defName>FFF_WallStructure_SpikeWideEnd</defName>
     <label>wide tapered wall end</label>
-    <description>A two-wide tapered cap that finishes the end of a double wall with a narrowing point. Impassable, like the walls it joins.</description>
+    <description>A two-wide tapered cap that finishes the end of a double wall with a narrowing point.</description>
     <graphicData>
       <texPath>Things/Building/WallStructures/spikeWideEnd</texPath>
       <drawSize>(2,1.5)</drawSize>

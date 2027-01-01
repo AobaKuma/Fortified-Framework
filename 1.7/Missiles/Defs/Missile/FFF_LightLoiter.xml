@@ -48,7 +48,7 @@
     <defName>FFF_LightLoiter_Guidance_Imaging</defName>
     <label>image-recognition seeker</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>A compact camera seeker with onboard target recognition. It picks the most dangerous enemy creature in the open, then the largest, and ignores anyone under a roof. Once locked, it follows the target as it moves. If it finds no target it reports none, leaving a loiter flight control to hold and keep looking.</description>
+    <description>A compact camera seeker with onboard target recognition. It locks onto enemy creatures in the open and tracks them as they move. If it finds no target, a loiter flight control can hold overhead and keep looking.</description>
     <category>Guidance</category>
     <compatibleBodies>
       <li>FFF_MissileBody_LightLoiter</li>
@@ -62,7 +62,7 @@
     <defName>FFF_Payload_Loiter</defName>
     <label>loiter flight control</label>
     <designWord>Loiter</designWord>
-    <description>Flight-control software and an extra fuel reserve for loitering munitions. If the seeker finds nothing on arrival, the drone loiters over the target for a while before falling back to inertial guidance, re-running its seeker every few seconds. Only when the loiter time runs out does it dive on an inertial impact point.\n\nA loitering drone stays in the interception wave: terminal defenses can shoot it down the whole time it waits.</description>
+    <description>Flight-control software and an extra fuel reserve for loitering munitions. If the seeker finds nothing, the drone loiters over the target and keeps searching, diving on an inertial impact point only when its time runs out.\n\nTerminal defenses can still shoot it down while it loiters.</description>
     <category>Payload</category>
     <requiresLoiteringBody>true</requiresLoiteringBody>
     <loiterTicks>2500</loiterTicks>

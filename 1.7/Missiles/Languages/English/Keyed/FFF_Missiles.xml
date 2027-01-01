@@ -78,7 +78,6 @@
   <FFF.Bench.Warn.Short>Not enough {0} yet (short {1}); colonists will wait for it.</FFF.Bench.Warn.Short>
   <FFF.Bench.Warn.NoLauncher>No launcher on this map accepts this missile yet.</FFF.Bench.Warn.NoLauncher>
   <FFF.Bench.Summary>{0} missile(s), about {1} h of work</FFF.Bench.Summary>
-  <FFF.Bench.LockNameButtonDesc>Lock or unlock the design's name. When locked, the name will not regenerate when parts are changed.</FFF.Bench.LockNameButtonDesc>
   <FFF.Bench.LockNameOn>Design name lock is on. The name will not regenerate when changing parts.</FFF.Bench.LockNameOn>
   <FFF.Bench.LockNameOff>Design name lock is off. The name will regenerate when changing parts.</FFF.Bench.LockNameOff>
   <FFF.Bench.MaterialTip>Per missile: {0}\nThis order: {1}\nIn storage: {2}</FFF.Bench.MaterialTip>
@@ -253,7 +252,7 @@
   <FFF.Card.LaunchMode.Both>Tilt or vertical</FFF.Card.LaunchMode.Both>
   <FFF.Card.LaunchModeDesc>Determines which launch platforms can load this missile. Launch mode does not affect flight performance.</FFF.Card.LaunchModeDesc>
   <FFF.Card.Platforms>Launch platforms</FFF.Card.Platforms>
-  <FFF.Card.PlatformsDesc>Launch platforms that can load this missile. Click the links below to view them.</FFF.Card.PlatformsDesc>
+  <FFF.Card.PlatformsDesc>Launch platforms that can load this missile.</FFF.Card.PlatformsDesc>
   <FFF.Card.Customize>Configured on</FFF.Card.Customize>
   <FFF.Card.Customize.None>Not configurable</FFF.Card.Customize.None>
   <FFF.Card.Customize.Item>Missile item</FFF.Card.Customize.Item>
@@ -264,8 +263,7 @@
   <FFF.Card.CustomizeDesc.StorageBuilding>Parts are changed on a dedicated storage building, consuming resources.</FFF.Card.CustomizeDesc.StorageBuilding>
   <FFF.Card.CustomizeDesc.Launcher>No item form: choose the body and configure parts directly on the launch platform.</FFF.Card.CustomizeDesc.Launcher>
   <FFF.Card.Slots>Part slots</FFF.Card.Slots>
-  <FFF.Card.SlotsDesc>The part slots this body offers. Each slot holds at most one part. Slots the body does not have cannot be used.</FFF.Card.SlotsDesc>
-  <FFF.Card.EmptySlotDesc>No part is installed in this slot.</FFF.Card.EmptySlotDesc>
+  <FFF.Card.SlotsDesc>The part slots this body offers. Each slot holds at most one part.</FFF.Card.SlotsDesc>
   <FFF.Card.DamageDesc>Damage and damage type of the main blast at the impact point. Warhead parts can add or remove damage and override the damage type.</FFF.Card.DamageDesc>
   <FFF.Card.RadiusDesc>Radius of the main blast, in cells. Warhead and payload effects use the payload capacity N for their own area and are not affected by this value.</FFF.Card.RadiusDesc>
   <FFF.Card.ScatterDesc>Random offset radius of the impact point from the aim point, in cells. Guidance parts tighten it. Inertial guidance has the most scatter.</FFF.Card.ScatterDesc>
@@ -306,8 +304,8 @@
   <FFF.Card.ScaledByN>Values above are for payload capacity N = {0}.</FFF.Card.ScaledByN>
   <FFF.Card.ScaledByNGroups>The effect scales with the body's payload capacity N:</FFF.Card.ScaledByNGroups>
   <FFF.Card.NGroup>N = {0} ({1})</FFF.Card.NGroup>
-  <FFF.Card.Warhead.ContinuousRod>When used as an interceptor, hit chance +{0}. No extra effect against ground targets.</FFF.Card.Warhead.ContinuousRod>
-  <FFF.Card.Warhead.ExtendedFuel>Range +{0} tiles. No extra effect at the impact point.</FFF.Card.Warhead.ExtendedFuel>
+  <FFF.Card.Warhead.ContinuousRod>When used as an interceptor, hit chance +{0}.</FFF.Card.Warhead.ContinuousRod>
+  <FFF.Card.Warhead.ExtendedFuel>Range +{0} tiles.</FFF.Card.Warhead.ExtendedFuel>
   <FFF.Card.Warhead.Airburst>Against ground targets: an extra blast with radius {0} and {1} damage at the impact point. As an interceptor: {2} extra independent intercept rolls that can hit other targets in the same wave.</FFF.Card.Warhead.Airburst>
   <FFF.Card.Warhead.TungstenPenetrator>Penetrates thick roofs and locks onto targets under them. After the main blast, an extra blast with radius 2 and {0} damage hits the impact point.</FFF.Card.Warhead.TungstenPenetrator>
   <FFF.Card.Warhead.Incendiary>Ignores line of sight and sets fires within {0} cells of the impact point.</FFF.Card.Warhead.Incendiary>
@@ -342,18 +340,17 @@
   <FFF.Card.Guidance.ElectromagneticSignal>Locks onto the powered enemy building drawing the most electricity. Falls back to inertial guidance if nothing is powered.</FFF.Card.Guidance.ElectromagneticSignal>
   <FFF.Card.Guidance.TV>When you launch it, the game pauses on arrival and you choose the impact point freely. Enemy launches have no operator and use inertial guidance instead.</FFF.Card.Guidance.TV>
   <FFF.Card.Guidance.Laser>Locks onto the most recent laser designation your side placed on the target map. Falls back to inertial guidance if there is none.</FFF.Card.Guidance.Laser>
-  <FFF.Card.Guidance.FireControl>Mainly for air-defense interception, guided by fire-control radar illumination. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight.</FFF.Card.Guidance.FireControl>
-  <FFF.Card.Guidance.RadioCommand>The ground station sends continuous corrections. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight.</FFF.Card.Guidance.RadioCommand>
+  <FFF.Card.Guidance.FireControl>Mainly for air-defense interception, guided by fire-control radar illumination. Against ground targets it aims inertially.</FFF.Card.Guidance.FireControl>
+  <FFF.Card.Guidance.RadioCommand>The ground station sends continuous corrections. Against ground targets it aims inertially.</FFF.Card.Guidance.RadioCommand>
   <FFF.Card.Guidance.Imaging>Locks only onto enemy creatures in the open, preferring higher combat power, then larger body size. Once locked, it tracks the target as it moves and leads it along its path, until the target dies or hides under a roof. Falls back to inertial guidance if none are found.</FFF.Card.Guidance.Imaging>
   <FFF.Card.Guidance.ActiveRadar>Fire-and-forget: locks onto the largest enemy building, then the largest enemy creature. Falls back to inertial guidance if there are neither.</FFF.Card.Guidance.ActiveRadar>
   <FFF.Card.Guidance.AntiShip>Built for moving targets on the world map: the flight path corrects more often, with {0} extra terminal updates. On arrival it hits the toughest enemy building first, then the largest enemy creature.</FFF.Card.Guidance.AntiShip>
   <FFF.Card.PartSlot>Part slot</FFF.Card.PartSlot>
   <FFF.Card.PartSlotDesc>The slot this part goes into. Each slot holds one part, and installing this replaces the current one.</FFF.Card.PartSlotDesc>
   <FFF.Card.CompatibleBodies>Compatible bodies</FFF.Card.CompatibleBodies>
-  <FFF.Card.CompatibleBodiesDesc>Missile bodies that can take this part. Click the links below to view them.</FFF.Card.CompatibleBodiesDesc>
+  <FFF.Card.CompatibleBodiesDesc>Missile bodies that can take this part.</FFF.Card.CompatibleBodiesDesc>
   <FFF.Card.RequiresLoitering>Loitering munitions only.</FFF.Card.RequiresLoitering>
   <FFF.Card.Research>Research required</FFF.Card.Research>
-  <FFF.Card.ResearchDesc>Can be selected once these research projects are finished.</FFF.Card.ResearchDesc>
   <FFF.Card.Cost>Assembly materials</FFF.Card.Cost>
   <FFF.Card.CostDesc>Materials that must be hauled in and consumed to install this part during a refit. A body's default parts are already included in its build cost. When the part is removed or replaced, part of the materials is refunded according to the body's refund rate.</FFF.Card.CostDesc>
   <FFF.Card.ModifierDesc>Added to the body's base value.</FFF.Card.ModifierDesc>
@@ -426,7 +423,7 @@
   <FFF.Strike.Plan.Flight>flight {0}</FFF.Strike.Plan.Flight>
   <FFF.Strike.Plan.Margin>range +{0}</FFF.Strike.Plan.Margin>
   <FFF.Strike.Plan.WaveTitle>Wave {0}</FFF.Strike.Plan.WaveTitle>
-  <FFF.Strike.Plan.WaveChannelsTip>Uses {0} of {1} strike guidance channels. Ordinary missiles cost 1; ballistic missiles cost 2; TV adds 1. A wave needs enough channels for all its pending missiles.</FFF.Strike.Plan.WaveChannelsTip>
+  <FFF.Strike.Plan.WaveChannelsTip>Uses {0} of {1} strike guidance channels. A wave needs enough channels for all its pending missiles.</FFF.Strike.Plan.WaveChannelsTip>
   <FFF.Strike.Plan.AddWave>+ Add wave</FFF.Strike.Plan.AddWave>
   <FFF.Strike.Plan.AutoAssign>Auto-assign</FFF.Strike.Plan.AutoAssign>
   <FFF.Strike.Plan.AutoAssignDesc>Fill waves starting with the cheapest missiles, so the most valuable ones end up in the last wave.</FFF.Strike.Plan.AutoAssignDesc>
@@ -472,7 +469,7 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
   <FFF.Strike.Plan.TimelineTip>Estimated timeline if every wave fires as soon as guidance channels and launchers allow. Ticks mark launches, bars mark arrival windows. A yellow bar arrives before an earlier wave, so it would not be covered by that wave's decoys.</FFF.Strike.Plan.TimelineTip>
   <FFF.Strike.Alert.WaveLine>{0}, wave {1}: {2} in flight, arriving in {3}–{4}; detected {5}, engaged {6}</FFF.Strike.Alert.WaveLine>
   <FFF.Strike.Alert.WaveReady>Strike wave ready</FFF.Strike.Alert.WaveReady>
-  <FFF.Strike.Alert.WaveReadyDesc>These strike missions can fire their next wave now. This alert can be turned off in the mod settings.</FFF.Strike.Alert.WaveReadyDesc>
+  <FFF.Strike.Alert.WaveReadyDesc>These strike missions can fire their next wave now.</FFF.Strike.Alert.WaveReadyDesc>
   <FFF.Strike.Alert.WaveReadyLine>{0}: wave {1} on {2}</FFF.Strike.Alert.WaveReadyLine>
   <FFF.Strike.Report.Label>{0} results</FFF.Strike.Report.Label>
   <FFF.Strike.Report.Header>{0} on {1}, launched from {2}:</FFF.Strike.Report.Header>
@@ -520,18 +517,16 @@ Enable research work for a colonist on that map.</FFF.Strike.Alert.ComputationPe
   <FFF.MissileBase.ReentryBlocked>Access denied: enemy regrouping ({0})</FFF.MissileBase.ReentryBlocked>
   <FFF.MissileBase.ReentryBlockStarted>{0}: its fire-control radars still stand and the enemy is regrouping. Ground access is blocked for {1}; the position will be fully rebuilt.</FFF.MissileBase.ReentryBlockStarted>
   <FFF.MissileBase.ObjectivesAlert>Missile position: {0} fire-control radars left</FFF.MissileBase.ObjectivesAlert>
-  <FFF.MissileBase.ObjectivesAlertDesc>Destroy every fire-control radar to neutralize this position ({0} left). Launchers and search radars do not need to be destroyed.
+  <FFF.MissileBase.ObjectivesAlertDesc>Destroy every fire-control radar to neutralize this position. Launchers and search radars do not need to be destroyed.
 
-If you withdraw while a fire-control radar still stands, the enemy regroups: the position stays on the world map and keeps firing, your return is blocked for a while, and it is fully rebuilt on your next visit.
-
-Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDesc>
-  <FFF.MissileBase.ArrivedLetter>Your pawns have arrived at a missile launch position. The enemy has deployed fire-control radars and missile launchers here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.MissileBase.ArrivedLetter>
+If you withdraw while a fire-control radar still stands, the enemy regroups: the position stays on the world map and keeps firing, your return is blocked for a while, and it is fully rebuilt on your next visit.</FFF.MissileBase.ObjectivesAlertDesc>
+  <FFF.MissileBase.ArrivedLetter>Your pawns have arrived at a missile launch position. The enemy has deployed fire-control radars and missile launchers here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position.</FFF.MissileBase.ArrivedLetter>
   <FFF.MissileBase.SupplyDrop>Enemy supply drop: {0} ×{1}</FFF.MissileBase.SupplyDrop>
   <FFF.MissileBase.RackResupply>Enemy missile airdrop: {1} missiles</FFF.MissileBase.RackResupply>
   <FFF.MissileBase.TurretAmmoDrop>Enemy ammo airdrop: {1} ×{0}</FFF.MissileBase.TurretAmmoDrop>
-  <FFF.FieldLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy field launch position. A search radar sits at its center, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while.</FFF.FieldLaunchSite.ArrivedLetter>
-  <FFF.FieldLaunchSite.SpawnedLetter>{0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it; knocking out all its radars also cuts off its supplies.</FFF.FieldLaunchSite.SpawnedLetter>
-  <FFF.EarlyLaunchSite.ArrivedLetter>Your pawns have arrived at a legacy enemy missile position. Acoustic mirrors listen for targets while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar also stops if its crew or its wood-fired generators are lost. If you retreat while a radar still stands, the enemy regroups and you cannot return for a while.</FFF.EarlyLaunchSite.ArrivedLetter>
+  <FFF.FieldLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy field launch position. A search radar sits at its center, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position.</FFF.FieldLaunchSite.ArrivedLetter>
+  <FFF.FieldLaunchSite.SpawnedLetter>{0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it.</FFF.FieldLaunchSite.SpawnedLetter>
+  <FFF.EarlyLaunchSite.ArrivedLetter>Your pawns have arrived at a legacy enemy missile position. Acoustic mirrors listen for targets while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar also stops if its crew or its wood-fired generators are lost.</FFF.EarlyLaunchSite.ArrivedLetter>
   <FFF.Alert.Pods>{0} incoming threats, interception window: {1} left</FFF.Alert.Pods>
   <FFF.Alert.Pods.Loitering>{0} missiles loitering overhead, {1} before they dive</FFF.Alert.Pods.Loitering>
   <FFF.Alert.Pods.Window.Midcourse>Midcourse intercept window: {0}</FFF.Alert.Pods.Window.Midcourse>
@@ -552,12 +547,11 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Alert.Exist.Observing>Observing: {0}</FFF.Alert.Exist.Observing>
   <FFF.Alert.Exist.TimeLeft>Observation ends in: {0}</FFF.Alert.Exist.TimeLeft>
   <FFF.Alert.Exist.EnemiesAlive>Enemy combatants remaining: {0}</FFF.Alert.Exist.EnemiesAlive>
-  <FFF.Alert.Exist.IsMissileBase>This is an active missile launch position. Ending observation early will allow the crew to regroup and reset their defenses.</FFF.Alert.Exist.IsMissileBase>
   <FFF.Alert.Exist.MissileBaseDestroyed>This missile position's fire-control radars are destroyed. Its map stays open until observation ends and no colonists remain there; send a shuttle or transport pods before then to loot it.</FFF.Alert.Exist.MissileBaseDestroyed>
   <FFF.Alert.Exist.ClickHint>Click to end observation early.</FFF.Alert.Exist.ClickHint>
   <FFF.Alert.Exist.EndEarly.Confirm>End observation now? The map will no longer be held open and may be cleaned up by the game.</FFF.Alert.Exist.EndEarly.Confirm>
   <FFF.Alert.Exist.EndEarly.Confirm.MissileBase>End observation early?\n\nThe enemy crew will have the opportunity to regroup. The launch position's defenses and timers will reset, as if the observation never happened.\n\nThis cannot be undone.</FFF.Alert.Exist.EndEarly.Confirm.MissileBase>
-  <FFF.Alert.Exist.ObservationEnded>Observation ended early. Enemy forces may regroup.</FFF.Alert.Exist.ObservationEnded>
+  <FFF.Alert.Exist.ObservationEnded>Observation ended early.</FFF.Alert.Exist.ObservationEnded>
   <FFF.Alert.PlayerMissiles.Label>{0} missiles outbound: first impact in {1}</FFF.Alert.PlayerMissiles.Label>
   <FFF.Alert.PlayerMissiles.MapHeader>Target: {0}</FFF.Alert.PlayerMissiles.MapHeader>
   <FFF.Alert.PlayerMissiles.WaveImpact>  Impact in {0}:</FFF.Alert.PlayerMissiles.WaveImpact>
@@ -642,7 +636,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.MissileInventory.EjectDesc>Eject this missile as an item onto the ground next to the rack. It is dropped forbidden so haulers do not carry it straight back.</FFF.MissileInventory.EjectDesc>
   <FFF.MissileInventory.EjectFailed>No room next to the rack to eject the missile.</FFF.MissileInventory.EjectFailed>
   <FFF.MissileLauncher.Ballistic.Fire>Fire Ballistic Missile</FFF.MissileLauncher.Ballistic.Fire>
-  <FFF.MissileLauncher.Ballistic.FireDesc>Launch the assembled ballistic missile at a world-map target. The missile follows a lofted trajectory and is nearly impossible to intercept once launched.</FFF.MissileLauncher.Ballistic.FireDesc>
+  <FFF.MissileLauncher.Ballistic.FireDesc>Launch the assembled ballistic missile at a world-map target. Close-in defenses rarely manage to shoot it down.</FFF.MissileLauncher.Ballistic.FireDesc>
   <FFF.MissileLauncher.Ballistic.NotLoaded>Missile not assembled. Set it up in the Assembly tab; colonists will deliver materials and assemble it.</FFF.MissileLauncher.Ballistic.NotLoaded>
   <FFF.MissileLauncher.Ballistic.Loaded>Ballistic missile: assembled and ready</FFF.MissileLauncher.Ballistic.Loaded>
   <FFF.MissileLauncher.Ballistic.LoadedWith>Ballistic missile loaded: {0}</FFF.MissileLauncher.Ballistic.LoadedWith>
@@ -691,7 +685,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.Missile.ApplyDesignAll>Apply to all {0} matching missiles in this rack</FFF.Missile.ApplyDesignAll>
   <FFF.Missile.DesignApplied>Design "{0}" loaded into {1}.</FFF.Missile.DesignApplied>
   <FFF.SiloHatch.KeepClosed>Keep hatch closed</FFF.SiloHatch.KeepClosed>
-  <FFF.SiloHatch.KeepClosedDesc>When on, the silo hatch stays shut except while launching. A fully closed hatch reduces damage to the silo to {0}.\n\nA launch opens the hatch first; the missile leaves only once it is fully open, and the hatch closes again a few seconds later.\n\nMissiles cannot be assembled while the hatch is not fully open.</FFF.SiloHatch.KeepClosedDesc>
+  <FFF.SiloHatch.KeepClosedDesc>When on, the silo hatch opens only while launching. A fully closed hatch reduces damage to the silo to {0}.\n\nMissiles cannot be assembled while the hatch is not fully open.</FFF.SiloHatch.KeepClosedDesc>
   <FFF.SiloHatch.Closed>Hatch: closed (damage taken {0})</FFF.SiloHatch.Closed>
   <FFF.SiloHatch.Open>Hatch: open</FFF.SiloHatch.Open>
   <FFF.SiloHatch.Opening>Hatch: opening</FFF.SiloHatch.Opening>
@@ -700,7 +694,7 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.SiloHatch.StatDesc>Damage the silo takes while its hatch is fully closed, as a share of normal damage. It does not apply while the hatch is opening, closing or open after a launch.</FFF.SiloHatch.StatDesc>
   <FFF.SiloHatch.OpeningForLaunch>Hatch: opening for launch</FFF.SiloHatch.OpeningForLaunch>
   <FFF.SiloHatch.AssemblyBlocked>Hatch closed: open the hatch to assemble the missile.</FFF.SiloHatch.AssemblyBlocked>
-  <FFF.BallisticLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy ballistic launch site. Hardened strategic silos are spread around a search radar and its fire-control radars; the garrison reloads each silo a few days after it fires. Destroy every fire-control radar to neutralize the site; if you withdraw while a fire-control radar still stands, the enemy blocks your return for a while.</FFF.BallisticLaunchSite.ArrivedLetter>
+  <FFF.BallisticLaunchSite.ArrivedLetter>Your pawns have arrived at an enemy ballistic launch site. Hardened strategic silos are spread around a search radar and its fire-control radars; the garrison reloads each silo a few days after it fires. Destroy every fire-control radar to neutralize the site.</FFF.BallisticLaunchSite.ArrivedLetter>
   <FFF.SeaLaunchSite.ArrivedLetter>Your pawns have arrived at a colonial fleet sea launch station. Its radars, launch positions, ammunition carriers and crew quarters stand on sea platforms joined by deck walkways, held up above the waves by steel pillars. Destroy every fire-control radar to neutralize the station; destroying a pillar sends the decks it alone supports into the sea, along with everything on them. There is no way back by land: leave by shuttle or transport pod.</FFF.SeaLaunchSite.ArrivedLetter>
   <FFF.SeaPlatform.SupportRadius>Supports sea platform within {0} cells.</FFF.SeaPlatform.SupportRadius>
   <FFF.SeaPlatform.NeedsSupport>Must be within the support radius of a platform pillar.</FFF.SeaPlatform.NeedsSupport>
@@ -716,7 +710,6 @@ Click to cycle through the remaining targets.</FFF.MissileBase.ObjectivesAlertDe
   <FFF.SeaPlatform.TileOccupied>There is already a map on that tile.</FFF.SeaPlatform.TileOccupied>
   <!-- 設定頁（FFF_AerospaceMod） -->
   <FFF.Strike.Settings.WaveReadyAlert>Strike wave ready alert</FFF.Strike.Settings.WaveReadyAlert>
-  <FFF.Strike.Settings.WaveReadyAlertDesc>Show an alert when a strike mission can fire its next wave.</FFF.Strike.Settings.WaveReadyAlertDesc>
   <FFF.BVR.Settings.TerminalImpactMarkers>Terminal impact markers</FFF.BVR.Settings.TerminalImpactMarkers>
   <FFF.BVR.Settings.TerminalImpactMarkersDesc>Marks the predicted impact point of incoming and outgoing missiles on the map once they enter the terminal window, while the missile itself cannot be seen. With Combat Extended, shells fired from off the map are marked too.</FFF.BVR.Settings.TerminalImpactMarkersDesc>
   <FFF.Missile.Settings.GodModeInstantAssembly>God mode: instant missile assembly</FFF.Missile.Settings.GodModeInstantAssembly>

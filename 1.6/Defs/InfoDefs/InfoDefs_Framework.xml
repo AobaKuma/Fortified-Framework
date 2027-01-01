@@ -19,7 +19,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_DamageBlocker</defName>
     <label>threshold protection</label>
-    <description>Incoming hits are compared against a damage threshold. Depending on configuration, hits above or below the threshold can be fully blocked, clamped, or let through, and each block may consume a protection charge. Charges can be replenished with materials or recharge over time. See the "Threshold protection" category for the exact numbers.</description>
+    <description>Incoming hits are compared against a damage threshold. Depending on configuration, hits above or below the threshold can be fully blocked, clamped, or let through, and each block may consume a protection charge. Charges can be replenished with materials or recharge over time.</description>
     <displayPriority>990</displayPriority>
   </Fortified.FFF_InfoDef>
 

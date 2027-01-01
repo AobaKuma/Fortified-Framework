@@ -147,10 +147,10 @@ namespace Fortified
             if (found != null) { Add(AirDefenseStep.Interceptor, true, found.LabelNoCount.CapitalizeFirst()); return; }
             AirDefenseStepState state = Add(AirDefenseStep.Interceptor, false, "FFF.BVR.Guide.NoInterceptor".Translate());
             ThingDef missile = guide?.SuggestionFor(AirDefenseStep.Interceptor);
-            RecipeDef recipe = missile == null ? null : AirDefenseGuideDef.RecipeFor(missile);
+            RecipeDef recipe = missile == null ? null : AirDefenseGuideRegistry.RecipeFor(missile);
             if (recipe == null || AirDefenseGuideDef.MissingResearch(missile).Count > 0) { Suggest(state, missile); return; }
 
-            List<ThingDef> users = AirDefenseGuideDef.UsersOf(recipe);
+            List<ThingDef> users = AirDefenseGuideRegistry.UsersOf(recipe);
             ThingDef benchDef = AirDefenseGuideDef.BenchFor(recipe);
             state.detail = "FFF.BVR.Guide.MakeAt".Translate(missile.LabelCap, users.Select(u => u.LabelCap.ToString()).Distinct().ToCommaListOr());
             Building bench = map.listerBuildings.allBuildingsColonist.FirstOrDefault(b => users.Contains(b.def));
@@ -172,17 +172,13 @@ namespace Fortified
                 Thing held = racks[i].HeldThings.FirstOrDefault(MissileRoleExtension.CanIntercept);
                 if (held != null) { return held; }
             }
-            foreach (ThingDef def in InterceptorDefs)
+            foreach (ThingDef def in AirDefenseGuideRegistry.Interceptors)
             {
                 Thing item = map.listerThings.ThingsOfDef(def).FirstOrDefault(t => t.Spawned && !t.Fogged() && !t.IsForbidden(Faction.OfPlayer) && MissileRoleExtension.CanIntercept(t));
                 if (item != null) { return item; }
             }
             return null;
         }
-
-        private static List<ThingDef> interceptorDefs;
-        private static List<ThingDef> InterceptorDefs => interceptorDefs ??= DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(d => d.category == ThingCategory.Item && MissileRoleExtension.RoleOf(d) != MissileRole.Strike).ToList();
 
         private void CrewStep()
         {

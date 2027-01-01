@@ -6,7 +6,6 @@
   <FFF_Occultech_SourceRemaining>Extractable data: {0} / {1} remaining</FFF_Occultech_SourceRemaining>
   <FFF_Occultech_SourceDepleted>Depleted: nothing more can be extracted</FFF_Occultech_SourceDepleted>
   <FFF_Occultech_SourceStatLabel>Research point reserve</FFF_Occultech_SourceStatLabel>
-  <FFF_Occultech_SourceStatDesc>Research points that can still be extracted from this data source.</FFF_Occultech_SourceStatDesc>
   <!-- Extractor inspect -->
   <FFF_Occultech_ExtractorNoPower>Inactive: no power</FFF_Occultech_ExtractorNoPower>
   <FFF_Occultech_ExtractorNoSource>Inactive: must face a data source</FFF_Occultech_ExtractorNoSource>

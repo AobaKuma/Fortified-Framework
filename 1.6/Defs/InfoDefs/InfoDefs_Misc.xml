@@ -136,7 +136,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_SelfDestruct</defName>
     <label>self-destruct sequence</label>
-    <description>On receiving its trigger signal this object detonates in a large explosion after a short delay. Keep clear once the sequence starts.</description>
+    <description>On receiving its trigger signal this object detonates in a large explosion after a short delay.</description>
     <displayPriority>740</displayPriority>
     <autoAttachTo>
       <li>Fortified.CompProperties_SelfDestructSequence</li>

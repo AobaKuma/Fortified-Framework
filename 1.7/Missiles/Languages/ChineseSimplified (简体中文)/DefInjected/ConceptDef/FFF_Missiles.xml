@@ -5,7 +5,7 @@
   <FFF_BVRChain.label>防空拦截链</FFF_BVRChain.label>
   <FFF_BVRChain.helpText>搜索雷达发现来袭波次、决定预警时间。火控雷达锁定目标，每次锁定占用一条通道；防空发射架发射实体拦截弹。CIWS 是最后一道防线，火炮也会借用同一批通道。任何一环缺失，波次就会落地。</FFF_BVRChain.helpText>
   <FFF_SeekerTargeting.label>导引头选目标</FFF_SeekerTargeting.label>
-  <FFF_SeekerTargeting.helpText>打击导弹抵达目标地图后才选择目标，而不是发射时就决定。每种导引头有自己的规则：惯性打随机敌对建筑，热信号找最热的房间或最大的生物，反辐射追开机中的雷达，电视制导让你自行选择。找不到目标时退回惯性。导引头彼此不协调，所以两枚导弹可能打同一个目标。</FFF_SeekerTargeting.helpText>
+  <FFF_SeekerTargeting.helpText>打击导弹抵达目标地图后才选择目标，而不是发射时就决定。每种导引头有自己的规则：惯性不找目标，落点以地图中心为准随机偏移，热信号找最热的房间或最大的生物，反辐射追开机中的雷达，电视制导让你自行选择。找不到目标时退回惯性。同类导引头齐射时会优先分散到不同目标。</FFF_SeekerTargeting.helpText>
   <FFF_ElectronicWarfare.label>电子战</FFF_ElectronicWarfare.label>
   <FFF_ElectronicWarfare.helpText>反辐射导弹会追着开机中的雷达打。关掉雷达，或改用它们看不到的被动声学雷达。箔条是有限次的反制：能打断火控锁定或降低命中率，但飞行中不会补充。隐身会缩短搜索距离、降低火控命中率。</FFF_ElectronicWarfare.helpText>
   <FFF_MissileAssembly.label>导弹装配</FFF_MissileAssembly.label>
@@ -15,7 +15,7 @@
   <FFF_BallisticPlatforms.label>弹道发射平台</FFF_BallisticPlatforms.label>
   <FFF_BallisticPlatforms.helpText>弹道导弹直接在平台上装配，不会以物品形式存在。封闭式发射井发射安全；开放式塔架会烧伤 3.5 格内的人、点燃可燃物，但不伤建筑。两者都接受相符的弹道弹体，更换弹体要重新付一次装配费。</FFF_BallisticPlatforms.helpText>
   <FFF_EnemyMissileBases.label>敌方导弹阵地</FFF_EnemyMissileBases.label>
-  <FFF_EnemyMissileBases.helpText>有些敌对据点是机动导弹阵地。它们会向你的殖民地发射导弹、以空投补给，并转移位置。摧毁发射器与雷达才能结束阵地，只杀守军不够。</FFF_EnemyMissileBases.helpText>
+  <FFF_EnemyMissileBases.helpText>有些敌对据点是机动导弹阵地。它们会向你的殖民地发射导弹、以空投补给，并转移位置。摧毁所有火控雷达才能瓦解阵地，只杀守军不够。</FFF_EnemyMissileBases.helpText>
   <FFF_FirstAirDefense.label>第一套防空系统</FFF_FirstAirDefense.label>
   <FFF_FirstAirDefense.helpText>敌方现在可能从远处以导弹打击你。防空由几环组成：搜索雷达预警、火控雷达锁定、发射架射出拦截弹，漏网的由末端防空处理。先造一座末端防空炮，它不需要雷达。右侧的“防空系统”提示会列出还缺什么，点击即可打开进度面板。</FFF_FirstAirDefense.helpText>
   <FFF_AirDefenseCrew.label>操作防空装置</FFF_AirDefenseCrew.label>

@@ -62,7 +62,7 @@ namespace Fortified
                 MissilePartDef part = config.PartFor(cat);
                 yield return new StatDrawEntry(Profile, cat.LabelCap,
                     part != null ? part.LabelCap.ToString() : "FFF.Missile.None".Translate().ToString(),
-                    part != null ? part.description : "FFF.Card.EmptySlotDesc".Translate().ToString(), order--,
+                    part != null ? part.description : string.Empty, order--,
                     hyperlinks: part != null ? new[] { new Dialog_InfoCard.Hyperlink(part) } : null);
             }
 
@@ -255,17 +255,21 @@ namespace Fortified
             bool isGuidance = part.category == MissilePartCategoryDefOf.Guidance;
             if (isGuidance || part.guidanceType != null)
             {
-                string mech = part.guidanceType?.MechanismDescription;
                 yield return new StatDrawEntry(Mechanics, "FFF.Card.TerminalGuidance".Translate(),
                     part.ProvidesTerminalGuidance ? "Yes".Translate() : "No".Translate(),
-                    (mech.NullOrEmpty() ? string.Empty : mech + "\n\n")
-                    + (part.ProvidesTerminalGuidance ? "FFF.Card.TerminalGuidanceYes" : "FFF.Card.TerminalGuidanceNo").Translate(),
+                    (part.ProvidesTerminalGuidance ? "FFF.Card.TerminalGuidanceYes" : "FFF.Card.TerminalGuidanceNo").Translate(),
                     4700);
                 if (part.guidanceType != null)
                 {
+                    // 分散鎖定只適用於會自行選目標的導引頭；慣性、電視、雷射與指令導引不登記鎖定。
+                    string report = part.guidanceType.MechanismDescription ?? string.Empty;
+                    if (part.guidanceType.CanRetargetInTerminal)
+                    {
+                        report += (report.Length > 0 ? "\n\n" : string.Empty) + "FFF.Card.SpreadNote".Translate().ToString();
+                    }
                     yield return new StatDrawEntry(Mechanics, "FFF.Card.TargetSelection".Translate(),
                         (part.guidanceType.PlayerChoosesTarget ? "FFF.Card.TargetManual" : "FFF.Card.TargetAuto").Translate(),
-                        mech.NullOrEmpty() ? "FFF.Card.SpreadNote".Translate().ToString() : mech + "\n\n" + "FFF.Card.SpreadNote".Translate(), 4690);
+                        report, 4690);
                     if (part.guidanceType.ExtraTerminalUpdates != 0)
                     {
                         yield return new StatDrawEntry(Mechanics, "FFF.Bench.Stat.TerminalUpdates".Translate(),
@@ -329,7 +333,7 @@ namespace Fortified
         private static StatDrawEntry ResearchEntry(StatCategoryDef cat, List<ResearchProjectDef> research, int order)
             => new StatDrawEntry(cat, "FFF.Card.Research".Translate(),
                 string.Join(", ", research.Select(r => r.LabelCap.ToString())),
-                "FFF.Card.ResearchDesc".Translate(), order,
+                string.Empty, order,
                 hyperlinks: research.Select(r => new Dialog_InfoCard.Hyperlink(r)));
 
         /// <summary>

@@ -466,8 +466,7 @@ namespace Fortified
             }
             if (Mouse.IsOver(lockRect))
             {
-                TooltipHandler.TipRegion(lockRect, "FFF.Bench.LockNameButtonDesc".Translate() + "\n\n"
-                    + (nameLocked ? "FFF.Bench.LockNameOn" : "FFF.Bench.LockNameOff").Translate());
+                TooltipHandler.TipRegion(lockRect, (nameLocked ? "FFF.Bench.LockNameOn" : "FFF.Bench.LockNameOff").Translate());
             }
         }
 

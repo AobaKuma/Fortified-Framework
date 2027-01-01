@@ -2,7 +2,7 @@
 <LanguageData>
   
   <FFF.AmmoSwitch.Label>{0}</FFF.AmmoSwitch.Label>
-  <FFF.AmmoSwitch.Desc>click to switch ammo type</FFF.AmmoSwitch.Desc>
+  <FFF.AmmoSwitch.Desc>Switch ammo type</FFF.AmmoSwitch.Desc>
   <FFF.AmmoSwitch.AmmoTooltip>{0} - {1}</FFF.AmmoSwitch.AmmoTooltip>
   <FFF.AmmoSwitch.DefaultAmmo>Default Ammo</FFF.AmmoSwitch.DefaultAmmo>
   <FFF.AmmoSwitch.DefaultProjectile>Default Projectile</FFF.AmmoSwitch.DefaultProjectile>

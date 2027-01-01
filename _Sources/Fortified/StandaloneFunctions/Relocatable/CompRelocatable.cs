@@ -168,7 +168,7 @@ namespace Fortified
                 yield return new Command_Action
                 {
                     defaultLabel = "FFF.Relocate.Cancel".Translate(),
-                    defaultDesc = "FFF.Relocate.CancelDesc".Translate(),
+                    defaultDesc = string.Empty,
                     icon = CancelIcon,
                     action = CancelOrder,
                 };

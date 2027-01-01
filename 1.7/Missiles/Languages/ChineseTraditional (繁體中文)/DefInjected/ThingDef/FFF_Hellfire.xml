@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <FFF_Missile_Hellfire.label>先進通用導彈</FFF_Missile_Hellfire.label>
-  <FFF_Missile_Hellfire.description>一種小型多用途導彈，精度與載重都十分優秀。\n\n出廠配備串聯聚能彈頭與自動影像尋標器，可在裝配分頁更換部件。</FFF_Missile_Hellfire.description>
+  <FFF_Missile_Hellfire.description>一種小型多用途導彈，精度與載重都十分優秀。\n\n出廠配備串聯聚能彈頭與自動影像尋標器。</FFF_Missile_Hellfire.description>
   <FFF_Incoming_Hellfire.label>先進通用導彈（來襲）</FFF_Incoming_Hellfire.label>
   <FFF_Launch_Hellfire.label>先進通用導彈（升空）</FFF_Launch_Hellfire.label>
 </LanguageData>

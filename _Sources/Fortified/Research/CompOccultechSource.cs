@@ -127,7 +127,7 @@ namespace Fortified
                 StatCategoryDefOf.Building,
                 "FFF_Occultech_SourceStatLabel".Translate(),
                 ReserveRemaining.ToString("F0") + " / " + TotalReserve.ToString("F0"),
-                "FFF_Occultech_SourceStatDesc".Translate(),
+                string.Empty,
                 1000);
         }
 

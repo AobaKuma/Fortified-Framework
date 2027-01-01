@@ -24,14 +24,4 @@
   <FFF.BuildingMover.Place.Crush>辗碎路径上的阻挡物</FFF.BuildingMover.Place.Crush>
   <!-- EN: Mines ore veins it crushes through -->
   <FFF.BuildingMover.Place.Mine>辗过矿脉时采集矿物</FFF.BuildingMover.Place.Mine>
-  <!-- EN: Open door -->
-  <DMS.MachineCabinet.Door.Open>开门</DMS.MachineCabinet.Door.Open>
-  <!-- EN: Close door -->
-  <DMS.MachineCabinet.Door.Close>关门</DMS.MachineCabinet.Door.Close>
-  <!-- EN: Slides aside to open. Anything in the way is shoved aside and bruised. -->
-  <DMS.MachineCabinet.Door.OpenDesc>滑动开门，挡路者被推到旁边并受到瘀伤。</DMS.MachineCabinet.Door.OpenDesc>
-  <!-- EN: THUNDEROUS CHARGE! -->
-  <DMS.MachineCabinet.Charge.Label>雷霆大冲锋！</DMS.MachineCabinet.Charge.Label>
-  <!-- EN: Charges forward, crushing everything in its path and tearing ore from the rock. -->
-  <DMS.MachineCabinet.Charge.Desc>向前冲锋，辗碎一切阻挡，并从岩层中撕出矿物。</DMS.MachineCabinet.Charge.Desc>
 </LanguageData>

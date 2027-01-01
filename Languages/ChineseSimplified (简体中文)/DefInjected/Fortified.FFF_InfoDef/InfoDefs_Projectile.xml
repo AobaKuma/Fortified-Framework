@@ -8,7 +8,7 @@
   
   <!-- EN: directional blast -->
   <FFF_Info_ConeExplosive.label>定向爆炸</FFF_Info_ConeExplosive.label>
-  <!-- EN: On impact this projectile explodes in a cone pointing along its direction of travel instead of a full circle. Anything in the arc ahead of the impact point is hit; things behind or beside it are spared. Aim it so the cone sweeps across the enemy line. -->
-  <FFF_Info_ConeExplosive.description>此投射物命中时会沿飞行方向产生锥形爆炸，而非全向圆形。落点前方扇形范围内的一切都会被波及；后方与侧面则不受影响。瞄准时让锥形扫过敌方战线。</FFF_Info_ConeExplosive.description>
+  <!-- EN: On impact this projectile explodes in a cone pointing along its direction of travel instead of a full circle. Anything in the arc ahead of the impact point is hit; things behind or beside it are spared. -->
+  <FFF_Info_ConeExplosive.description>此投射物命中时会沿飞行方向产生锥形爆炸，而非全向圆形。落点前方扇形范围内的一切都会被波及；后方与侧面则不受影响。</FFF_Info_ConeExplosive.description>
   
 </LanguageData>

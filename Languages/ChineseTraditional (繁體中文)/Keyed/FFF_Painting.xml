@@ -4,14 +4,10 @@
   <FFF_PaintSystemTitle>塗裝與著色系統</FFF_PaintSystemTitle>
   <!-- EN: Change Paint -->
   <FFF_ChangePaint>更改塗裝</FFF_ChangePaint>
-  <!-- EN: Open the custom paint interface. -->
-  <FFF_ChangePaintDesc>打開自定義塗裝介面。</FFF_ChangePaintDesc>
   <!-- EN: No dye available nearby -->
   <FFF_NoDye>附近沒有可用的染料</FFF_NoDye>
   <!-- EN: Cancel Paint -->
   <FFF_CancelPaint>取消塗裝</FFF_CancelPaint>
-  <!-- EN: Cancel the pending paint job -->
-  <FFF_CancelPaintDesc>取消等待中的塗裝任務</FFF_CancelPaintDesc>
   <!-- EN: Paint job dispatched -->
   <FFF_PaintRequestSent>塗裝任務已下達</FFF_PaintRequestSent>
   <!-- EN: Confirm Color -->
@@ -56,8 +52,6 @@
   <FFF_PaintConfigCopied>配置已複製</FFF_PaintConfigCopied>
   <!-- EN: Paste Config -->
   <FFF_PastePaintConfig>貼上配置</FFF_PastePaintConfig>
-  <!-- EN: Paste the copied paint configuration -->
-  <FFF_PastePaintConfigDesc>貼上已複製的著色配置</FFF_PastePaintConfigDesc>
   <!-- EN: Paint Equipment -->
   <FFF_PaintEquipment>裝備塗裝</FFF_PaintEquipment>
   <!-- EN: Choose a weapon or apparel this pawn is carrying and change its paint. Someone with the crafting skill will apply the camouflage. -->

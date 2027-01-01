@@ -3,7 +3,6 @@
   <FFF.Relocate.Command>Move</FFF.Relocate.Command>
   <FFF.Relocate.CommandDesc>Pick a new spot and facing; colonists will push this building there. Its contents and state are kept.</FFF.Relocate.CommandDesc>
   <FFF.Relocate.Cancel>Cancel move</FFF.Relocate.Cancel>
-  <FFF.Relocate.CancelDesc>Cancel the move order for this building.</FFF.Relocate.CancelDesc>
   <FFF.Relocate.Pending>To be moved to {0}</FFF.Relocate.Pending>
   <FFF.Relocate.NotOurs>Not our building</FFF.Relocate.NotOurs>
   <FFF.Relocate.NeedsResearch>Needs research: {0}</FFF.Relocate.NeedsResearch>

@@ -15,22 +15,6 @@
   <FFF.UI.HideDetails>▾ 收合工程與設備明細</FFF.UI.HideDetails>
   <!-- EN: Engineering details -->
   <FFF.UI.EngineeringDetails>工程明細</FFF.UI.EngineeringDetails>
-  <!-- EN: Select flight mode -->
-  <FFF.Flight.Select>選擇巡航模式</FFF.Flight.Select>
-  <!-- EN: Regular flight -->
-  <FFF.Flight.Regular>常規巡航</FFF.Flight.Regular>
-  <!-- EN: Transfer flight -->
-  <FFF.Flight.Transfer>轉移巡航</FFF.Flight.Transfer>
-  <!-- EN: Show advanced options -->
-  <FFF.Flight.ShowAdvanced>高級選項</FFF.Flight.ShowAdvanced>
-  <!-- EN: Impact flight -->
-  <FFF.Flight.Impact>終結巡航</FFF.Flight.Impact>
-  <!-- EN: Hard impact flight -->
-  <FFF.Flight.ImpactHard>終結巡航</FFF.Flight.ImpactHard>
-  <!-- EN: A valid flight module is installed on this ship. Please choose a flight mode: -->
-  <FFF.Flight.Select.Desc>由於艦船上存在有效裝置，因此請選擇此次巡航的模式:</FFF.Flight.Select.Desc>
-  <!-- EN: Your colonists know this is a real option, but not a wise one. -->
-  <FFF.Flight.Impact.Header>你的殖民者知道這是一個切實存在但不明智的選擇。</FFF.Flight.Impact.Header>
   <!-- EN: Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn the entire ship and the body it carries into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed? -->
   <FFF.Flight.Impact.Confirm>即使航路主機顯示著鮮紅的警告，但它仍然顯示了一條可行的加速方案。\n\n透過啟動終結巡航協議，聚變核心將在超載功率下輸出完整的動力，使得核熱引擎能夠以最大功率推動向著這顆星球加速並撞擊地表。\n\n這將使得整艘船以及推動的天體成為有效且威力十足的質量武器，並對星球造成無法復原的破壞。\n\n\n\n你確定要這麼做嗎?</FFF.Flight.Impact.Confirm>
   <!-- EN: The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact. -->
@@ -53,10 +37,6 @@
   <FFF.Platform.FloorOnTop>請先拆除地板。</FFF.Platform.FloorOnTop>
   <!-- EN: {0} is built here. -->
   <FFF.Platform.Blocked>這裡有{0}。</FFF.Platform.Blocked>
-  <!-- EN: Allow walking on open space (restart required) -->
-  <FFF.Platform.Settings.SpaceTraversal>允許通行真空地板（需重新啟動）</FFF.Platform.Settings.SpaceTraversal>
-  <!-- EN: Enable the patch that makes vanilla open space passable. Disabled by default. Changes take effect after restarting the game. Other mods may also change space passability. -->
-  <FFF.Platform.Settings.SpaceTraversalDesc>啟用補丁讓原版太空能夠行走。預設關閉，變更後需重新啟動遊戲。其他模組也可能修改太空通行性。</FFF.Platform.Settings.SpaceTraversalDesc>
   <!-- EN: Build beam -->
   <FFF.Pile.BuildBeam>架設鋼樑</FFF.Pile.BuildBeam>
   <!-- EN: Connect to another structural pile in range. Structural piles act as a single whole only once they are connected.\n\nShift-click to keep building from the target pile. -->
@@ -159,8 +139,8 @@
   <FFF.Transfer.Console.PlanSummary>已制定轉移計畫：前往 {0}（{1} 格）</FFF.Transfer.Console.PlanSummary>
   <!-- EN: Begin launch -->
   <FFF.Transfer.Console.Launch>啟動起飛程序</FFF.Transfer.Console.Launch>
-  <!-- EN: Begin the launch sequence. Once a colonist completes the final launch procedure at the navigation console, the ship counts down and departs. -->
-  <FFF.Transfer.Console.LaunchDesc>開始起飛程序。殖民者在航路控制台進行最終起飛程序後會倒數並起飛。</FFF.Transfer.Console.LaunchDesc>
+  <!-- EN: A colonist completes the final procedure at the navigation console, then the ship counts down and departs. -->
+  <FFF.Transfer.Console.LaunchDesc>由殖民者在航路控制台完成最終程序，之後船會倒數並起飛。</FFF.Transfer.Console.LaunchDesc>
   <!-- EN: Launch sequence started. Waiting for an operator. -->
   <FFF.Transfer.Console.AwaitingOperatorMsg>已開始起飛程序，等待操作員。</FFF.Transfer.Console.AwaitingOperatorMsg>
   <!-- EN: Waiting for an operator. -->
@@ -169,8 +149,8 @@
   <FFF.Transfer.Console.StateCountdown>{0}後分離。</FFF.Transfer.Console.StateCountdown>
   <!-- EN: Name ship -->
   <FFF.Transfer.Console.Rename>命名飛船</FFF.Transfer.Console.Rename>
-  <!-- EN: Give this ship a name. The name is saved on all of the ship's consoles. -->
-  <FFF.Transfer.Console.RenameDesc>為這艘船命名。名稱會保存在船上的所有控制台。</FFF.Transfer.Console.RenameDesc>
+  <!-- EN: Give this ship a name. -->
+  <FFF.Transfer.Console.RenameDesc>為這艘船命名。</FFF.Transfer.Console.RenameDesc>
   <!-- EN: Ship name: {0} -->
   <FFF.Transfer.Console.ShipName>船名：{0}</FFF.Transfer.Console.ShipName>
   <!-- EN: Unnamed -->
@@ -215,12 +195,12 @@
   <FFF.Transfer.Ship.AbandonHasColonists>船上還有殖民者。</FFF.Transfer.Ship.AbandonHasColonists>
   <!-- EN: Abandon site -->
   <FFF.Transfer.Site.Abandon>放棄據點</FFF.Transfer.Site.Abandon>
-  <!-- EN: Abandon this site and everything left on it. The map is removed and you cannot return to it. -->
-  <FFF.Transfer.Site.AbandonDesc>放棄這個地點與留在上面的一切。地圖會被移除，無法再回來。</FFF.Transfer.Site.AbandonDesc>
+  <!-- EN: Abandon this site and everything left on it. -->
+  <FFF.Transfer.Site.AbandonDesc>放棄這個地點與留在上面的一切。</FFF.Transfer.Site.AbandonDesc>
   <!-- EN: Transport pods, a shuttle or a gravship are on their way here or landing. -->
   <FFF.Transfer.Site.AbandonIncoming>有運輸艙、穿梭機或逆重船正飛往這裡或正在降落。</FFF.Transfer.Site.AbandonIncoming>
-  <!-- EN: Abandon {0}? The map and everything left on it will be lost. -->
-  <FFF.Transfer.Site.AbandonConfirm>要放棄 {0} 嗎？地圖與留在上面的一切都會失去。</FFF.Transfer.Site.AbandonConfirm>
+  <!-- EN: Abandon {0}? The map and everything left on it will be lost, and you cannot return. -->
+  <FFF.Transfer.Site.AbandonConfirm>要放棄 {0} 嗎？地圖與留在上面的一切都會失去，無法再回來。</FFF.Transfer.Site.AbandonConfirm>
   <!-- EN: Ongoing quests tied to this site, which may end or fail: -->
   <FFF.Transfer.Site.AbandonQuests>與這個地點有關、可能因此結束或失敗的任務：</FFF.Transfer.Site.AbandonQuests>
   <!-- EN: Ships planning to land here, which will have to stop nearby instead: -->
@@ -459,8 +439,8 @@
   <FFF.Transfer.ShuttleBlockedBurn>船的引擎正在點火，無法起飛。</FFF.Transfer.ShuttleBlockedBurn>
   <!-- EN: Plan impact flight -->
   <FFF.Transfer.Console.PlanImpact>規劃終結巡航</FFF.Transfer.Console.PlanImpact>
-  <!-- EN: Crash this ship into the planet's surface. Everyone aboard will be lost, leaving a permanent impact crater on this planet.\n\nRequires {0} working nuclear thermal thrusters. -->
-  <FFF.Transfer.Console.PlanImpactDesc>讓這艘船撞向行星地表。船上所有人都會犧牲並在這顆星球上留下永久性的撞擊坑遺跡。\n\n需要 {0} 具運作中的核熱推進器。</FFF.Transfer.Console.PlanImpactDesc>
+  <!-- EN: Crash this ship into the planet's surface. Everyone aboard will be lost. -->
+  <FFF.Transfer.Console.PlanImpactDesc>讓這艘船撞向行星地表，船上所有人都會犧牲。</FFF.Transfer.Console.PlanImpactDesc>
   <!-- EN: Planned impact at tile {0} ({1} tiles) -->
   <FFF.Transfer.Console.PlanSummaryImpact>已規劃終結巡航：撞擊格子 {0}（{1} 格）</FFF.Transfer.Console.PlanSummaryImpact>
   <!-- EN: Must be on the planet's surface. -->

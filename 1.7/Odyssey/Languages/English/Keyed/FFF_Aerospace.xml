@@ -8,14 +8,6 @@
   <FFF.UI.ShowDetails>▸ Engineering and equipment details</FFF.UI.ShowDetails>
   <FFF.UI.HideDetails>▾ Hide engineering and equipment details</FFF.UI.HideDetails>
   <FFF.UI.EngineeringDetails>Engineering details</FFF.UI.EngineeringDetails>
-  <FFF.Flight.Select>Select flight mode</FFF.Flight.Select>
-  <FFF.Flight.Regular>Regular flight</FFF.Flight.Regular>
-  <FFF.Flight.Transfer>Transfer flight</FFF.Flight.Transfer>
-  <FFF.Flight.ShowAdvanced>Show advanced options</FFF.Flight.ShowAdvanced>
-  <FFF.Flight.Impact>Impact flight</FFF.Flight.Impact>
-  <FFF.Flight.ImpactHard>Hard impact flight</FFF.Flight.ImpactHard>
-  <FFF.Flight.Select.Desc>A valid flight module is installed on this ship. Please choose a flight mode:</FFF.Flight.Select.Desc>
-  <FFF.Flight.Impact.Header>Your colonists know this is a real option, but not a wise one.</FFF.Flight.Impact.Header>
   <FFF.Flight.Impact.Confirm>Even while the navigation console flashes crimson warnings, it still shows a feasible acceleration profile.\n\nBy activating the hard impact protocol, the fusion core will output full power under overload conditions, allowing the nuclear-thermal engines to accelerate this ship toward the planet at maximum thrust and collide with the surface.\n\nThis will turn the entire ship and the body it carries into an effective high-yield kinetic weapon, causing irreversible damage to the planet.\n\n\n\nAre you sure you want to proceed?</FFF.Flight.Impact.Confirm>
   <FFF.Impact.Ending.Intro>The gravship streaked across the sky with a blazing trail, carrying immense mass into the ground. The horizon turned to light, and violent shockwaves followed, becoming storms and earthquakes that swept across the planet's surface. In a short span, countless lives and landscapes were erased in this world-shattering impact.</FFF.Impact.Ending.Intro>
   <FFF.Impact.Ending.Outro>Fortunately, this was not the maximum output the nuclear-thermal engines could produce. After the disaster subsided, most people on the surface survived. Whatever the purpose behind it, this impact will be remembered forever in the history of this world.</FFF.Impact.Ending.Outro>
@@ -27,8 +19,6 @@
   <FFF.Platform.RemoveDesc>Remove space platforms or vacstone ground and recover some of the materials.</FFF.Platform.RemoveDesc>
   <FFF.Platform.FloorOnTop>Remove the floor first.</FFF.Platform.FloorOnTop>
   <FFF.Platform.Blocked>{0} is built here.</FFF.Platform.Blocked>
-  <FFF.Platform.Settings.SpaceTraversal>Allow walking on open space (restart required)</FFF.Platform.Settings.SpaceTraversal>
-  <FFF.Platform.Settings.SpaceTraversalDesc>Enable the patch that makes vanilla open space passable. Disabled by default. Changes take effect after restarting the game. Other mods may also change space passability.</FFF.Platform.Settings.SpaceTraversalDesc>
   <FFF.Pile.BuildBeam>Build beam</FFF.Pile.BuildBeam>
   <FFF.Pile.BuildBeamDesc>Connect to another structural pile in range. Structural piles act as a single whole only once they are connected.\n\nShift-click to keep building from the target pile.</FFF.Pile.BuildBeamDesc>
   <FFF.Pile.DismantleBeam>Dismantle beam</FFF.Pile.DismantleBeam>
@@ -80,12 +70,12 @@
   <FFF.Transfer.Console.ShipSummary>Ship: {0} piles, {1} working engines, TWR {2}, fuel {3}</FFF.Transfer.Console.ShipSummary>
   <FFF.Transfer.Console.PlanSummary>Planned transfer to tile {0} ({1} tiles)</FFF.Transfer.Console.PlanSummary>
   <FFF.Transfer.Console.Launch>Begin launch</FFF.Transfer.Console.Launch>
-  <FFF.Transfer.Console.LaunchDesc>Begin the launch sequence. Once a colonist completes the final launch procedure at the navigation console, the ship counts down and departs.</FFF.Transfer.Console.LaunchDesc>
+  <FFF.Transfer.Console.LaunchDesc>A colonist completes the final procedure at the navigation console, then the ship counts down and departs.</FFF.Transfer.Console.LaunchDesc>
   <FFF.Transfer.Console.AwaitingOperatorMsg>Launch sequence started. Waiting for an operator.</FFF.Transfer.Console.AwaitingOperatorMsg>
   <FFF.Transfer.Console.StateAwaitingOperator>Waiting for an operator.</FFF.Transfer.Console.StateAwaitingOperator>
   <FFF.Transfer.Console.StateCountdown>Departure in {0}.</FFF.Transfer.Console.StateCountdown>
   <FFF.Transfer.Console.Rename>Name ship</FFF.Transfer.Console.Rename>
-  <FFF.Transfer.Console.RenameDesc>Give this ship a name. The name is saved on all of the ship's consoles.</FFF.Transfer.Console.RenameDesc>
+  <FFF.Transfer.Console.RenameDesc>Give this ship a name.</FFF.Transfer.Console.RenameDesc>
   <FFF.Transfer.Console.ShipName>Ship name: {0}</FFF.Transfer.Console.ShipName>
   <FFF.Transfer.Console.Unnamed>Unnamed</FFF.Transfer.Console.Unnamed>
   <FFF.Transfer.Separating>Separating ship</FFF.Transfer.Separating>
@@ -108,9 +98,9 @@
   <FFF.Transfer.Ship.AbandonConfirm>Abandon {0}? Everything aboard will be lost.</FFF.Transfer.Ship.AbandonConfirm>
   <FFF.Transfer.Ship.AbandonHasColonists>There are still colonists on board.</FFF.Transfer.Ship.AbandonHasColonists>
   <FFF.Transfer.Site.Abandon>Abandon site</FFF.Transfer.Site.Abandon>
-  <FFF.Transfer.Site.AbandonDesc>Abandon this site and everything left on it. The map is removed and you cannot return to it.</FFF.Transfer.Site.AbandonDesc>
+  <FFF.Transfer.Site.AbandonDesc>Abandon this site and everything left on it.</FFF.Transfer.Site.AbandonDesc>
   <FFF.Transfer.Site.AbandonIncoming>Transport pods, a shuttle or a gravship are on their way here or landing.</FFF.Transfer.Site.AbandonIncoming>
-  <FFF.Transfer.Site.AbandonConfirm>Abandon {0}? The map and everything left on it will be lost.</FFF.Transfer.Site.AbandonConfirm>
+  <FFF.Transfer.Site.AbandonConfirm>Abandon {0}? The map and everything left on it will be lost, and you cannot return.</FFF.Transfer.Site.AbandonConfirm>
   <FFF.Transfer.Site.AbandonQuests>Ongoing quests tied to this site, which may end or fail:</FFF.Transfer.Site.AbandonQuests>
   <FFF.Transfer.Site.AbandonShips>Ships planning to land here, which will have to stop nearby instead:</FFF.Transfer.Site.AbandonShips>
   <FFF.Transfer.Alert.PawnsOutside>People outside departing ship</FFF.Transfer.Alert.PawnsOutside>
@@ -245,7 +235,7 @@
   <FFF.Transfer.UI.ArrivalIn>Arrival in</FFF.Transfer.UI.ArrivalIn>
   <FFF.Transfer.ShuttleBlockedBurn>Cannot launch while the ship's engines are firing.</FFF.Transfer.ShuttleBlockedBurn>
   <FFF.Transfer.Console.PlanImpact>Plan impact flight</FFF.Transfer.Console.PlanImpact>
-  <FFF.Transfer.Console.PlanImpactDesc>Crash this ship into the planet's surface. Everyone aboard will be lost, leaving a permanent impact crater on this planet.\n\nRequires {0} working nuclear thermal thrusters.</FFF.Transfer.Console.PlanImpactDesc>
+  <FFF.Transfer.Console.PlanImpactDesc>Crash this ship into the planet's surface. Everyone aboard will be lost.</FFF.Transfer.Console.PlanImpactDesc>
   <FFF.Transfer.Console.PlanSummaryImpact>Planned impact at tile {0} ({1} tiles)</FFF.Transfer.Console.PlanSummaryImpact>
   <FFF.Transfer.Dest.NotSurface>Must be on the planet's surface.</FFF.Transfer.Dest.NotSurface>
   <FFF.Transfer.Dest.ImpactHasMap>Cannot target a site with a map.</FFF.Transfer.Dest.ImpactHasMap>

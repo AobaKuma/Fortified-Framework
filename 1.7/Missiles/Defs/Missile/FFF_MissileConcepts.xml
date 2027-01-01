@@ -22,7 +22,7 @@
     <label>Seeker target selection</label>
     <priority>12</priority>
     <needsOpportunity>true</needsOpportunity>
-    <helpText>A strike missile chooses its target after arrival, not at launch. Each seeker has its own rule: inertial hits a random hostile building, heat seeks the hottest room or largest pawn, anti-radiation hunts operating radars, and TV lets you choose. If it finds nothing, it falls back to inertial. Seekers do not coordinate, so two missiles can hit the same target.</helpText>
+    <helpText>A strike missile chooses its target after arrival, not at launch. Each seeker has its own rule: inertial seeks nothing and scatters around the map center, heat seeks the hottest room or largest pawn, anti-radiation hunts operating radars, and TV lets you choose. If it finds nothing, it falls back to inertial. In a salvo, seekers of the same type prefer different targets.</helpText>
   </ConceptDef>
 
   <ConceptDef>
@@ -62,7 +62,7 @@
     <label>Enemy missile bases</label>
     <priority>17</priority>
     <needsOpportunity>true</needsOpportunity>
-    <helpText>Some hostile sites are mobile missile bases. They fire at your colony, resupply by drop pod, and relocate. Destroy their launchers and radars to end the site; killing only the crew is not enough.</helpText>
+    <helpText>Some hostile sites are mobile missile bases. They fire at your colony, resupply by drop pod, and relocate. Destroy every fire-control radar to neutralize the site; killing only the crew is not enough.</helpText>
   </ConceptDef>
 
   <ConceptDef>

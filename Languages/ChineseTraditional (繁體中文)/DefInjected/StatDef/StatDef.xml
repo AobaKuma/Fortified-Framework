@@ -4,7 +4,7 @@
   <!-- EN: fear resistance -->
   <FFF_FearResistance.label>恐懼抗性</FFF_FearResistance.label>
   <!-- EN: Determines the effect of fear on this pawn when facing large mechanoids. Raise it to 100% or higher to fully resist. -->
-  <FFF_FearResistance.description>決定PAWN在面對大型機械體時，恐懼所產生的影響。提升至100%以上以完全抵抗。</FFF_FearResistance.description>
+  <FFF_FearResistance.description>決定角色面對大型機械體時，恐懼所造成的影響。達到100%以上即可完全抵抗。</FFF_FearResistance.description>
   
   <!-- EN: supported body size -->
   <FFF_HeavyGears.label>支援體型</FFF_HeavyGears.label>

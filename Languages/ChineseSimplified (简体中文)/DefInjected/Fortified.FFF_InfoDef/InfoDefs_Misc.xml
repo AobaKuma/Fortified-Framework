@@ -118,8 +118,8 @@
   
   <!-- EN: self-destruct sequence -->
   <FFF_Info_SelfDestruct.label>自毁程序</FFF_Info_SelfDestruct.label>
-  <!-- EN: On receiving its trigger signal this object detonates in a large explosion after a short delay. Keep clear once the sequence starts. -->
-  <FFF_Info_SelfDestruct.description>收到触发信号后，此物体会在短暂延迟后引发大范围爆炸。程序开始后请远离。</FFF_Info_SelfDestruct.description>
+  <!-- EN: On receiving its trigger signal this object detonates in a large explosion after a short delay. -->
+  <FFF_Info_SelfDestruct.description>收到触发信号后，此物体会在短暂延迟后引发大范围爆炸。</FFF_Info_SelfDestruct.description>
   
   <!-- EN: shielding device -->
   <FFF_Info_ShieldingDevice.label>屏蔽装置</FFF_Info_ShieldingDevice.label>

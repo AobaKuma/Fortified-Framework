@@ -23,7 +23,7 @@
   <Fortified.FFF_InfoDef>
     <defName>FFF_Info_ConeExplosive</defName>
     <label>directional blast</label>
-    <description>On impact this projectile explodes in a cone pointing along its direction of travel instead of a full circle. Anything in the arc ahead of the impact point is hit; things behind or beside it are spared. Aim it so the cone sweeps across the enemy line.</description>
+    <description>On impact this projectile explodes in a cone pointing along its direction of travel instead of a full circle. Anything in the arc ahead of the impact point is hit; things behind or beside it are spared.</description>
     <displayPriority>595</displayPriority>
     <autoAttachTo>
       <li>Fortified.Projectile_ConeExplosive</li>

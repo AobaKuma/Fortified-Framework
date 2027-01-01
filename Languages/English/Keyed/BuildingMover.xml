@@ -12,9 +12,4 @@
   <FFF.BuildingMover.Place.OneWay>Moves along its facing axis</FFF.BuildingMover.Place.OneWay>
   <FFF.BuildingMover.Place.Crush>Crushes obstacles in its path</FFF.BuildingMover.Place.Crush>
   <FFF.BuildingMover.Place.Mine>Mines ore veins it crushes through</FFF.BuildingMover.Place.Mine>
-  <DMS.MachineCabinet.Door.Open>Open door</DMS.MachineCabinet.Door.Open>
-  <DMS.MachineCabinet.Door.Close>Close door</DMS.MachineCabinet.Door.Close>
-  <DMS.MachineCabinet.Door.OpenDesc>Slides aside to open. Anything in the way is shoved aside and bruised.</DMS.MachineCabinet.Door.OpenDesc>
-  <DMS.MachineCabinet.Charge.Label>THUNDEROUS CHARGE!</DMS.MachineCabinet.Charge.Label>
-  <DMS.MachineCabinet.Charge.Desc>Charges forward, crushing everything in its path and tearing ore from the rock.</DMS.MachineCabinet.Charge.Desc>
 </LanguageData>

@@ -15,19 +15,19 @@
   <FFF.FillMechPlatform>Prioritize filling {0}x{1}</FFF.FillMechPlatform>
 
   <FFF.Drone.Return>Return to platform</FFF.Drone.Return>
-  <FFF.Drone.ReturnDesc>Orders this drone to return to its deployment platform and shut down, recovering the resources spent to deploy it.</FFF.Drone.ReturnDesc>
+  <FFF.Drone.ReturnDesc>Return to the deployment platform and shut down, recovering the deployment cost.</FFF.Drone.ReturnDesc>
 
   <FFF.Drone.NoPlatform>The deployment platform for {0} is unavailable</FFF.Drone.NoPlatform>
 
   <FFF.DeployDrone>Deploy {0}</FFF.DeployDrone>
-  <FFF.DeployDroneDesc>Order the platform to consume stored {0} to deploy up to {1} {2} drones. If the platform is destroyed, all {3} controlled by it will shut down. {4} runs on an internal battery and automatically returns to the platform when the charge is low, recovering the deployment cost.</FFF.DeployDroneDesc>
+  <FFF.DeployDroneDesc>Consume stored {0} to deploy up to {1} {2} drones. They all shut down if the platform is destroyed. When low on charge they return to the platform on their own, recovering the deployment cost.</FFF.DeployDroneDesc>
 
   <FFF.AutoDeploy>Auto Deploy</FFF.AutoDeploy>
   <FFF.AutoDeployDesc>Command this platform to automatically deploy and undeploy drones at a stable interval.</FFF.AutoDeployDesc>
   <FFF.AutoDeployEnabled>Auto deploy enabled</FFF.AutoDeployEnabled>
 
   <FFF.RetractDrones>Retract all {0}</FFF.RetractDrones>
-  <FFF.RetractDronesDesc>Order all {0} controlled by this platform to return to it, recovering the {1} spent to deploy them.</FFF.RetractDronesDesc>
+  <FFF.RetractDronesDesc>Recall all {0} controlled by this platform, recovering the {1} spent to deploy them.</FFF.RetractDronesDesc>
 
 
   <FFF.Drone.SelectKind>Deploy type: {0}</FFF.Drone.SelectKind>

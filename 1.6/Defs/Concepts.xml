@@ -3,7 +3,7 @@
   <ConceptDef ParentName="NotedOpportunisticBase">
     <defName>FFF_EnvironmentalBill</defName>
     <label>special environment recipe</label>
-    <helpText>Some recipes require the production building to be in a vacuum, clean, or microgravity environment. The building must be in that specific environment before these recipes can be used.\n\nYou will be prompted when selecting such a recipe, and you can also check its environmental requirements in advance on the info card.</helpText>
+    <helpText>Some recipes can only be used in a specific environment, such as vacuum, clean, or microgravity.\n\nYou will be prompted when selecting such a recipe, and you can check its requirements in advance on the info card.</helpText>
   </ConceptDef>
   <!-- 軌道商人所銷售的機兵將以停機模式空投到貿易終端所處的位置，需要具有足夠帶寬冗餘的機械師交互來激活，在激活後部分機兵仍可以隨時停用以便存儲，但封存時將釋放所有內部能源來避免遭到駭入遠程啟動。 -->
   <ConceptDef ParentName="NotedOpportunisticBase">

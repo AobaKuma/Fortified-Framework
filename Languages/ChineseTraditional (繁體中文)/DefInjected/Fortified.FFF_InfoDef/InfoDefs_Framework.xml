@@ -13,8 +13,8 @@
   
   <!-- EN: threshold protection -->
   <FFF_Info_DamageBlocker.label>閾值防護</FFF_Info_DamageBlocker.label>
-  <!-- EN: Incoming hits are compared against a damage threshold. Depending on configuration, hits above or below the threshold can be fully blocked, clamped, or let through, and each block may consume a protection charge. Charges can be replenished with materials or recharge over time. See the "Threshold protection" category for the exact numbers. -->
-  <FFF_Info_DamageBlocker.description>受到的攻擊會與傷害閾值比較。依設定，高於或低於閾值的攻擊可被完全阻擋、壓制到閾值或直接穿透，每次阻擋可能消耗一層防護。防護層數可用材料整備或隨時間回充。詳細數值見「閾值防護」分類。</FFF_Info_DamageBlocker.description>
+  <!-- EN: Incoming hits are compared against a damage threshold. Depending on configuration, hits above or below the threshold can be fully blocked, clamped, or let through, and each block may consume a protection charge. Charges can be replenished with materials or recharge over time. -->
+  <FFF_Info_DamageBlocker.description>受到的攻擊會與傷害閾值比較。依設定，高於或低於閾值的攻擊可被完全阻擋、壓制到閾值或直接穿透，每次阻擋可能消耗一層防護。防護層數可用材料整備或隨時間回充。</FFF_Info_DamageBlocker.description>
   
   <!-- EN: deployable -->
   <FFF_Info_Deployable.label>可部署</FFF_Info_Deployable.label>

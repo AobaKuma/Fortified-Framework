@@ -3,8 +3,8 @@
   
   <!-- EN: {0} -->
   <FFF.AmmoSwitch.Label>{0}</FFF.AmmoSwitch.Label>
-  <!-- EN: click to switch ammo type -->
-  <FFF.AmmoSwitch.Desc>点击切换弹药类型</FFF.AmmoSwitch.Desc>
+  <!-- EN: Switch ammo type -->
+  <FFF.AmmoSwitch.Desc>切换弹药类型</FFF.AmmoSwitch.Desc>
   <!-- EN: {0} - {1} -->
   <FFF.AmmoSwitch.AmmoTooltip>{0} - {1}</FFF.AmmoSwitch.AmmoTooltip>
   <!-- EN: Default Ammo -->

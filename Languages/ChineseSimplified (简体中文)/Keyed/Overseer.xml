@@ -8,5 +8,7 @@
 
   <!-- EN: Rations: {COUNT} / {MAX} -->
   <FFF.ArtificialOrganismRations>口粮：{COUNT} / {MAX}</FFF.ArtificialOrganismRations>
+  <!-- EN: {0} is not artificial life -->
+  <FFF_NotAnAMO>{0}不是人工生命</FFF_NotAnAMO>
 
 </LanguageData>

@@ -79,8 +79,7 @@ namespace Fortified
             }
             if (missiles)
             {
-                listing.CheckboxLabeled("FFF.Strike.Settings.WaveReadyAlert".Translate(), ref Settings.strikeWaveReadyAlert,
-                    "FFF.Strike.Settings.WaveReadyAlertDesc".Translate());
+                listing.CheckboxLabeled("FFF.Strike.Settings.WaveReadyAlert".Translate(), ref Settings.strikeWaveReadyAlert);
                 listing.CheckboxLabeled("FFF.Missile.Settings.GodModeInstantAssembly".Translate(), ref Settings.godModeInstantAssembly,
                     "FFF.Missile.Settings.GodModeInstantAssemblyDesc".Translate());
             }

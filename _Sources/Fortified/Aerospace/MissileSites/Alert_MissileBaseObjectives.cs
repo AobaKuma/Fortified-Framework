@@ -21,7 +21,7 @@ namespace Fortified
 
         public override string GetLabel() => "FFF.MissileBase.ObjectivesAlert".Translate(radars);
 
-        public override TaggedString GetExplanation() => "FFF.MissileBase.ObjectivesAlertDesc".Translate(radars);
+        public override TaggedString GetExplanation() => "FFF.MissileBase.ObjectivesAlertDesc".Translate();
 
         public override AlertReport GetReport()
         {

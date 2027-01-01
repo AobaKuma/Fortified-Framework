@@ -60,41 +60,13 @@ namespace Fortified
 
         // ---------------------------------------------------------------- 研究推導
 
-        private static readonly Dictionary<ThingDef, RecipeDef> recipeByProduct = new Dictionary<ThingDef, RecipeDef>();
-        private static readonly Dictionary<RecipeDef, List<ThingDef>> usersByRecipe = new Dictionary<RecipeDef, List<ThingDef>>();
-
-        /// <summary>製造 <paramref name="def"/> 的配方；不是製造品時為 null。遊戲開始後配方不變，查過一次就記住。</summary>
-        public static RecipeDef RecipeFor(ThingDef def)
-        {
-            if (!recipeByProduct.TryGetValue(def, out RecipeDef recipe))
-            {
-                recipe = DefDatabase<RecipeDef>.AllDefsListForReading.FirstOrDefault(r => r.ProducedThingDef == def && UsersOf(r).Count > 0);
-                recipeByProduct[def] = recipe;
-            }
-            return recipe;
-        }
-
-        /// <summary>
-        /// 能做這個配方的工作臺。原版的 <see cref="RecipeDef.AllRecipeUsers"/> 每次列舉都掃過全部 ThingDef，
-        /// 提示每隔幾十幀就要判定一次，所以只掃一次。
-        /// </summary>
-        public static List<ThingDef> UsersOf(RecipeDef recipe)
-        {
-            if (!usersByRecipe.TryGetValue(recipe, out List<ThingDef> users))
-            {
-                users = recipe.AllRecipeUsers.Distinct().ToList();
-                usersByRecipe[recipe] = users;
-            }
-            return users;
-        }
-
         /// <summary>
         /// 要取得這樣東西還缺的研究，前置在前。製造品包含配方研究，以及研究量最少的那座工作台：改科技樹不必改教學。
         /// </summary>
         public static List<ResearchProjectDef> MissingResearch(ThingDef def)
         {
             List<ResearchProjectDef> missing = new List<ResearchProjectDef>();
-            RecipeDef recipe = def.BuildableByPlayer ? null : RecipeFor(def);
+            RecipeDef recipe = def.BuildableByPlayer ? null : AirDefenseGuideRegistry.RecipeFor(def);
             if (recipe == null)
             {
                 Collect(def.researchPrerequisites, missing);
@@ -112,7 +84,7 @@ namespace Fortified
         {
             ThingDef best = null;
             float bestCost = float.MaxValue;
-            foreach (ThingDef user in UsersOf(recipe))
+            foreach (ThingDef user in AirDefenseGuideRegistry.UsersOf(recipe))
             {
                 if (!user.BuildableByPlayer) { continue; }
                 List<ResearchProjectDef> missing = new List<ResearchProjectDef>();
@@ -135,6 +107,12 @@ namespace Fortified
             Collect(project.prerequisites, into);
             Collect(project.hiddenPrerequisites, into);
             into.Add(project);
+        }
+
+        public override void ResolveReferences()
+        {
+            base.ResolveReferences();
+            AirDefenseGuideRegistry.QueueRebuild();
         }
 
         public override IEnumerable<string> ConfigErrors()

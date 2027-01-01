@@ -118,8 +118,8 @@
   
   <!-- EN: self-destruct sequence -->
   <FFF_Info_SelfDestruct.label>自毀程序</FFF_Info_SelfDestruct.label>
-  <!-- EN: On receiving its trigger signal this object detonates in a large explosion after a short delay. Keep clear once the sequence starts. -->
-  <FFF_Info_SelfDestruct.description>收到觸發訊號後，此物體會在短暫延遲後引發大範圍爆炸。程序開始後請遠離。</FFF_Info_SelfDestruct.description>
+  <!-- EN: On receiving its trigger signal this object detonates in a large explosion after a short delay. -->
+  <FFF_Info_SelfDestruct.description>收到觸發訊號後，此物體會在短暫延遲後引發大範圍爆炸。</FFF_Info_SelfDestruct.description>
   
   <!-- EN: shielding device -->
   <FFF_Info_ShieldingDevice.label>屏蔽裝置</FFF_Info_ShieldingDevice.label>
@@ -139,7 +139,7 @@
   <!-- EN: signal broadcast -->
   <FFF_Info_SignalTower.label>訊號廣播</FFF_Info_SignalTower.label>
   <!-- EN: While powered, this device can call a trade ship to visit through its command button. It needs to cool down between uses. -->
-  <FFF_Info_SignalTower.description>供電時，此裝置將能夠透過Gizmo選項呼叫商船來訪，需要冷卻。</FFF_Info_SignalTower.description>
+  <FFF_Info_SignalTower.description>供電時，此裝置可透過指令按鈕呼叫商船來訪，使用後需要冷卻。</FFF_Info_SignalTower.description>
   
   <!-- EN: power hub -->
   <FFF_Info_Substation.label>電力樞紐</FFF_Info_Substation.label>

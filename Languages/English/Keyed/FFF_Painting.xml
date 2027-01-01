@@ -2,10 +2,8 @@
 <LanguageData>
   <FFF_PaintSystemTitle>Paint &amp; Color System</FFF_PaintSystemTitle>
   <FFF_ChangePaint>Change Paint</FFF_ChangePaint>
-  <FFF_ChangePaintDesc>Open the custom paint interface.</FFF_ChangePaintDesc>
   <FFF_NoDye>No dye available nearby</FFF_NoDye>
   <FFF_CancelPaint>Cancel Paint</FFF_CancelPaint>
-  <FFF_CancelPaintDesc>Cancel the pending paint job</FFF_CancelPaintDesc>
   <FFF_PaintRequestSent>Paint job dispatched</FFF_PaintRequestSent>
   <FFF_ConfirmPaint>Confirm Color</FFF_ConfirmPaint>
   <FFF_CamoScheme>Camouflage Scheme</FFF_CamoScheme>
@@ -28,7 +26,6 @@
   <FFF_CopyPaintConfig>Copy Config</FFF_CopyPaintConfig>
   <FFF_PaintConfigCopied>Config copied</FFF_PaintConfigCopied>
   <FFF_PastePaintConfig>Paste Config</FFF_PastePaintConfig>
-  <FFF_PastePaintConfigDesc>Paste the copied paint configuration</FFF_PastePaintConfigDesc>
   <FFF_PaintEquipment>Paint Equipment</FFF_PaintEquipment>
   <FFF_PaintEquipmentDesc>Choose a weapon or apparel this pawn is carrying and change its paint. Someone with the crafting skill will apply the camouflage.</FFF_PaintEquipmentDesc>
   <FFF_ResetPaint>Reset</FFF_ResetPaint>

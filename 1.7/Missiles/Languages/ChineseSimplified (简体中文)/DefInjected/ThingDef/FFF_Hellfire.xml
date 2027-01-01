@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <FFF_Missile_Hellfire.label>先进通用导弹</FFF_Missile_Hellfire.label>
-  <FFF_Missile_Hellfire.description>一种小型多用途导弹，精度与载重都十分优秀。\n\n出厂配备串联聚能弹头与自动影像导引头，可在装配分页更换部件。</FFF_Missile_Hellfire.description>
+  <FFF_Missile_Hellfire.description>一种小型多用途导弹，精度与载重都十分优秀。\n\n出厂配备串联聚能弹头与自动影像导引头。</FFF_Missile_Hellfire.description>
   <FFF_Incoming_Hellfire.label>先进通用导弹（来袭）</FFF_Incoming_Hellfire.label>
   <FFF_Launch_Hellfire.label>先进通用导弹（升空）</FFF_Launch_Hellfire.label>
 </LanguageData>

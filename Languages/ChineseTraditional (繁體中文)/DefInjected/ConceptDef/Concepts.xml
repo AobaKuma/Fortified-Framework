@@ -3,8 +3,8 @@
   
   <!-- EN: special environment recipe -->
   <FFF_EnvironmentalBill.label>特殊環境配方</FFF_EnvironmentalBill.label>
-  <!-- EN: Some recipes require the production building to be in a vacuum, clean, or microgravity environment. The building must be in that specific environment before these recipes can be used.\n\nYou will be prompted when selecting such a recipe, and you can also check its environmental requirements in advance on the info card. -->
-  <FFF_EnvironmentalBill.helpText>一些配方要求生產建築處於真空、潔淨或微重力等環境使用。這意味著生產建築必須處於特定環境才能使用這些配方。\n\n在選擇這些配方時將會有提示，也可以事先在資訊卡中查看配方的特殊環境需求。</FFF_EnvironmentalBill.helpText>
+  <!-- EN: Some recipes can only be used in a specific environment, such as vacuum, clean, or microgravity.\n\nYou will be prompted when selecting such a recipe, and you can check its requirements in advance on the info card. -->
+  <FFF_EnvironmentalBill.helpText>一些配方只能在特定環境中使用，例如真空、潔淨或微重力。\n\n選擇這些配方時會有提示，也可以事先在資訊卡中查看需求。</FFF_EnvironmentalBill.helpText>
   
   <!-- EN: automatroid trading -->
   <FFF_MechTrade.label>機械體貿易</FFF_MechTrade.label>

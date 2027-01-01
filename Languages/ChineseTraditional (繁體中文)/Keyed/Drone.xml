@@ -25,16 +25,16 @@
 
   <!-- EN: Return to platform -->
   <FFF.Drone.Return>返回部署平台</FFF.Drone.Return>
-  <!-- EN: Orders this drone to return to its deployment platform and shut down, recovering the resources spent to deploy it. -->
-  <FFF.Drone.ReturnDesc>命令該無人機返回部署平台並關機，這將恢復部署無人機時的資源消耗。</FFF.Drone.ReturnDesc>
+  <!-- EN: Return to the deployment platform and shut down, recovering the deployment cost. -->
+  <FFF.Drone.ReturnDesc>返回部署平台並關機，退回部署時的消耗。</FFF.Drone.ReturnDesc>
 
   <!-- EN: The deployment platform for {0} is unavailable -->
   <FFF.Drone.NoPlatform>{0}的部署平台不可用</FFF.Drone.NoPlatform>
 
   <!-- EN: Deploy {0} -->
   <FFF.DeployDrone>部署 {0}</FFF.DeployDrone>
-  <!-- EN: Order the platform to consume stored {0} to deploy up to {1} {2} drones. If the platform is destroyed, all {3} controlled by it will shut down. {4} runs on an internal battery and automatically returns to the platform when the charge is low, recovering the deployment cost. -->
-  <FFF.DeployDroneDesc>命令平台消耗儲存的{0}來部署最多{1}架的{2}無人機。如果部署平台被破壞，所有受其控制的{3}都會關停。{4}使用內置電池運作，並在電量不足時自動返回平台來回收部署時的消耗。</FFF.DeployDroneDesc>
+  <!-- EN: Consume stored {0} to deploy up to {1} {2} drones. They all shut down if the platform is destroyed. When low on charge they return to the platform on their own, recovering the deployment cost. -->
+  <FFF.DeployDroneDesc>消耗儲存的{0}，部署最多{1}架{2}無人機。平台被破壞時它們會全部關停；電量不足時會自動返回平台，並退回部署時的消耗。</FFF.DeployDroneDesc>
 
   <!-- EN: Auto Deploy -->
   <FFF.AutoDeploy>自動部署</FFF.AutoDeploy>
@@ -45,8 +45,8 @@
 
   <!-- EN: Retract all {0} -->
   <FFF.RetractDrones>收回所有 {0}</FFF.RetractDrones>
-  <!-- EN: Order all {0} controlled by this platform to return to it, recovering the {1} spent to deploy them. -->
-  <FFF.RetractDronesDesc>命令所有由此平台所控制的{0}撤回部署平台，這將補充平台部署無人機時的{1}消耗。</FFF.RetractDronesDesc>
+  <!-- EN: Recall all {0} controlled by this platform, recovering the {1} spent to deploy them. -->
+  <FFF.RetractDronesDesc>讓此平台控制的所有{0}返回，並退回部署時消耗的{1}。</FFF.RetractDronesDesc>
 
 
   <!-- EN: Deploy type: {0} -->

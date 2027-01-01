@@ -52,13 +52,11 @@ namespace Fortified
                 .Count(p => !p.Dead && p.Faction != null && p.Faction.HostileTo(Faction.OfPlayer));
             sb.AppendLine("FFF.Alert.Exist.EnemiesAlive".Translate(enemyCount));
 
-            // 若為導彈陣地，加入額外說明（已摧毀的陣地不會重整，改提示可趁觀察結束前派人搜刮）
-            if (IsMissileBase(map))
+            // 已摧毀的導彈陣地：提示可趁觀察結束前派人搜刮。仍在運作的陣地，提前結束的代價寫在確認視窗。
+            if (IsMissileBase(map) && IsDestroyedMissileBase(map))
             {
                 sb.AppendLine();
-                sb.AppendLine((IsDestroyedMissileBase(map)
-                    ? "FFF.Alert.Exist.MissileBaseDestroyed"
-                    : "FFF.Alert.Exist.IsMissileBase").Translate());
+                sb.AppendLine("FFF.Alert.Exist.MissileBaseDestroyed".Translate());
             }
 
             // 點擊提示

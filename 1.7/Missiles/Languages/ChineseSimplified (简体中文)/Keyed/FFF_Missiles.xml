@@ -154,8 +154,6 @@
   <FFF.Bench.Warn.NoLauncher>这张地图上还没有接受此导弹的发射平台。</FFF.Bench.Warn.NoLauncher>
   <!-- EN: {0} missile(s), about {1} h of work -->
   <FFF.Bench.Summary>共 {0} 枚，约 {1} 小时工时</FFF.Bench.Summary>
-  <!-- EN: Lock or unlock the design's name. When locked, the name will not regenerate when parts are changed. -->
-  <FFF.Bench.LockNameButtonDesc>锁定或解锁设计名称。锁定时，设计名称不会因为更换部件而自动产生。</FFF.Bench.LockNameButtonDesc>
   <!-- EN: Design name lock is on. The name will not regenerate when changing parts. -->
   <FFF.Bench.LockNameOn>设计名称锁定。设计名称不会因为更换部件而自动产生。</FFF.Bench.LockNameOn>
   <!-- EN: Design name lock is off. The name will regenerate when changing parts. -->
@@ -495,8 +493,8 @@
   <FFF.Card.LaunchModeDesc>决定可装填此弹的发射平台。发射方式不影响弹道性能。</FFF.Card.LaunchModeDesc>
   <!-- EN: Launch platforms -->
   <FFF.Card.Platforms>可用发射平台</FFF.Card.Platforms>
-  <!-- EN: Launch platforms that can load this missile. Click the links below to view them. -->
-  <FFF.Card.PlatformsDesc>可装填这种导弹的发射平台。点击下方链接查看平台。</FFF.Card.PlatformsDesc>
+  <!-- EN: Launch platforms that can load this missile. -->
+  <FFF.Card.PlatformsDesc>可装填这种导弹的发射平台。</FFF.Card.PlatformsDesc>
   <!-- EN: Configured on -->
   <FFF.Card.Customize>装配位置</FFF.Card.Customize>
   <!-- EN: Not configurable -->
@@ -517,10 +515,8 @@
   <FFF.Card.CustomizeDesc.Launcher>没有物品型态：直接在发射平台上选择弹体并装配部件。</FFF.Card.CustomizeDesc.Launcher>
   <!-- EN: Part slots -->
   <FFF.Card.Slots>装配槽位</FFF.Card.Slots>
-  <!-- EN: The part slots this body offers. Each slot holds at most one part. Slots the body does not have cannot be used. -->
-  <FFF.Card.SlotsDesc>此弹体开放的部件槽位。每个槽位最多装一个部件；没有的槽位无法装配。</FFF.Card.SlotsDesc>
-  <!-- EN: No part is installed in this slot. -->
-  <FFF.Card.EmptySlotDesc>此槽位目前没有部件。</FFF.Card.EmptySlotDesc>
+  <!-- EN: The part slots this body offers. Each slot holds at most one part. -->
+  <FFF.Card.SlotsDesc>此弹体开放的部件槽位。每个槽位最多装一个部件。</FFF.Card.SlotsDesc>
   <!-- EN: Damage and damage type of the main blast at the impact point. Warhead parts can add or remove damage and override the damage type. -->
   <FFF.Card.DamageDesc>主爆炸在落点造成的伤害量与伤害类型。弹头部件可加减伤害并覆盖伤害类型。</FFF.Card.DamageDesc>
   <!-- EN: Radius of the main blast, in cells. Warhead and payload effects use the payload capacity N for their own area and are not affected by this value. -->
@@ -597,10 +593,10 @@
   <FFF.Card.ScaledByNGroups>效果依弹体的载荷容量 N 换算：</FFF.Card.ScaledByNGroups>
   <!-- EN: N = {0} ({1}) -->
   <FFF.Card.NGroup>N = {0}（{1}）</FFF.Card.NGroup>
-  <!-- EN: When used as an interceptor, hit chance +{0}. No extra effect against ground targets. -->
-  <FFF.Card.Warhead.ContinuousRod>作为拦截弹时命中率 +{0}。对地没有额外效果。</FFF.Card.Warhead.ContinuousRod>
-  <!-- EN: Range +{0} tiles. No extra effect at the impact point. -->
-  <FFF.Card.Warhead.ExtendedFuel>射程 +{0} 格。落点没有额外效果。</FFF.Card.Warhead.ExtendedFuel>
+  <!-- EN: When used as an interceptor, hit chance +{0}. -->
+  <FFF.Card.Warhead.ContinuousRod>作为拦截弹时命中率 +{0}。</FFF.Card.Warhead.ContinuousRod>
+  <!-- EN: Range +{0} tiles. -->
+  <FFF.Card.Warhead.ExtendedFuel>射程 +{0} 格。</FFF.Card.Warhead.ExtendedFuel>
   <!-- EN: Against ground targets: an extra blast with radius {0} and {1} damage at the impact point. As an interceptor: {2} extra independent intercept rolls that can hit other targets in the same wave. -->
   <FFF.Card.Warhead.Airburst>对地：在落点追加半径 {0}、{1} 点的爆炸。作为拦截弹：额外 {2} 次独立拦截判定，可波及同波次其他目标。</FFF.Card.Warhead.Airburst>
   <!-- EN: Penetrates thick roofs and locks onto targets under them. After the main blast, an extra blast with radius 2 and {0} damage hits the impact point. -->
@@ -669,10 +665,10 @@
   <FFF.Card.Guidance.TV>玩家发射时，抵达目标地图后暂停游戏，由你自由选择落点。敌方发射时无人操作，改用惯性落点。</FFF.Card.Guidance.TV>
   <!-- EN: Locks onto the most recent laser designation your side placed on the target map. Falls back to inertial guidance if there is none. -->
   <FFF.Card.Guidance.Laser>锁定你在目标地图上最近一次放置的激光标定点；没有标定点时退回惯性落点。</FFF.Card.Guidance.Laser>
-  <!-- EN: Mainly for air-defense interception, guided by fire-control radar illumination. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight. -->
-  <FFF.Card.Guidance.FireControl>主要供防空拦截使用，由火控雷达照射引导。对地打击时以惯性选点。飞行期间持续占用火控通道。</FFF.Card.Guidance.FireControl>
-  <!-- EN: The ground station sends continuous corrections. Against ground targets it aims inertially. Occupies a fire-control channel for the whole flight. -->
-  <FFF.Card.Guidance.RadioCommand>由地面持续发送修正指令。对地打击时以惯性选点。飞行期间持续占用火控通道。</FFF.Card.Guidance.RadioCommand>
+  <!-- EN: Mainly for air-defense interception, guided by fire-control radar illumination. Against ground targets it aims inertially. -->
+  <FFF.Card.Guidance.FireControl>主要供防空拦截使用，由火控雷达照射引导。对地打击时以惯性选点。</FFF.Card.Guidance.FireControl>
+  <!-- EN: The ground station sends continuous corrections. Against ground targets it aims inertially. -->
+  <FFF.Card.Guidance.RadioCommand>由地面持续发送修正指令。对地打击时以惯性选点。</FFF.Card.Guidance.RadioCommand>
   <!-- EN: Locks only onto enemy creatures in the open, preferring higher combat power, then larger body size. Once locked, it tracks the target as it moves and leads it along its path, until the target dies or hides under a roof. Falls back to inertial guidance if none are found. -->
   <FFF.Card.Guidance.Imaging>只锁定露天的敌方生物，先比战力、再比体型；锁定后会追踪移动中的目标，并沿它的路径预留提前量，直到目标死亡或躲进屋顶下；找不到时退回惯性落点。</FFF.Card.Guidance.Imaging>
   <!-- EN: Fire-and-forget: locks onto the largest enemy building, then the largest enemy creature. Falls back to inertial guidance if there are neither. -->
@@ -685,14 +681,12 @@
   <FFF.Card.PartSlotDesc>此部件装在哪个槽位。同一槽位只能装一个部件，换上会取代原有部件。</FFF.Card.PartSlotDesc>
   <!-- EN: Compatible bodies -->
   <FFF.Card.CompatibleBodies>适用弹体</FFF.Card.CompatibleBodies>
-  <!-- EN: Missile bodies that can take this part. Click the links below to view them. -->
-  <FFF.Card.CompatibleBodiesDesc>可以装配此部件的弹体。点击下方链接查看弹体。</FFF.Card.CompatibleBodiesDesc>
+  <!-- EN: Missile bodies that can take this part. -->
+  <FFF.Card.CompatibleBodiesDesc>可以装配此部件的弹体。</FFF.Card.CompatibleBodiesDesc>
   <!-- EN: Loitering munitions only. -->
   <FFF.Card.RequiresLoitering>只能装在巡飞弹上。</FFF.Card.RequiresLoitering>
   <!-- EN: Research required -->
   <FFF.Card.Research>需要研究</FFF.Card.Research>
-  <!-- EN: Can be selected once these research projects are finished. -->
-  <FFF.Card.ResearchDesc>完成这些研究后才能选用。</FFF.Card.ResearchDesc>
   <!-- EN: Assembly materials -->
   <FFF.Card.Cost>装配材料</FFF.Card.Cost>
   <!-- EN: Materials that must be hauled in and consumed to install this part during a refit. A body's default parts are already included in its build cost. When the part is removed or replaced, part of the materials is refunded according to the body's refund rate. -->
@@ -837,8 +831,8 @@
   <FFF.Strike.Plan.Margin>射程 +{0}</FFF.Strike.Plan.Margin>
   <!-- EN: Wave {0} -->
   <FFF.Strike.Plan.WaveTitle>第 {0} 波</FFF.Strike.Plan.WaveTitle>
-  <!-- EN: Uses {0} of {1} strike guidance channels. Ordinary missiles cost 1; ballistic missiles cost 2; TV adds 1. A wave needs enough channels for all its pending missiles. -->
-  <FFF.Strike.Plan.WaveChannelsTip>占用 {0}／{1} 条打击制导通道。一般导弹需 1 条、弹道导弹需 2 条；TV 制导额外加 1。整波发射需容纳所有待发导弹。</FFF.Strike.Plan.WaveChannelsTip>
+  <!-- EN: Uses {0} of {1} strike guidance channels. A wave needs enough channels for all its pending missiles. -->
+  <FFF.Strike.Plan.WaveChannelsTip>占用 {0}／{1} 条打击制导通道。整波发射需容纳所有待发导弹。</FFF.Strike.Plan.WaveChannelsTip>
   <!-- EN: + Add wave -->
   <FFF.Strike.Plan.AddWave>＋新增波次</FFF.Strike.Plan.AddWave>
   <!-- EN: Auto-assign -->
@@ -924,8 +918,8 @@
   <FFF.Strike.Alert.WaveLine>{0} 第 {1} 波：在飞 {2} 枚，{3}–{4} 后抵达；被探测 {5}，被接战 {6}</FFF.Strike.Alert.WaveLine>
   <!-- EN: Strike wave ready -->
   <FFF.Strike.Alert.WaveReady>打击波次可发射</FFF.Strike.Alert.WaveReady>
-  <!-- EN: These strike missions can fire their next wave now. This alert can be turned off in the mod settings. -->
-  <FFF.Strike.Alert.WaveReadyDesc>以下打击任务现在就能发射下一波。可在模组设置中关闭此警报。</FFF.Strike.Alert.WaveReadyDesc>
+  <!-- EN: These strike missions can fire their next wave now. -->
+  <FFF.Strike.Alert.WaveReadyDesc>以下打击任务现在就能发射下一波。</FFF.Strike.Alert.WaveReadyDesc>
   <!-- EN: {0}: wave {1} on {2} -->
   <FFF.Strike.Alert.WaveReadyLine>{0}：第 {1} 波（{2}）</FFF.Strike.Alert.WaveReadyLine>
   <!-- EN: {0} results -->
@@ -1016,21 +1010,21 @@
   <FFF.MissileBase.ReentryBlockStarted>{0}：火控雷达仍在，敌方正重新整备防线。{1}内无法再次进入，阵地将完整重建。</FFF.MissileBase.ReentryBlockStarted>
   <!-- EN: Missile position: {0} fire-control radars left -->
   <FFF.MissileBase.ObjectivesAlert>导弹阵地：剩余火控雷达 {0}</FFF.MissileBase.ObjectivesAlert>
-  <FFF.MissileBase.ObjectivesAlertDesc>摧毁所有火控雷达即可瓦解此阵地（剩余 {0}），发射架与搜索雷达不必摧毁。\n\n若在火控雷达尚存时撤退，敌方将重新整备：阵地留在世界地图上继续发射，一段时间内无法再次进入，下次进入时阵地完整重建。\n\n点击依序查看剩余目标。</FFF.MissileBase.ObjectivesAlertDesc>
-  <!-- EN: Your pawns have arrived at a missile launch position. The enemy has deployed fire-control radars and missile launchers here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while. -->
-  <FFF.MissileBase.ArrivedLetter>你们抵达了一处导弹阵地。敌方已在此部署火控雷达与导弹发射架，不断向周围殖民地发射打击。摧毁所有火控雷达即可瓦解此阵地；若在火控雷达尚存时撤退，敌方将重新整备防线，一段时间内无法再次进入。</FFF.MissileBase.ArrivedLetter>
+  <FFF.MissileBase.ObjectivesAlertDesc>摧毁所有火控雷达即可瓦解此阵地，发射架与搜索雷达不必摧毁。\n\n若在火控雷达尚存时撤退，敌方将重新整备：阵地留在世界地图上继续发射，一段时间内无法再次进入，下次进入时阵地完整重建。</FFF.MissileBase.ObjectivesAlertDesc>
+  <!-- EN: Your pawns have arrived at a missile launch position. The enemy has deployed fire-control radars and missile launchers here, continuously striking nearby colonies. Destroy every fire-control radar to neutralize the position. -->
+  <FFF.MissileBase.ArrivedLetter>你们抵达了一处导弹阵地。敌方已在此部署火控雷达与导弹发射架，不断向周围殖民地发射打击。摧毁所有火控雷达即可瓦解此阵地。</FFF.MissileBase.ArrivedLetter>
   <!-- EN: Enemy supply drop: {0} ×{1} -->
   <FFF.MissileBase.SupplyDrop>敌方补给空投：{0} ×{1}</FFF.MissileBase.SupplyDrop>
   <!-- EN: Enemy missile airdrop: {1} missiles -->
   <FFF.MissileBase.RackResupply>敌方空投导弹：{1} 枚</FFF.MissileBase.RackResupply>
   <!-- EN: Enemy ammo airdrop: {1} ×{0} -->
   <FFF.MissileBase.TurretAmmoDrop>敌方空投弹药：{1} ×{0}</FFF.MissileBase.TurretAmmoDrop>
-  <!-- EN: Your pawns have arrived at an enemy field launch position. A search radar sits at its center, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position; if you withdraw while a fire-control radar still stands, the enemy regroups and blocks your return for a while. -->
-  <FFF.FieldLaunchSite.ArrivedLetter>你们抵达了一处敌方野战发射阵地。阵地以搜索雷达为中心，四周散布发射阵位、弹药车与人员休息区。只要仍有雷达运作，敌方就会定时空投生存食品包维持守军。摧毁所有火控雷达即可瓦解此阵地；若在火控雷达尚存时撤退，敌方将重新整备防线，一段时间内无法再次进入。</FFF.FieldLaunchSite.ArrivedLetter>
-  <!-- EN: {0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it; knocking out all its radars also cuts off its supplies. -->
-  <FFF.FieldLaunchSite.SpawnedLetter>{0}在{1}的{2}方 {3} 格处部署了一处野战导弹发射阵地。其发射架能打击你的殖民地；只要雷达仍在运作，补给舱就会持续为守军送来食物。\n\n摧毁所有火控雷达即可瓦解此阵地；瘫痪所有雷达也能切断其补给。</FFF.FieldLaunchSite.SpawnedLetter>
-  <!-- EN: Your pawns have arrived at a legacy enemy missile position. Acoustic mirrors listen for targets while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar also stops if its crew or its wood-fired generators are lost. If you retreat while a radar still stands, the enemy regroups and you cannot return for a while. -->
-  <FFF.EarlyLaunchSite.ArrivedLetter>你们抵达了一处敌方老式导弹阵地。声学反射镜负责监听，手动火控雷达与发射轨负责射出缓慢的脉冲喷气巡飞弹。摧毁火控雷达即可瓦解此阵地；守军或燃木发电机没了，火控雷达也会停摆。若在雷达尚存时撤退，敌方将重新整备防线，一段时间内无法再次进入。</FFF.EarlyLaunchSite.ArrivedLetter>
+  <!-- EN: Your pawns have arrived at an enemy field launch position. A search radar sits at its center, with launch positions, ammunition carriers and crew shelters spread around it. Supply pods keep the garrison fed while any radar is operational. Destroy every fire-control radar to neutralize the position. -->
+  <FFF.FieldLaunchSite.ArrivedLetter>你们抵达了一处敌方野战发射阵地。阵地以搜索雷达为中心，四周散布发射阵位、弹药车与人员休息区。只要仍有雷达运作，敌方就会定时空投生存食品包维持守军。摧毁所有火控雷达即可瓦解此阵地。</FFF.FieldLaunchSite.ArrivedLetter>
+  <!-- EN: {0} has deployed a field missile launch position {3} tiles {2} of {1}. Its launchers can strike your colony; supply pods will keep its garrison fed while its radars run.\n\nDestroy every fire-control radar to neutralize it. -->
+  <FFF.FieldLaunchSite.SpawnedLetter>{0}在{1}的{2}方 {3} 格处部署了一处野战导弹发射阵地。其发射架能打击你的殖民地；只要雷达仍在运作，补给舱就会持续为守军送来食物。\n\n摧毁所有火控雷达即可瓦解此阵地。</FFF.FieldLaunchSite.SpawnedLetter>
+  <!-- EN: Your pawns have arrived at a legacy enemy missile position. Acoustic mirrors listen for targets while a hand-aimed fire-control radar and launch rails send out slow pulsejet loitering munitions. Destroy its fire-control radar to neutralize it; the radar also stops if its crew or its wood-fired generators are lost. -->
+  <FFF.EarlyLaunchSite.ArrivedLetter>你们抵达了一处敌方老式导弹阵地。声学反射镜负责监听，手动火控雷达与发射轨负责射出缓慢的脉冲喷气巡飞弹。摧毁火控雷达即可瓦解此阵地；守军或燃木发电机没了，火控雷达也会停摆。</FFF.EarlyLaunchSite.ArrivedLetter>
   <!-- EN: {0} incoming threats, interception window: {1} left -->
   <FFF.Alert.Pods>{0} 个来袭目标，拦截窗口剩余 {1}</FFF.Alert.Pods>
   <!-- EN: {0} missiles loitering overhead, {1} before they dive -->
@@ -1071,8 +1065,6 @@
   <FFF.Alert.Exist.TimeLeft>观察结束倒计时：{0}</FFF.Alert.Exist.TimeLeft>
   <!-- EN: Enemy combatants remaining: {0} -->
   <FFF.Alert.Exist.EnemiesAlive>剩余敌方战斗人员：{0}</FFF.Alert.Exist.EnemiesAlive>
-  <!-- EN: This is an active missile launch position. Ending observation early will allow the crew to regroup and reset their defenses. -->
-  <FFF.Alert.Exist.IsMissileBase>这是一处运作中的导弹阵地。提前结束观察将让敌方人员得以重整并重置其防御。</FFF.Alert.Exist.IsMissileBase>
   <!-- EN: This missile position's fire-control radars are destroyed. Its map stays open until observation ends and no colonists remain there; send a shuttle or transport pods before then to loot it. -->
   <FFF.Alert.Exist.MissileBaseDestroyed>此导弹阵地的火控雷达已全数摧毁。地图会保留到观察结束、且当地没有殖民者为止；在此之前可派穿梭机或运输舱前往搜刮。</FFF.Alert.Exist.MissileBaseDestroyed>
   <!-- EN: Click to end observation early. -->
@@ -1081,8 +1073,8 @@
   <FFF.Alert.Exist.EndEarly.Confirm>现在就结束观察？地图将不再被保留，可能会被游戏清理。</FFF.Alert.Exist.EndEarly.Confirm>
   <!-- EN: End observation early?\n\nThe enemy crew will have the opportunity to regroup. The launch position's defenses and timers will reset, as if the observation never happened.\n\nThis cannot be undone. -->
   <FFF.Alert.Exist.EndEarly.Confirm.MissileBase>提前结束观察？\n\n敌方人员将有机会重整，该导弹阵地的防御与计时器都会重置，如同观察从未发生。\n\n此操作无法撤销。</FFF.Alert.Exist.EndEarly.Confirm.MissileBase>
-  <!-- EN: Observation ended early. Enemy forces may regroup. -->
-  <FFF.Alert.Exist.ObservationEnded>观察已提前结束。敌军可能会重整。</FFF.Alert.Exist.ObservationEnded>
+  <!-- EN: Observation ended early. -->
+  <FFF.Alert.Exist.ObservationEnded>观察已提前结束。</FFF.Alert.Exist.ObservationEnded>
   <!-- EN: {0} missiles outbound: first impact in {1} -->
   <FFF.Alert.PlayerMissiles.Label>{0} 枚导弹飞行中，首波落地倒计时 {1}</FFF.Alert.PlayerMissiles.Label>
   <!-- EN: Target: {0} -->
@@ -1255,8 +1247,8 @@
   <FFF.MissileInventory.EjectFailed>储存架旁没有空位，无法弹出导弹。</FFF.MissileInventory.EjectFailed>
   <!-- EN: Fire Ballistic Missile -->
   <FFF.MissileLauncher.Ballistic.Fire>发射弹道导弹</FFF.MissileLauncher.Ballistic.Fire>
-  <!-- EN: Launch the assembled ballistic missile at a world-map target. The missile follows a lofted trajectory and is nearly impossible to intercept once launched. -->
-  <FFF.MissileLauncher.Ballistic.FireDesc>向世界地图目标发射已装配的弹道导弹。导弹以抛物线弹道飞行，一旦发射几乎无法被拦截。</FFF.MissileLauncher.Ballistic.FireDesc>
+  <!-- EN: Launch the assembled ballistic missile at a world-map target. Close-in defenses rarely manage to shoot it down. -->
+  <FFF.MissileLauncher.Ballistic.FireDesc>向世界地图目标发射已装配的弹道导弹。近防炮塔极难将它击落。</FFF.MissileLauncher.Ballistic.FireDesc>
   <!-- EN: Missile not assembled. Set it up in the Assembly tab; colonists will deliver materials and assemble it. -->
   <FFF.MissileLauncher.Ballistic.NotLoaded>导弹尚未装配。请在“装配”标签页设置，殖民者会搬运材料完成装配。</FFF.MissileLauncher.Ballistic.NotLoaded>
   <!-- EN: Ballistic missile: assembled and ready -->
@@ -1337,7 +1329,7 @@
   <FFF.Missile.ApplyDesignAll>应用到架上全部 {0} 枚同型导弹</FFF.Missile.ApplyDesignAll>
   <FFF.Missile.DesignApplied>已将方案“{0}”加载到{1}。</FFF.Missile.DesignApplied>
   <FFF.SiloHatch.KeepClosed>保持井盖关闭</FFF.SiloHatch.KeepClosed>
-  <FFF.SiloHatch.KeepClosedDesc>开启时，除了发射期间，井盖一律关闭。井盖完全关闭时，发射井受到的伤害降为 {0}。\n\n发射时会先开盖，井盖全开后导弹才升空，几秒后再关回。\n\n井盖没有完全打开时无法装配导弹。</FFF.SiloHatch.KeepClosedDesc>
+  <FFF.SiloHatch.KeepClosedDesc>开启时，井盖只在发射期间打开。井盖完全关闭时，发射井受到的伤害降为 {0}。\n\n井盖没有完全打开时无法装配导弹。</FFF.SiloHatch.KeepClosedDesc>
   <FFF.SiloHatch.Closed>井盖：关闭（受到伤害 {0}）</FFF.SiloHatch.Closed>
   <FFF.SiloHatch.Open>井盖：开启</FFF.SiloHatch.Open>
   <FFF.SiloHatch.Opening>井盖：开启中</FFF.SiloHatch.Opening>
@@ -1346,8 +1338,8 @@
   <FFF.SiloHatch.StatDesc>井盖完全关闭时，发射井受到的伤害占正常伤害的比例。井盖开关途中或发射后开启期间不生效。</FFF.SiloHatch.StatDesc>
   <FFF.SiloHatch.OpeningForLaunch>井盖：发射前开盖中</FFF.SiloHatch.OpeningForLaunch>
   <FFF.SiloHatch.AssemblyBlocked>井盖关闭中：打开井盖才能装配导弹。</FFF.SiloHatch.AssemblyBlocked>
-  <!-- EN: Your pawns have arrived at an enemy ballistic launch site. Hardened strategic silos are spread around a search radar and its fire-control radars; the garrison reloads each silo a few days after it fires. Destroy every fire-control radar to neutralize the site; if you withdraw while a fire-control radar still stands, the enemy blocks your return for a while. -->
-  <FFF.BallisticLaunchSite.ArrivedLetter>你们抵达了一处敌方弹道发射场。强化的战略发射井散布在搜索雷达与火控雷达周围；每座发射井发射后，守军会在几天内重新装填。摧毁所有火控雷达即可瘫痪发射场；若在火控雷达尚存时撤退，敌方会在一段时间内封锁你们再次进入。</FFF.BallisticLaunchSite.ArrivedLetter>
+  <!-- EN: Your pawns have arrived at an enemy ballistic launch site. Hardened strategic silos are spread around a search radar and its fire-control radars; the garrison reloads each silo a few days after it fires. Destroy every fire-control radar to neutralize the site. -->
+  <FFF.BallisticLaunchSite.ArrivedLetter>你们抵达了一处敌方弹道发射场。强化的战略发射井散布在搜索雷达与火控雷达周围；每座发射井发射后，守军会在几天内重新装填。摧毁所有火控雷达即可瘫痪发射场。</FFF.BallisticLaunchSite.ArrivedLetter>
   <!-- Sea launch station (DMSE.SeaLaunchSite) -->
   <FFF.SeaLaunchSite.ArrivedLetter>你们抵达了殖民舰队的海上发射站。雷达、发射阵位、弹药车与人员舱盖在以甲板走道相连的海上平台上，由钢铁支柱撑在浪头之上。摧毁所有火控雷达即可瓦解此站；打掉支柱，只靠它撑住的甲板会连同上面的一切塌进海里。这里没有陆路可退，只能搭穿梭机或运输舱离开。</FFF.SeaLaunchSite.ArrivedLetter>
   <!-- 海上平台（DMSE.SeaPlatform） -->
@@ -1366,8 +1358,6 @@
   <!-- 设置页（FFF_AerospaceMod） -->
   <!-- EN: Strike wave ready alert -->
   <FFF.Strike.Settings.WaveReadyAlert>打击波次可发射警报</FFF.Strike.Settings.WaveReadyAlert>
-  <!-- EN: Show an alert when a strike mission can fire its next wave. -->
-  <FFF.Strike.Settings.WaveReadyAlertDesc>打击任务的下一波可以发射时显示警报。</FFF.Strike.Settings.WaveReadyAlertDesc>
   <FFF.BVR.Settings.TerminalImpactMarkers>末端落点标记</FFF.BVR.Settings.TerminalImpactMarkers>
   <FFF.BVR.Settings.TerminalImpactMarkersDesc>在 BVR 末端窗口内，导弹本体看不见时，于敌我双方导弹的预测落点画标记。使用 Combat Extended 时，也标记从地图外飞来的炮弹。</FFF.BVR.Settings.TerminalImpactMarkersDesc>
   <!-- EN: God mode: instant missile assembly -->

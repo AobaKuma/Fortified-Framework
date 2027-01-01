@@ -567,7 +567,7 @@ namespace Fortified
                     Command_Action impactCmd = new Command_Action
                     {
                         defaultLabel = TransferText.Key("FFF.Transfer.Console.PlanImpact", parent).Translate(),
-                        defaultDesc = TransferText.Key("FFF.Transfer.Console.PlanImpactDesc", parent).Translate(TransferFlightMath.Tuning.impactMinEngines, TransferFlightMath.Tuning.planetkillerMinEngines),
+                        defaultDesc = TransferText.Key("FFF.Transfer.Console.PlanImpactDesc", parent).Translate(),
                         icon = PileResources.PlanImpactIcon,
                         alsoClickIfOtherInGroupClicked = false,
                         action = delegate { TransferPlanningUtility.StartPlanningImpact(this); }

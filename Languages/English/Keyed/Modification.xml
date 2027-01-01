@@ -34,7 +34,7 @@
   <FFF.MechModification.InfoRace>Model: {0}</FFF.MechModification.InfoRace>
   <FFF.MechModification.InfoAge>Service age: {0}</FFF.MechModification.InfoAge>
   <FFF.MechModification.GizmoLabel>Mech modification</FFF.MechModification.GizmoLabel>
-  <FFF.MechModification.GizmoDesc>Open this mech's modification window. Requires microelectronics.</FFF.MechModification.GizmoDesc>
+  <FFF.MechModification.GizmoDesc>Open this mech's modification window.</FFF.MechModification.GizmoDesc>
   <FFF.MechModification.SelectModsFor>Available modifications for {0}</FFF.MechModification.SelectModsFor>
   <FFF.MechModification.SelectPartPrompt>Select a body slot.</FFF.MechModification.SelectPartPrompt>
   <FFF.MechModification.NoModsOnMap>No compatible modification is available on this map.</FFF.MechModification.NoModsOnMap>

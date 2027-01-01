@@ -3,7 +3,6 @@
   <FFF.Relocate.Command>搬迁</FFF.Relocate.Command>
   <FFF.Relocate.CommandDesc>指定新的位置与朝向，殖民者会把这座建筑推过去。内容物与状态都会保留。</FFF.Relocate.CommandDesc>
   <FFF.Relocate.Cancel>取消搬迁</FFF.Relocate.Cancel>
-  <FFF.Relocate.CancelDesc>取消这座建筑的搬迁命令。</FFF.Relocate.CancelDesc>
   <FFF.Relocate.Pending>待搬迁到 {0}</FFF.Relocate.Pending>
   <FFF.Relocate.NotOurs>不是我方的建筑</FFF.Relocate.NotOurs>
   <FFF.Relocate.NeedsResearch>需要研究：{0}</FFF.Relocate.NeedsResearch>

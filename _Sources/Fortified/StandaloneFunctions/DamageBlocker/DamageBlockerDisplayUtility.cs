@@ -123,8 +123,7 @@ namespace Fortified
             return new StatDrawEntry(cat,
                 Key(data.filterLabelKey, "FFF.DamageBlocker.Stat.Filter").Translate(),
                 "FFF.DamageBlocker.Stat.FilterValue".Translate(),
-                Key(data.filterDescKey, "FFF.DamageBlocker.Stat.FilterDesc").Translate()
-                    + "\n\n" + sb.ToString().TrimEndNewlines(),
+                (data.filterDescKey.NullOrEmpty() ? string.Empty : data.filterDescKey.Translate().ToString() + "\n\n") + sb.ToString().TrimEndNewlines(),
                 BasePriority - 3);
         }
 

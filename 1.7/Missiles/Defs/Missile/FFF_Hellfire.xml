@@ -17,7 +17,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>FFF_Missile_Hellfire</defName>
     <label>advanced general-purpose missile</label>
-    <description>A compact multi-role missile with excellent accuracy and payload.\n\nComes with a tandem shaped-charge warhead and an automatic imaging seeker. The parts can be changed in the assembly tab.</description>
+    <description>A compact multi-role missile with excellent accuracy and payload.\n\nComes with a tandem shaped-charge warhead and an automatic imaging seeker.</description>
     <graphicData>
       <texPath>Things/Weapon/FFF_Hellfire/Missile</texPath>
       <drawSize>(2.21,2.21)</drawSize>
@@ -69,7 +69,7 @@
     <defName>FFF_MissileBody_Hellfire</defName>
     <label>advanced general-purpose missile body</label>
     <designWord>Multirole</designWord>
-    <description>A compact multi-role missile airframe. It is small enough for portable and vehicle launchers, yet more accurate and able to carry more than older light missiles.\n\nHas slots for a warhead, guidance and payload.</description>
+    <description>A compact multi-role missile airframe. It is small enough for portable and vehicle launchers, yet more accurate and able to carry more than older light missiles.</description>
     <sizeClass>Light</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>

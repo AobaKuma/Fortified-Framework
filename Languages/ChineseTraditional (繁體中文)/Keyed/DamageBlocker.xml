@@ -41,8 +41,6 @@
 
   <!-- EN: Active conditions -->
   <FFF.DamageBlocker.Stat.Filter>生效條件</FFF.DamageBlocker.Stat.Filter>
-  <!-- EN: Restrictions on which attacks this protection responds to. -->
-  <FFF.DamageBlocker.Stat.FilterDesc>該防護響應攻擊的限制條件。</FFF.DamageBlocker.Stat.FilterDesc>
   <!-- EN: Restricted -->
   <FFF.DamageBlocker.Stat.FilterValue>有限制</FFF.DamageBlocker.Stat.FilterValue>
   <!-- EN: Attack sources: {0} -->

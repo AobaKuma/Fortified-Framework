@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <FFF_MissileBody_Hellfire.label>先進通用導彈彈體</FFF_MissileBody_Hellfire.label>
-  <FFF_MissileBody_Hellfire.description>一種小型多用途導彈彈體。小到能裝上攜行式與車載發射器，精度與載重卻都勝過舊式輕型導彈。\n\n可裝配彈頭、導引與酬載。</FFF_MissileBody_Hellfire.description>
+  <FFF_MissileBody_Hellfire.description>一種小型多用途導彈彈體。小到能裝上攜行式與車載發射器，精度與載重卻都勝過舊式輕型導彈。</FFF_MissileBody_Hellfire.description>
   <FFF_MissileBody_Hellfire.designWord>多用途</FFF_MissileBody_Hellfire.designWord>
 </LanguageData>

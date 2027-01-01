@@ -791,7 +791,7 @@ namespace Fortified
                 // 圖示、文案、數量全部改讀「目前選定的型號」。
                 icon = SafeIcon(activeOption?.gizmoIconPath, Props.gizmoIconPath),
                 defaultLabel = "FFF.DeployDrone".Translate(ActiveLabelPlural),
-                defaultDesc = "FFF.DeployDroneDesc".Translate(Props.fixedIngredient?.label ?? string.Empty, MaxPawnsPerDeploy, ActiveLabel, ActiveLabelPlural, ActiveLabel)
+                defaultDesc = "FFF.DeployDroneDesc".Translate(Props.fixedIngredient?.label ?? string.Empty, MaxPawnsPerDeploy, ActiveLabel)
             };
             if (!canSpawn.Reason.NullOrEmpty())
             {

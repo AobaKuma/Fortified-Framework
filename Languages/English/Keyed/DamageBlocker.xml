@@ -22,7 +22,6 @@
   <FFF.DamageBlocker.Stat.ConsumeNo>no charge cost</FFF.DamageBlocker.Stat.ConsumeNo>
 
   <FFF.DamageBlocker.Stat.Filter>Active conditions</FFF.DamageBlocker.Stat.Filter>
-  <FFF.DamageBlocker.Stat.FilterDesc>Restrictions on which attacks this protection responds to.</FFF.DamageBlocker.Stat.FilterDesc>
   <FFF.DamageBlocker.Stat.FilterValue>Restricted</FFF.DamageBlocker.Stat.FilterValue>
   <FFF.DamageBlocker.Stat.FilterSource>Attack sources: {0}</FFF.DamageBlocker.Stat.FilterSource>
   <FFF.DamageBlocker.Stat.FilterAllowed>Only blocks: {0}</FFF.DamageBlocker.Stat.FilterAllowed>

@@ -285,7 +285,7 @@ namespace Fortified
             yield return new Command_Action
             {
                 defaultLabel = "FFF_ChangePaint".Translate(),
-                defaultDesc = "FFF_ChangePaintDesc".Translate(),
+                defaultDesc = string.Empty,
                 icon = ContentFinder<Texture2D>.Get("UI/Paintjob"),
                 action = () => Find.WindowStack.Add(new Dialog_PaintConfig(this))
             };
@@ -295,7 +295,7 @@ namespace Fortified
                 yield return new Command_Action
                 {
                     defaultLabel = "FFF_CancelPaint".Translate(),
-                    defaultDesc = "FFF_CancelPaintDesc".Translate(),
+                    defaultDesc = string.Empty,
                     icon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel"),
                     action = CancelPaintRequest
                 };
@@ -306,7 +306,7 @@ namespace Fortified
                 yield return new Command_Action
                 {
                     defaultLabel = "FFF_PastePaintConfig".Translate(),
-                    defaultDesc = "FFF_PastePaintConfigDesc".Translate(),
+                    defaultDesc = string.Empty,
                     icon = ContentFinder<Texture2D>.Get("UI/Commands/PasteSettings"),
                     action = RequestPaintFromClipboard
                 };

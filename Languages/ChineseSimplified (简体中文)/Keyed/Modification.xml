@@ -51,8 +51,8 @@
   <FFF.MechModification.InfoAge>服役年龄：{0}</FFF.MechModification.InfoAge>
   <!-- EN: Mech modification -->
   <FFF.MechModification.GizmoLabel>机械体改装</FFF.MechModification.GizmoLabel>
-  <!-- EN: Open this mech's modification window. Requires microelectronics. -->
-  <FFF.MechModification.GizmoDesc>开启此机械体的改装窗口。需要完成微电子基础研究。</FFF.MechModification.GizmoDesc>
+  <!-- EN: Open this mech's modification window. -->
+  <FFF.MechModification.GizmoDesc>开启此机械体的改装窗口。</FFF.MechModification.GizmoDesc>
   <!-- EN: Available modifications for {0} -->
   <FFF.MechModification.SelectModsFor>{0} 可用的改件</FFF.MechModification.SelectModsFor>
   <!-- EN: Select a body slot. -->

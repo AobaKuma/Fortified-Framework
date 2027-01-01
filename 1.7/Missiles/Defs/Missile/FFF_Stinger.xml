@@ -246,7 +246,7 @@
     <defName>FFF_MissileBody_Stinger</defName>
     <label>light anti-air missile body</label>
     <designWord>SAM</designWord>
-    <description>A slim, man-portable heat-seeking anti-air missile. It has a short range and a small warhead, and is a less accurate interceptor than a full-size missile.\n\nHas slots for a warhead and guidance.</description>
+    <description>A slim, man-portable heat-seeking anti-air missile. It has a short range and a small warhead, and is a less accurate interceptor than a full-size missile.</description>
     <sizeClass>Light</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>Item</customizeLocation>
