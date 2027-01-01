@@ -141,11 +141,18 @@ namespace Fortified
         private static readonly Dictionary<string, Material[,]> matsByPrefix = new Dictionary<string, Material[,]>();
 
         // 依 ThingDef.index 查擴充，省掉每格掃 modExtensions
-        private static readonly AngledHullExtension[] extByDefIndex;
+        private static AngledHullExtension[] extByDefIndex;
 
         // 材質必須在主執行緒載入：由 [StaticConstructorOnStartup] 於啟動時建立（排在上面的欄位初始化之後）
         static SectionLayer_AngledHull()
         {
+            Rebuild();
+        }
+
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Rebuild()
+        {
+            matsByPrefix.Clear();
             extByDefIndex = new AngledHullExtension[DefDatabase<ThingDef>.DefCount];
             foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
             {

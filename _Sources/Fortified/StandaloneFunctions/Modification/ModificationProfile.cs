@@ -111,7 +111,8 @@ namespace Fortified
             return foundParticipant;
         }
 
-        private static void Rebuild()
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Rebuild()
         {
             Profiles.Clear();
             SourcesByHediff.Clear();

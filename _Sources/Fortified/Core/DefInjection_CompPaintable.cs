@@ -37,7 +37,8 @@ namespace Fortified
         }
 
         // 按 OverlayDef 反向注入到对应机械体
-        private static void InjectOverlays()
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void InjectOverlays()
         {
             foreach (var overlay in DefDatabase<FFF_OverlayDef>.AllDefsListForReading)
             {

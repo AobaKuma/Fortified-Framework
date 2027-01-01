@@ -28,7 +28,8 @@ namespace Fortified
             }
         }
 
-        private static void Sanitize()
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Sanitize()
         {
             List<string> report = new List<string>();
             HashSet<RecipeDef> disabled = new HashSet<RecipeDef>();

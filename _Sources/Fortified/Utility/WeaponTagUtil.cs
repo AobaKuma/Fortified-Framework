@@ -21,6 +21,17 @@ namespace Fortified
 
         static WeaponTagUtil()
         {
+            Rebuild();
+        }
+
+        /// <summary>
+        /// 重新建立所有表。切換語言會重新載入所有 Def，靜態建構子卻不會再執行，
+        /// 所以之後每次載入由 <see cref="DefReloadHook"/> 呼叫，否則表裡會留著舊的 Def。
+        /// </summary>
+        internal static void Rebuild()
+        {
+            AllTags.Clear();
+            _caches.Clear();
             InitializeAllWeapons();
             InitializeTurrets();
             InitializeWeaponUseableMechs();

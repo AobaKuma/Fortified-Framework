@@ -1,10 +1,10 @@
 FFF build report
-generated : 2027-01-02 00:42:11
+generated : 2027-01-02 01:19:34
 config    : Release
 roots     : D:\Steam\steamapps\common\RimWorld\Mods\_Fortified-Framework
-elapsed   : 9.5s
+elapsed   : 11.8s
 
 ==========================================================================
 SUMMARY
 ==========================================================================
-  OK       Fortified                   9.5s  E0   W0    D:\Steam\steamapps\common\RimWorld\Mods\_Fortified-Framework\1.6\Assemblies\Fortified.dll, D:\Steam\steamapps\common\RimWorld\Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll
+  OK       Fortified                  11.8s  E0   W0    D:\Steam\steamapps\common\RimWorld\Mods\_Fortified-Framework\1.6\Assemblies\Fortified.dll, D:\Steam\steamapps\common\RimWorld\Mods\_Fortified-Framework\1.7\Assemblies\Fortified.dll

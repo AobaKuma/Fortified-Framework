@@ -46,6 +46,12 @@ namespace Fortified
 
         static RecipeInheritanceUtility()
         {
+            Apply();
+        }
+
+        /// <summary>把繼承的配方加進工作臺；已有的不會重複加入。重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Apply()
+        {
             foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 var ext = def.GetModExtension<ModExtension_RecipeInheritance>();

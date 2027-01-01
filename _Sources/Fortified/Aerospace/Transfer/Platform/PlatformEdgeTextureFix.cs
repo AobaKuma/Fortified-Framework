@@ -21,6 +21,12 @@ namespace Fortified
     {
         static PlatformEdgeTextureFix()
         {
+            Apply();
+        }
+
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Apply()
+        {
             // 大多數 mod 地形共用原版的同一組路徑，去重後每張貼圖只找一次
             HashSet<string> paths = new HashSet<string>();
             foreach (TerrainDef def in DefDatabase<TerrainDef>.AllDefsListForReading)

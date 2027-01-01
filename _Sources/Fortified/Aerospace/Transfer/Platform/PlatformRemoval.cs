@@ -32,6 +32,12 @@ namespace Fortified
     {
         static VacstoneRemovalSetup()
         {
+            Apply();
+        }
+
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Apply()
+        {
             ThingDef rock = ThingDefOf.Vacstone;
             if (rock?.building == null)
             {

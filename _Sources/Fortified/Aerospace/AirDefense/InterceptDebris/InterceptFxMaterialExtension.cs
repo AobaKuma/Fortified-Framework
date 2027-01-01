@@ -31,6 +31,13 @@ namespace Fortified
 
         static InterceptFxMaterials()
         {
+            Apply();
+        }
+
+        /// <summary>重新載入 Def 後由 <see cref="DefReloadHook"/> 再執行一次。</summary>
+        internal static void Apply()
+        {
+            clones.Clear();
             foreach (FleckDef def in DefDatabase<FleckDef>.AllDefsListForReading)
             {
                 InterceptFxMaterialExtension ext = def.GetModExtension<InterceptFxMaterialExtension>();
