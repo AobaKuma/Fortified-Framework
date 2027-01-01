@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -17,17 +18,31 @@ namespace Fortified
     {
         public override PathEndMode PathEndMode => PathEndMode.Touch;
 
+        private static ThingDef[] siloDefs;
+
+        /// <summary>帶有彈道發射架元件的建築 Def；每次找工作都會用到，只找一次。</summary>
+        private static ThingDef[] SiloDefs => siloDefs ??= DefDatabase<ThingDef>.AllDefsListForReading
+            .Where(d => d.category == ThingCategory.Building && d.comps != null
+                && d.comps.Any(c => typeof(CompMissileLauncher_Ballistic).IsAssignableFrom(c.compClass))).ToArray();
+
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
-            foreach (Building b in pawn.Map.listerBuildings.allBuildingsColonist)
+            foreach (ThingDef def in SiloDefs)
             {
-                CompMissileLauncher_Ballistic launcher = b.TryGetComp<CompMissileLauncher_Ballistic>();
-                if (launcher == null || launcher.IsLoaded) { continue; }
+                List<Thing> silos = pawn.Map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < silos.Count; i++)
+                {
+                    Thing silo = silos[i];
+                    if (silo.Faction != Faction.OfPlayer) { continue; }
 
-                CompMissileConfig cfg = b.TryGetComp<CompMissileConfig>();
-                if (cfg == null || !cfg.WantsWork) { continue; }
+                    CompMissileLauncher_Ballistic launcher = silo.TryGetComp<CompMissileLauncher_Ballistic>();
+                    if (launcher == null || launcher.IsLoaded) { continue; }
 
-                yield return b;
+                    CompMissileConfig cfg = silo.TryGetComp<CompMissileConfig>();
+                    if (cfg == null || !cfg.WantsWork) { continue; }
+
+                    yield return silo;
+                }
             }
         }
 

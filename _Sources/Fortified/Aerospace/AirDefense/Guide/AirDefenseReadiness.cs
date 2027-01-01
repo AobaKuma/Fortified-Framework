@@ -150,9 +150,10 @@ namespace Fortified
             RecipeDef recipe = missile == null ? null : AirDefenseGuideDef.RecipeFor(missile);
             if (recipe == null || AirDefenseGuideDef.MissingResearch(missile).Count > 0) { Suggest(state, missile); return; }
 
+            List<ThingDef> users = AirDefenseGuideDef.UsersOf(recipe);
             ThingDef benchDef = AirDefenseGuideDef.BenchFor(recipe);
-            state.detail = "FFF.BVR.Guide.MakeAt".Translate(missile.LabelCap, recipe.AllRecipeUsers.Select(u => u.LabelCap.ToString()).Distinct().ToCommaListOr());
-            Building bench = map.listerBuildings.allBuildingsColonist.FirstOrDefault(b => recipe.AllRecipeUsers.Contains(b.def));
+            state.detail = "FFF.BVR.Guide.MakeAt".Translate(missile.LabelCap, users.Select(u => u.LabelCap.ToString()).Distinct().ToCommaListOr());
+            Building bench = map.listerBuildings.allBuildingsColonist.FirstOrDefault(b => users.Contains(b.def));
             if (bench != null)
             {
                 state.actionLabel = "FFF.BVR.Guide.Show".Translate();

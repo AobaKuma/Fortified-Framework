@@ -253,15 +253,10 @@ namespace Fortified
                 MapComponent_AirGates gates = Map.GetComponent<MapComponent_AirGates>();
                 if (gates == null) { return null; }
                 CellRect rect = this.OccupiedRect();
-                List<IntVec3> ground = new List<IntVec3>();
                 foreach (IAirGate gate in gates.Gates)
                 {
                     if (!(gate.Parent is Building_AerocraftRunwayHead head)) { continue; }
-                    GateCorridor.Cells(Map, gate.Origin, gate.OutboundHeading, gate.Corridor, ground, null);
-                    for (int i = 0; i < ground.Count; i++)
-                    {
-                        if (rect.Contains(ground[i])) { return head; }
-                    }
+                    if (GateCorridor.OverlapsGround(Map, gate.Origin, gate.OutboundHeading, gate.Corridor, rect)) { return head; }
                 }
                 return null;
             }
@@ -382,13 +377,25 @@ namespace Fortified
             List<Map> maps = Find.Maps;
             for (int m = 0; m < maps.Count; m++)
             {
-                if (!maps[m].IsPlayerHome) { continue; }
+                if (!maps[m].IsPlayerHome || !HasRunway(maps[m])) { continue; }
                 foreach (Building_Aerocraft a in maps[m].listerBuildings.AllBuildingsColonistOfClass<Building_Aerocraft>())
                 {
                     if (a.BlockedRunway != null) { culprits.Add(a); }
                 }
             }
             return AlertReport.CulpritsAre(culprits);
+        }
+
+        /// <summary>沒有跑道就不必在全部建築裡找飛機。</summary>
+        private static bool HasRunway(Map map)
+        {
+            MapComponent_AirGates gates = map.GetComponent<MapComponent_AirGates>();
+            if (gates == null) { return false; }
+            for (int i = 0; i < gates.Gates.Count; i++)
+            {
+                if (gates.Gates[i].Parent is Building_AerocraftRunwayHead) { return true; }
+            }
+            return false;
         }
     }
 }

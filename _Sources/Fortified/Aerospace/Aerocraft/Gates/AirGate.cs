@@ -127,6 +127,33 @@ namespace Fortified
             }
         }
 
+        /// <summary>
+        /// <paramref name="rect"/> 是否有任何一格落在 <see cref="Cells"/> 的 ground 段裡（判定條件必須與它一致）。
+        /// 只檢查 rect 自己的格子，成本與跑道長度無關，提示可以頻繁呼叫。
+        /// </summary>
+        public static bool OverlapsGround(Map map, IntVec3 origin, float heading, GateCorridorSpec spec, CellRect rect)
+        {
+            if (map == null || spec == null) { return false; }
+            Vector3 d = MissileMapEntryUtility.HeadingVector(heading);
+            Vector3 n = new Vector3(d.z, 0f, -d.x);
+            float half = Mathf.Max(0.5f, spec.width * 0.5f);
+            Vector3 o = origin.ToVector3Shifted();
+            foreach (IntVec3 c in rect)
+            {
+                if (!c.InBounds(map)) { continue; }
+                if (spec.vertical)
+                {
+                    if ((c - origin).LengthHorizontal <= spec.radius) { return true; }
+                    continue;
+                }
+                Vector3 v = c.ToVector3Shifted() - o;
+                float along = v.x * d.x + v.z * d.z;
+                float side = Mathf.Abs(v.x * n.x + v.z * n.z);
+                if (along >= -0.5f && along <= spec.length && side <= half) { return true; }
+            }
+            return false;
+        }
+
         /// <summary>滑跑段（或起降墊）上這格是否擋路：屋頂、不可站立的地形、樹、碎石、立起來的建築（平貼地面的地板類設施不算）。<paramref name="ignore"/> 是閘門自己的建築。</summary>
         public static bool BlocksGround(Map map, IntVec3 c, Thing ignore = null)
         {
